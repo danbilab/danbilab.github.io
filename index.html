@@ -3,94 +3,362 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>단비랩</title>
-<meta name="description" content="AI와 글을 쓰는 단비랩입니다.">
+<title>단비랩 · 무료 웹앱 모음</title>
+<meta name="description" content="단비랩의 무료 웹앱 여섯 가지를 한곳에. 사주·타로, 새벽 2시 재회 연구소, 연애 재판관, K-문화 놀이터, 하루 여행 코스, AI 가이드. 로그인 없이 바로.">
 <!-- 실명·강사 소개를 검색에 남기지 않기 위한 최소 노출 설정 -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FBF7F0">
+<meta name="author" content="단비랩 (DANBI LAB)">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="단비랩">
-<meta property="og:title" content="단비랩">
-<meta property="og:description" content="AI와 글을 쓰는 단비랩입니다.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="단비랩">
-<meta name="twitter:description" content="AI와 글을 쓰는 단비랩입니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="단비랩 · 무료 웹앱 모음">
+<meta property="og:description" content="사주·타로부터 하루 여행 코스까지, 단비랩의 작은 무료 웹앱 여섯 개. 로그인 없이 바로.">
+<meta property="og:url" content="https://danbilab.github.io/">
+<meta property="og:image" content="https://danbilab.github.io/og-danbilab.png">
+<meta property="og:image:secure_url" content="https://danbilab.github.io/og-danbilab.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="단비랩의 무료 웹앱 여섯 개를 소개하는 파스텔 카드 그림">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="단비랩 · 무료 웹앱 모음">
+<meta name="twitter:description" content="사주·타로, 재회 연구소, 연애 재판관, K-문화 놀이터, 하루 여행 코스, AI 가이드 — 로그인 없이 바로.">
+<meta name="twitter:image" content="https://danbilab.github.io/og-danbilab.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "단비랩 · 무료 웹앱 모음",
+  "url": "https://danbilab.github.io/",
+  "inLanguage": "ko",
+  "publisher": { "@type": "Organization", "name": "단비랩 (DANBI LAB)" }
+}
+</script>
+
 <style>
   :root{
     --paper:#FBF7F0;
     --ink:#2C2A27;
+    --ink-soft:#4B463F;
     --muted:#8C8377;
     --line:rgba(44,42,39,.10);
+    --coral:#D9755A;
+    --radius:22px;
+    --shadow:0 18px 40px -28px rgba(44,42,39,.55);
+    --sans:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,"Apple SD Gothic Neo","Malgun Gothic",serif;
   }
   *{box-sizing:border-box}
-  html,body{height:100%}
+  html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
+    min-height:100vh;
     background:
-      radial-gradient(circle at 50% 18%, rgba(255,255,255,.9), transparent 55%),
-      radial-gradient(circle at 82% 88%, rgba(214,228,215,.45), transparent 40%),
+      radial-gradient(circle at 18% 6%, rgba(255,255,255,.95), transparent 46%),
+      radial-gradient(circle at 88% 12%, rgba(255,231,214,.55), transparent 40%),
+      radial-gradient(circle at 82% 92%, rgba(214,228,215,.45), transparent 42%),
       var(--paper);
+    background-attachment:fixed;
     color:var(--ink);
-    font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,"Apple SD Gothic Neo","Malgun Gothic",serif;
+    font-family:var(--sans);
+    line-height:1.65;
+    letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    min-height:100%;
-    padding:48px 24px;
+    overflow-x:hidden;
   }
-  main{
-    width:min(640px,100%);
-    text-align:center;
-    animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
+  .wrap{
+    width:100%;
+    max-width:1040px;
+    margin:0 auto;
+    padding:clamp(40px,7vw,84px) clamp(18px,4.4vw,36px) 0;
   }
+
+  /* ---------- hero ---------- */
+  header{ animation:rise .8s cubic-bezier(.2,.7,.2,1) both; }
   .mark{
-    display:inline-block;
-    font-size:13px;
-    letter-spacing:.42em;
-    text-indent:.42em;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:11px;
+    letter-spacing:.34em;
+    text-indent:.34em;
     color:var(--muted);
-    padding-bottom:22px;
+    text-transform:uppercase;
   }
-  .mark:before{
-    content:"";
+  .mark i{
     display:block;
-    width:34px;
+    width:26px;
     height:1px;
-    margin:0 auto 20px;
     background:var(--line);
   }
   h1{
-    margin:0;
-    font-size:clamp(24px,4.6vw,36px);
-    line-height:1.75;
+    margin:18px 0 0;
+    font-family:var(--serif);
     font-weight:500;
-    letter-spacing:.01em;
+    font-size:clamp(27px,5.1vw,44px);
+    line-height:1.42;
+    letter-spacing:-.01em;
+    word-break:keep-all;
     text-wrap:balance;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--coral);
+  }
+  .lede{
+    margin:16px 0 0;
+    max-width:34em;
+    font-size:clamp(14px,2.6vw,16px);
+    color:var(--ink-soft);
     word-break:keep-all;
   }
-  footer{
-    margin-top:56px;
-    font-size:11px;
-    letter-spacing:.3em;
-    text-indent:.3em;
-    color:var(--muted);
-    font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:22px 0 0;
+    padding:0;
+    list-style:none;
   }
+  .chips li{
+    font-size:12px;
+    letter-spacing:.01em;
+    color:var(--muted);
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 13px;
+    white-space:nowrap;
+  }
+
+  /* ---------- cards ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(258px,1fr));
+    gap:clamp(12px,2.2vw,20px);
+    margin:clamp(28px,4.6vw,44px) 0 0;
+    padding:0;
+    list-style:none;
+    animation:rise .8s cubic-bezier(.2,.7,.2,1) .08s both;
+  }
+  .card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    height:100%;
+    padding:24px 22px 22px;
+    border-radius:var(--radius);
+    background:rgba(255,255,255,.82);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    text-decoration:none;
+    color:inherit;
+    overflow:hidden;
+    transition:transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease, background .28s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .card::after{
+    content:"";
+    position:absolute;
+    inset:auto -40% -55% auto;
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    background:var(--tint);
+    opacity:.5;
+    filter:blur(2px);
+    transition:opacity .28s ease, transform .28s ease;
+    pointer-events:none;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-3px);
+    background:rgba(255,255,255,.94);
+    box-shadow:0 24px 50px -30px rgba(44,42,39,.6);
+    outline:none;
+  }
+  .card:hover::after,.card:focus-visible::after{opacity:.8;transform:translate(-10px,-8px)}
+  .icon{
+    width:46px;
+    height:46px;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+    line-height:1;
+    border-radius:15px;
+    background:var(--tint);
+    border:1px solid rgba(255,255,255,.7);
+    position:relative;
+    z-index:1;
+  }
+  .card h2{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:17.5px;
+    line-height:1.45;
+    letter-spacing:-.02em;
+    word-break:keep-all;
+    position:relative;
+    z-index:1;
+  }
+  .card p{
+    margin:0;
+    font-size:13.2px;
+    line-height:1.68;
+    color:var(--ink-soft);
+    word-break:keep-all;
+    position:relative;
+    z-index:1;
+  }
+  .go{
+    margin-top:auto;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding-top:12px;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--muted);
+    position:relative;
+    z-index:1;
+  }
+  .go span{ color:var(--accent); }
+  .go b{ font-weight:600 }
+  .go svg{ transition:transform .28s ease }
+  .card:hover .go svg,.card:focus-visible .go svg{ transform:translateX(3px) }
+
+  /* card tints */
+  .c-saju    {--tint:#EFE6FB; --accent:#7C5CB8}
+  .c-reunion {--tint:#FBE0EC; --accent:#C2245A}
+  .c-judge   {--tint:#E4E2FC; --accent:#5B4BC4}
+  .c-play    {--tint:#FDE6D6; --accent:#C4673C}
+  .c-travel  {--tint:#DCEEF8; --accent:#2F7C9B}
+  .c-ai      {--tint:#DCEFE4; --accent:#2F7A5A}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin:clamp(44px,7vw,72px) 0 0;
+    padding:26px 0 calc(30px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px 20px;
+    font-size:12px;
+    color:var(--muted);
+    animation:rise .8s cubic-bezier(.2,.7,.2,1) .16s both;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:9px;
+    font-family:var(--serif);
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+  }
+  .brand small{
+    font-family:var(--sans);
+    font-size:10px;
+    letter-spacing:.28em;
+    color:var(--muted);
+  }
+  footer a{
+    color:var(--ink-soft);
+    text-decoration:none;
+    border-bottom:1px solid rgba(44,42,39,.22);
+    padding-bottom:1px;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  footer a:hover{ color:var(--coral); border-color:var(--coral) }
+
   @keyframes rise{
-    from{opacity:0;transform:translateY(10px)}
+    from{opacity:0;transform:translateY(12px)}
     to{opacity:1;transform:none}
   }
+  @media (max-width:430px){
+    .card{padding:20px 18px 18px}
+    .card h2{font-size:16.5px}
+    footer{font-size:11.5px}
+  }
   @media (prefers-reduced-motion:reduce){
-    main{animation:none}
+    header,.grid,footer{animation:none}
+    .card,.card::after,.go svg{transition:none}
   }
 </style>
 </head>
 <body>
-  <main>
-    <div class="mark">단비랩</div>
-    <h1>AI와 글을 쓰는 단비랩입니다.</h1>
-    <footer>DANBI LAB</footer>
-  </main>
+<div class="wrap">
+  <header>
+    <div class="mark"><i></i>단비랩 · DANBI LAB</div>
+    <h1>오늘 밤, 하나 골라<br><em>눌러보세요.</em></h1>
+    <p class="lede">단비랩이 만든 작은 무료 웹앱 여섯 개를 한곳에 모았습니다. 설치는 필요 없고, 로그인도 광고도 없습니다.</p>
+    <ul class="chips">
+      <li>로그인 없음</li>
+      <li>광고 없음</li>
+      <li>휴대폰에서 바로</li>
+    </ul>
+  </header>
+
+  <ul class="grid">
+    <li>
+      <a class="card c-saju" href="https://danbilab.github.io/saju-tarot/">
+        <div class="icon" aria-hidden="true">🔮</div>
+        <h2>단비 사주·타로</h2>
+        <p>생년월일 하나로 사주 4주 8자·오행·재물·직업·연애까지. 별자리와 타로, AI 성향 분석도 함께.</p>
+        <div class="go"><span>사주 · 타로 · AI 성향</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </li>
+    <li>
+      <a class="card c-reunion" href="https://danbilab.github.io/reunion/">
+        <div class="icon" aria-hidden="true">💔</div>
+        <h2>새벽 2시 재회 연구소</h2>
+        <p>재회 확률 판독, 속마음 3장 타로, 선톡 판독과 멘트까지. 새벽에 조용히 보는 재회 전용 3탭.</p>
+        <div class="go"><span>재회 확률 · 속마음 타로</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </li>
+    <li>
+      <a class="card c-judge" href="https://danbilab.github.io/love-judge/">
+        <div class="icon" aria-hidden="true">⚖️</div>
+        <h2>카톡 답장 심리 해독기 · 연애 재판관</h2>
+        <p>그 한마디, 법정에 세워보자. 카톡 답장 한 줄로 읽는 호감도·속마음·판결까지 3초.</p>
+        <div class="go"><span>카톡 해독 · 판결</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </li>
+    <li>
+      <a class="card c-play" href="https://danbilab.github.io/playground/">
+        <div class="icon" aria-hidden="true">🇰🇷</div>
+        <h2>K-문화 놀이터</h2>
+        <p>한복 입히기, 한글 이름 짓기, 등불 소원, 서울 컬러 카드, 레시피 카드까지 — 무료 18개 코너.</p>
+        <div class="go"><span>K-컬처 · 무료 놀이터</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </li>
+    <li>
+      <a class="card c-travel" href="https://danbilab.github.io/korea-travel/">
+        <div class="icon" aria-hidden="true">✈️</div>
+        <h2>하루 여행 코스</h2>
+        <p>도착역에서 저녁 야경까지, 우리나라 열 곳의 당일치기 코스 스물세 가지. 산·바다·시장·일출까지.</p>
+        <div class="go"><span>열 도시 · 스물세 가지 테마</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </li>
+    <li>
+      <a class="card c-ai" href="https://danbilab.github.io/ai-guide/">
+        <div class="icon" aria-hidden="true">🤖</div>
+        <h2>AI 가이드</h2>
+        <p>ChatGPT·Claude·Gemini… AI 도구 여덟 가지를 언제 어떻게 쓰는지, 프롬프트 도서관과 생활 도구 7종까지.</p>
+        <div class="go"><span>AI 활용 · 프롬프트</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+      </a>
+    </li>
+  </ul>
+
+  <footer>
+    <div class="brand">단비랩 <small>DANBI LAB</small></div>
+    <div>제휴·협찬 문의 <a href="mailto:ymi9595@gmail.com">ymi9595@gmail.com</a></div>
+  </footer>
+</div>
 </body>
 </html>
