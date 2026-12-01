@@ -291,7 +291,7 @@ window.I18N_DATA = {
   var missingKeys = {};
   var bound = false;
 
-  function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+  function norm(s) { return String(s).replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
   function hasHangul(s) { return /[\uac00-\ud7a3]/.test(s); }
 
   function lookup(key, l) {
@@ -341,6 +341,7 @@ window.I18N_DATA = {
       if (c.nodeType === 3) { pushText(c); continue; }
       if (c.nodeType !== 1) continue;
       if (SKIP[c.tagName]) continue;
+      if (c.hasAttribute('data-i18n-skip')) continue;
       for (var a = 0; a < ATTRS.length; a++) {
         var v = c.getAttribute(ATTRS[a]);
         if (v && hasHangul(v)) recs.push({ el: c, attr: ATTRS[a], orig: v, key: norm(v) });
