@@ -426,6 +426,27 @@ const PHOTO_CREDITS = {
   "licenseurl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Jinju_namgang_lantern_festival_lantern_castle.jpg"
  },
+ "th-food":  {
+  "title": "File:Bibimbap 4.jpg",
+  "author": "lovelyheewon",
+  "license": "CC0",
+  "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Bibimbap_4.jpg"
+ },
+ "th-food-p2":  {
+  "title": "File:Korean noodles-Janchi guksu-01.jpg",
+  "author": "egg (Hong, Yun Seon)",
+  "license": "CC BY 2.0",
+  "licenseurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_noodles-Janchi_guksu-01.jpg"
+ },
+ "th-food-p3":  {
+  "title": "File:Kongnamul gukbap 20230408 001.jpg",
+  "author": "Mobius6",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kongnamul_gukbap_20230408_001.jpg"
+ },
  "th-hanok":  {
   "title": "File:Bukchon-ro 11-gil street with hanok houses at blue hour in Bukchon Hanok Village Seoul.jpg",
   "author": "Basile Morin",

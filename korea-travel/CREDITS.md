@@ -68,6 +68,9 @@
 
  This photo was taken with Nikon D80 | CC BY 3.0 |
 | `images/th-festival-p2.jpg` | File:Jinju namgang lantern festival lantern castle.jpg | User:Asfreeas | CC BY-SA 3.0 |
+| `images/th-food.jpg` | File:Bibimbap 4.jpg | lovelyheewon | CC0 |
+| `images/th-food-p2.jpg` | File:Korean noodles-Janchi guksu-01.jpg | egg (Hong, Yun Seon) | CC BY 2.0 |
+| `images/th-food-p3.jpg` | File:Kongnamul gukbap 20230408 001.jpg | Mobius6 | CC BY-SA 4.0 |
 | `images/th-hanok.jpg` | File:Bukchon-ro 11-gil street with hanok houses at blue hour in Bukchon Hanok Village Seoul.jpg | Basile Morin | CC BY-SA 4.0 |
 | `images/th-hanok-p2.jpg` | File:Exterior front view of Daejojeon Hall of Changdeokgung Palace with blue sky in Seoul.jpg | Basile Morin | CC BY-SA 4.0 |
 | `images/th-healing.jpg` | File:Naesosa Temple - panoramio.jpg | dokaspar | CC BY-SA 3.0 |

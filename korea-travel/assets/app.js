@@ -1,6 +1,6 @@
 /* ==========================================================================
    당장 가볼까? · app.js
-   Renders the left menu, the cover, 10 city courses and 22 day themes.
+   Renders the left menu, the cover, 10 city courses and 24 day themes.
    ========================================================================== */
 (function () {
   'use strict';
@@ -81,8 +81,8 @@
   }[state.lang] || {})[id] || '';
 
   const HOME_TITLE = () => ({
-    ko: '당장 가볼까? · 한국 여행 코스 — 열 곳의 도시, 스물세 가지 테마',
-    en: 'Go Now? · Korea Day-Trip Courses — ten cities, twenty-three themes',
+    ko: '당장 가볼까? · 한국 여행 코스 — 열 곳의 도시, 스물네 가지 테마',
+    en: 'Go Now? · Korea Day-Trip Courses — ten cities, twenty-four themes',
     ja: '今すぐ行ってみる？ · 韓国日帰りコース — 10の都市、23のテーマ',
     zh: '现在就去？ · 韩国一日游路线 — 十座城市，二十三个主题'
   })[state.lang];
@@ -483,6 +483,21 @@
     </div>`;
   }
 
+  function foodFlowHTML(c) {
+    if (!c.foodFlow || !c.foodFlow.steps || !c.foodFlow.steps.length) return '';
+    const t = T();
+    return `<section class="sec">
+        <div class="sec-head"><h3>${esc(t.foodFlowTitle)}</h3><span class="k">${c.foodFlow.steps.length}</span></div>
+        <p class="sec-sub">${esc(t.foodFlowSub)}</p>
+        <ol class="foodflow">${c.foodFlow.steps.map((s) => `<li>
+          <span class="fw">${esc(s.when[state.lang])}</span>
+          <span class="fp">${esc(s.where[state.lang])}</span>
+          <span class="fe">${esc(s.eat[state.lang])}</span>
+        </li>`).join('')}</ol>
+        <p class="foodflow-note">${esc(c.foodFlow.note[state.lang])}</p>
+      </section>`;
+  }
+
   function cityHTML(c) {
     const t = T();
     const course = c.courses[0];
@@ -523,6 +538,7 @@
         <p class="sec-sub"><b>${esc(course.title[state.lang])}</b> · ${esc(course.meta[state.lang])}</p>
         <ol class="timeline">${courseHTML(course, c)}</ol>
       </section>
+      ${foodFlowHTML(c)}
       </div>
       <aside class="city-side">
       <section class="sec">

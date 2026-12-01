@@ -334,6 +334,7 @@
         '</div>' +
       '</section>' +
 
+      (window.DanbiFreeAI ? window.DanbiFreeAI.teaser(state.lang) : '') +
       (window.DanbiStudio ? window.DanbiStudio.teaser(state.lang) : '') +
       searchBlock() +
       (window.DanbiHall ? window.DanbiHall.teaser(state.lang) : '') +

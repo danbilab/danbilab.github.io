@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Wish Card 소원 한 장 — write one wish, keep the card · Danbi Playground</title>
+<meta name="description" content="Write one wish and get a warm Korean blessing in return — a kind line, one small thing to do today, and the whole card saved as a picture to keep or send. KR · EN · JP · CN, free, no sign-up, nothing stored.">
+<link rel="canonical" href="https://danbilab.github.io/wish-card/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danbi Playground">
+<meta property="og:title" content="Wish Card 소원 한 장 — Danbi Playground">
+<meta property="og:description" content="One wish, one warm Korean blessing, one card to keep. Read it in KR · EN · JP · CN and save it as a picture.">
+<meta property="og:url" content="https://danbilab.github.io/wish-card/">
+<meta property="og:image" content="https://danbilab.github.io/playground/og-playground.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF6F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFF1E6'/%3E%3Crect x='16' y='12' width='32' height='40' rx='6' fill='%23FFFFFF' stroke='%23E2A38A' stroke-width='3'/%3E%3Cpath d='M24 26h16M24 33h16M24 40h9' stroke='%23E4776B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LRGRLEWFW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LRGRLEWFW');</script>
+<style>
+  :root{
+    --cream:#FFF8F2; --paper:#FFFDF9; --ink:#3B2F35; --ink2:#6C5C64; --ink3:#9A8A92;
+    --coral:#E4776B; --coral-d:#B4512C; --line:#F0DED2; --mint:#CFE7DD; --gold:#C99A5B;
+    --r:22px; --sh:0 18px 40px -30px rgba(120,72,44,.55);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{
+    font-family:"Plus Jakarta Sans","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 10% -8%, #FFEFE3 0%, rgba(255,239,227,0) 60%),
+      radial-gradient(900px 480px at 94% 6%, #EAF3EE 0%, rgba(234,243,238,0) 55%),
+      var(--cream);
+    color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:110px;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+  a{color:inherit}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;border-radius:10px;z-index:50}
+
+  .top{display:flex;align-items:center;gap:12px;padding:16px 0 10px;flex-wrap:wrap}
+  .back{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:13.5px;
+    color:var(--coral-d);background:#FFF1E9;border:1px solid #F6DCCB;border-radius:999px;padding:8px 14px}
+  .back:hover{background:#FFE5D6}
+  .spacer{flex:1 1 auto}
+  .langs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .langs button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink3);
+    padding:6px 11px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
+  .langs button[aria-pressed="true"]{background:var(--coral);color:#fff}
+
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(20px,4vw,42px);align-items:start;padding:10px 0 6px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-d);margin:0 0 10px}
+  h1{font-family:"Gowun Batang",'Noto Serif KR',serif;font-size:clamp(30px,4.6vw,46px);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--coral-d)}
+  .lede{margin:0 0 20px;font-size:15.5px;color:var(--ink2);max-width:46ch}
+
+  .form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 16px 18px;box-shadow:var(--sh)}
+  .lbl{display:block;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink2);margin:0 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+  .chip{border:1px solid var(--line);background:#FFFBF7;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;
+    padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .chip:hover{background:#FFF3EA;border-color:#EFC8B4}
+  .chip[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+  textarea{width:100%;min-height:86px;resize:vertical;border:1px solid var(--line);border-radius:16px;padding:13px 14px;
+    font:inherit;font-size:15px;line-height:1.6;color:var(--ink);background:#FFFDF9}
+  textarea:focus{outline:2px solid rgba(228,119,107,.35);outline-offset:1px;border-color:#EFC8B4}
+  .count{display:flex;justify-content:space-between;gap:10px;margin:7px 2px 14px;font-size:11.5px;color:var(--ink3)}
+  .btn{border:0;font:inherit;font-weight:800;cursor:pointer;border-radius:999px;padding:14px 22px;font-size:15px;
+    display:inline-flex;align-items:center;gap:9px;transition:transform .15s ease, box-shadow .2s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-main{background:linear-gradient(180deg,#F08A7B,#E4776B);color:#fff;box-shadow:0 16px 28px -18px rgba(196,86,66,.9)}
+  .btn-main:hover{box-shadow:0 20px 34px -18px rgba(196,86,66,.95)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#FFF6EF}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .hint{margin:12px 0 0;font-size:12.5px;color:var(--ink3)}
+
+  .stage{display:flex;flex-direction:column;align-items:center}
+  .cardwrap{position:relative;width:min(400px,86vw);border-radius:22px;overflow:hidden;
+    box-shadow:0 30px 60px -34px rgba(120,72,44,.6);background:#fff}
+  #card{display:block;width:100%;height:auto;aspect-ratio:3/4}
+  .empty-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:30px;font-family:"Gowun Batang",serif;font-size:17px;line-height:1.7;color:#B49A8C;background:#FFFBF6}
+  .empty-hint[hidden]{display:none}
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 0}
+  .card-actions .btn{padding:11px 15px;font-size:13px}
+
+  section.block{margin:clamp(28px,5vw,48px) 0 0}
+  .block h2{font-family:"Gowun Batang",serif;font-size:clamp(21px,2.6vw,26px);margin:0 0 8px}
+  .block p.sub{margin:0 0 16px;color:var(--ink2);font-size:14px}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .how div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--sh)}
+  .how b{display:block;font-size:13.5px;margin-bottom:4px}
+  .how span{font-size:13px;color:var(--ink2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .mini{text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;cursor:pointer;
+    font:inherit;color:inherit;box-shadow:var(--sh);transition:transform .15s ease,border-color .2s}
+  .mini:hover{transform:translateY(-2px);border-color:#EFC8B4}
+  .mini b{display:block;font-size:13.5px;margin-bottom:3px}
+  .mini small{display:block;font-size:11.8px;color:var(--ink3);line-height:1.5}
+
+  footer{margin:44px 0 0;padding:22px 0 8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(12px);opacity:0;pointer-events:none;
+    background:#3B2F35;color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
+    transition:opacity .2s, transform .2s;z-index:60;max-width:86vw;text-align:center}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:22px}
+    .stage{order:-1}
+    h1{font-size:clamp(27px,7.2vw,34px)}
+  }
+  @media print{ .top,.form,.card-actions,.block,footer,#toast{display:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#write">Skip to the wish</a>
+
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../playground/">← Danbi Playground</a>
+    <span class="spacer"></span>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">KR</button>
+      <button type="button" data-lang="ja" aria-pressed="false" lang="ja">JP</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">CN</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="kicker" data-t="kicker">One wish, one card</p>
+        <h1 data-t-html="h1">Write one wish.<br><em>Take a card back.</em></h1>
+        <p class="lede" data-t="lede">Say the wish you have been carrying. In return you get a warm Korean blessing (덕담), one small thing to do today, and a card you can keep as a picture or send to someone.</p>
+
+        <div class="form" id="write">
+          <span class="lbl" data-t="typeLbl">What is the wish about?</span>
+          <div class="chips" id="chips" role="group" aria-label="Wish type"></div>
+
+          <label class="lbl" for="wish" data-t="wishLbl">Your wish, in one line</label>
+          <textarea id="wish" maxlength="70" placeholder="…" autocomplete="off"></textarea>
+          <div class="count">
+            <span data-t="wishNote">Nothing you type is saved or sent anywhere.</span>
+            <span><span id="wishCount">0</span>/70</span>
+          </div>
+          <button class="btn btn-main" id="makeBtn" type="button"><span aria-hidden="true">✍️</span><span data-t="make">Write my wish card</span></button>
+        </div>
+        <p class="hint" data-t="hint">Free, no sign-up. The card is drawn inside your browser — the wish never leaves this page.</p>
+      </div>
+
+      <div class="stage">
+        <div>
+          <div class="cardwrap">
+            <canvas id="card" width="1080" height="1440" role="img" aria-label="Wish card"></canvas>
+            <div class="empty-hint" id="emptyHint" data-t="empty">Your card will appear here — one wish, one blessing.</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-ghost" id="saveBtn" type="button" disabled><span aria-hidden="true">⬇</span><span data-t="save">Save picture</span></button>
+            <button class="btn btn-ghost" id="shareBtn" type="button" disabled><span aria-hidden="true">↗</span><span data-t="share">Share</span></button>
+            <button class="btn btn-ghost" id="againBtn" type="button" disabled><span aria-hidden="true">↻</span><span data-t="again">Another blessing</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="block" aria-labelledby="howT">
+      <h2 id="howT" data-t="howT">How it works</h2>
+      <div class="how">
+        <div><b data-t="how1t">1. Write it</b><span data-t="how1">Pick what the wish is about, then write it in your own language, in one line. Sixty or seventy characters is plenty.</span></div>
+        <div><b data-t="how2t">2. Get a 덕담</b><span data-t="how2">A Korean blessing answers it — the kind of line an older neighbour would say — plus one small thing you could do today.</span></div>
+        <div><b data-t="how3t">3. Keep the card</b><span data-t="how3">Save the card as a picture, print it, or send it to the person the wish is about. Tap again for another blessing.</span></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="allT">
+      <h2 id="allT" data-t="allT">Eight kinds of wish</h2>
+      <p class="sub" data-t="allSub">Press one to start writing — the card follows the one you choose, or the words you type.</p>
+      <div class="grid" id="allTypes"></div>
+    </section>
+
+    <section class="block">
+      <h2 data-t="aboutT">A note on 덕담</h2>
+      <p class="sub" data-t="about">덕담 (deokdam) is a Korean word for a blessing said out loud — not a forecast, not advice you have to follow. It is what an elder says at a market, at a wedding, at a door: eat well, walk slowly, come back often. The lines here were written in that spirit. For money, health or anything legal, please also ask a person.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-t="foot">DanbiLab · a free K-culture corner. Anonymous visit counts only, no accounts, no ads, no stored wishes. <a href="../playground/">Back to the playground</a></p>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/playground/danbi-nav.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ─────────────── 덕담 (blessing) lines — ko / en / ja / zh ─────────────── */
+  var TYPES = [
+    { id:'health', emoji:'🌿' },
+    { id:'money',  emoji:'🪙' },
+    { id:'love',   emoji:'💌' },
+    { id:'study',  emoji:'📖' },
+    { id:'work',   emoji:'🏪' },
+    { id:'family', emoji:'🏡' },
+    { id:'start',  emoji:'🌱' },
+    { id:'rest',   emoji:'🌙' }
+  ];
+
+  var BLESS = {
+    health: {
+      name:{en:'Health',ko:'건강',ja:'健康',zh:'健康'},
+      line:{en:'The body comes first. Have the ache looked at instead of putting it off, and sleeping well is the biggest task of today.',
+            ko:'몸이 먼저입니다. 아픈 곳은 미루지 말고 한 번 보고, 오늘 잘 자는 것이 가장 큰일입니다.',
+            ja:'体が先です。痛いところは先延ばしにせず一度見てもらって、今日はよく眠ることがいちばん的大事です。',
+            zh:'身体最要紧。不舒服的地方别拖，去看一次；今天睡好，就是最大的事。'},
+      todo:{en:'A glass of water and ten minutes of walking.',ko:'물 한 잔과 십 분의 산책.',ja:'水一杯と十分の散歩。',zh:'一杯水，走十分钟。'}
+    },
+    money: {
+      name:{en:'Money',ko:'돈',ja:'お金',zh:'钱'},
+      line:{en:'Money arrives quietly in some months. Before any big decision, close one small leak.',
+            ko:'돈은 조용히 오는 달이 있습니다. 큰 결심보다 새는 곳 하나를 막는 게 먼저입니다.',
+            ja:'お金は静かに来る月があります。大きな決心より、漏れている所を一つふさぐのが先です。',
+            zh:'钱有时是悄悄来的。比起大决心，先堵住一个漏处。'},
+      todo:{en:'Write down one thing you spent this week.',ko:'이번 주에 나간 돈 하나를 적어 보기.',ja:'今週出ていったお金を一つ書き出す。',zh:'记下这周花出去的一笔钱。'}
+    },
+    love: {
+      name:{en:'Love',ko:'사랑',ja:'恋',zh:'爱'},
+      line:{en:'A heart does not arrive late by going slowly. Say a short hello to the person you like, once, today.',
+            ko:'마음은 서두르지 않아도 늦지 않습니다. 좋아하는 사람에게 오늘 한 번, 짧게 안부를 전해 보세요.',
+            ja:'気持ちは急がなくても遅くありません。好きな人に今日一度、短く挨拶を。',
+            zh:'心意不着急也不会晚。今天对喜欢的人，短短问一声好。'},
+      todo:{en:'One short message — do not make it long.',ko:'짧은 안부 한 줄, 길게 쓰지 않기.',ja:'短い連絡を一つ、長く書かない。',zh:'一条短短的问候，别写长。'}
+    },
+    study: {
+      name:{en:'Study · exam',ko:'공부 · 시험',ja:'勉強・試験',zh:'学习、考试'},
+      line:{en:'An exam ends in a morning, but the skill is built before it. The time you sit down today is the time that stays.',
+            ko:'시험은 하루아침에 끝나지만 실력은 그 전에 쌓입니다. 오늘 앉아 있는 시간이 그대로 남습니다.',
+            ja:'試験は朝のうちに終わりますが、実力はその前に積み上がります。今日座っている時間がそのまま残ります。',
+            zh:'考试一个上午就结束，本事却是在那之前攒的。今天坐下来的时间，会留下来。'},
+      todo:{en:'One subject only, twenty minutes.',ko:'오늘은 한 과목만, 이십 분.',ja:'今日は一科目だけ、二十分。',zh:'今天只学一科，二十分钟。'}
+    },
+    work: {
+      name:{en:'Shop · work',ko:'장사 · 일',ja:'商い・仕事',zh:'生意、工作'},
+      line:{en:'A shop is a little different every day. Be a bit kinder to one customer today and that is what brings the next one.',
+            ko:'장사는 날마다 조금씩 다릅니다. 오늘 손님 한 분께 조금 더 다정하면, 그게 다음 손님을 데려옵니다.',
+            ja:'商いは毎日少しずつ違います。今日は一人のお客さんにもう少し優しく。それが次のお客さんを連れてきます。',
+            zh:'生意每天都不太一样。今天对一位客人再和气一点，那就是下一位客人的来处。'},
+      todo:{en:'Greet one customer one extra time.',ko:'오늘 손님 한 분께 인사를 한 번 더.',ja:'今日は一人のお客さんに挨拶をもう一度。',zh:'今天对一位客人多打一次招呼。'}
+    },
+    family: {
+      name:{en:'Family',ko:'가족',ja:'家族',zh:'家人'},
+      line:{en:'To family, a hello arrives before any good deed does. One short call is enough.',
+            ko:'가족에게는 잘한 일보다 안부가 먼저 닿습니다. 짧은 통화 한 통이면 충분합니다.',
+            ja:'家族には、立派な行いより先に挨拶が届きます。短い電話一本で十分です。',
+            zh:'对家人来说，问候比什么成绩都先到。打一通简短的电话就够了。'},
+      todo:{en:'A three-minute call tonight.',ko:'오늘 저녁, 삼 분짜리 통화.',ja:'今夜、三分の電話。',zh:'今晚打三分钟的电话。'}
+    },
+    start: {
+      name:{en:'A new start',ko:'새 시작',ja:'新しい始まり',zh:'新的开始'},
+      line:{en:'Anyone starting something new has a day with no name yet. Today you only have to write the first page.',
+            ko:'새로 시작하는 사람에게는 아직 이름이 없는 하루가 있습니다. 오늘은 첫 장만 쓰면 됩니다.',
+            ja:'新しく始める人には、まだ名前のない一日があります。今日は最初の一ページだけでいい。',
+            zh:'刚开始的人，会有一段还没有名字的日子。今天只写第一页就好。'},
+      todo:{en:'Write the first line on a sheet of paper.',ko:'종이 한 장에 첫 줄 적기.',ja:'紙一枚に最初の一行を書く。',zh:'在一张纸上写下第一行。'}
+    },
+    rest: {
+      name:{en:'Rest',ko:'쉼',ja:'休み',zh:'休息'},
+      line:{en:'Resting is part of the work, not a break from it. Closing a little early today is allowed.',
+            ko:'쉬는 것도 일의 한 부분입니다. 오늘 문을 조금 일찍 닫아도 됩니다.',
+            ja:'休むことも仕事のうちです。今日は少し早く閉めても大丈夫。',
+            zh:'休息也是工作的一部分。今天早点关门也可以。'},
+      todo:{en:'Move one thing to tomorrow.',ko:'오늘 한 가지는 내일로 미루기.',ja:'今日の一つは明日に回す。',zh:'把今天的一件事挪到明天。'}
+    }
+  };
+
+  /* opening / closing lines, chosen by the wish itself (stable) or by "another" */
+  var OPEN = [
+    {en:'This wish is written down properly now.',ko:'이 소원, 이제 잘 적어 두었습니다.',ja:'この願い、ちゃんと書き留めました。',zh:'这个心愿，已经好好写下来了。'},
+    {en:'A wish said out loud is already outside of you.',ko:'말로 꺼낸 소원은 이미 밖으로 나온 소원입니다.',ja:'口に出した願いは、もう外に出た願いです。',zh:'说出口的心愿，已经走到外面了。'},
+    {en:'Today this one card is on your side.',ko:'오늘 이 한 장은 당신 편입니다.',ja:'今日この一枚は、あなたの味方です。',zh:'今天这一张，站在你这边。'}
+  ];
+  var CLOSE = [
+    {en:'Slowly is fine. Long is fine too.',ko:'급하지 않게, 오래.',ja:'急がず、長く。',zh:'不急，久一点。'},
+    {en:'Leave it here and come back for it.',ko:'되는 날까지 두고 보세요.',ja:'叶う日まで置いておいてください。',zh:'放到实现的那天吧。'},
+    {en:'Carry this feeling through the day.',ko:'이 마음 그대로 하루를 보내 보세요.',ja:'この気持ちのまま、一日を過ごしてみて。',zh:'就带着这份心情过一天。'}
+  ];
+
+  var STR = {
+    en:{ kicker:'One wish, one card', h1:'Write one wish.<br><em>Take a card back.</em>',
+      lede:'Say the wish you have been carrying. In return you get a warm Korean blessing (덕담), one small thing to do today, and a card you can keep as a picture or send to someone.',
+      typeLbl:'What is the wish about?', wishLbl:'Your wish, in one line', wishNote:'Nothing you type is saved or sent anywhere.',
+      make:'Write my wish card', hint:'Free, no sign-up. The card is drawn inside your browser — the wish never leaves this page.',
+      empty:'Your card will appear here — one wish, one blessing.',
+      save:'Save picture', share:'Share', again:'Another blessing',
+      howT:'How it works', how1t:'1. Write it', how1:'Pick what the wish is about, then write it in your own language, in one line. Sixty or seventy characters is plenty.',
+      how2t:'2. Get a 덕담', how2:'A Korean blessing answers it — a line an older neighbour would say — plus one small thing you could do today.',
+      how3t:'3. Keep the card', how3:'Save the card as a picture, print it, or send it to the person the wish is about.',
+      allT:'Eight kinds of wish', allSub:'Press one to start writing — the card follows the one you choose, or the words you type.',
+      aboutT:'A note on 덕담', about:'덕담 (deokdam) is a Korean word for a blessing said out loud — not a forecast, not advice you have to follow. It is what an elder says at a market, at a wedding, at a door: eat well, walk slowly, come back often. The lines here were written in that spirit. For money, health or anything legal, please also ask a person.',
+      foot:'DanbiLab · a free K-culture corner. Anonymous visit counts only, no accounts, no ads, no stored wishes.',
+      ph:'e.g. I want to open a small shop of my own', need:'Write your wish first — one line is enough.',
+      saved:'Picture saved', shared:'Shared', shareFail:'Sharing is not available here — the picture was saved instead.',
+      shareText:'A wish card from Danbi Playground', labelTop:'WISH CARD', labelWish:'MY WISH', labelBless:'덕담 · a blessing', labelTodo:'TODAY', closeLbl:'', cardFoot:'소원 한 장 · Danbi Playground' },
+    ko:{ kicker:'소원 하나, 카드 한 장', h1:'소원을 적으면<br><em>카드로 돌아옵니다.</em>',
+      lede:'마음에 담아 둔 소원을 한 줄로 적어 보세요. 그 소원에 한국식 덕담 한 장과 오늘 해 볼 작은 일 하나를 담아 돌려 드립니다. 그림으로 저장하거나 누군가에게 보낼 수 있습니다.',
+      typeLbl:'어떤 소원인가요?', wishLbl:'소원을 한 줄로', wishNote:'적은 내용은 어디에도 저장되거나 전송되지 않습니다.',
+      make:'소원 카드 만들기', hint:'무료, 가입 없음. 카드는 이 브라우저 안에서만 그려지고, 소원은 이 페이지를 벗어나지 않습니다.',
+      empty:'여기에 카드가 도착합니다 — 소원 하나, 덕담 하나.',
+      save:'그림으로 저장', share:'공유하기', again:'다른 덕담 한 장',
+      howT:'이렇게 씁니다', how1t:'1. 적기', how1:'어떤 소원인지 고르고, 내 언어로 한 줄 적습니다. 예순 자에서 일흔 자면 충분합니다.',
+      how2t:'2. 덕담 받기', how2:'앞집 어른이 해 줄 법한 한국어 덕담 한 줄과, 오늘 해 볼 작은 일 하나가 함께 나옵니다.',
+      how3t:'3. 간직하기', how3:'그림으로 저장하거나 프린트해서, 소원의 주인에게 보내 보세요.',
+      allT:'여덟 가지 소원', allSub:'하나를 누르면 바로 적을 수 있습니다. 고른 소원이나 적은 말에 따라 덕담이 달라집니다.',
+      aboutT:'덕담에 대하여', about:'덕담은 소리 내어 건네는 축복입니다. 예측도 아니고 꼭 지켜야 하는 조언도 아닙니다. 시장에서, 잔치에서, 문간에서 어른이 건네는 말이지요 — 밥 잘 먹고, 천천히 걷고, 자주 오라고. 이 카드의 문장도 그 마음으로 썼습니다. 돈·건강·법적인 일은 꼭 사람에게도 물어보세요.',
+      foot:'단비랩 · 무료 K-문화 코너. 익명 방문 집계만 하고, 계정도 광고도 없으며 적은 소원은 저장하지 않습니다.',
+      ph:'예: 내 가게를 작게 하나 열고 싶어요', need:'소원을 먼저 한 줄 적어 주세요.',
+      saved:'그림으로 저장했어요', shared:'공유했어요', shareFail:'여기서는 공유가 안 되어 그림으로 저장했어요.',
+      shareText:'단비 놀이터에서 받은 소원 카드', labelTop:'소원 한 장', labelWish:'나의 소원', labelBless:'덕담', labelTodo:'오늘 할 한 가지', closeLbl:'', cardFoot:'소원 한 장 · 단비 놀이터' },
+    ja:{ kicker:'願いひとつ、カード一枚', h1:'願いを書けば、<br><em>カードになって返る。</em>',
+      lede:'ずっと胸に持っていた願いを一行で書いてみてください。その願いに、韓国式の徳談（トクダム）と、今日やってみる小さなことを添えたカードをお返しします。画像で保存したり、誰かに送れます。',
+      typeLbl:'どんな願いですか？', wishLbl:'願いを一行で', wishNote:'書いた内容はどこにも保存されず、送信もされません。',
+      make:'願いのカードを作る', hint:'無料・登録なし。カードはこのブラウザの中で描かれ、願いはこのページから出ません。',
+      empty:'ここにカードが届きます — 願いひとつ、徳談ひとつ。',
+      save:'画像で保存', share:'共有', again:'別の徳談を一枚',
+      howT:'使い方', how1t:'1. 書く', how1:'どんな願いかを選び、自分の言葉で一行。六十〜七十文字で十分です。',
+      how2t:'2. 徳談をもらう', how2:'近所の年長者が言ってくれそうな韓国語の徳談と、今日やってみる小さなことが出ます。',
+      how3t:'3. 残す', how3:'画像で保存するか印刷して、願いの相手に送ってください。',
+      allT:'八つの願い', allSub:'一つを押すとすぐ書けます。選んだ願いや書いた言葉で徳談が変わります。',
+      aboutT:'徳談について', about:'徳談（トクダム）は声に出して贈る祝福です。予言でも、守らなければならない助言でもありません。市場で、宴で、門の前で年長者が贈る言葉——よく食べて、ゆっくり歩いて、また来てね。このカードの文もその気持ちで書きました。お金・健康・法律のことは、必ず人にも相談してください。',
+      foot:'DanbiLab · 無料のK-カルチャーコーナー。匿名の訪問数のみ、アカウントも広告もなく、書いた願いは保存しません。',
+      ph:'例：自分の小さなお店を開きたい', need:'先に願いを一行書いてください。',
+      saved:'画像で保存しました', shared:'共有しました', shareFail:'ここでは共有できないため、画像で保存しました。',
+      shareText:'Danbi Playground でもらった願いのカード', labelTop:'願いのカード', labelWish:'私の願い', labelBless:'徳談', labelTodo:'今日の一つ', closeLbl:'', cardFoot:'願いのカード · Danbi Playground' },
+    zh:{ kicker:'一个心愿，一张卡', h1:'写下心愿，<br><em>收下一张卡。</em>',
+      lede:'把一直放在心里的心愿写成一行。我们会回你一张卡：一句韩国式的德谈（덕담），加上今天可以做的一件小事。可以存成图片，也可以送给别人。',
+      typeLbl:'是关于什么的心愿？', wishLbl:'用一行写下心愿', wishNote:'你写的内容不会被保存，也不会被发送到任何地方。',
+      make:'做一张心愿卡', hint:'免费、无需注册。卡片就在你的浏览器里画出来，心愿不会离开这个页面。',
+      empty:'卡片会出现在这里——一个心愿，一句德谈。',
+      save:'存成图片', share:'分享', again:'再要一句德谈',
+      howT:'怎么用', how1t:'1. 写下', how1:'选一个心愿的方向，用自己的语言写一行。六七十个字就够。',
+      how2t:'2. 收到德谈', how2:'会出来一句像邻家长辈会说的韩语德谈，加上今天可以做的一件小事。',
+      how3t:'3. 留下', how3:'存成图片、打印出来，或送给心愿里的那个人。',
+      allT:'八种心愿', allSub:'点一个就能开始写。选的心愿或写下的字，会让德谈不一样。',
+      aboutT:'关于德谈', about:'德谈（덕담）是出声说出的祝福——不是预言，也不是必须照做的建议。是长辈在市场、在喜宴、在门口说的话：好好吃饭、慢慢走、常回来。这张卡上的句子也是这样写的。钱、健康、法律的事，请一定也问问人。',
+      foot:'DanbiLab · 免费的 K-文化角落。只做匿名访问统计，没有账号也没有广告，不保存你写的心愿。',
+      ph:'例如：想开一家自己的小店', need:'请先写下一行心愿。',
+      saved:'已存成图片', shared:'已分享', shareFail:'这里不能分享，已改为存成图片。',
+      shareText:'在 Danbi Playground 收到的心愿卡', labelTop:'心愿卡', labelWish:'我的心愿', labelBless:'德谈', labelTodo:'今天的一件事', closeLbl:'', cardFoot:'心愿卡 · Danbi Playground' }
+  };
+
+  var state = { lang:'en', type:'health', wish:'', open:0, close:0, made:false };
+
+  function t(k){ return (STR[state.lang] && STR[state.lang][k]) || STR.en[k] || ''; }
+  function L(o){ return (o && (o[state.lang] || o.en || o.ko)) || ''; }
+  function $(s){ return document.querySelector(s); }
+
+  function readLang(){
+    try { var v = localStorage.getItem('danbi-lang'); if (STR[v]) return v; } catch(e){}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    if (n.indexOf('zh') === 0) return 'zh';
+    return 'en';
+  }
+
+  function setLang(l){
+    state.lang = STR[l] ? l : 'en';
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : state.lang;
+    try { localStorage.setItem('danbi-lang', state.lang); } catch(e){}
+    document.querySelectorAll('[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang));
+    });
+    document.querySelectorAll('[data-t]').forEach(function(el){
+      var k = el.getAttribute('data-t'); if (STR[state.lang][k] != null) el.textContent = t(k);
+    });
+    document.querySelectorAll('[data-t-html]').forEach(function(el){
+      el.innerHTML = t(el.getAttribute('data-t-html'));
+    });
+    $('#wish').placeholder = t('ph');
+    $('#emptyHint').hidden = state.made;
+    buildChips(); buildTypes();
+    if (state.made) drawCard();
+  }
+
+  /* ─────────────── type chips ─────────────── */
+  function buildChips(){
+    var box = $('#chips');
+    box.innerHTML = TYPES.map(function(ty){
+      return '<button type="button" class="chip" data-type="' + ty.id + '" aria-pressed="' +
+        (ty.id === state.type) + '"><span aria-hidden="true">' + ty.emoji + '</span> ' + L(BLESS[ty.id].name) + '</button>';
+    }).join('');
+  }
+  function buildTypes(){
+    var box = $('#allTypes');
+    box.innerHTML = TYPES.map(function(ty){
+      var b = BLESS[ty.id];
+      return '<button type="button" class="mini" data-type="' + ty.id + '"><b><span aria-hidden="true">' + ty.emoji + '</span> ' +
+        L(b.name) + '</b><small>' + L(b.line) + '</small></button>';
+    }).join('');
+  }
+
+  /* ─────────────── wish → type (keyword hint) ─────────────── */
+  var KEYS = [
+    { id:'health', words:['건강','아프','병원','수술','몸','다이어트','잠','health','sick','doctor','body','sleep','健康','病','体','건강'] },
+    { id:'money', words:['돈','월세','매출','장사','대출','빚','저축','투자','money','rent','sales','loan','debt','save','钱','租金','贷款','存款'] },
+    { id:'love', words:['사랑','연애','결혼','고백','짝','love','marry','marriage','date','爱','结婚','恋爱'] },
+    { id:'study', words:['시험','공부','자격증','합격','학교','대학','exam','study','test','pass','考试','学习','资格'] },
+    { id:'work', words:['가게','매장','장사','사업','일','손님','shop','store','business','work','customer','店','生意','客人'] },
+    { id:'family', words:['가족','엄마','아빠','아이','딸','아들','부모','family','mother','father','child','mom','dad','家人','妈妈','爸爸','孩子'] },
+    { id:'start', words:['시작','창업','이사','새로','도전','start','begin','new','move','open','开始','创业','搬家'] },
+    { id:'rest', words:['쉼','휴식','지침','번아웃','쉬고','rest','tired','break','burnout','休息','累'] }
+  ];
+  function guessType(text){
+    var s = (text || '').toLowerCase();
+    for (var i = 0; i < KEYS.length; i++){
+      for (var j = 0; j < KEYS[i].words.length; j++){
+        if (s.indexOf(KEYS[i].words[j].toLowerCase()) >= 0) return KEYS[i].id;
+      }
+    }
+    return null;
+  }
+  function hash(str){
+    var h = 0;
+    for (var i = 0; i < str.length; i++){ h = (h * 31 + str.charCodeAt(i)) % 100000; }
+    return h;
+  }
+
+  /* ─────────────── canvas ─────────────── */
+  var cv = document.getElementById('card');
+  var ctx = cv.getContext('2d');
+  var W = 1080, H = 1440;
+
+  function rr(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function spaced(s){
+    return String(s).split('').join(' ');
+  }
+  function wrapAny(text, maxWidth, font, maxLines){
+    ctx.font = font;
+    var lines = [], line = '';
+    var units = String(text).split(/(\s+)/);   /* keep spaces, break long CJK runs by char */
+    for (var i = 0; i < units.length; i++){
+      var u = units[i];
+      if (!u) continue;
+      var test = line + u;
+      if (ctx.measureText(test).width > maxWidth && line.trim()){
+        lines.push(line.replace(/\s+$/, ''));
+        line = u.replace(/^\s+/, '');
+      } else if (ctx.measureText(u).width > maxWidth){
+        for (var c = 0; c < u.length; c++){
+          var t2 = line + u[c];
+          if (ctx.measureText(t2).width > maxWidth && line){ lines.push(line); line = u[c]; }
+          else line = t2;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line.trim()) lines.push(line);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/.$/, '…');
+    }
+    return lines;
+  }
+  function today(){
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    if (state.lang === 'ko') return d.getFullYear() + '. ' + m + '. ' + day;
+    if (state.lang === 'ja' || state.lang === 'zh') return d.getFullYear() + '年' + m + '月' + day + '日';
+    return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + day + ', ' + d.getFullYear();
+  }
+
+  function drawCard(){
+    var b = BLESS[state.type] || BLESS.health;
+    var pal = ['#FFF9F2', '#F6EDE3'];
+    var g = ctx.createLinearGradient(0, 0, W * .4, H);
+    g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    /* soft paper grain */
+    for (var i = 0; i < 700; i++){
+      var x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * W;
+      var y = (Math.sin(i * 78.233) * 12543.123 % 1 + 1) % 1 * H;
+      ctx.fillStyle = 'rgba(255,255,255,.10)';
+      ctx.beginPath(); ctx.arc(x, y, 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* frames */
+    ctx.strokeStyle = 'rgba(180,81,44,.26)'; ctx.lineWidth = 3;
+    rr(48, 48, W - 96, H - 96, 36); ctx.stroke();
+    ctx.strokeStyle = 'rgba(180,81,44,.12)'; ctx.lineWidth = 2;
+    rr(66, 66, W - 132, H - 132, 28); ctx.stroke();
+
+    ctx.textAlign = 'center';
+    /* top label + date */
+    ctx.fillStyle = 'rgba(120,72,44,.62)';
+    ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(spaced(t('labelTop')), W / 2, 146);
+    ctx.fillStyle = 'rgba(120,72,44,.42)';
+    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(today(), W / 2, 186);
+
+    /* opening line */
+    ctx.fillStyle = 'rgba(90,70,64,.62)';
+    ctx.font = '400 27px "Gowun Batang", "Noto Serif KR", serif';
+    var op = wrapAny(L(OPEN[state.open]), W - 300, '400 27px "Gowun Batang", "Noto Serif KR", serif', 2);
+    var y = 252;
+    op.forEach(function(l){ ctx.fillText(l, W / 2, y); y += 38; });
+
+    /* the wish, in the writer's own words */
+    y += 42;
+    ctx.fillStyle = 'rgba(120,72,44,.45)';
+    ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(spaced(t('labelWish')), W / 2, y);
+    y += 52;
+    ctx.fillStyle = '#3B2F35';
+    var wf = '700 44px "Gowun Batang", "Noto Serif KR", "Noto Sans JP", serif';
+    var wl = wrapAny('“' + state.wish + '”', W - 260, wf, 3);
+    ctx.font = wf;
+    wl.forEach(function(l){ ctx.fillText(l, W / 2, y); y += 58; });
+
+    /* divider */
+    y += 26;
+    ctx.strokeStyle = 'rgba(180,81,44,.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 90, y); ctx.lineTo(W / 2 + 90, y); ctx.stroke();
+    ctx.fillStyle = 'rgba(180,81,44,.5)';
+    ctx.beginPath(); ctx.arc(W / 2, y, 5, 0, Math.PI * 2); ctx.fill();
+    y += 64;
+
+    /* blessing label + Korean line */
+    ctx.fillStyle = 'rgba(120,72,44,.45)';
+    ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(spaced(t('labelBless')), W / 2, y);
+    y += 56;
+    var kf = '700 46px "Gowun Batang", "Noto Serif KR", serif';
+    var kl = wrapAny(b.line.ko, W - 210, kf, 4);
+    ctx.fillStyle = '#2F2530'; ctx.font = kf;
+    kl.forEach(function(l){ ctx.fillText(l, W / 2, y); y += 60; });
+
+    /* translation (skipped when reading in Korean) */
+    if (state.lang !== 'ko'){
+      y += 14;
+      var tf = '400 30px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      var tl = wrapAny(L(b.line), W - 250, tf, 4);
+      ctx.fillStyle = 'rgba(80,64,70,.8)'; ctx.font = tf;
+      tl.forEach(function(l){ ctx.fillText(l, W / 2, y); y += 44; });
+    }
+
+    /* today's small thing */
+    y += 44;
+    ctx.fillStyle = 'rgba(120,72,44,.45)';
+    ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(spaced(t('labelTodo')), W / 2, y);
+    y += 54;
+    var df = '700 34px "Gowun Batang", "Noto Serif KR", "Noto Sans JP", serif';
+    var dl = wrapAny(L(b.todo), W - 300, df, 2);
+    ctx.fillStyle = '#3B2F35'; ctx.font = df;
+    dl.forEach(function(l){ ctx.fillText(l, W / 2, y); y += 46; });
+
+    /* closing line */
+    var cy = Math.min(Math.max(y + 54, 1160), 1240);
+    ctx.fillStyle = 'rgba(90,70,64,.66)';
+    ctx.font = '400 26px "Gowun Batang", "Noto Serif KR", serif';
+    wrapAny(L(CLOSE[state.close]), W - 340, '400 26px "Gowun Batang", "Noto Serif KR", serif', 1)
+      .forEach(function(l){ ctx.fillText(l, W / 2, cy); });
+
+    /* seal */
+    ctx.save();
+    ctx.translate(W - 152, H - 176);
+    ctx.fillStyle = 'rgba(180,81,44,.88)';
+    rr(-44, -44, 88, 88, 16); ctx.fill();
+    ctx.fillStyle = '#FFF6EC';
+    ctx.font = '700 44px "Gowun Batang", "Noto Serif KR", serif';
+    ctx.fillText('願', 0, 15);
+    ctx.restore();
+
+    /* footer */
+    ctx.fillStyle = 'rgba(120,72,44,.55)';
+    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(t('cardFoot'), W / 2, H - 128);
+    ctx.strokeStyle = 'rgba(180,81,44,.2)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 150, H - 104); ctx.lineTo(W / 2 + 150, H - 104); ctx.stroke();
+  }
+
+  /* ─────────────── actions ─────────────── */
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('on'); }, 2400);
+  }
+  function toBlob(){
+    return new Promise(function(res){
+      if (cv.toBlob) cv.toBlob(res, 'image/png');
+      else { var d = cv.toDataURL('image/png'); var a = document.createElement('a'); a.href = d; res(null); }
+    });
+  }
+  function fileName(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return 'danbi-wish-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.png';
+  }
+  function save(){
+    toBlob().then(function(blob){
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      toast(t('saved'));
+    });
+  }
+  function share(){
+    var text = t('shareText');
+    toBlob().then(function(blob){
+      var file = blob ? new File([blob], fileName(), { type: 'image/png' }) : null;
+      if (navigator.canShare && file && navigator.canShare({ files: [file] })){
+        navigator.share({ files: [file], text: text, title: t('labelTop') })
+          .then(function(){ toast(t('shared')); })
+          .catch(function(){ /* user closed the sheet — nothing to do */ });
+      } else if (navigator.share){
+        navigator.share({ text: text, url: location.href, title: t('labelTop') })
+          .then(function(){ toast(t('shared')); })
+          .catch(function(){});
+      } else {
+        save(); toast(t('shareFail'));
+      }
+    });
+  }
+
+  function make(again){
+    var wish = ($('#wish').value || '').trim();
+    if (!wish){ toast(t('need')); $('#wish').focus(); return; }
+    state.wish = wish;
+    var seed = hash(wish) + (again ? Date.now() % 997 : 0);
+    state.open = seed % OPEN.length;
+    state.close = Math.floor(seed / 7) % CLOSE.length;
+    state.made = true;
+    $('#emptyHint').hidden = true;
+    ['saveBtn','shareBtn','againBtn'].forEach(function(id){ $('#' + id).disabled = false; });
+    drawCard();
+  }
+
+  /* ─────────────── wiring ─────────────── */
+  document.addEventListener('click', function(e){
+    var chip = e.target.closest('[data-type]');
+    if (chip){
+      state.type = chip.getAttribute('data-type');
+      buildChips();
+      if (state.made) drawCard();
+    }
+    var lb = e.target.closest('[data-lang]');
+    if (lb) setLang(lb.getAttribute('data-lang'));
+  });
+
+  var ta = $('#wish');
+  ta.addEventListener('input', function(){
+    $('#wishCount').textContent = ta.value.length;
+    var g = guessType(ta.value);
+    if (g && g !== state.type){ state.type = g; buildChips(); }
+  });
+
+  $('#makeBtn').addEventListener('click', function(){ make(false); });
+  $('#againBtn').addEventListener('click', function(){ make(true); });
+  $('#saveBtn').addEventListener('click', save);
+  $('#shareBtn').addEventListener('click', share);
+
+  /* first paint */
+  state.open = hash('danbi') % OPEN.length;
+  state.close = 1;
+  setLang(readLang());
+  $('#wishCount').textContent = '0';
+})();
+</script>
+</body>
+</html>

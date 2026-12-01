@@ -27,7 +27,7 @@ const UI = {
     heroSub: '바로 출발, 한국 하루 코스',
     h1a: '당장',
     h1b: '가볼까?',
-    lede: '터미널에 내려서부터 하루. 도착역에서 시작해 저녁 야경까지 이어지는 당일치기 코스로 우리나라 열 곳을, 그리고 산·바다·시장·축제·동물농장·반려견·일출·사계절까지 스물세 가지 테마로 소개합니다. 사진은 모두 실제 촬영한 풍경이고, 안쪽은 그 동네에서 먹는 음식까지 담았어요.',
+    lede: '터미널에 내려서부터 하루. 도착역에서 시작해 저녁 야경까지 이어지는 당일치기 코스로 우리나라 열 곳을, 그리고 산·바다·시장·축제·동물농장·반려견·일출·사계절, 음식으로 하루까지 스물네 가지 테마로 소개합니다. 사진은 모두 실제 촬영한 풍경이고, 안쪽은 그 동네에서 먹는 음식까지 담았어요.',
     dice: '오늘 어디 갈까?',
     share: '공유',
     shareDone: '링크를 복사했어요',
@@ -69,6 +69,8 @@ const UI = {
     naver: '네이버 지도',
     foodTitle: '이 동네에서 먹는 것',
     foodSub: '식당 이름 대신, 그 동네 사람들이 먹는 음식만 골랐어요.',
+    foodFlowTitle: '음식으로 하루',
+    foodFlowSub: '아침 시장에서 저녁 한 상까지, 무엇을 먹고 무엇을 즐기는지 순서대로.',
     photosTitle: '실제 풍경',
     photosSub: '모두 위키미디어 공용의 실제 촬영 사진입니다.',
     alsoTitle: '시간이 남으면',
@@ -121,7 +123,7 @@ const UI = {
     heroSub: 'Ready-to-Go Korea Day Trips',
     h1a: 'Go',
     h1b: 'now?',
-    lede: 'Step off the bus and the day starts right there. Ten one-day routes from the station you arrive at to the evening lights, plus twenty-three themes from mountains and markets to animal farms, dogs, sunrise and all four seasons — with real photographs and the food each town is known for.',
+    lede: 'Step off the bus and the day starts right there. Ten one-day routes from the station you arrive at to the evening lights, plus twenty-four themes — mountains, markets, animal farms, dogs, sunrise, all four seasons, a regional airport arrival and a day shaped by meals — with real photographs and the food each town is known for.',
     dice: 'Surprise me',
     share: 'Share',
     shareDone: 'Link copied',
@@ -163,6 +165,8 @@ const UI = {
     naver: 'Naver Map',
     foodTitle: 'What this town eats',
     foodSub: 'No restaurant names — just the dishes locals are known for.',
+    foodFlowTitle: 'A day of eating',
+    foodFlowSub: 'From a market breakfast to the last table of the night — what to eat, in order.',
     photosTitle: 'Real views',
     photosSub: 'Every photograph here was really taken. Sources are Wikimedia Commons.',
     alsoTitle: 'If you have more time',
@@ -264,6 +268,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🥟', dish: { ko: '호떡 · 붕어빵 · 약과', ja: 'お餅・パンパン・薬科', zh: '烧饼、Bungeobbang、药果', en: 'Hotteok · bungeoppang · yakgwa' }, note: { ko: '겨울 골목에서는 붕어빵 냄새를 따라가세요.', ja: '冬の路地では、パンのにおいをたどってください。', zh: '沿着冬天的小巷追寻bungeoppang的气味。', en: 'In winter, follow the smell of bungeoppang.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🍖', dish: { ko: '삼겹살 · 김치찌개 · 평양냉면', ja: 'サムギョプサル・キムチチゲ・平壌冷麺', zh: '五花肉、泡菜炖菜、平壤冷面', en: 'Samgyeopsal · kimchi jjigae · Pyongyang naengmyeon' }, note: { ko: '명동 골목에서 고기 한 점, 또는 차가운 냉면 한 그릇.', ja: '明洞の路地で肉一点、または冷たい冷たい鉢。', zh: '明洞小巷里的一块肉或一碗冷面。', en: 'A slice of pork in a Myeongdong alley, or a cold bowl of naengmyeon.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '서울역·시청', ja: 'ソウル駅・市庁', zh: '首尔站、市厅', en: 'Seoul Station · City Hall' }, eat: { ko: '설렁탕·북엇국', ja: 'ソルロンタン・干しスケトウダラのスープ', zh: '雪浓汤、明太鱼汤', en: 'Seolleongtang · pollack soup' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '광장시장', ja: '広場市場', zh: '广藏市场', en: 'Gwangjang Market' }, eat: { ko: '빈대떡·칼국수·육회', ja: 'ビンデトク・カルグクス・ユッケ', zh: '绿豆煎饼、刀削面、生拌牛肉', en: 'Mung-bean pancake · knife noodles · raw beef' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '익선동·북촌', ja: '益善洞・北村', zh: '益善洞、北村', en: 'Ikseon-dong · Bukchon' }, eat: { ko: '약과·호떡·커피', ja: '薬菓・ホットク・コーヒー', zh: '药果、糖饼、咖啡', en: 'Yakgwa · hotteok · coffee' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '명동·을지로', ja: '明洞・乙支路', zh: '明洞、乙支路', en: 'Myeongdong · Euljiro' }, eat: { ko: '삼겹살·냉면·김치찌개', ja: 'サムギョプサル・冷麺・キムチチゲ', zh: '五花肉、冷面、泡菜汤', en: 'Pork belly · cold noodles · kimchi stew' } }
+      ],
+      note: { ko: '시장에서 하루를 열고 골목 디저트로 넘어가, 저녁은 고기 한 점으로 닫습니다. 점심 전 오전이 시장이 가장 조용합니다.', ja: '市場で一日を開き、路地のデザートに移り、夜は肉一切れで閉じます。昼前の午前が市場がいちばん静かです。', zh: '在市场开始一天，转到小巷的甜点，晚上用一块烤肉收尾。午饭前的上午市场最安静。', en: 'Open at a market, cross to an alley dessert, and close with one slice of pork. Before noon the market is at its quietest.' }
+    },
     photos: [
       { file: 'seoul-p1', cap: { ko: '광장시장의 빈대떡과 전', ja: '広場市場のビンデ餅と元', zh: '广藏市场的煎饼和煎饼', en: 'Bindaetteok and jeon at Gwangjang Market' } },
       { file: 'seoul-p2', cap: { ko: '북촌의 한옥 골목', ja: '北村の韓屋路地', zh: '北村韩屋胡同', en: 'A hanok alley in Bukchon' } },
@@ -330,6 +343,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🥐', dish: { ko: '씨앗호떡 · 어묵', ja: '種子餅・おまけ', zh: '种子火锅·鱼饼', en: 'Seed hotteok · fish cake' }, note: { ko: '시장 골목에서 갓 튀긴 것부터.', ja: '市場の路地で揚げたばかりから。', zh: '来自市场小巷的新鲜油炸食品。', en: 'Straight from the fryer in the market alleys.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🦐', dish: { ko: '조개구이 · 회 · 물회', ja: '貝焼き・会・水会', zh: '烤蛤蜊、生鱼片、生鱼片', en: 'Grilled shellfish · sashimi · mulhoe' }, note: { ko: '광안리 바닷가에서, 다리 불빛과 함께.', ja: '広安里浜で、橋の光と。', zh: '广安里海水浴场，桥上的灯光。', en: 'On Gwangalli beach, with the bridge lit up.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '부산역·서면', ja: '釜山駅・西面', zh: '釜山站、西面', en: 'Busan Station · Seomyeon' }, eat: { ko: '돼지국밥', ja: 'テジクッパ', zh: '猪肉汤饭', en: 'Pork soup with rice' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '자갈치시장', ja: 'チャガルチ市場', zh: '札嘎其市场', en: 'Jagalchi Market' }, eat: { ko: '회·밀면', ja: '刺身・ミルミョン', zh: '生鱼片、麦面', en: 'Raw fish · milmyeon' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '영도 흰여울', ja: '影島ヒンヨウル', zh: '影岛白浪', en: 'Yeongdo, Huinnyeoul' }, eat: { ko: '커피·씨앗호떡', ja: 'コーヒー・種入りホットク', zh: '咖啡、瓜子糖饼', en: 'Coffee · seed hotteok' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '광안리', ja: '広安里', zh: '广安里', en: 'Gwangalli' }, eat: { ko: '조개구이·어묵', ja: '貝焼き・練り物', zh: '烤贝、鱼饼', en: 'Grilled shellfish · fish cake' } }
+      ],
+      note: { ko: '국밥으로 시작해 시장에서 회를 뜨고, 바다를 끼고 앉아 저녁을 먹습니다. 부산은 끼니 사이 이동이 짧습니다.', ja: 'クッパで始め、市場で刺身をとり、海辺に座って夜を食べます。釜山は食事の間の移動が短いです。', zh: '用汤饭开始，在市场吃生鱼片，坐在海边吃晚饭。釜山两顿之间走路就到。', en: 'Start with pork soup, take raw fish at the market, and sit by the sea for dinner. In Busan the gaps between meals are short.' }
+    },
     photos: [
       { file: 'busan-p1', cap: { ko: '감천문화마을', ja: '甘川文化村', zh: '甘川文化村', en: 'Gamcheon Culture Village' } },
       { file: 'busan-p2', cap: { ko: '자갈치시장의 해산물', ja: 'チャガルチ市場のシーフード', zh: '札嘎其市场的海鲜', en: 'Seafood at Jagalchi Market' } },
@@ -392,6 +414,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🍊', dish: { ko: '감귤 · 오메기떡', ja: '柑橘・オメギ餅', zh: '橘子·Omegi 年糕', en: 'Tangerines · omegi rice cake' }, note: { ko: '겨울이면 감귤, 사계절 내내 오메기떡.', ja: '冬なら柑橘系、四季を通してオメギ餅。', zh: '冬天有橘子，一年四季都有梅糕。', en: 'Tangerines in winter, omegi rice cake all year.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🐖', dish: { ko: '흑돼지 · 갈치구이', ja: '黒豚・たまご焼き', zh: '烤黑猪肉和带鱼', en: 'Black pork · grilled hairtail' }, note: { ko: '불판 위에 두툼한 흑돼지 한 점.', ja: '不判の上に厚い黒豚一点。', zh: '烤架上放着一块厚厚的黑猪肉。', en: 'A thick slice of black pork on the grill.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '동문시장', ja: '東門市場', zh: '东门市场', en: 'Dongmun Market' }, eat: { ko: '몸국·전복죽', ja: 'モムグク・アワビ粥', zh: '猪肉荞麦汤、鲍鱼粥', en: 'Momguk · abalone porridge' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '제주시', ja: '済州市', zh: '济州市', en: 'Jeju City' }, eat: { ko: '고기국수·물회', ja: 'コギククス・ムルフェ', zh: '肉面、水拌生鱼', en: 'Pork noodles · cold raw-fish soup' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '애월·한림', ja: '涯月・翰林', zh: '涯月、翰林', en: 'Aewol · Hallim' }, eat: { ko: '감귤·오메기떡·커피', ja: '柑橘・オメギ餅・コーヒー', zh: '橘子、艾草年糕、咖啡', en: 'Tangerines · omegi rice cake · coffee' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '제주시·서귀포', ja: '済州市・西帰浦', zh: '济州市、西归浦', en: 'Jeju City · Seogwipo' }, eat: { ko: '흑돼지·고등어구이', ja: '黒豚・サバ焼き', zh: '黑猪肉、烤青花鱼', en: 'Black pork · grilled mackerel' } }
+      ],
+      note: { ko: '제주는 끼니마다 바다와 밭이 바뀝니다. 아침은 시장에서, 점심은 시내에서, 오후는 바다 쪽으로 달리며 디저트를 고르세요.', ja: '済州は食事ごとに海と畑が変わります。朝は市場で、昼は市内で、午後は海へ向かって走りながらデザートを選んでください。', zh: '济州每顿饭的海和田野都不一样。早上在市场，中午在城里，下午往海边开，顺手挑个甜点。', en: 'On Jeju the sea and the fields change with each meal. Breakfast at the market, lunch in town, then drive toward the water for dessert.' }
+    },
     photos: [
       { file: 'jeju-p1', cap: { ko: '우도 해변', ja: 'ウドビーチ', zh: '牛岛海滩', en: 'Udo Island beach' } },
       { file: 'jeju-p2', cap: { ko: '대포 주상절리', ja: '大砲柱状節理', zh: '大浦柱状节理', en: 'Daepo Jusangjeolli columns' } },
@@ -461,6 +492,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🫘', dish: { ko: '팥빵 · 찰보리빵', ja: '小豆パン・チャールズパン', zh: '红豆面包、糯米面包', en: 'Red bean bread · glutinous barley bread' }, note: { ko: '황남빵 스타일의 팥빵이 이 동네 간식.', ja: '黄南パンスタイルの小豆パンがこの近所のおやつ。', zh: '皇南红豆面包是当地的小吃。', en: 'The local sweet is a Hwangnam-style red bean bun.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🍱', dish: { ko: '한정식 · 불고기', ja: '限定食・焼肉', zh: '韩定食·烤肉', en: 'Hanjeongsik · bulgogi' }, note: { ko: '상을 가득 차려 내는 경주 한정식.', ja: '賞を満載の慶州限定式。', zh: '庆州韩定食，奖品满满。', en: 'The Gyeongju table set with a dozen small dishes.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '경주 중앙시장', ja: '慶州中央市場', zh: '庆州中央市场', en: 'Gyeongju Jungang Market' }, eat: { ko: '국밥·잔치국수', ja: 'クッパ・チャンチククス', zh: '汤饭、宴会面', en: 'Soup rice · janchi-guksu' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '황남동', ja: '皇南洞', zh: '皇南洞', en: 'Hwangnam-dong' }, eat: { ko: '육회물회·한정식', ja: 'ユッケムルフェ・韓定食', zh: '牛肉水拌、韩定食', en: 'Beef mulhoe · hanjeongsik' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '황리단길', ja: 'ファンリダンギル', zh: '皇理团街', en: 'Hwangnidan-gil' }, eat: { ko: '팥빵·찰보리빵', ja: '小豆パン・もち麦パン', zh: '红豆面包、糯麦面包', en: 'Red-bean bread · barley bread' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '보문·동천동', ja: '普門・東川洞', zh: '普门、东川洞', en: 'Bomun · Dongcheon-dong' }, eat: { ko: '한우·쌈밥', ja: '韓牛・サムパプ', zh: '韩牛、包饭', en: 'Hanwoo beef · ssam rice' } }
+      ],
+      note: { ko: '경주는 낮이 길어 천천히 먹기 좋습니다. 점심을 조금 가볍게 하고 오후 간식을 넉넉히 잡으세요.', ja: '慶州は日が長く、ゆっくり食べるのに向いています。昼を軽めにして、午後のおやつを多めに取ってください。', zh: '庆州白天长，适合慢慢吃。午饭吃轻一点，给下午的零食留位置。', en: 'Gyeongju\'s days are long, which suits slow eating. Keep lunch light and leave room for the afternoon.' }
+    },
     photos: [
       { file: 'gyeongju-p1', cap: { ko: '불국사 대웅전', ja: '仏国寺大雄殿', zh: '佛国寺大雄宝殿', en: 'Daeungjeon Hall at Bulguksa' } },
       { file: 'gyeongju-p2', cap: { ko: '첨성대', ja: '瞻星台', zh: '瞻星台', en: 'Cheomseongdae' } },
@@ -530,6 +570,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🍗', dish: { ko: '닭강정 · 커피', ja: '鶏カンジョン・コーヒー', zh: '鸡江正·咖啡', en: 'Dakgangjeong · coffee' }, note: { ko: '시장에서 갓 튀긴 닭강정, 바다 앞에서 커피.', ja: '市場で揚げたての鶏のカンチョン、海の前でコーヒー。', zh: '市场上新鲜炸的鸡，面朝大海的咖啡。', en: 'Fresh-fried chicken in the market, coffee by the sea.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🐟', dish: { ko: '회 · 물회 · 짬뽕', ja: '会・水会・チャンポン', zh: '生鱼片、生鱼、Jjambbong', en: 'Hoe · mulhoe · jjamppong' }, note: { ko: '강문이나 사근진에서 회 한 접시.', ja: '江門やサグンジンから回した皿。', zh: '江门或四根津的一盘生鱼。', en: 'A plate of raw fish at Gangmun or Sageunjin.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '경포·주문진', ja: '鏡浦・注文津', zh: '镜浦、注文津', en: 'Gyeongpo · Jumunjin' }, eat: { ko: '감자옹심이', ja: 'ジャガイモのオンジミ', zh: '土豆丸子汤', en: 'Potato dumpling soup' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '초당동', ja: '草堂洞', zh: '草堂洞', en: 'Chodang-dong' }, eat: { ko: '초당순두부', ja: '草堂スンドゥブ', zh: '草堂嫩豆腐', en: 'Chodang soft tofu' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '안목해변', ja: '安木海辺', zh: '安木海边', en: 'Anmok Beach' }, eat: { ko: '커피·닭강정', ja: 'コーヒー・タッカンジョン', zh: '咖啡、炸鸡块', en: 'Coffee · sweet crispy chicken' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '사천·강문', ja: '沙川・江門', zh: '沙川、江门', en: 'Sacheon · Gangmun' }, eat: { ko: '회·해물탕', ja: '刺身・海鮮鍋', zh: '生鱼片、海鲜锅', en: 'Raw fish · seafood stew' } }
+      ],
+      note: { ko: '아침은 뜨끈한 감자옹심이, 점심은 두부, 오후는 바다 앞 커피. 강릉은 커피 한 잔을 위해 한 시간을 비워 두는 곳입니다.', ja: '朝は温かいオンジミ、昼は豆腐、午後は海の前のコーヒー。江陵はコーヒー一杯のために一時間を空けておく街です。', zh: '早上热的土豆丸子汤，中午豆腐，下午海边咖啡。江陵会为一杯咖啡留出一小时。', en: 'Warm potato dumplings, tofu at noon, coffee in front of the sea. In Gangneung you set aside an hour for one cup.' }
+    },
     photos: [
       { file: 'gangneung-p1', cap: { ko: '오죽헌', ja: 'ヒョンホン', zh: '乌竹轩', en: 'Ojukheon House' } },
       { file: 'gangneung-p2', cap: { ko: '안목해변', ja: '目のビーチ', zh: '安木海滩', en: 'Anmok Beach' } },
@@ -599,6 +648,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🍫', dish: { ko: '수제 초코파이 · 모주', ja: '手作りチョコパイ・モジュ', zh: '自制巧克力派 · Moju', en: 'Handmade choco-pie · moju' }, note: { ko: '모주는 막걸리에 약재를 넣은 전주 술.', ja: 'モージュはマッコリに薬剤を入れた全酒酒。', zh: 'Moju 是一种将马格利酒与药用成分混合而成的全州酒。', en: 'Moju is the local rice drink, brewed with herbs.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🥘', dish: { ko: '피순대 · 한정식', ja: 'ピスンデ・限定式', zh: '血圣代·韩定食', en: 'Pi-sundae · hanjeongsik' }, note: { ko: '시장 골목에서 순대 한 접시, 또는 한 상 차림.', ja: '市場の路地での純粋な皿、またはワンランク上。', zh: '一盘圣代冰淇淋或市场小巷中的一张桌子。', en: 'A plate of sundae in the market, or a full table.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '남부시장', ja: '南部市場', zh: '南部市场', en: 'Nambu Market' }, eat: { ko: '콩나물국밥', ja: 'もやしクッパ', zh: '豆芽汤饭', en: 'Bean-sprout soup rice' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '한옥마을·남부시장', ja: '韓屋村・南部市場', zh: '韩屋村、南部市场', en: 'Hanok village · Nambu Market' }, eat: { ko: '전주비빔밥', ja: '全州ビビンバ', zh: '全州拌饭', en: 'Jeonju bibimbap' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '한옥마을 골목', ja: '韓屋村の路地', zh: '韩屋村小巷', en: 'Hanok village alleys' }, eat: { ko: '모주·초코파이', ja: 'モジュ・チョコパイ', zh: '母酒、巧克力派', en: 'Moju · choco-pie' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '남부시장 청년몰', ja: '南部市場チョンニョンモール', zh: '南部市场青年街', en: 'Nambu Market youth mall' }, eat: { ko: '전·국수·막걸리', ja: 'チヂミ・麺・マッコリ', zh: '煎饼、面、马格利', en: 'Pancakes · noodles · makgeolli' } }
+      ],
+      note: { ko: '전주는 세 끼를 같은 시장에서 해결할 수 있습니다. 아침 국밥, 점심 비빔밥, 저녁 전과 막걸리 — 사이사이 골목을 걷습니다.', ja: '全州は三食を同じ市場で済ませられます。朝はクッパ、昼はビビンバ、夜はチヂミとマッコリ。合間に路地を歩きます。', zh: '全州三顿都能在同一个市场解决：早上汤饭，中午拌饭，晚上煎饼配马格利，中间就逛小巷。', en: 'In Jeonju three meals can come from one market: soup rice, bibimbap, then pancakes and makgeolli, with alleys in between.' }
+    },
     photos: [
       { file: 'jeonju-p1', cap: { ko: '경기전', ja: '試合前', zh: '比赛前', en: 'Gyeonggijeon Shrine' } },
       { file: 'jeonju-p2', cap: { ko: '전동성당', ja: '電動大聖堂', zh: '殿洞大教堂', en: 'Jeondong Cathedral' } },
@@ -661,6 +719,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🥬', dish: { ko: '돌산갓김치 · 갓피클', ja: 'ドルサンゴッドキムチ・ゴッドピクルス', zh: '突山芥末泡菜·戈特泡菜', en: 'Dolsan mustard kimchi' }, note: { ko: '알싸한 갓김치는 여수에서 꼭 사 가는 것.', ja: 'とても安いキムチは麗水でぜひ買っていくこと。', zh: '辣芥末泡菜是丽水必买的。', en: 'The peppery mustard kimchi everyone takes home.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🍢', dish: { ko: '조개구이 · 해산물 포차 안주', ja: '貝焼き・シーフード砲車 おつまみ', zh: '烤蛤蜊和海鲜小吃', en: 'Grilled shellfish · pocha seafood' }, note: { ko: '밤바다 앞에서 조개구이 한 상.', ja: '夜の海の前で貝殻が一賞。', zh: '夜海前的一桌烤蛤蜊。', en: 'A tray of grilled shellfish with the night sea in front of you.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '여수역·학동', ja: '麗水駅・鶴洞', zh: '丽水站、鹤洞', en: 'Yeosu Station · Hakdong' }, eat: { ko: '해장국·국밥', ja: 'ヘジャングク・クッパ', zh: '解酒汤、汤饭', en: 'Hangover soup · soup rice' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '교동시장·중앙동', ja: '校洞市場・中央洞', zh: '校洞市场、中央洞', en: 'Gyodong Market · Jungang-dong' }, eat: { ko: '서대회·게장백반', ja: 'スデフェ・ケジャン定食', zh: '舌鳎生鱼片、酱蟹套餐', en: 'Sole sashimi · crab with rice' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '돌산·이순신광장', ja: '突山・李舜臣広場', zh: '突山、李舜臣广场', en: 'Dolsan · Yi Sun-sin Square' }, eat: { ko: '갓김치·커피', ja: 'カッキムチ・コーヒー', zh: '芥菜泡菜、咖啡', en: 'Mustard kimchi · coffee' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '낭만포차 거리', ja: 'ロマンポチャ通り', zh: '浪漫布车街', en: 'Romantic pocha street' }, eat: { ko: '조개구이·해물라면', ja: '貝焼き・海鮮ラーメン', zh: '烤贝、海鲜拉面', en: 'Grilled shellfish · seafood ramyeon' } }
+      ],
+      note: { ko: '바다를 보면서 먹는 하루입니다. 갓김치는 사서 들고 다니면 냄새가 나니 마지막에 사세요.', ja: '海を見ながら食べる一日です。カッキムチは持ち歩くと匂うので最後に買ってください。', zh: '这是看着海吃的一天。芥菜泡菜带着走会串味，最后再买。', en: 'A day eaten looking at the sea. Buy mustard kimchi last — it travels badly.' }
+    },
     photos: [
       { file: 'yeosu-p1', cap: { ko: '향일암', ja: '香一岩', zh: '香吉兰隐修院', en: 'Hyangiram Hermitage' } },
       { file: 'yeosu-p2', cap: { ko: '오동도', ja: '桐洞', zh: '乌东多', en: 'Odongdo Island' } },
@@ -725,6 +792,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🍗', dish: { ko: '닭강정 · 쥐포', ja: '鶏カンジョン・ラッポ', zh: '鸡江亭·Jwipo', en: 'Dakgangjeong · dried filefish' }, note: { ko: '시장에서 봉지째 사 들고 바다로.', ja: '市場で袋目を買って海に。', zh: '我在市场买了一个包就出发去海边了。', en: 'Buy a bag at the market and take it to the sea.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🐟', dish: { ko: '활어회 · 물회 · 오징어불고기', ja: '活魚会・水会・イカ焼肉', zh: '生鱼，生鱼，烤鱿鱼', en: 'Hoe · mulhoe · squid bulgogi' }, note: { ko: '대포항에서 갓 떠 올린 회.', ja: '大浦港で新しく浮かんだ会。', zh: '在大浦港新鲜捕获的生鱼片。', en: 'Fish straight off the boats at Daepo.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '아바이마을', ja: 'アバイ村', zh: '阿爸村', en: 'Abai Village' }, eat: { ko: '아바이순대·국밥', ja: 'アバイスンデ・クッパ', zh: '阿爸米肠、汤饭', en: 'Abai sundae · soup rice' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '중앙시장', ja: '中央市場', zh: '中央市场', en: 'Jungang Market' }, eat: { ko: '오징어순대·닭강정', ja: 'イカスンデ・タッカンジョン', zh: '鱿鱼米肠、炸鸡块', en: 'Squid sundae · sweet crispy chicken' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '영금정·청호동', ja: '永郎湖・青湖洞', zh: '灵琴亭、青湖洞', en: 'Yeonggeumjeong · Cheongho-dong' }, eat: { ko: '커피·쥐포', ja: 'コーヒー・クジポ', zh: '咖啡、烤鱼脯', en: 'Coffee · dried filefish' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '대포항·중앙시장', ja: '大浦港・中央市場', zh: '大浦港、中央市场', en: 'Daepo harbour · Jungang Market' }, eat: { ko: '물회·조개구이', ja: 'ムルフェ・貝焼き', zh: '水拌生鱼、烤贝', en: 'Cold raw-fish soup · grilled shellfish' } }
+      ],
+      note: { ko: '산과 바다 사이에서 먹는 하루입니다. 닭강정은 봉지째 사서 바다까지 들고 가는 게 이 동네 방식입니다.', ja: '山と海の間で食べる一日です。タッカンジョンは袋ごと買って海まで持っていくのがこの街の流儀です。', zh: '这是在山与海之间吃的一天。这里买炸鸡块是一袋一袋买，拎到海边去吃。', en: 'A day of eating between mountain and sea. Here you buy the chicken by the bag and carry it to the water.' }
+    },
     photos: [
       { file: 'sokcho-p1', cap: { ko: '속초해변', ja: '束草海辺', zh: '束草海滩', en: 'Sokcho Beach' } },
       { file: 'sokcho-p2', cap: { ko: '외옹치 해변', ja: '外灘ビーチ', zh: '大池海滩', en: 'Oeongchi Beach' } },
@@ -792,6 +868,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🍓', dish: { ko: '딸기 · 죽순 요리', ja: 'いちご・たけのこ料理', zh: '草莓竹笋菜肴', en: 'Strawberries · bamboo shoots' }, note: { ko: '겨울엔 딸기, 봄엔 죽순.', ja: '冬にはイチゴ、春にはたけのこ。', zh: '冬天有草莓，春天有竹笋。', en: 'Strawberries in winter, bamboo shoots in spring.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🍚', dish: { ko: '대통밥 · 한정식', ja: '大豆ご飯・限定食', zh: '大同饭·韩定食', en: 'Daetongbap · hanjeongsik' }, note: { ko: '대나무통에 지은 밥, 그 향이 오래 남습니다.', ja: '竹筒に建てたご飯、その香りが長く残ります。', zh: '竹篓里煮出来的米饭，香味悠长。', en: 'Rice steamed in bamboo — the scent stays with you.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '담양터미널', ja: '潭陽ターミナル', zh: '潭阳客运站', en: 'Damyang terminal' }, eat: { ko: '잔치국수·국밥', ja: 'チャンチククス・クッパ', zh: '宴会面、汤饭', en: 'Janchi-guksu · soup rice' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '죽녹원 근처', ja: '竹緑苑の近く', zh: '竹绿苑附近', en: 'Near Juknokwon' }, eat: { ko: '떡갈비·국수', ja: 'トッカルビ・麺', zh: '排骨饼、面', en: 'Tteokgalbi · noodles' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '관방제림·메타세쿼이아길', ja: '官防堤林・メタセコイア並木', zh: '官防堤林、水杉路', en: 'Gwanbangjerim · metasequoia road' }, eat: { ko: '딸기·죽순·커피', ja: 'イチゴ・タケノコ・コーヒー', zh: '草莓、竹笋、咖啡', en: 'Strawberries · bamboo shoots · coffee' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '담양읍', ja: '潭陽邑', zh: '潭阳邑', en: 'Damyang town' }, eat: { ko: '떡갈비·전·막걸리', ja: 'トッカルビ・チヂミ・マッコリ', zh: '排骨饼、煎饼、马格利', en: 'Tteokgalbi · pancakes · makgeolli' } }
+      ],
+      note: { ko: '대나무숲 사이로 걷다가 먹는 하루입니다. 떡갈비는 두 번 먹어도 좋으니 점심과 저녁에 나눠 보세요.', ja: '竹藪を歩きながら食べる一日です。トッカルビは二度食べてもいいので、昼と夜に分けてください。', zh: '这是在竹林间走、顺便吃的一天。排骨饼吃两次也不腻，午饭晚饭各来一次。', en: 'A day of walking the bamboo and eating in between. Tteokgalbi is good twice — split it between lunch and dinner.' }
+    },
     photos: [
       { file: 'damyang-p1', cap: { ko: '메타세쿼이아길', ja: 'メタセコイアギル', zh: '水杉路', en: 'The metasequoia road' } },
       { file: 'damyang-p2', cap: { ko: '소쇄원', ja: '焼砕源', zh: '索斯瓦院', en: 'Soswaewon Garden' } },
@@ -858,6 +943,15 @@ const CITIES = [
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🍇', dish: { ko: '포도 · 배 · 인삼', ja: 'ぶどう・船・高麗人参', zh: '葡萄、梨、人参', en: 'Grapes · pears · ginseng' }, note: { ko: '가을이면 포도, 겨울이면 배.', ja: '秋ならぶどう、冬なら腹。', zh: '秋天种葡萄，冬天种梨。', en: 'Grapes in autumn, pears into winter.' } },
       { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🍖', dish: { ko: '한우구이 · 순대국', ja: '韓牛焼・スンデグク', zh: '烤韩牛·Sundaeguk', en: 'Grilled hanwoo · sundae guk' }, note: { ko: '하루의 끝은 불판 위 고기 한 점.', ja: '一日の終わりは不判の上の肉一点。', zh: '这一天以烤架上的一块肉结束。', en: 'End the day with beef on the grill.' } }
     ],
+    foodFlow: {
+      steps: [
+        { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '안성터미널', ja: '安城ターミナル', zh: '安城客运站', en: 'Anseong terminal' }, eat: { ko: '국밥·해장국', ja: 'クッパ・ヘジャングク', zh: '汤饭、解酒汤', en: 'Soup rice · hangover soup' } },
+        { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '안성 중앙시장', ja: '安城中央市場', zh: '安城中央市场', en: 'Anseong Jungang Market' }, eat: { ko: '장터국밥·전', ja: '市場クッパ・チヂミ', zh: '市场汤饭、煎饼', en: 'Market soup rice · pancakes' } },
+        { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '안성천·칠장사 가는 길', ja: '安城川・七長寺へ', zh: '安城川、七长寺路', en: 'Anseong stream road' }, eat: { ko: '포도·배·인삼', ja: 'ぶどう・梨・高麗人参', zh: '葡萄、梨、人参', en: 'Grapes · pears · ginseng' } },
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '안성 시내', ja: '安城市内', zh: '安城市内', en: 'Anseong town' }, eat: { ko: '한우 구이·국밥', ja: '韓牛焼き・クッパ', zh: '韩牛烤肉、汤饭', en: 'Hanwoo grill · soup rice' } }
+      ],
+      note: { ko: '안성은 아침과 점심을 시장에서, 저녁을 한우로 나누면 하루가 딱 맞습니다. 가을에는 포도, 겨울에는 배를 사 두세요.', ja: '安城は朝と昼を市場で、夜を韓牛に分けると一日がちょうど収まります。秋はぶどう、冬は梨を買ってください。', zh: '安城早上和中午在市场吃、晚上吃韩牛，一天就刚刚好。秋天买葡萄，冬天买梨。', en: 'Have market breakfast and lunch, then hanwoo at night, and the day fits. Buy grapes in autumn, pears in winter.' }
+    },
     photos: [
       { file: 'anseong-cover', cap: { ko: '안성객사', ja: '安城客', zh: '安城阁寺', en: 'Anseong Gaegsa' } },
       { file: 'anseong-p1', cap: { ko: '칠장사 대웅전', ja: '漆商大雄殿', zh: '七丈寺大雄殿', en: 'Chiljangsa Temple' } },

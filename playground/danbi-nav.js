@@ -54,7 +54,8 @@
     { slug: 'checklist-maker',   name: 'Cozy Checklist Maker',   glyph: '꿈' },
     { slug: 'hanbok-studio',     name: 'Dress Your Hanbok',      glyph: '옷' },
     { slug: 'hanbok-coloring',   name: 'Hanbok Coloring Studio', glyph: '칠' },
-    { slug: 'kfood-pdf',         name: 'K-Food Recipe Cards',    glyph: '밥' }
+    { slug: 'kfood-pdf',         name: 'K-Food Recipe Cards',    glyph: '밥' },
+    { slug: 'wish-card',         name: 'Wish Card 소원 한 장',   glyph: '願' }
   ];
 
   /* ------------------------------------------------------------ analytics */

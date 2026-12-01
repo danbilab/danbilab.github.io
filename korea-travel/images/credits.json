@@ -1008,5 +1008,38 @@
    "ko": "초원의 양",
    "en": "sheep pasture"
   }
+ },
+ "th-food": {
+  "title": "File:Bibimbap 4.jpg",
+  "w": 3936,
+  "h": 2624,
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Bibimbap_4.jpg/1920px-Bibimbap_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "lovelyheewon",
+  "license": "CC0",
+  "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Bibimbap_4.jpg",
+  "q": "bibimbap"
+ },
+ "th-food-p2": {
+  "title": "File:Korean noodles-Janchi guksu-01.jpg",
+  "w": 3872,
+  "h": 2592,
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Korean_noodles-Janchi_guksu-01.jpg/1920px-Korean_noodles-Janchi_guksu-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "egg (Hong, Yun Seon)",
+  "license": "CC BY 2.0",
+  "licenseurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_noodles-Janchi_guksu-01.jpg",
+  "q": "janchi guksu"
+ },
+ "th-food-p3": {
+  "title": "File:Kongnamul gukbap 20230408 001.jpg",
+  "w": 6000,
+  "h": 4000,
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Kongnamul_gukbap_20230408_001.jpg/1920px-Kongnamul_gukbap_20230408_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Mobius6",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kongnamul_gukbap_20230408_001.jpg",
+  "q": "kongnamul gukbap"
  }
 }
