@@ -445,9 +445,9 @@
     return {
       title: p.role,
       one: p.scene + ' ' + SEASON_SCENE[seasonKey] + ' — ' + mood + ' — 그 기운이 지금 ' + iljuKey + ' ' + ilju.img + '의 결로 남아 있습니다',
-      gift: GROUP_GIFT[topGroup] + ' — ' + topGroup + (score !== '' ? ' ' + score : '') + '로 두터운 이 사주는 그 감각을 ' + ilju.tag.replace('#', '') + '의 방식으로 씁니다',
-      habit: oneS(st.rest) + ' — ' + (johu ? oneS(johu.fix) : '') + ' 특히 ' + seasonKo + '에 태어난 ' + iljuKey + ' 일주는 그 습관이 곧 컨디션입니다',
-      match: '지지로는 ' + ZHI_ANIMAL[ZHI.indexOf(partnerZhi)] + '띠, 기운으로는 ' + needKo + '이 강한 사람 — ' + ilju.img + '의 결을 알아봐 주는 사람이 현생의 인연입니다',
+      gift: GROUP_GIFT[topGroup] + ' — ' + topGroup + (score !== '' ? ' ' + score : '') + '로 두터운 이 사주는 그 감각을 ‘' + ilju.k + '’의 방식으로 씁니다',
+      habit: oneS(st.rest) + ' — ' + (johu ? oneS(johu.fix) + '. ' : '') + '특히 ' + seasonKo + '에 태어난 ' + iljuKey + ' 일주는 그 습관이 곧 컨디션입니다',
+      match: '지지로는 ' + ZHI_ANIMAL[ZHI.indexOf(partnerZhi)] + '띠, 기운으로는 ' + needKo + (needKo === '화' || needKo === '수' || needKo === '목' || needKo === '토' && false ? '가' : (needKo === '토' || needKo === '금' ? '이' : '가')) + ' 강한 사람 — ' + ilju.img + '의 결을 알아봐 주는 사람이 현생의 인연입니다',
       tags: [ilju.tag, D.SEASON_TAG[seasonKey], '#전생의기질'],
       oneLine: ilju.img + ' — ' + seasonKo + '의 기운을 타고난 ' + ilju.k
     };
