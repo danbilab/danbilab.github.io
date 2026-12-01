@@ -425,7 +425,7 @@
       '로 갈리는 이 사주는 ' + one(emp.text);
 
     var body = '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">' + ganHan + ' ' + dayGanKo(r) + '일간 · ' + gc.head + '</b> ' + one(gc.core) + '. ' +
+      '<p><b style="color:var(--gold-2)">' + ganHan + ' ' + dayGanKo(r) + '일간 · ' + gc.head + ' —</b> ' + one(gc.core) + '. ' +
         '월주 ' + mzGz + '(' + SC.GAN_KO[r.pillars[1].gan] + mzKo + ')의 ' + mzGod + '이 이 결이 사회에서 쓰이는 자리를 정합니다.</p>' +
       '<p><b style="color:var(--gold-2)">사회의 자리 · 월지 ' + mzKo + '(' + mz + ')</b> ' + one(D.MONTH_GOD_JOB[mzGod]) + '. ' + body1(MONTH_JOB[mz]) + '</p>' +
       '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + (r.ilju ? ' · ' + r.ilju.img : '') + '</b> ' + one((r.ilju ? r.ilju.work : '') + ' ' + gc.edge) + ' — ' + ganHan + '일간에 ' + mzKo + '월이 겹친 자리입니다.</p>' +
@@ -773,7 +773,7 @@
 
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">조상·부모궁 · 년주 ' + yGz + '(' + SC.GAN_KO[r.pillars[0].gan] + SC.ZHI_KO[r.pillars[0].zhi] + ') · ' + (yGod || '') + '</b> ' +
-        body1(YEAR_PARENT[yz]) + ' — 년간 ' + D.jko(SC.GAN[r.pillars[0].gan] + '(' + SC.GAN_KO[r.pillars[0].gan] + ')', SC.GAN_KO[r.pillars[0].gan], '이', '가') + ' ' + (yGod || '') + '으로 서 있어 ' + one(PARENT_GOD[yGod] || '') + '. 년지 ' + yz + '와 일지 ' + dz + '는 ' + yearRel.label + '입니다.</p>' +
+        body1(YEAR_PARENT[yz]) + ' — 년간 ' + D.jko(SC.GAN[r.pillars[0].gan] + '(' + SC.GAN_KO[r.pillars[0].gan] + ')', SC.GAN_KO[r.pillars[0].gan], '이', '가') + ' ' + josa(yGod || '', '으로', '로') + ' 서 있어 ' + one(PARENT_GOD[yGod] || '') + '. 년지 ' + yz + '와 일지 ' + dz + '는 ' + yearRel.label + '입니다.</p>' +
       '<p><b style="color:var(--gold-2)">월주 ' + mGz + ' · ' + (mGanGod || '') + '</b> 월주는 부모와 청년을 함께 보는 자리입니다 — ' + one(D.PARENT_MONTH_GOD[mGanGod] || '') + '. 월지 ' + mz + '와 일지 ' + dz + '는 ' + monthRel.label + '이라 ' + (monthRel.type === 'samhap' || monthRel.type === 'yukhap' ? '부모의 삶의 방식이 내게 자연스럽게 이어집니다.' : monthRel.type === 'chung' ? '부모가 원한 길과 내가 간 길이 다를 수 있으니 그 다름을 설명해 드리면 오해가 풀립니다.' : (monthRel.type === 'plain' || monthRel.type === 'same') ? '서로의 방식을 크게 간섭하지 않는 사이입니다.' : '가까운 자리에서 서운함이 쌓이기 쉬우니 말투를 한 번 더 곱씹으면 좋습니다.') + '</p>' +
       '</div>' +
       '<div class="divider"></div>' +

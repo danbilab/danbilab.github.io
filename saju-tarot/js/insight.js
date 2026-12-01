@@ -261,7 +261,7 @@
       return {
         m: i + 1, gan: m[0], zhi: m[1], gz: m[0] + m[1], god: god, el: bEl,
         rel: rel, score: score, level: level,
-        act: (i + 1) + '월 ' + m[0] + m[1] + '은 일지 ' + dayZhi + '와 ' + rel.label + ' — ' + one(MONTH_ACT[god][level])
+        act: '이 달의 지지 ' + m[1] + '(' + SC.ZHI_KO[SC.ZHI.indexOf(m[1])] + ')는 일지 ' + dayZhi + '와 ' + rel.label + ' — ' + one(MONTH_ACT[god][level])
       };
     });
     var goods = list.filter(function (x) { return x.level === 'good'; });
@@ -601,7 +601,7 @@
         return '<div class="md-row"><span>' + x.m + '월 · ' + x.gz + ' (' + x.god + ')</span><span>' + x.act + '.</span></div>';
       }).join('') + '</div>' +
       '<div class="divider"></div>' +
-      '<div class="prose">' + yc.notes.map(function (n) { return '<p class="note">• ' + one(n) + ' — ' + r.yearKo + '년 ' + r.pillars[0].zhiKo + '지의 흐름입니다.</p>'; }).join('') +
+      '<div class="prose">' + yc.notes.map(function (n) { return '<p class="note">• ' + one(n) + ' — 년주 ' + r.yearKo + '(' + SC.ZHI_KO[r.pillars[0].zhi] + '지)의 흐름입니다.</p>'; }).join('') +
       '<p class="note mt14">' + hope(r, 'year') + '</p></div>';
     return { num: '07', title: '2027년 신년운세 & 월별 흐름', tagline: '일간 · 일지 · 대운 연동', body: body };
   }

@@ -562,7 +562,7 @@
     var weakGroup = e[e.length - 1].group;
     return {
       first: a, second: b,
-      text: (GOD_FIRST[a] || '') + '이 먼저 서고, 그 위에 ' + (GOD_SECOND[b] || '') + '.',
+      text: (GOD_FIRST[a] || '') + ' — 그 위에 ' + (GOD_SECOND[b] || '') + '.',
       weak: GOD_WEAK[weakGroup] || '',
       weakGroup: weakGroup
     };

@@ -539,7 +539,7 @@
     html += sec('04', '십성 분포 — 재능의 지도',
       '<div class="bars">' + godBars + '</div>' +
       '<div class="prose mt14"><p><b style="color:var(--gold-2)">' + topGod.group + '이 ' + topGod.score + '로 가장 강합니다.</b> ' + C.TEN_GOD[topSpecific] + '</p>' +
-      (window.SajuDiff ? '<p><b style="color:var(--gold-2)">' + window.SajuDiff.godPair(r).first + ' 다음으로 ' + window.SajuDiff.godPair(r).second + '</b> ' + window.SajuDiff.godPair(r).text + ' ' + window.SajuDiff.godPair(r).weak + '</p>' : '') +
+      (window.SajuDiff ? '<p><b style="color:var(--gold-2)">' + window.SajuDiff.godPair(r).first + ' 다음으로 ' + window.SajuDiff.godPair(r).second + '</b> ' + window.SajuDiff.godPair(r).text + ' ' + window.SajuDiff.godPair(r).weak + '.</p>' : '') +
       '<p class="note">' + ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'].filter(function (g) { return r.tenGodCount[g] > 0; }).slice(0, 4).map(function (g) { return g + ' ' + r.tenGodCount[g]; }).join(' · ') + '</p></div>',
       '');
 
