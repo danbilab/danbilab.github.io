@@ -644,7 +644,7 @@
     body += '<div class="divider"></div><div class="prose">' +
       '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + ' 맞춤 미션</b> ' + one(g ? g.mission : '') + ' — ' + r.dayGanHan + '일간의 결에 맞춘 순서입니다.</p>' +
       '<p><b style="color:var(--gold-2)">일지 ' + r.pillars[2].zhiKo + '(' + SC.ZHI[r.pillars[2].zhi] + ')의 행운 습관</b> ' + one(br ? br.luck : '') + '</p>' +
-      '<p class="note">이번 주 미션 · ' + GAEWOON[ys.el].color + ' 소품 하나를 몸에 지니고, ' + GAEWOON[ys.el].food.split('·')[0] + ' 같은 음식을 한 번 먹어 보세요 — ' + r.iljuKey + '일주에게 ' + ys.el + ' ' + ELHAN[ys.el] + ' 기운은 ' + r.minEl.pct + '%뿐인 ' + r.minEl.key + '를 대신 채우는 역할입니다. ' +
+      '<p class="note">이번 주 미션 · ' + GAEWOON[ys.el].color + ' 소품 하나를 몸에 지니고, ' + GAEWOON[ys.el].food.split('·')[0] + ' 같은 음식을 한 번 먹어 보세요 — ' + r.iljuKey + '일주에게 ' + ys.el + ' ' + ELHAN[ys.el] + ' 기운은 이 사주가 필요로 하는 힘이고, 가장 얇은 ' + josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%뿐인 자리를 곁에서 받쳐 줍니다. ' +
       (d ? '지금은 ' + d.gan + d.zhi + ' 대운(' + D8.dwSpan(r, d) + ') 안이라, ' + D8.dwGods(r, d).zhiGod + ' 기운이 도는 달에 시작하면 더 쉽습니다.' : '첫 대운 전이라 주변 환경의 영향을 크게 받는 시기입니다.') + '</p>' +
       '<p class="note">💗 ' + hope(r, 'gaewoon') + '</p></div>';
     return { num: '15', title: '부족한 오행을 채우는 맞춤 개운법', tagline: '일주 · 조후 · 용신 · 일지 종합', body: body };
