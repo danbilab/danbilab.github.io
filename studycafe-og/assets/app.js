@@ -7,6 +7,9 @@
   var nav = document.getElementById('nav');
   var PHONE = '01031092428';
 
+  /* ── language helper (KR / EN / JP / CN) ─────────────────────────────── */
+  function T(s) { return (window.I18N && window.I18N.t) ? window.I18N.t(s) : s; }
+
   /* ── header state ───────────────────────────────────────────────────── */
   var lastSolid = null;
   function onScroll() {
@@ -24,7 +27,7 @@
     document.body.classList.toggle('nav-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    navToggle.setAttribute('aria-label', T(open ? '메뉴 닫기' : '메뉴 열기'));
   }
   navToggle.addEventListener('click', function () {
     setNav(!document.body.classList.contains('nav-open'));
@@ -65,8 +68,8 @@
     var shot = shots[current];
     var img = shot.querySelector('img');
     lbImg.src = shot.getAttribute('data-src') || img.src;
-    lbImg.alt = img.alt || '';
-    lbCap.textContent = shot.getAttribute('data-cap') || '';
+    lbImg.alt = T(img.alt || '');
+    lbCap.textContent = T(shot.getAttribute('data-cap') || '');
   }
   function openLb(i) {
     show(i);
@@ -114,10 +117,11 @@
   var bodyEl = document.getElementById('f-body');
 
   function compose() {
-    var lines = ['[스터디카페 OG 문의]'];
-    if (nameEl.value.trim()) lines.push('이름: ' + nameEl.value.trim());
-    if (phoneEl.value.trim()) lines.push('연락처: ' + phoneEl.value.trim());
-    lines.push('문의 유형: ' + typeEl.value);
+    var opt = typeEl.options[typeEl.selectedIndex];
+    var lines = [T('[스터디카페 OG 문의]')];
+    if (nameEl.value.trim()) lines.push(T('이름') + ': ' + nameEl.value.trim());
+    if (phoneEl.value.trim()) lines.push(T('연락처') + ': ' + phoneEl.value.trim());
+    lines.push(T('문의 유형') + ': ' + (opt ? opt.textContent.trim() : typeEl.value));
     lines.push('');
     lines.push(bodyEl.value.trim());
     return lines.join('\n');
@@ -126,21 +130,21 @@
   document.getElementById('btn-sms').addEventListener('click', function () {
     if (!bodyEl.value.trim()) {
       bodyEl.focus();
-      say('문의 내용을 먼저 적어 주세요.');
+      say(T('문의 내용을 먼저 적어 주세요.'));
       return;
     }
     window.location.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(compose());
-    say('문자 앱에 내용을 채웠습니다. 전송 버튼을 눌러 주세요.');
+    say(T('문자 앱에 내용을 채웠습니다. 전송 버튼을 눌러 주세요.'));
   });
 
   document.getElementById('btn-copy').addEventListener('click', function () {
     if (!bodyEl.value.trim()) {
       bodyEl.focus();
-      say('문의 내용을 먼저 적어 주세요.');
+      say(T('문의 내용을 먼저 적어 주세요.'));
       return;
     }
     var text = compose();
-    var done = function () { say('복사했습니다. 문자나 SNS로 보내 주세요.'); };
+    var done = function () { say(T('복사했습니다. 문자나 SNS로 보내 주세요.')); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
     } else {
@@ -157,7 +161,15 @@
     document.body.appendChild(ta);
     ta.select();
     try { document.execCommand('copy'); done(); }
-    catch (err) { say('복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.'); }
+    catch (err) { say(T('복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.')); }
     document.body.removeChild(ta);
   }
+
+  /* ── language change: repaint what JS writes itself ─────────────────── */
+  document.addEventListener('langchange', function () {
+    navToggle.setAttribute('aria-label', T(document.body.classList.contains('nav-open') ? '메뉴 닫기' : '메뉴 열기'));
+    if (lb.classList.contains('on')) {
+      lbCap.textContent = T(shots[current].getAttribute('data-cap') || '');
+    }
+  });
 })();
