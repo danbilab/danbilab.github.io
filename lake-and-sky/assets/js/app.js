@@ -495,16 +495,8 @@
   var form = $('#draftForm'), draftBox = $('#draftBox'), draftText = $('#draftText');
   function T(s) { return (window.I18N && window.I18N.t) ? window.I18N.t(s) : s; }
   function localizeForm() {
-    var sel = $('#fType');
-    if (sel) {
-      Array.prototype.forEach.call(sel.options, function (o) {
-        if (!o.getAttribute('data-kr')) o.setAttribute('data-kr', o.textContent);
-        var kr = o.getAttribute('data-kr');
-        o.textContent = lang === 'kr' ? kr : (lang === 'en' ? (o.getAttribute('data-en') || kr) : T(kr));
-      });
-    }
-    var note = $('#fNote');
-    if (note) note.placeholder = T('예: 노을 시간에 맞춰 테라스를 쓰고 싶습니다.');
+    /* Option labels and the note placeholder are translated by assets/i18n.js,
+       which records them from the markup. Nothing to do here per language. */
   }
   listeners.push(localizeForm);
   localizeForm();
