@@ -1674,13 +1674,16 @@ function makeIcon(size, maskable){
   // gold ring
   x.strokeStyle = 'rgba(233,198,154,.55)'; x.lineWidth = Math.max(2,size*0.012);
   x.beginPath(); x.arc(size/2,size/2,size/2-pad*0.55,0,Math.PI*2); x.stroke();
-  // crescent
+  // crescent — 오프스크린에서 잘라 배경에 구멍이 뚫리지 않게 합성합니다
   const r = size*0.21, cx = size*0.47, cy = size*0.47;
-  x.fillStyle = '#ffd9c6';
-  x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2); x.fill();
-  x.globalCompositeOperation = 'destination-out';
-  x.beginPath(); x.arc(cx+r*0.62, cy-r*0.42, r*0.92,0,Math.PI*2); x.fill();
-  x.globalCompositeOperation = 'source-over';
+  const cc = document.createElement('canvas'); cc.width = cc.height = size;
+  const cx2 = cc.getContext('2d');
+  cx2.fillStyle = '#ffd9c6';
+  cx2.beginPath(); cx2.arc(cx,cy,r,0,Math.PI*2); cx2.fill();
+  cx2.globalCompositeOperation = 'destination-out';
+  cx2.beginPath(); cx2.arc(cx+r*0.62, cy-r*0.42, r*0.92,0,Math.PI*2); cx2.fill();
+  cx2.globalCompositeOperation = 'source-over';
+  x.drawImage(cc,0,0);
   // star
   x.fillStyle = '#e9c69a';
   const sx = size*0.66, sy = size*0.6, sr = size*0.055;
