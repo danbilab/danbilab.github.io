@@ -14,13 +14,14 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261202DIFF7';
+  var VER = '20261202I18N8';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
   var DICT = {};                 // lang -> {원문: 번역}
   var PAT = {};                  // lang -> {템플릿: 번역}
   var PATIDX = {};               // lang -> {'첫3글자': [{re, tpl, lit}]}
+  var LEADIDX = {};              // lang -> {'리터럴 첫3글자': [{re, tpl, lit}]} 값으로 시작하는 절
   var trie = null;               // 원문 사전 트라이(최장 일치 분절용)
   var lang = 'ko';
   var miss = {};                 // 번역하지 못한 조각(검증용: window.__danbiMiss)
@@ -32,6 +33,7 @@
   var busy = false;
 
   function hasHangul(s) { return HANGUL.test(s || ''); }
+  function pad2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function loadPacks() { return global.DANBI_I18N || {}; }
 
@@ -62,8 +64,31 @@
   };
   var UNUM = /^(\d{1,4})\s*(년생|시간|개월|년|월|일|세|시|분|개|명|점|주|번|배|위|살|가지|장|종)$/;
   var URANGE = /^(\d{1,3})\s*[–~-]\s*(\d{1,3})\s*(년생|년|월|일|세|시|분|개월|가지|장|종)$/;
+  /* 문장 속에 섞인 수치+단위 (1979년, 46세 …) */
+  var UNUM_AT = /^(\d{1,4})\s*(년생|시간|개월|년|월|일|세|시|분|개|명|점|주|번|배|위|살|가지|장|종)(?![가-힣]|(?:대|째|간|동안|만|씩))/;
+  var DATE_KO = /^(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/;
+  var MONTHS = {
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    ja: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+    zh: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+  };
 
+  var TAIL_PART = /^(.+?)(부터는|부터|까지는|까지|에는|에서|으로는|으로|에서는|은|는|이|가|을|를|의|에|로|와|과|도|만|쯤)$/;
   function unitFix(key) {
+    /* 46세부터 · 30대까지 처럼 수치 뒤에 조사가 붙은 형태 */
+    var tp = TAIL_PART.exec(key);
+    if (tp && /\d/.test(tp[1])) {
+      var head = unitFix(tp[1]);
+      if (head != null) {
+        var tailT = { '부터': 'from', '까지': 'to', '은': '', '는': '', '이': '', '가': '', '을': '', '를': '', '의': "'s", '에': 'in', '로': 'to', '와': 'and', '과': 'and', '도': 'too', '만': 'only' };
+        var p2 = tp[2].replace(/(부터|까지|에는|에서|으로|에서는|으로는)(는)?$/, '$1');
+        var tt = (lang === 'en') ? (tailT[p2] || '') : (PART[lang] && PART[lang][p2.charAt(0)]) || '';
+        if (tp[2].indexOf('부터') === 0) tt = lang === 'en' ? 'from' : (lang === 'ja' ? 'から' : '从');
+        if (tp[2].indexOf('까지') === 0) tt = lang === 'en' ? 'to' : (lang === 'ja' ? 'まで' : '到');
+        if (tp[2].indexOf('에는') === 0 || tp[2].indexOf('에서') === 0) tt = lang === 'en' ? 'in' : (lang === 'ja' ? 'で' : '在');
+        return lang === 'en' ? head + ' ' + tt : head + tt;
+      }
+    }
     var r = URANGE.exec(key);
     if (r) {
       var uu = UNIT[r[3]];
@@ -82,15 +107,20 @@
   }
 
   function hangulCount(s) {
+    if (typeof s !== 'string') return 0;
     var m = s.match(/[\uac00-\ud7a3]/g);
     return m ? m.length : 0;
   }
 
+  var fillDepth = 0;
   function fillTemplate(tpl, caps) {
     return tpl.replace(/\{(\d+)\}/g, function (m, i) {
       var v = caps[+i];
       if (v == null) return '';
-      var t = trCore(v);
+      if (fillDepth > 3) return v;
+      fillDepth++;
+      var t;
+      try { t = trCore(v); } catch (e) { t = null; } finally { fillDepth--; }
       if (t == null && v.length <= 3) {
         var d = DICT[lang];
         var exact = d && d[norm(v)];
@@ -100,11 +130,23 @@
     });
   }
 
+  /* 후보 비교: 번역문에 한글이 덜 남는 쪽, 같으면 더 길게 덮는 쪽 */
+  function better(c, o, end, from) {
+    if (o == null) return c;
+    var len = end - from;
+    if (len <= 0) return c;
+    var h = hangulCount(o);
+    var score = h * 6 - len;
+    if (score < c.score) { c.h = h; c.len = len; c.score = score; c.end = end; c.out = o; }
+    return c;
+  }
+
   function scanText(text) {
     var idx = PATIDX[lang];
+    var lead = LEADIDX[lang];
     var out = '', i = 0, n = text.length, covered = 0;
     while (i < n) {
-      var bestEnd = i, bestOut = null;
+      var cand = { end: i, out: null, h: 0, len: 0, score: 1e9 };
       /* 1) 조합 문장 템플릿 (값 사이에 낀 글) */
       if (idx) {
         var bucket = idx[text.slice(i, i + 3)];
@@ -115,28 +157,81 @@
             var m = item.re.exec(text);
             if (!m) continue;
             var end = i + m[0].length;
-            if (end - i <= bestEnd - i) continue;
-            if (end - i < item.lit + 1) continue;
-            bestEnd = end;
-            bestOut = fillTemplate(item.tpl, m.slice(1));
+            if (end - i < 2) continue;
+            better(cand, fillTemplate(item.tpl, m.slice(1)), end, i);
           }
         }
       }
-      /* 2) 낱말 사전 (최장 일치) */
-      if (trie) {
-        var node = trie, j = i, atomEnd = -1, atomVal = null;
-        while (j < n) {
-          var nx = node.k[text.charAt(j)];
-          if (!nx) break;
-          node = nx; j++;
-          if (node.$) { atomEnd = j; atomVal = node.$; }
+      /* 2) 값으로 시작하는 절 템플릿: 앞쪽 긴 리터럴을 찾아 본다 */
+      if (lead && cand.out == null && i < n - 2) {
+        var prev = i ? text.charAt(i - 1) : '';
+        if (!prev || /[\s\u2014·,.;:!?\n"'“‘(\[]/.test(prev)) {
+          var stop = Math.min(n - 2, i + 26);
+          for (var j = i; j < stop; j++) {
+            var lb = lead[text.slice(j, j + 3)];
+            if (!lb) continue;
+            for (var q = 0; q < lb.length; q++) {
+              var it = lb[q];
+              it.re.lastIndex = i;
+              var mm = it.re.exec(text);
+              if (!mm) continue;
+              better(cand, fillTemplate(it.tpl, mm.slice(1)), i + mm[0].length, i);
+            }
+          }
         }
-        if (atomEnd > i && atomEnd - i >= 2 && atomEnd > bestEnd) { bestEnd = atomEnd; bestOut = atomVal; }
       }
-      if (bestOut != null) {
-        out += bestOut;
-        covered += hangulCount(text.slice(i, bestEnd));
-        i = bestEnd;
+      /* 3) 문장 속 날짜·수치 */
+      if (cand.out == null && lang !== 'ko') {
+        var dm = DATE_KO.exec(text.slice(i));
+        if (dm) {
+          var mi = (+dm[2] || 1) - 1;
+          var mo = (MONTHS[lang] || MONTHS.en)[mi] || dm[2];
+          better(cand, lang === 'en' ? mo + ' ' + (+dm[3]) + ', ' + dm[1]
+            : dm[1] + '-' + pad2(dm[2]) + '-' + pad2(dm[3]), i + dm[0].length, i);
+        } else {
+          var um = UNUM_AT.exec(text.slice(i));
+          if (um) {
+            var uu = UNIT[um[2]];
+            var li2 = lang === 'en' ? 0 : lang === 'ja' ? 1 : 2;
+            if (uu) {
+              if (lang === 'en' && um[2] === '년생') better(cand, 'born ' + um[1], i + um[0].length, i);
+              else better(cand, uu[li2] === '' ? um[1] : um[1] + uu[li2], i + um[0].length, i);
+            }
+          }
+        }
+      }
+      /* 3.5) 한 글자 오행 이름 (목 33.2%, 금 · 중화 …) */
+      if (cand.out == null) {
+        var ch1 = text.charAt(i);
+        var ELI = '목화토금수';
+        if (SINGLE1.indexOf(ch1) >= 0 && !/[\uac00-\ud7a3]/.test(text.charAt(i + 1))) {
+          var elT;
+          if (ELS[ch1]) {
+            elT = (DICT[lang] && DICT[lang][ch1] != null) ? DICT[lang][ch1]
+              : ELS[ch1][lang === 'en' ? 0 : lang === 'ja' ? 1 : 2];
+          } else {
+            /* 조사·대명사 한 글자는 사전의 뜻(은=銀 같은) 대신 문법에 맞는 값으로 */
+            var pt = (PART[lang] || {})[ch1];
+            elT = pt != null ? pt : (DICT[lang] && DICT[lang][ch1] != null ? DICT[lang][ch1] : null);
+          }
+          better(cand, elT, i + 1, i);
+        }
+      }
+      /* 4) 낱말 사전 (최장 일치) */
+      if (trie) {
+        var node = trie, j2 = i, atomEnd = -1, atomVal = null;
+        while (j2 < n) {
+          var nx = node.k[text.charAt(j2)];
+          if (!nx) break;
+          node = nx; j2++;
+          if (node.$) { atomEnd = j2; atomVal = node.$; }
+        }
+        if (atomEnd > i && atomEnd - i >= 2) better(cand, atomVal, atomEnd, i);
+      }
+      if (cand.out != null) {
+        out += cand.out;
+        covered += hangulCount(text.slice(i, cand.end));
+        i = cand.end;
       } else {
         out += text.charAt(i);
         i++;
@@ -144,7 +239,6 @@
     }
     var total = hangulCount(text);
     if (!total) return out;
-    if (covered / total < 0.45 && text.length > 16) return { partial: out, ratio: covered / total };
     return out;
   }
 
@@ -152,6 +246,14 @@
     '금': ['Metal', '金', '金'], '수': ['Water', '水', '水'] };
   var EL_HAN = { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' };
   var EL_ONLY = /^([목화토금수])\s*(木|火|土|金|水)?$/;
+  /* 템플릿이 놓친 자리에 홀로 남은 조사 — 뜻을 살려 옮긴다 */
+  var PART = {
+    en: { '의': "'s", '을': '', '를': '', '은': '', '는': '', '이': '', '가': '', '와': 'and', '과': 'and', '에': 'in', '로': 'to', '도': 'too' },
+    ja: { '의': 'の', '을': '', '를': '', '은': 'は', '는': 'は', '이': '', '가': '', '와': 'と', '과': 'と', '에': 'に', '로': 'へ', '도': 'も' },
+    zh: { '의': '的', '을': '', '를': '', '은': '', '는': '', '이': '', '가': '', '와': '和', '과': '和', '에': '在', '로': '到', '도': '也' }
+  };
+  /* 한 글자여도 문장 안에서 뜻이 서는 말 (오행 이름·나·효·만·띠) */
+  var SINGLE1 = '목화토금수나효만띠의을를은는이가와과에로도';
   var EL_PCT = /^([목화토금수])\s*(木|火|土|金|水)?\s*(\d+(?:\.\d+)?)\s*%$/;
 
   function elFix(key) {
@@ -183,6 +285,31 @@
     return null;
   }
 
+  /* 문장 다발을 ' — '·'. '에서 끊어 조각마다 번역한다.
+     화면 문장은 여러 절을 이어 만든 탓에 통째로는 사전에 없을 때가 많지만,
+     절 하나는 그대로 사전에 있는 경우가 많다. */
+  var SPLIT_RE = /(\s+—\s+|\.\s+|\?\s+|!\s+)/;
+  function pieceTranslate(text, depth) {
+    if (lang === 'ko' || !hasHangul(text)) return text;
+    var hit = trCore(text, depth);
+    if (hit != null && !hasHangul(hit)) return hit;
+    var parts = text.split(SPLIT_RE);
+    if (parts.length < 3) return hit != null ? hit : text;
+    var out = '', improved = false, left = 0;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      if (SPLIT_RE.test(p) && !hasHangul(p)) { out += p; continue; }
+      if (!hasHangul(p)) { out += p; continue; }
+      var t = depth < 2 ? pieceTranslate(p.trim(), (depth || 0) + 1) : trCore(p.trim(), 2);
+      if (t != null && !hasHangul(t)) { out += t; improved = true; }
+      else { out += p; left += hangulCount(p); }
+    }
+    var before = hit != null ? hangulCount(hit) : hangulCount(text);
+    if (improved && left < before) return out;
+    return hit != null ? hit : text;
+  }
+
   var WEEK = {
     ko: ['일', '월', '화', '수', '목', '금', '토'],
     en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -194,7 +321,7 @@
   function tr(s) {
     if (lang === 'ko' || !hasHangul(s)) return s;
     var key = norm(s);
-    var hit = trCore(key);
+    var hit = pieceTranslate(key, 0);
     if (hit != null) return hit;
     if (miss[key] == null) miss[key] = 1;
     return s;
@@ -225,7 +352,7 @@
       return;
     }
     var core = norm(rec.src);
-    var hit = trCore(core);
+    var hit = pieceTranslate(core, 0);
     if (hit == null) {
       if (core.length > 12) miss[core] = 1;
       rec.out = val; return;
@@ -233,6 +360,9 @@
     var out = keepSpace(rec.src, core, hit);
     rec.out = out;
     if (node.nodeValue !== out) node.nodeValue = out;
+    if (global.__DANBI_I18N_DBG && out !== rec.src && hasHangul(out)) {
+      global.__DANBI_I18N_DBG.push({ src: rec.src, out: out });
+    }
   }
 
   function transAttrs(el) {
@@ -454,20 +584,38 @@
   function buildPatIndex(l) {
     var d = PAT[l];
     var idx = {};
+    var lead = {};
+    PATIDX[l] = idx;
+    LEADIDX[l] = lead;
     if (!d) return idx;
     for (var key in d) {
       if (!d.hasOwnProperty(key)) continue;
       var parts = key.split(/\{\d+\}/);
       if (parts.length < 2) continue;
+      var src, re;
       var first = parts[0];
-      if (first.length < 3) continue;
-      var src = parts.map(function (p) {
-        return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      }).join('([\\s\\S]{0,90}?)');
-      var re;
-      try { re = new RegExp(src, 'y'); } catch (e) { continue; }
-      var k3 = first.slice(0, 3);
-      (idx[k3] || (idx[k3] = [])).push({ re: re, tpl: d[key], lit: first.length });
+      if (first.length >= 3) {
+        src = parts.map(function (p) {
+          return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }).join('([\\s\\S]{0,90}?)');
+        try { re = new RegExp(src, 'y'); } catch (e) { continue; }
+        var k3 = first.slice(0, 3);
+        (idx[k3] || (idx[k3] = [])).push({ re: re, tpl: d[key], lit: first.length });
+        continue;
+      }
+      /* 값으로 시작하는 절: 첫 리터럴은 짧고(조사 등) 뒤에 긴 리터럴이 온다 */
+      if (!first) {
+        var anchor = '';
+        for (var pi = 1; pi < parts.length; pi++) {
+          if (parts[pi].length >= 3) { anchor = parts[pi].slice(0, 3); break; }
+        }
+        if (!anchor) continue;
+        var body = parts.slice(1).map(function (p) {
+          return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }).join('([\\s\\S]{0,90}?)');
+        try { re = new RegExp('([^\n.!?\u2026]{1,18}?)' + body, 'y'); } catch (e) { continue; }
+        (lead[anchor] || (lead[anchor] = [])).push({ re: re, tpl: d[key] });
+      }
     }
     return idx;
   }

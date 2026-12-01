@@ -15,8 +15,10 @@ OUT = os.environ.get('I18N_OUT', '/workspace/i18n-work')
 HANGUL = re.compile(r'[\uac00-\ud7a3\u3131-\u318e]')
 TAG = re.compile(r'<[^>]*>')
 JS_FILES = ['content.js', 'ilju.js', 'saju-core.js', 'tarot.js', 'deep.js',
-            'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js']
-MAX_GAPS = 4
+            'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js', 'diff.js']
+MAX_GAPS = 8
+CLAUSE_GAPS = 8
+END_PUNCT = re.compile(r'(다\.|\.|!|\?|—|\.\s)\s*$')
 
 
 def flatten(node):
@@ -115,7 +117,55 @@ def windows(seq):
         if re.match(r'^[가-힣]{0,2}(라|로|서|면|고|며|나|도)\s', pat):
             continue
         out.add(pat)
+        # 앞에 값이 붙는 자리에서 시작하는 절은 그 값까지 {0}으로 묶어야 문장 처음부터 덮인다
+        if i > 0 and seq[i - 1][0] == 'gap':
+            lead = '{0}' + re.sub(r'\{(\d+)\}', lambda m: '{%d}' % (int(m.group(1)) + 1), pat)
+            if len(HANGUL.findall(re.sub(r'\{\d+\}', '', lead))) >= 8 and len(lead) <= 420:
+                if not lead.startswith('{0}{0}'):
+                    out.add(lead)
     return out
+
+
+def clauses(seq, start):
+    """값(gap)에서 시작해 문장부호에서 끊는 절 단위 창.
+
+    값이 문장 맨 앞에 오는 사주 문장("수가 목을 키워 …")은 값 사이 글만 번역하면
+    말이 되지 않으므로, 값 하나를 {0}으로 두고 뒷부분을 통째로 템플릿으로 삼는다.
+    """
+    if start >= len(seq) or seq[start][0] != 'gap':
+        return set()
+    lits, gaps_used, j = [''], 0, start + 1
+    n = len(seq)
+    while j < n:
+        kind, val = seq[j]
+        if kind == 'lit':
+            lits[-1] += val
+            j += 1
+            if len(HANGUL.findall(''.join(lits))) >= 24 and END_PUNCT.search(lits[-1]):
+                break
+            continue
+        if gaps_used >= CLAUSE_GAPS:
+            break
+        gaps_used += 1
+        lits.append('')
+        j += 1
+        if j >= n:
+            break
+    pat = ''
+    for k, lit in enumerate(lits):
+        pat += lit
+        if k < len(lits) - 1:
+            pat += '{%d}' % k
+    pat = re.sub(r'\s+', ' ', pat).strip()
+    if not pat or pat.startswith(' {') or pat == '{0}':
+        return set()
+    if len(HANGUL.findall(re.sub(r'\{\d+\}', '', pat))) < 6:
+        return set()
+    if len(pat) > 420:
+        return set()
+    if re.search(r'[<>]|=\s*"|\bclass=|\brole=|\bstyle=|data-', pat):
+        return set()
+    return {pat}
 
 
 def scan():
@@ -135,6 +185,10 @@ def scan():
             if any(k == 'lit' and HANGUL.search(v or '') for k, v in parts):
                 for p in windows(atoms(parts)):
                     pats[p] = pats.get(p, 0) + 1
+                seq = atoms(parts)
+                for i in range(len(seq)):
+                    for p in clauses(seq, i):
+                        pats[p] = pats.get(p, 0) + 1
         for k, v in n.items():
             if k in ('type', 'raw'):
                 continue

@@ -439,7 +439,7 @@
       '<div class="divider"></div>' +
       '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">' + emp.tag + ' 쪽으로 기우는 이유</b> ' + empLine + ' — ' + (sJobText ? '그중 ' + sJobText : emp.tip) + '</p>' +
-      '<p><b style="color:var(--gold-2)">일할 때의 약점</b> ' + one(gc.care + ' ' + work) + ' — ' + josa(r.strength.label + '(' + r.strength.score + ')', '과', '와') + ' ' + josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%로 넘치는 ' + r.maxEl.key + ' 기운에서 옵니다.</p>' +
+      '<p><b style="color:var(--gold-2)">일할 때의 약점</b> ' + one(gc.care + ' ' + work) + ' — ' + r.strength.label + '(' + r.strength.score + ')' + (r.strength.label === '중화' ? '와' : '과') + ' ' + josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%로 넘치는 ' + r.maxEl.key + ' 기운에서 옵니다.</p>' +
       (peak ? '<p><b style="color:var(--gold-2)">커리어 정점</b> ' + dwLine(r, peak) + '</p>' : '') +
       (ys ? '<p><b style="color:var(--gold-2)">일할 때 곁에 두면 힘이 되는 기운 · ' + ys.el + ' ' + (ELHAN[ys.el] || '') + '</b> ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 필요합니다. 사무실·작업대에 ' + ys.el + ' 계열 소품을 두거나, 그 기운이 있는 사람과 일을 같이하면 막힘이 풀립니다 — ' + josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%로 가장 얇습니다.</p>' : '') +
       '</div>' +
