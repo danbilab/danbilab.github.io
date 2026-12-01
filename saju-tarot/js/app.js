@@ -504,6 +504,7 @@
       '<div class="divider"></div>' +
       '<div class="prose"><p><b style="color:var(--gold-2)">' + r.maxEl.key + ' ' + r.maxEl.pct + '% — 넘치는 기운.</b> ' + C.ELEMENT_READING[r.maxEl.key].over + '</p>' +
       '<p><b style="color:var(--gold-2)">' + r.minEl.key + ' ' + r.minEl.pct + '% — 모자란 기운.</b> ' + C.ELEMENT_READING[r.minEl.key].under + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.maxEl.key + ' × ' + r.minEl.key + ' — 두 기운이 만나는 자리</b> ' + (window.SajuDiff ? window.SajuDiff.elPair(r) : '') + ' — ' + r.iljuKey + '일주 ' + r.dayGanHan + '일간은 이 조합에서 ' + (r.strength.label === '신강' ? '넘치는 쪽을 덜어내는 일이 먼저입니다.' : r.strength.label === '신약' ? '모자란 쪽을 채우는 일이 먼저입니다.' : '양쪽을 번갈아 쓰는 것이 가장 편합니다.') + '</p>' +
       '<p class="note">보완 포인트 · ' + EL_TIP[r.minEl.key] + '</p>' +
       '<p><b style="color:var(--gold-2)">용신(用神) 제안 · ' + ys.el + ' ' + ys.hanja + '</b> — ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 지금 필요합니다. ' + EL_TIP[ys.el] + ' 같은 습관으로 그 힘을 채워 보세요. <span class="dim">(참고용 제안입니다)</span></p>' +
       (C.GAN_NUANCE && C.GAN_NUANCE[r.dayGanHan] ? '<p class="note"><b>일간 ' + r.dayGanHan + '에게는 이렇게 다가옵니다</b> — 넘칠 때는 ' + C.GAN_NUANCE[r.dayGanHan].over + ' 모자랄 때는 ' + C.GAN_NUANCE[r.dayGanHan].under + '</p>' : '') +
@@ -537,7 +538,8 @@
       .sort(function (a, b) { return (r.tenGodCount[b] || 0) - (r.tenGodCount[a] || 0); })[0] || GODS10[0];
     html += sec('04', '십성 분포 — 재능의 지도',
       '<div class="bars">' + godBars + '</div>' +
-      '<div class="prose mt14"><p><b style="color:var(--gold-2)">' + topGod.group + '이 가장 강합니다.</b> ' + C.TEN_GOD[topSpecific] + '</p>' +
+      '<div class="prose mt14"><p><b style="color:var(--gold-2)">' + topGod.group + '이 ' + topGod.score + '로 가장 강합니다.</b> ' + C.TEN_GOD[topSpecific] + '</p>' +
+      (window.SajuDiff ? '<p><b style="color:var(--gold-2)">' + window.SajuDiff.godPair(r).first + ' 다음으로 ' + window.SajuDiff.godPair(r).second + '</b> ' + window.SajuDiff.godPair(r).text + ' ' + window.SajuDiff.godPair(r).weak + '</p>' : '') +
       '<p class="note">' + ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'].filter(function (g) { return r.tenGodCount[g] > 0; }).slice(0, 4).map(function (g) { return g + ' ' + r.tenGodCount[g]; }).join(' · ') + '</p></div>',
       '');
 

@@ -357,7 +357,7 @@
     var GROUP_TAG = { '재성': '#돈의흐름을읽는사람', '관성': '#책임지는사람', '식상': '#만들어내는사람', '인성': '#배우는사람', '비겁': '#사람모으는힘' };
 
     /* 전생 — 일주(60) × 십성 × 강약 × 계절 조합 */
-    var past = buildPast(D, iljuKey, ilju, topGroup, strength, seasonKey, seasonKo, johu, dayZhi, sign);
+    var past = buildPast(D, iljuKey, ilju, topGroup, strength, seasonKey, seasonKo, johu, dayZhi, sign, { score: Math.round(groupScore[topGroup] * 10) / 10 });
 
     var tags = [];
     tags.push(TAG_GAN[GAN[dayGan]][0]);
@@ -426,20 +426,28 @@
     '비겁': '사람을 모으고 함께 판을 키우는 힘'
   };
 
-  function buildPast(D, iljuKey, ilju, topGroup, strength, seasonKey, seasonKo, johu, dayZhi, sign) {
+  function oneS(t) { return String(t == null ? '' : t).replace(/\.\s+/g, ' — ').replace(/\.\s*$/, ''); }
+
+  function buildPast(D, iljuKey, ilju, topGroup, strength, seasonKey, seasonKo, johu, dayZhi, sign, extra) {
     if (!D || !D.PAST[iljuKey] || !ilju) {
       return PAST[mod(iljuKey.length * 7, PAST.length)];
     }
     var p = D.PAST[iljuKey];
     var needKo = johu ? johu.need : '토';
     var partnerZhi = YUKHAP_OF[ZHI[dayZhi]];
-    var mood = { '신강': '그 힘이 남보다 조금 더 강해, 밀고 나가는 자리에서 빛났습니다', '신약': '그 힘이 섬세해, 사람의 마음을 살피는 자리에서 빛났습니다', '중화': '그 힘이 균형을 이뤄, 판을 조율하는 자리에서 빛났습니다' }[strength];
+    var mood = {
+      '신강': '그 힘이 남보다 조금 더 강해 밀고 나가는 자리에서 빛났습니다',
+      '신약': '그 힘이 섬세해 사람의 마음을 살피는 자리에서 빛났습니다',
+      '중화': '그 힘이 균형을 이뤄 판을 조율하는 자리에서 빛났습니다'
+    }[strength];
+    var score = (extra && extra.score != null) ? extra.score : '';
+    var st = D.STRENGTH[strength];
     return {
       title: p.role,
-      one: p.scene + ' ' + SEASON_SCENE[seasonKey] + '. ' + mood + '.',
-      gift: GROUP_GIFT[topGroup] + ' — 지금의 ' + ilju.img + ' 같은 결이 그 재능에 따뜻한 온도를 더합니다.',
-      habit: D.STRENGTH[strength].rest + ' ' + (johu ? johu.fix : ''),
-      match: ZHI_ANIMAL[ZHI.indexOf(partnerZhi)] + '띠 · ' + needKo + ' 기운이 강한 사람',
+      one: p.scene + ' ' + SEASON_SCENE[seasonKey] + ' — ' + mood + ' — 그 기운이 지금 ' + iljuKey + ' ' + ilju.img + '의 결로 남아 있습니다',
+      gift: GROUP_GIFT[topGroup] + ' — ' + topGroup + (score !== '' ? ' ' + score : '') + '로 두터운 이 사주는 그 감각을 ' + ilju.tag.replace('#', '') + '의 방식으로 씁니다',
+      habit: oneS(st.rest) + ' — ' + (johu ? oneS(johu.fix) : '') + ' 특히 ' + seasonKo + '에 태어난 ' + iljuKey + ' 일주는 그 습관이 곧 컨디션입니다',
+      match: '지지로는 ' + ZHI_ANIMAL[ZHI.indexOf(partnerZhi)] + '띠, 기운으로는 ' + needKo + '이 강한 사람 — ' + ilju.img + '의 결을 알아봐 주는 사람이 현생의 인연입니다',
       tags: [ilju.tag, D.SEASON_TAG[seasonKey], '#전생의기질'],
       oneLine: ilju.img + ' — ' + seasonKo + '의 기운을 타고난 ' + ilju.k
     };
