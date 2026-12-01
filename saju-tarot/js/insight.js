@@ -519,7 +519,7 @@
       '<p><b style="color:var(--gold-2)">' + r.iljuKey + '일주 · ' + (r.ilju ? r.ilju.img : '') + '</b> ' + one(r.ilju ? r.ilju.trait : '') +
       '. 월지 ' + mz + '에 ' + mzGod + '이 앉아 이 결이 사회에서 쓰이는 자리를 정합니다.</p>' +
       '<p><b style="color:var(--gold-2)">돈이 모이는 방식</b> ' + w.moneyLines[0] + '. ' + salNote + '.</p>' +
-      '<p><b style="color:var(--gold-2)">' + ganKey(r) + '일간의 재물 그릇</b> ' + w.moneyLines[1] + ' — 재성은 ' + w.posTxt + '에 ' + w.posCount + '자리로 놓여 있습니다.</p>' +
+      '<p><b style="color:var(--gold-2)">' + ganKey(r) + '일간의 재물 그릇</b> ' + w.moneyLines[1] + ' — ' + (w.posCount ? '재성은 ' + w.posTxt + '에 ' + w.posCount + '자리로 놓여 있습니다' : '재성은 원국에 없어 일지 ' + r.pillars[2].zhiKo + '의 결로 대신합니다') + '.</p>' +
       '<p><b style="color:var(--gold-2)">' + r.topGroup + ' 중심의 돈 구조</b> ' + w.moneyLines[2] + '.</p>' +
       '<p><b style="color:var(--gold-2)">' + r.strength.label + '(' + r.strength.score + ') 사주의 벌이·쓰임</b> ' + w.moneyLines[3] + '.</p>' +
       '<p><b style="color:var(--gold-2)">' + r.season.ko + ' ' + SC.ZHI_KO[r.pillars[1].zhi] + '월 태생의 계절 결</b> ' + w.moneyLines[4] + '.</p>' +
@@ -527,7 +527,7 @@
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">딱 맞는 일의 결</b> ' + w.jobLines[0] + ' — 재성은 ' + w.posTxt + '에 ' + w.posCount + '자리로 놓여 있습니다.</p>' +
+      '<p><b style="color:var(--gold-2)">딱 맞는 일의 결</b> ' + w.jobLines[0] + ' — ' + (w.posCount ? '재성은 ' + w.posTxt + '에 ' + w.posCount + '자리로 놓여 있습니다' : '재성은 원국에 없어 일지 ' + r.pillars[2].zhiKo + '의 결로 대신합니다') + '.</p>' +
       '<p>' + w.jobLines[1] + '.</p>' +
       '<p class="note">' + w.jobLines[2] + ' — ' + r.season.ko + ' ' + SC.ZHI_KO[r.pillars[1].zhi] + '월 태생이라 ' + (r.johu ? r.johu.need : '토') + ' 기운이 도는 자리에서 일이 풀립니다.</p>' +
       '</div>' +

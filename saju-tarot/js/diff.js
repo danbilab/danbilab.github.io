@@ -463,7 +463,7 @@
     return {
       head: lead,
       body: dLabel_(r, d) + ' 대운은 천간 ' + jko(d.gan + '(' + d.ganKo + ')', d.ganKo, '이', '가') + ' ' + g.ganGod + ', 지지 ' + jko(d.zhi + '(' + d.zhiKo + ')', d.zhiKo, '이', '가') + ' ' + josa(g.zhiGod, '으로', '로') + ' 들어오는 시기로, ' +
-        lead + ' — ' + zhi + '. ' + relSentence(r, d.zhi, '이 대운의 ' + d.zhi) + '.',
+        zhi + '. ' + relSentence(r, d.zhi, '이 대운의 ' + d.zhi) + '.',
       rel: rel
     };
   }

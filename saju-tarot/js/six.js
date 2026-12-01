@@ -633,7 +633,7 @@
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">' + (isMale ? '남성 사주 · 재성(아내·인연의 별) ' : '여성 사주 · 관성(남편·인연의 별) ') + starCnt + ' · ' + (starPos.length ? starPos.map(function (x) { return x.pos + (x.where === '간' ? ' 천간' : ' 지지'); }).join(' · ') : '원국에 없음') + '</b> ' + D.SPOUSE_CNT[cntKey] + ' ' + D.SPOUSE_KIND[kindKey] + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + (isMale ? '남성 사주 · 재성(아내·인연의 별) ' : '여성 사주 · 관성(남편·인연의 별) ') + starCnt + ' · ' + (starPos.length ? starPos.map(function (x) { return x.pos + (x.where === '간' ? ' 천간' : ' 지지'); }).join(' · ') : '원국에 없음') + '</b> ' + D.SPOUSE_CNT[cntKey] + '. ' + D.SPOUSE_KIND[kindKey] + '</p>' +
       '<p><b style="color:var(--gold-2)">만나는 경로</b> ' + D.pick(r, 'spath', D.SPOUSE_PATH[posKey]) + '</p>' +
       '<p><b style="color:var(--gold-2)">매력의 기운</b> ' + salLine.join('. ') + '.</p>' +
       '<p><b style="color:var(--gold-2)">인연이 붙는 때</b> ' + whenLine + '</p>' +
@@ -660,7 +660,7 @@
         ? '생각이 많은 편이라 혼자 결론내리지 말고 물어보는 습관이 필요합니다.'
         : '말보다 행동으로 챙기는 편이니, 가끔은 한마디로 표현해 주세요.';
     var tail = rel.length
-      ? '특히 ' + rel[0].a.short + '주와 일지의 ' + josa(rel[0].rel.label, '이', '가') + ' 관계의 급소라, 그 자리에서 올라오는 말을 한 번만 삼키면 훨씬 편안해집니다.'
+      ? '특히 ' + rel[0].a.short + '주와 일지의 ' + josa(rel[0].rel.label.replace(/\(.*?\)/, ''), '이', '가') + ' 관계의 급소라, 그 자리에서 올라오는 말을 한 번만 삼키면 훨씬 편안해집니다.'
       : '원국에 관계를 흔드는 충·형이 없으니, 안정된 리듬을 일부러 깨지 않는 것이 오래 가는 비결입니다.';
     return base + ' ' + tail.replace(/\.\s*$/, '') + ' — ' + dayZhi(r) + ' 일지에 ' + (g[topGroupOf(r)] || 0) + '로 얹힌 ' + topGroupOf(r) + '의 결이 그 습관의 온도를 정합니다.';
   }
@@ -774,7 +774,7 @@
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">조상·부모궁 · 년주 ' + yGz + '(' + SC.GAN_KO[r.pillars[0].gan] + SC.ZHI_KO[r.pillars[0].zhi] + ') · ' + (yGod || '') + '</b> ' +
         body1(YEAR_PARENT[yz]) + ' — 년간 ' + D.jko(SC.GAN[r.pillars[0].gan] + '(' + SC.GAN_KO[r.pillars[0].gan] + ')', SC.GAN_KO[r.pillars[0].gan], '이', '가') + ' ' + (yGod || '') + '으로 서 있어 ' + one(PARENT_GOD[yGod] || '') + '. 년지 ' + yz + '와 일지 ' + dz + '는 ' + yearRel.label + '입니다.</p>' +
-      '<p><b style="color:var(--gold-2)">월주 ' + mGz + ' · ' + (mGanGod || '') + '</b> 월주는 부모와 청년을 함께 보는 자리입니다 — ' + one(D.PARENT_MONTH_GOD[mGanGod] || '') + '. 월지 ' + mz + '와 일지 ' + dz + '는 ' + monthRel.label + '이라 ' + (monthRel.type === 'samhap' || monthRel.type === 'yukhap' ? '부모의 삶의 방식이 내게 자연스럽게 이어집니다.' : monthRel.type === 'chung' ? '부모가 원한 길과 내가 간 길이 다를 수 있으니 그 다름을 설명해 드리면 오해가 풀립니다.' : '서로의 방식을 크게 간섭하지 않는 사이입니다.') + '</p>' +
+      '<p><b style="color:var(--gold-2)">월주 ' + mGz + ' · ' + (mGanGod || '') + '</b> 월주는 부모와 청년을 함께 보는 자리입니다 — ' + one(D.PARENT_MONTH_GOD[mGanGod] || '') + '. 월지 ' + mz + '와 일지 ' + dz + '는 ' + monthRel.label + '이라 ' + (monthRel.type === 'samhap' || monthRel.type === 'yukhap' ? '부모의 삶의 방식이 내게 자연스럽게 이어집니다.' : monthRel.type === 'chung' ? '부모가 원한 길과 내가 간 길이 다를 수 있으니 그 다름을 설명해 드리면 오해가 풀립니다.' : (monthRel.type === 'plain' || monthRel.type === 'same') ? '서로의 방식을 크게 간섭하지 않는 사이입니다.' : '가까운 자리에서 서운함이 쌓이기 쉬우니 말투를 한 번 더 곱씹으면 좋습니다.') + '</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
