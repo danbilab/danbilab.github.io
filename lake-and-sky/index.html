@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body>
 
@@ -34,10 +34,14 @@
     <a href="#local"><span class="kr">안성 여행</span><span class="en">Local</span></a>
   </nav>
   <div class="header-tools">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang-btn="kr" aria-pressed="true">KR</button>
+    <div class="lang" role="group" aria-label="Language" data-i18n-skip>
+      <button type="button" data-lang-btn="kr" aria-pressed="true" title="한국어">KR</button>
       <span>/</span>
-      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" title="English">EN</button>
+      <span>/</span>
+      <button type="button" data-lang-btn="ja" aria-pressed="false" title="日本語">JP</button>
+      <span>/</span>
+      <button type="button" data-lang-btn="zh" aria-pressed="false" title="中文">CN</button>
     </div>
     <button class="index-btn" id="drawerOpen" aria-controls="drawer" aria-expanded="false">
       <span class="bars"><i></i><i></i><i></i></span>
@@ -1145,6 +1149,7 @@
   </figure>
 </div>
 
-<script src="assets/js/app.js?v=10"></script>
+<script src="assets/js/i18n.js?v=1"></script>
+<script src="assets/js/app.js?v=11"></script>
 </body>
 </html>

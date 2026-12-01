@@ -12,36 +12,14 @@
   /* ---------------------------------------------------------
      Language
      --------------------------------------------------------- */
-  var lang = 'kr';
-  try { lang = localStorage.getItem('ls-lang') || 'kr'; } catch (e) {}
+  /* Language is owned by assets/i18n.js (KR / EN / JA / ZH).
+     Here we only mirror it and repaint the parts this file writes itself. */
+  var lang = (window.I18N && window.I18N.lang) || 'kr';
   var listeners = [];
-  var META = {
-    kr: {
-      title: 'LAKE & SKY — 호수와 하늘 사이, 잠시 머무는 시간 | 안성 금광저수지 전망 카페 콘셉트',
-      desc: '안성 금광저수지와 금광호수 하늘전망대를 마주하는 전망 카페 \'LAKE & SKY\' 건축 콘셉트 시안. 지금의 호수 풍경, 사계절, 오늘의 일출·일몰, 안성 여행 코스까지.'
-    },
-    en: {
-      title: 'LAKE & SKY — A moment above the lake | Geumgwang Reservoir, Anseong',
-      desc: 'An architectural concept for a view café facing Geumgwang Reservoir and the Anseong sky observatory — the lake now, the four seasons, today\'s sunrise and sunset, and a day out in Anseong.'
-    }
-  };
-  function setLang(l) {
-    lang = l;
-    html.setAttribute('data-lang', l);
-    html.setAttribute('lang', l === 'kr' ? 'ko' : 'en');
-    document.title = META[l].title;
-    var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', META[l].desc);
-    $$('[data-lang-btn]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === l));
-    });
-    try { localStorage.setItem('ls-lang', l); } catch (e) {}
-    listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
-  }
-  $$('[data-lang-btn]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang-btn')); });
+  document.addEventListener('langchange', function (e) {
+    lang = e.detail.lang;
+    listeners.forEach(function (fn) { try { fn(); } catch (err) {} });
   });
-  if (lang !== 'kr') setLang(lang);
 
   /* ---------------------------------------------------------
      Header + drawer
@@ -133,9 +111,10 @@
     if (ms < 0) ms = 0;
     var total = Math.floor(ms / 60000);
     var h = Math.floor(total / 60), m = total % 60;
-    if (lang === 'kr') return (h > 0 ? h + '시간 ' : '') + m + '분';
-    if (h > 0) return h + 'h ' + m + 'm';
-    return m + ' min';
+    if (lang === 'ja') return (h > 0 ? h + '時間' : '') + m + '分';
+    if (lang === 'zh') return (h > 0 ? h + '小时' : '') + m + '分钟';
+    if (lang === 'en') return h > 0 ? h + 'h ' + m + 'm' : m + ' min';
+    return (h > 0 ? h + '시간 ' : '') + m + '분';
   }
 
   var todaySun = null;
@@ -150,7 +129,9 @@
     $('#sunRise').textContent = fmtHM(t.rise);
     $('#sunSet').textContent = fmtHM(t.set);
     $('#sunGolden').textContent = fmtHM(new Date(t.set.getTime() - 30 * 60000));
-    $('#sunLength').textContent = lh + (lang === 'kr' ? '시간 ' : 'h ') + lm + (lang === 'kr' ? '분' : 'm');
+    var HOUR_UNIT = { kr: '시간 ', en: 'h ', ja: '時間', zh: '小时' };
+    var MIN_UNIT = { kr: '분', en: 'm', ja: '分', zh: '分钟' };
+    $('#sunLength').textContent = lh + HOUR_UNIT[lang] + lm + MIN_UNIT[lang];
 
     $('#barRise').textContent = fmtHM(t.rise);
     $('#barNoon').textContent = fmtHM(t.noon);
@@ -171,21 +152,30 @@
     $('#dayDot').style.left = (pct * 100) + '%';
 
     var golden = new Date(t.set.getTime() - 30 * 60000);
-    var cdKr, cdEn;
+    var cdKr, cdEn, cdJa, cdZh;
     if (now < t.rise) {
       cdKr = '일출까지 ' + fmtDur(t.rise - now);
       cdEn = 'Sunrise in ' + fmtDur(t.rise - now);
+      cdJa = '日の出まで' + fmtDur(t.rise - now);
+      cdZh = '距离日出 ' + fmtDur(t.rise - now);
     } else if (now < golden) {
       cdKr = '골든아워까지 ' + fmtDur(golden - now);
       cdEn = 'Golden hour in ' + fmtDur(golden - now);
+      cdJa = 'ゴールデンアワーまで' + fmtDur(golden - now);
+      cdZh = '距离黄金时刻 ' + fmtDur(golden - now);
     } else if (now < t.set) {
       cdKr = '일몰까지 ' + fmtDur(t.set - now);
       cdEn = 'Sunset in ' + fmtDur(t.set - now);
+      cdJa = '日没まで' + fmtDur(t.set - now);
+      cdZh = '距离日落 ' + fmtDur(t.set - now);
     } else {
       cdKr = '오늘 해가 졌습니다 · 내일 일출 ' + fmtHM(sunTimes(new Date(now.getTime() + DAY_MS)).rise);
       cdEn = 'The sun has set · sunrise tomorrow ' + fmtHM(sunTimes(new Date(now.getTime() + DAY_MS)).rise);
+      cdJa = '今日の日は沈みました・明日の日の出 ' + fmtHM(sunTimes(new Date(now.getTime() + DAY_MS)).rise);
+      cdZh = '今日太阳已落 · 明日日出 ' + fmtHM(sunTimes(new Date(now.getTime() + DAY_MS)).rise);
     }
-    $('#countdownText').textContent = cdKr;
+    var CD = { kr: cdKr, en: cdEn, ja: cdJa, zh: cdZh };
+    $('#countdownText').textContent = CD[lang] || cdKr;
     $('#countdownTextEn').textContent = cdEn;
 
     paintSlotTimes();
@@ -239,17 +229,24 @@
      Weather — Open-Meteo (no key, no personal data)
      --------------------------------------------------------- */
   var WMO = {
-    0: ['맑음', 'Clear'], 1: ['대체로 맑음', 'Mainly clear'], 2: ['구름 조금', 'Partly cloudy'],
-    3: ['흐림', 'Overcast'], 45: ['안개', 'Fog'], 48: ['서리 안개', 'Rime fog'],
-    51: ['약한 이슬비', 'Light drizzle'], 53: ['이슬비', 'Drizzle'], 55: ['진한 이슬비', 'Dense drizzle'],
-    56: ['어는 이슬비', 'Freezing drizzle'], 57: ['어는 이슬비', 'Freezing drizzle'],
-    61: ['약한 비', 'Light rain'], 63: ['비', 'Rain'], 65: ['강한 비', 'Heavy rain'],
-    66: ['어는 비', 'Freezing rain'], 67: ['어는 비', 'Freezing rain'],
-    71: ['약한 눈', 'Light snow'], 73: ['눈', 'Snow'], 75: ['많은 눈', 'Heavy snow'], 77: ['싸락눈', 'Snow grains'],
-    80: ['약한 소나기', 'Light showers'], 81: ['소나기', 'Showers'], 82: ['강한 소나기', 'Violent showers'],
-    85: ['소나기 눈', 'Snow showers'], 86: ['강한 소나기 눈', 'Heavy snow showers'],
-    95: ['천둥번개', 'Thunderstorm'], 96: ['우박 동반 뇌우', 'Thunderstorm with hail'], 99: ['강한 뇌우', 'Severe thunderstorm']
+    0: ['맑음', 'Clear', '快晴', '晴'], 1: ['대체로 맑음', 'Mainly clear', 'おおむね晴れ', '大部晴朗'],
+    2: ['구름 조금', 'Partly cloudy', '晴れ時々曇り', '少云'], 3: ['흐림', 'Overcast', '曇り', '阴'],
+    45: ['안개', 'Fog', '霧', '雾'], 48: ['서리 안개', 'Rime fog', '着氷霧', '霜雾'],
+    51: ['약한 이슬비', 'Light drizzle', '弱い霧雨', '小毛毛雨'], 53: ['이슬비', 'Drizzle', '霧雨', '毛毛雨'],
+    55: ['진한 이슬비', 'Dense drizzle', '強い霧雨', '浓毛毛雨'],
+    56: ['어는 이슬비', 'Freezing drizzle', '着氷性の霧雨', '冻毛毛雨'], 57: ['어는 이슬비', 'Freezing drizzle', '着氷性の霧雨', '冻毛毛雨'],
+    61: ['약한 비', 'Light rain', '小雨', '小雨'], 63: ['비', 'Rain', '雨', '雨'], 65: ['강한 비', 'Heavy rain', '強い雨', '大雨'],
+    66: ['어는 비', 'Freezing rain', '着氷性の雨', '冻雨'], 67: ['어는 비', 'Freezing rain', '着氷性の雨', '冻雨'],
+    71: ['약한 눈', 'Light snow', '小雪', '小雪'], 73: ['눈', 'Snow', '雪', '雪'], 75: ['많은 눈', 'Heavy snow', '大雪', '大雪'],
+    77: ['싸락눈', 'Snow grains', '霧雪', '米雪'],
+    80: ['약한 소나기', 'Light showers', '弱いにわか雨', '小阵雨'], 81: ['소나기', 'Showers', 'にわか雨', '阵雨'],
+    82: ['강한 소나기', 'Violent showers', '激しいにわか雨', '强阵雨'],
+    85: ['소나기 눈', 'Snow showers', 'にわか雪', '阵雪'], 86: ['강한 소나기 눈', 'Heavy snow showers', '強いにわか雪', '强阵雪'],
+    95: ['천둥번개', 'Thunderstorm', '雷雨', '雷暴'],
+    96: ['우박 동반 뇌우', 'Thunderstorm with hail', '雹を伴う雷雨', '雷暴伴冰雹'],
+    99: ['강한 뇌우', 'Severe thunderstorm', '激しい雷雨', '强雷暴']
   };
+  var WMO_IDX = { kr: 0, en: 1, ja: 2, zh: 3 };
   var ICONS = { clear: '☀', part: '◑', cloud: '☁', fog: '≋', rain: '☂', snow: '❄', storm: '⚡' };
   function iconFor(code) {
     if (code === 0) return ICONS.clear;
@@ -280,22 +277,25 @@
 
   function paintWeather() {
     var desc = $('#wxDesc');
+    var WXLOAD = { kr: '안성 금광면 · 불러오는 중', en: 'Geumgwang, Anseong · loading', ja: '安城 金広面・読み込み中', zh: '安城金光面 · 加载中' };
+    var WXERR = { kr: '날씨를 불러오지 못했습니다', en: 'Weather unavailable', ja: '天気を取得できませんでした', zh: '无法获取天气' };
+    var WXPLACE = { kr: '안성 금광면 · ', en: 'Geumgwang · ', ja: '安城 金広面 · ', zh: '安城金光面 · ' };
     if (!wx && !wxError) {
-      desc.textContent = lang === 'kr' ? '안성 금광면 · 불러오는 중' : 'Geumgwang, Anseong · loading';
+      desc.textContent = WXLOAD[lang] || WXLOAD.kr;
       return;
     }
     if (!wx) {
       $('#wxTemp').textContent = '—';
-      desc.textContent = lang === 'kr' ? '날씨를 불러오지 못했습니다' : 'Weather unavailable';
+      desc.textContent = WXERR[lang] || WXERR.kr;
       $('#wxWind').textContent = '—';
       $('#wxHum').textContent = '—';
       $('#wxCloud').textContent = '—';
       $('#wxIcon').textContent = '◌';
       return;
     }
-    var row = WMO[wx.code] || ['—', '—'];
+    var row = WMO[wx.code] || ['—', '—', '—', '—'];
     $('#wxTemp').textContent = Math.round(wx.temp) + '°';
-    desc.textContent = (lang === 'kr' ? '안성 금광면 · ' : 'Geumgwang · ') + row[lang === 'kr' ? 0 : 1];
+    desc.textContent = (WXPLACE[lang] || WXPLACE.kr) + row[WMO_IDX[lang] == null ? 0 : WMO_IDX[lang]];
     $('#wxWind').textContent = Math.round(wx.wind) + ' m/s';
     $('#wxHum').textContent = Math.round(wx.hum) + '%';
     $('#wxCloud').textContent = Math.round(wx.cloud) + '%';
@@ -305,11 +305,21 @@
       if (wx.cached) {
         var k = kst(new Date(wx.at));
         var hh = ('0' + k.getUTCHours()).slice(-2), mm = ('0' + k.getUTCMinutes()).slice(-2);
-        note.textContent = lang === 'kr'
-          ? '최근 관측 ' + hh + ':' + mm + ' · Open-Meteo'
-          : 'Last reading ' + hh + ':' + mm + ' · Open-Meteo';
+        var CACHED = {
+          kr: '최근 관측 ' + hh + ':' + mm + ' · Open-Meteo',
+          en: 'Last reading ' + hh + ':' + mm + ' · Open-Meteo',
+          ja: '最終観測 ' + hh + ':' + mm + ' · Open-Meteo',
+          zh: '最近观测 ' + hh + ':' + mm + ' · Open-Meteo'
+        };
+        note.textContent = CACHED[lang] || CACHED.kr;
       } else {
-        note.textContent = lang === 'kr' ? '실시간 · 10분마다 갱신 · Open-Meteo' : 'Live · updated every 10 min · Open-Meteo';
+        var LIVE = {
+          kr: '실시간 · 10분마다 갱신 · Open-Meteo',
+          en: 'Live · updated every 10 min · Open-Meteo',
+          ja: 'リアルタイム・10分ごとに更新・Open-Meteo',
+          zh: '实时 · 每10分钟更新 · Open-Meteo'
+        };
+        note.textContent = LIVE[lang] || LIVE.kr;
       }
     }
   }
@@ -345,43 +355,65 @@
      --------------------------------------------------------- */
   var SEASONS = {
     spring: {
-      en: 'Spring', title: ['봄', 'Spring'],
-      desc: ['물가의 벚꽃이 먼저 피고, 둘레길이 분홍빛으로 길을 엽니다. 바람이 잦아든 오전 아홉 시 전이 가장 고요합니다.',
-             'Blossom opens by the water first, and the path turns pink. Before nine in the morning, when the wind drops, it is quietest.'],
-      peak: ['4월 초 · 벚꽃', 'Early April · blossom'],
-      light: ['06:30 — 09:00', '06:30 — 09:00'],
-      seat: ['테라스 끝, 물가 쪽', 'End of the terrace, by the water']
+      en: 'Spring',
+      title: { kr: '봄', en: 'Spring', ja: '春', zh: '春天' },
+      desc: {
+        kr: '물가의 벚꽃이 먼저 피고, 둘레길이 분홍빛으로 길을 엽니다. 바람이 잦아든 오전 아홉 시 전이 가장 고요합니다.',
+        en: 'Blossom opens by the water first, and the path turns pink. Before nine in the morning, when the wind drops, it is quietest.',
+        ja: '水辺の桜が先に咲き、湖畔の道が桃色にひらきます。風が凪ぐ午前九時前がいちばん静かです。',
+        zh: '水边的樱花先开，环湖小路铺成粉色。风停下来之前的上午九点最安静。'
+      },
+      peak: { kr: '4월 초 · 벚꽃', en: 'Early April · blossom', ja: '4月初旬・桜', zh: '4月初 · 樱花' },
+      light: { kr: '06:30 — 09:00', en: '06:30 — 09:00', ja: '06:30 — 09:00', zh: '06:30 — 09:00' },
+      seat: { kr: '테라스 끝, 물가 쪽', en: 'End of the terrace, by the water', ja: 'テラスの端、水辺側', zh: '露台尽头，靠水一侧' }
     },
     summer: {
-      en: 'Summer', title: ['여름', 'Summer'],
-      desc: ['짙은 녹음이 호수를 감싸고, 정오의 물빛은 짙은 청록으로 바뀝니다. 해가 긴 계절이라 노을은 저녁 일곱 시를 넘어서까지 이어집니다.',
-             'Deep green closes around the lake and the noon water turns a dark teal. The days are long, and the light holds past seven.'],
-      peak: ['7월 중순 · 짙은 녹음', 'Mid-July · deep green'],
-      light: ['18:00 — 20:00', '18:00 — 20:00'],
-      seat: ['그늘 진 라운지', 'The shaded lounge']
+      en: 'Summer',
+      title: { kr: '여름', en: 'Summer', ja: '夏', zh: '夏天' },
+      desc: {
+        kr: '짙은 녹음이 호수를 감싸고, 정오의 물빛은 짙은 청록으로 바뀝니다. 해가 긴 계절이라 노을은 저녁 일곱 시를 넘어서까지 이어집니다.',
+        en: 'Deep green closes around the lake and the noon water turns a dark teal. The days are long, and the light holds past seven.',
+        ja: '濃い緑が湖を包み、正午の水は深い青緑に変わります。日が長い季節で、夕焼けは七時を過ぎても続きます。',
+        zh: '浓密的绿意环抱湖面，正午的水色转为深青绿。白昼很长，晚霞会持续到七点以后。'
+      },
+      peak: { kr: '7월 중순 · 짙은 녹음', en: 'Mid-July · deep green', ja: '7月中旬・濃い緑', zh: '7月中旬 · 浓绿' },
+      light: { kr: '18:00 — 20:00', en: '18:00 — 20:00', ja: '18:00 — 20:00', zh: '18:00 — 20:00' },
+      seat: { kr: '그늘 진 라운지', en: 'The shaded lounge', ja: '日陰のラウンジ', zh: '有树荫的休息厅' }
     },
     autumn: {
-      en: 'Autumn', title: ['가을', 'Autumn'],
-      desc: ['금북정맥의 능선이 붉게 물들면 호수는 거울이 됩니다. 바람 없는 아침, 물 위의 단풍이 가장 선명합니다.',
-             'When the ridges turn red the lake becomes a mirror. On a still morning the colour on the water is sharpest.'],
-      peak: ['10월 말 — 11월 초 · 단풍', 'Late Oct – early Nov · foliage'],
-      light: ['15:30 — 17:00', '15:30 — 17:00'],
-      seat: ['2층 창가 좌석', 'Second-floor window seat']
+      en: 'Autumn',
+      title: { kr: '가을', en: 'Autumn', ja: '秋', zh: '秋天' },
+      desc: {
+        kr: '금북정맥의 능선이 붉게 물들면 호수는 거울이 됩니다. 바람 없는 아침, 물 위의 단풍이 가장 선명합니다.',
+        en: 'When the ridges turn red the lake becomes a mirror. On a still morning the colour on the water is sharpest.',
+        ja: '錦北正脈の稜線が赤く染まると、湖は鏡になります。風のない朝、水面の紅葉がいちばん鮮やかです。',
+        zh: '锦北正脉的山脊染红时，湖面成了镜子。无风的早晨，水面上的红叶最清晰。'
+      },
+      peak: { kr: '10월 말 — 11월 초 · 단풍', en: 'Late Oct – early Nov · foliage', ja: '10月末 — 11月初旬・紅葉', zh: '10月末 — 11月初 · 红叶' },
+      light: { kr: '15:30 — 17:00', en: '15:30 — 17:00', ja: '15:30 — 17:00', zh: '15:30 — 17:00' },
+      seat: { kr: '2층 창가 좌석', en: 'Second-floor window seat', ja: '2階の窓辺席', zh: '2层窗边座位' }
     },
     winter: {
-      en: 'Winter', title: ['겨울', 'Winter'],
-      desc: ['눈이 내린 날의 호수는 소리가 사라집니다. 낮은 해가 길게 비스듬히 들어와 테라스 바닥을 밝힙니다.',
-             'On a snowy day the lake loses its sound. The low sun comes in sideways and lights the terrace floor.'],
-      peak: ['1월 · 설경', 'January · snow'],
-      light: ['15:00 — 16:30', '15:00 — 16:30'],
-      seat: ['큰 창 앞', 'By the tall window']
+      en: 'Winter',
+      title: { kr: '겨울', en: 'Winter', ja: '冬', zh: '冬天' },
+      desc: {
+        kr: '눈이 내린 날의 호수는 소리가 사라집니다. 낮은 해가 길게 비스듬히 들어와 테라스 바닥을 밝힙니다.',
+        en: 'On a snowy day the lake loses its sound. The low sun comes in sideways and lights the terrace floor.',
+        ja: '雪の日の湖は音が消えます。低い陽が長く斜めに入り、テラスの床を照らします。',
+        zh: '下雪的日子里，湖面失去了声音。低低的太阳长长地斜进来，照亮露台地面。'
+      },
+      peak: { kr: '1월 · 설경', en: 'January · snow', ja: '1月・雪景色', zh: '1月 · 雪景' },
+      light: { kr: '15:00 — 16:30', en: '15:00 — 16:30', ja: '15:00 — 16:30', zh: '15:00 — 16:30' },
+      seat: { kr: '큰 창 앞', en: 'By the tall window', ja: '大きな窓の前', zh: '大窗前' }
     }
   };
   var seasonNow = 'spring';
 
+  function L4(o) { return (o && (o[lang] || o.kr)) || ''; }
+
   function paintSeason(key) {
     seasonNow = key;
-    var s = SEASONS[key], i = lang === 'kr' ? 0 : 1;
+    var s = SEASONS[key];
     $$('[data-season-img]').forEach(function (img) {
       img.classList.toggle('is-active', img.getAttribute('data-season-img') === key);
     });
@@ -389,11 +421,11 @@
       b.setAttribute('aria-selected', String(b.getAttribute('data-season') === key));
     });
     $('[data-season-en]').textContent = s.en;
-    $('[data-season-title]').textContent = s.title[i];
-    $('[data-season-desc]').textContent = s.desc[i];
-    $('[data-season-peak]').textContent = s.peak[i];
-    $('[data-season-light]').textContent = s.light[i];
-    $('[data-season-seat]').textContent = s.seat[i];
+    $('[data-season-title]').textContent = L4(s.title);
+    $('[data-season-desc]').textContent = L4(s.desc);
+    $('[data-season-peak]').textContent = L4(s.peak);
+    $('[data-season-light]').textContent = L4(s.light);
+    $('[data-season-seat]').textContent = L4(s.seat);
   }
   $$('[data-season]').forEach(function (b) {
     b.addEventListener('click', function () { paintSeason(b.getAttribute('data-season')); });
@@ -438,7 +470,9 @@
     var it = list[idx], img = it.querySelector('img');
     lbImg.src = img.getAttribute('src');
     lbImg.alt = img.getAttribute('alt') || '';
-    lbCap.textContent = it.getAttribute(lang === 'kr' ? 'data-caption-kr' : 'data-caption-en') || '';
+    var capKr = it.getAttribute('data-caption-kr') || '';
+    lbCap.textContent = lang === 'kr' ? capKr
+      : (it.getAttribute('data-caption-' + lang) || T(capKr));
     lbCount.textContent = (idx + 1) + ' / ' + list.length;
   }
   function closeLb() { lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
@@ -459,52 +493,50 @@
      Reservation draft (local only — nothing is sent)
      --------------------------------------------------------- */
   var form = $('#draftForm'), draftBox = $('#draftBox'), draftText = $('#draftText');
+  function T(s) { return (window.I18N && window.I18N.t) ? window.I18N.t(s) : s; }
   function localizeForm() {
     var sel = $('#fType');
     if (sel) {
       Array.prototype.forEach.call(sel.options, function (o) {
         if (!o.getAttribute('data-kr')) o.setAttribute('data-kr', o.textContent);
-        o.textContent = lang === 'kr' ? o.getAttribute('data-kr') : (o.getAttribute('data-en') || o.getAttribute('data-kr'));
+        var kr = o.getAttribute('data-kr');
+        o.textContent = lang === 'kr' ? kr : (lang === 'en' ? (o.getAttribute('data-en') || kr) : T(kr));
       });
     }
     var note = $('#fNote');
-    if (note) {
-      note.placeholder = lang === 'kr'
-        ? '예: 노을 시간에 맞춰 테라스를 쓰고 싶습니다.'
-        : 'e.g. We would like the terrace at sunset.';
-    }
+    if (note) note.placeholder = T('예: 노을 시간에 맞춰 테라스를 쓰고 싶습니다.');
   }
   listeners.push(localizeForm);
   localizeForm();
   function fmtDate(v) {
-    if (!v) return lang === 'kr' ? '날짜 미정' : 'date to be decided';
+    if (!v) {
+      return { kr: '날짜 미정', en: 'date to be decided', ja: '日程未定', zh: '日期未定' }[lang];
+    }
     var d = new Date(v + 'T00:00:00+09:00');
     if (isNaN(d)) return v;
-    if (lang === 'kr') return kst(d).getUTCFullYear() + '년 ' + (kst(d).getUTCMonth() + 1) + '월 ' + kst(d).getUTCDate() + '일';
+    var y = kst(d).getUTCFullYear(), mo = kst(d).getUTCMonth() + 1, da = kst(d).getUTCDate();
+    if (lang === 'kr') return y + '년 ' + mo + '월 ' + da + '일';
+    if (lang === 'ja') return y + '年' + mo + '月' + da + '日';
+    if (lang === 'zh') return y + '年' + mo + '月' + da + '日';
     var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    return months[kst(d).getUTCMonth()] + ' ' + kst(d).getUTCDate() + ', ' + kst(d).getUTCFullYear();
+    return months[mo - 1] + ' ' + da + ', ' + y;
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var sel = $('#fType');
     var type = sel.options[sel.selectedIndex];
-    var typeTxt = lang === 'kr' ? type.value : (type.getAttribute('data-en') || type.value);
+    var typeVal = type.value;
+    var typeTxt = lang === 'kr' ? typeVal
+      : (lang === 'en' ? (type.getAttribute('data-en') || typeVal) : T(typeVal));
     var date = fmtDate($('#fDate').value);
-    var people = $('#fPeople').value ? $('#fPeople').value + (lang === 'kr' ? '명' : ' people') : (lang === 'kr' ? '인원 미정' : 'party size to be decided');
+    var pax = $('#fPeople').value;
+    var unit = { kr: '명', en: ' people', ja: '名', zh: '人' }[lang];
+    var people = pax ? pax + unit
+      : { kr: '인원 미정', en: 'party size to be decided', ja: '人数未定', zh: '人数未定' }[lang];
     var note = $('#fNote').value.trim();
 
     var lines;
-    if (lang === 'kr') {
-      lines = [
-        '안녕하세요, LAKE & SKY 문의드립니다.',
-        '',
-        '· 문의 종류 : ' + typeTxt,
-        '· 희망 날짜 : ' + date,
-        '· 인원 : ' + people
-      ];
-      if (note) lines.push('· 하고 싶은 것 : ' + note);
-      lines.push('', '가능한 시간과 조건을 알려주시면 감사하겠습니다.', '감사합니다.');
-    } else {
+    if (lang === 'en') {
       lines = [
         'Hello, I would like to ask about LAKE & SKY.',
         '',
@@ -514,6 +546,36 @@
       ];
       if (note) lines.push('· What I have in mind : ' + note);
       lines.push('', 'I would be grateful for availability and terms.', 'Thank you.');
+    } else if (lang === 'ja') {
+      lines = [
+        'こんにちは。LAKE & SKYについてお問い合わせいたします。',
+        '',
+        '・お問い合わせの種類：' + typeTxt,
+        '・希望日：' + date,
+        '・人数：' + people
+      ];
+      if (note) lines.push('・やりたいこと：' + note);
+      lines.push('', 'ご利用可能な時間と条件をお知らせいただけますと幸いです。', 'よろしくお願いいたします。');
+    } else if (lang === 'zh') {
+      lines = [
+        '你好，我想咨询 LAKE & SKY。',
+        '',
+        '· 咨询类型：' + typeTxt,
+        '· 希望日期：' + date,
+        '· 人数：' + people
+      ];
+      if (note) lines.push('· 想做的事：' + note);
+      lines.push('', '如能告知可用的时间与条件，非常感谢。', '谢谢。');
+    } else {
+      lines = [
+        '안녕하세요, LAKE & SKY 문의드립니다.',
+        '',
+        '· 문의 종류 : ' + typeTxt,
+        '· 희망 날짜 : ' + date,
+        '· 인원 : ' + people
+      ];
+      if (note) lines.push('· 하고 싶은 것 : ' + note);
+      lines.push('', '가능한 시간과 조건을 알려주시면 감사하겠습니다.', '감사합니다.');
     }
     draftText.value = lines.join('\n');
     draftBox.classList.add('is-open');
@@ -522,7 +584,10 @@
   });
   $('#copyDraft').addEventListener('click', function () {
     var status = $('#copyStatus');
-    var done = function () { status.textContent = lang === 'kr' ? '복사되었습니다' : 'Copied'; setTimeout(function () { status.textContent = ''; }, 2400); };
+    var done = function () {
+      status.textContent = { kr: '복사되었습니다', en: 'Copied', ja: 'コピーしました', zh: '已复制' }[lang] || 'Copied';
+      setTimeout(function () { status.textContent = ''; }, 2400);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(draftText.value).then(done, function () { draftText.select(); document.execCommand('copy'); done(); });
     } else {

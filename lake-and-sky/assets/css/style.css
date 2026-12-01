@@ -39,6 +39,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* language switching */
 html[data-lang="kr"] .en{display:none !important}
 html[data-lang="en"] .kr{display:none !important}
+html[data-lang="ja"] .en,html[data-lang="zh"] .en{display:none !important}
+html[data-lang="ja"] .drawer-list .en-sub,html[data-lang="zh"] .drawer-list .en-sub{display:none}
+/* Japanese / Chinese line breaking */
+html[data-lang="ja"] body,html[data-lang="zh"] body{word-break:normal;overflow-wrap:anywhere;line-break:strict}
 
 .container{width:min(var(--max),calc(100% - (var(--gut)*2)));margin-inline:auto}
 .narrow{width:min(880px,calc(100% - (var(--gut)*2)));margin-inline:auto}
