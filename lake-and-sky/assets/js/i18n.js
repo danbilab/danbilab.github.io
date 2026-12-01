@@ -2,6 +2,7 @@
 window.I18N_ORDER = ["ja", "zh"];
 window.I18N_STORE = "ls-lang";
 window.I18N_HTML_ATTR = "data-lang";
+window.I18N_EXTRA = ["en"];
 window.I18N_UNITS = false;
 window.I18N_META = {"kr": {"title": "LAKE & SKY — 호수와 하늘 사이, 잠시 머무는 시간 | 안성 금광저수지 전망 카페 콘셉트", "desc": "안성 금광저수지와 금광호수 하늘전망대를 마주하는 전망 카페 'LAKE & SKY' 건축 콘셉트 시안. 지금의 호수 풍경, 사계절, 오늘의 일출·일몰, 안성 여행 코스까지."}, "ja": {"title": "LAKE & SKY — 湖と空のあいだ、しばし留まる時間｜安城 金広貯水池の展望カフェ（コンセプト）", "desc": "安城 金広貯水池と金広湖スカイ展望台に向き合う展望カフェ「LAKE & SKY」の建築コンセプト案。いまの湖の風景、四季、今日の日の出・日没、安城の旅コースまで。"}, "zh": {"title": "LAKE & SKY — 在湖与天之间，短暂停留的时光｜安城金光水库景观咖啡（概念方案）", "desc": "面向安城金光水库与金光湖天空展望台的景观咖啡「LAKE & SKY」建筑概念方案。包含此刻的湖景、四季、今日日出与日落，以及安城之旅路线。"}};
 window.I18N_DATA = {
@@ -413,8 +414,9 @@ window.I18N_DATA = {
   var META = window.I18N_META || {};
   var STORE = window.I18N_STORE || 'danbi-lang';
   var LANG_ATTR = window.I18N_HTML_ATTR || '';
+  var EXTRA = window.I18N_EXTRA || [];
   var SEP = '\u001f';
-  var LANGS = ['kr'].concat(ORDER);
+  var LANGS = ['kr'].concat(ORDER).concat(EXTRA);
   var HTML_LANG = { kr: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var INLINE = {
     b: 1, strong: 1, em: 1, i: 1, a: 1, span: 1, small: 1, sup: 1, sub: 1,
