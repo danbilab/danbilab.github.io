@@ -470,7 +470,9 @@
       ],
       partner: g.partner,
       partnerNote: '오행으로는 ' + josa(ys.el, '이', '가') + ' 강한 사람, 조후로는 ' + (r.johu ? r.johu.need : ys.el) + ' 기운을 가진 사람이 결에 있으면 마음이 편안합니다. ' +
-        (r.input.gender === 'm' ? '재성' : '관성') + '이 ' + DF().starCount(r, r.input.gender === 'm' ? '재성' : '관성') + '자리(' + posText(r, r.input.gender === 'm' ? '재성' : '관성') + ')로 놓여 있어, 그 자리에서 만난 사람이 오래갑니다.',
+        (DF().starCount(r, r.input.gender === 'm' ? '재성' : '관성')
+          ? (r.input.gender === 'm' ? '재성' : '관성') + '이 ' + DF().starCount(r, r.input.gender === 'm' ? '재성' : '관성') + '자리(' + posText(r, r.input.gender === 'm' ? '재성' : '관성') + ')로 놓여 있어, 그 자리에서 만난 사람이 오래갑니다'
+          : '인연의 별이 원국에 없어 스스로 고르는 쪽이라, 오래 곁에 둔 사람 중에서 정하게 됩니다'),
       healthLines: [g.health, br.body, grp.health],
       talent: g.talent
     };

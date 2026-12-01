@@ -633,7 +633,7 @@
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">' + (isMale ? '남성 사주 · 재성(아내·인연의 별) ' : '여성 사주 · 관성(남편·인연의 별) ') + starCnt + ' · ' + (starPos.length ? starPos.map(function (x) { return x.pos + (x.where === '간' ? ' 천간' : ' 지지'); }).join(' · ') : '원국에 없음') + '</b> ' + D.SPOUSE_CNT[cntKey] + '. ' + D.SPOUSE_KIND[kindKey] + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + (isMale ? '남성 사주 · 재성(아내·인연의 별) ' : '여성 사주 · 관성(남편·인연의 별) ') + starCnt + ' · ' + (starPos.length ? starPos.map(function (x) { return x.pos + (x.where === '간' ? ' 천간' : ' 지지'); }).join(' · ') : '원국에 없음') + '</b> ' + D.SPOUSE_CNT[cntKey] + '. ' + (starCnt ? D.SPOUSE_KIND[kindKey] : '인연의 별이 없어 관계의 모양을 내가 정하는 사주입니다 — 기준을 먼저 세워 두면 흔들리지 않습니다') + '</p>' +
       '<p><b style="color:var(--gold-2)">만나는 경로</b> ' + D.pick(r, 'spath', D.SPOUSE_PATH[posKey]) + '</p>' +
       '<p><b style="color:var(--gold-2)">매력의 기운</b> ' + salLine.join('. ') + '.</p>' +
       '<p><b style="color:var(--gold-2)">인연이 붙는 때</b> ' + whenLine + '</p>' +
