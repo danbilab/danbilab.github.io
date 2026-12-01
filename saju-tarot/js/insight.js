@@ -459,12 +459,12 @@
       jobs: g.jobs.slice(0, 4),
       jobLines: [
         one(g.job),
-        '여기에 ' + r.topGroup + '이 ' + gsOf2(r, r.topGroup) + ', ' + r.strength.label + '의 결이 겹쳐 ' + one(grp.job) + ' ' + one(st.job),
+        '여기에 ' + r.topGroup + '이 ' + gsOf2(r, r.topGroup) + ', ' + r.strength.label + '의 결이 겹쳐 ' + one(grp.job) + '. ' + one(st.job),
         one(deepSeason(r, 'job'))
       ],
       loveLines: [
         one(g.love),
-        r.topGroup + '이 중심인 사주는 ' + one(grp.love) + ' ' + one(st.love),
+        r.topGroup + '이 중심인 사주는 ' + one(grp.love) + '. ' + one(st.love),
         one(deepSeason(r, 'love')),
         one(br.love)
       ],
@@ -556,7 +556,7 @@
           x.posReads.map(function (p, i) {
             return '<p class="note" style="margin-top:6px"><b style="color:var(--gold-2);font-weight:400">' + x.posLabels[i] + ' 자리 —</b> ' + one(p) + ' (' + x.hanja + '이 ' + x.posLabels[i] + '에 온 뜻)</p>';
           }).join('') +
-          '<div class="tip">💡 ' + one(x.tip) + ' 이 사주는 ' + r.strength.label + '에 ' + josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%라, 그 힘을 ' + (x.key === 'dohwa' || x.key === 'hongyeom' ? '한 사람에게만 쓰면' : '한 곳에만 쓰면') + ' 오히려 깊어집니다.</div>' +
+          '<div class="tip">💡 ' + one(x.tip) + '. 이 사주는 ' + r.strength.label + '에 ' + josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%라, 그 힘을 ' + (x.key === 'dohwa' || x.key === 'hongyeom' ? '한 사람에게만 쓰면' : '한 곳에만 쓰면') + ' 오히려 깊어집니다.</div>' +
           '</article>';
       }).join('') + '</div>';
     } else {
@@ -674,24 +674,24 @@
 
     var body = '<div class="two-col">' +
       '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%로 얇아 챙길 곳</h4>' +
-      '<p><b style="color:var(--ivory)">' + minH.part + '</b><br>' + one(minH.tip) + ' — ' + r.minEl.key + '이 ' + r.minEl.pct + '%뿐인 이 사주는 ' + r.pillars[2].zhiKo + ' 일지와 ' + SC.ZHI_KO[r.pillars[1].zhi] + '월이 겹치는 시기에 먼저 신호가 옵니다.</p>' +
+      '<p><b style="color:var(--ivory)">' + minH.part + '</b><br>' + one(minH.tip) + ' — ' + josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%뿐인 이 사주는 ' + r.pillars[2].zhiKo + ' 일지와 ' + SC.ZHI_KO[r.pillars[1].zhi] + '월이 겹치는 시기에 먼저 신호가 옵니다.</p>' +
       '<p class="note">보충 음식 · ' + minH.food + ' / ' + r.season.ko + '에 특히 챙기고, ' + act + '.</p></div>' +
       '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%로 넘쳐 식혀 줄 곳</h4>' +
-      '<p><b style="color:var(--ivory)">' + maxH.part + '</b><br>' + one(maxH.tip) + ' — ' + r.maxEl.key + '이 ' + r.maxEl.pct + '%로 가장 강한 만큼 ' + r.topGroup + ' ' + gsOf2(r, r.topGroup) + '의 결도 함께 식혀 주세요.</p>' +
+      '<p><b style="color:var(--ivory)">' + maxH.part + '</b><br>' + one(maxH.tip) + ' — ' + josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%로 가장 강한 만큼 ' + r.topGroup + ' ' + gsOf2(r, r.topGroup) + '의 결도 함께 식혀 주세요.</p>' +
       '<p class="note">' + r.maxEl.key + ' 기운이 ' + r.maxEl.pct + '%로 가장 강하니 ' + SEASON[r.maxEl.key] + '에 조금만 더 챙기면 균형이 잡힙니다.</p></div>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">' + r.iljuKey + '일주가 챙길 몸</b> ' + one(deepGan(r) ? deepGan(r).health : minH.tip) + ' — ' + r.dayEl + '(' + ELHAN[r.dayEl] + ') 일간에 ' + SC.ZHI_KO[r.pillars[2].zhi] + ' 일지가 겹친 결입니다.</p>' +
-      '<p><b style="color:var(--gold-2)">일지 ' + r.pillars[2].zhiKo + '(' + dayZhi + ')의 신호</b> ' + (deepBranch(r) ? deepBranch(r).body : '') + ' — ' + josa(r.season.ko, '이', '가') + ' ' + r.pillars[1].zhiKo + '월에 겹쳐 이 계절에 먼저 옵니다.</p>' +
+      '<p><b style="color:var(--gold-2)">일지 ' + r.pillars[2].zhiKo + '(' + dayZhi + ')의 신호</b> ' + (deepBranch(r) ? deepBranch(r).body : '') + ' (특히 ' + r.season.ko + ' ' + r.pillars[1].zhiKo + '월에 먼저 옵니다).</p>' +
       '<p><b style="color:var(--gold-2)">' + r.topGroup + ' ' + gsOf2(r, r.topGroup) + ' 중심 사주의 회복법</b> ' + one(deepGroup(r).health) + ' — ' + r.iljuKey + ' 일주가 실제로 쓰는 방식입니다.</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">나를 도와주는 귀인 띠</b> ' + (animals.length ? animals.join(' · ') + ' — ' + dayGanHan + '일간 ' + r.iljuKey + '일주가 보는 천을귀인 자리라, 이 띠의 사람이 ' + (sal && has(sal, 'cheoneul') ? salPosOf(sal, 'cheoneul') + '에 실제로 들어와 있습니다' : '큰일 앞에서 결정적인 도움을 줍니다') : '천을귀인의 자리가 사주 안에 뚜렷하지 않지만, ' + r.iljuKey + '일주는 내가 먼저 손을 내밀 때 귀인이 나타나는 사주입니다') +
+      '<p><b style="color:var(--gold-2)">나를 도와주는 귀인 띠</b> ' + (animals.length ? animals.join(' · ') + ' — ' + dayGanHan + '일간이 보는 천을귀인 자리라, 이 띠의 사람이 ' + (sal && has(sal, 'cheoneul') ? salPosOf(sal, 'cheoneul') + '에 실제로 들어와 있습니다' : '큰일 앞에서 결정적인 도움을 줍니다') : '천을귀인의 자리가 사주 안에 뚜렷하지 않지만, ' + r.iljuKey + '일주는 내가 먼저 손을 내밀 때 귀인이 나타나는 사주입니다') +
       (munAnimal ? ' 문창귀인은 ' + munAnimal + ' — 배움과 문서의 길을 열어 주는 사람입니다.' : '') + '</p>' +
       '<p><b style="color:var(--gold-2)">함께하면 편한 관계</b> ' + chungA + '와는 말이 잠시 엇갈릴 수 있어 확인과 설명을 자주 하면 충분하고, ' + wonA + '와는 애증이 오가지만 서운함을 그때그때 말하면 오히려 깊은 인연이 됩니다. ' +
-      '필요한 기운은 ' + ne + '(' + ELHAN[ne] + ') — ' + one(deepGroup(r).helper) + '</p>' +
+      '필요한 기운은 ' + ne + '(' + ELHAN[ne] + ') — ' + one(deepGroup(r).helper) + '.</p>' +
       '<p class="note">💗 ' + hope(r, 'health') + '</p>' +
       '</div>';
     return { num: '16', title: '오행별 건강 주의점 & 귀인 띠', tagline: '일주 · 일지 · 십성 · 오행 연동', body: body };

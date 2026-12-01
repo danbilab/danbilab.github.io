@@ -427,7 +427,7 @@
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">' + ganHan + ' ' + dayGanKo(r) + '일간 · ' + gc.head + '</b> ' + one(gc.core) + '. ' +
         '월주 ' + mzGz + '(' + SC.GAN_KO[r.pillars[1].gan] + mzKo + ')의 ' + mzGod + '이 이 결이 사회에서 쓰이는 자리를 정합니다.</p>' +
-      '<p><b style="color:var(--gold-2)">사회의 자리 · 월지 ' + mzKo + '(' + mz + ')의 ' + mzGod + '</b> ' + one(D.MONTH_GOD_JOB[mzGod]) + ' ' + body1(MONTH_JOB[mz]) + '</p>' +
+      '<p><b style="color:var(--gold-2)">사회의 자리 · 월지 ' + mzKo + '(' + mz + ')</b> ' + one(D.MONTH_GOD_JOB[mzGod]) + '. ' + body1(MONTH_JOB[mz]) + '</p>' +
       '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + (r.ilju ? ' · ' + r.ilju.img : '') + '</b> ' + one((r.ilju ? r.ilju.work : '') + ' ' + gc.edge) + ' — ' + ganHan + '일간에 ' + mzKo + '월이 겹친 자리입니다.</p>' +
       '</div>' +
       '<div class="stat-grid mt14">' +
@@ -440,7 +440,7 @@
       '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">' + emp.tag + ' 쪽으로 기우는 이유</b> ' + empLine + ' — ' + (sJobText ? '그중 ' + sJobText : emp.tip) + '</p>' +
       '<p><b style="color:var(--gold-2)">일할 때의 약점</b> ' + one(gc.care + ' ' + work) + ' — ' + josa(r.strength.label + '(' + r.strength.score + ')', '과', '와') + ' ' + josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%로 넘치는 ' + r.maxEl.key + ' 기운에서 옵니다.</p>' +
-      (peak ? '<p><b style="color:var(--gold-2)">전성기 · ' + dLabel(peak) + ' (' + span(r, peak) + ')</b> ' + dwLine(r, peak) + '</p>' : '') +
+      (peak ? '<p><b style="color:var(--gold-2)">커리어 정점</b> ' + dwLine(r, peak) + '</p>' : '') +
       (ys ? '<p><b style="color:var(--gold-2)">일할 때 곁에 두면 힘이 되는 기운 · ' + ys.el + ' ' + (ELHAN[ys.el] || '') + '</b> ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 필요합니다. 사무실·작업대에 ' + ys.el + ' 계열 소품을 두거나, 그 기운이 있는 사람과 일을 같이하면 막힘이 풀립니다 — ' + josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%로 가장 얇습니다.</p>' : '') +
       '</div>' +
       '<div class="kw mt8">' + jobList.map(function (j) { return '<span>' + j + '</span>'; }).join('') +
@@ -470,7 +470,7 @@
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">중년의 뼈대 · 일주 ' + r.iljuKey + (r.ilju ? ' — ' + r.ilju.img : '') + '</b> ' + one(r.ilju ? r.ilju.trait : '') + '. ' + (MID_ZHI[dz] || '') + ' ' + (D.MID_ZHI_ACT[dz] || '') + '</p>' +
       '<p><b style="color:var(--gold-2)">' + r.strength.label + '(' + r.strength.score + ') · ' + r.season.ko + ' ' + SC.ZHI_KO[r.pillars[1].zhi] + '월 태생</b> ' + one((STRENGTH_MID[r.strength.label] || '') + ' ' + (SEASON_MID[r.season.key] || '')) + ' — 겨울·여름 같은 계절 결이 대운과 만나는 지점이 이 사주의 전환점입니다.</p>' +
-      '<p><b style="color:var(--gold-2)">중년의 무대 · 월지 ' + r.pillars[1].zhiKo + '(' + mz + ')의 ' + mzGod + '</b> ' + one(D.MID_MONTH_GOD[mzGod] || '') + '. ' + body1(MONTH_JOB[mz]) + '</p>' +
+      '<p><b style="color:var(--gold-2)">중년의 무대 · 월지 ' + r.pillars[1].zhiKo + '(' + mz + ')</b> ' + one(D.MID_MONTH_GOD[mzGod] || '') + '. ' + body1(MONTH_JOB[mz]) + '</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">';
@@ -773,14 +773,14 @@
 
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">조상·부모궁 · 년주 ' + yGz + '(' + SC.GAN_KO[r.pillars[0].gan] + SC.ZHI_KO[r.pillars[0].zhi] + ') · ' + (yGod || '') + '</b> ' +
-        body1(YEAR_PARENT[yz]) + ' — ' + D.jko(SC.GAN[r.pillars[0].gan], SC.GAN_KO[r.pillars[0].gan], '이', '가') + '년간 ' + (yGod || '') + '으로 서 있어 ' + one(PARENT_GOD[yGod] || '') + ' 년지 ' + yz + '와 일지 ' + dz + '는 ' + yearRel.label + '입니다.</p>' +
-      '<p><b style="color:var(--gold-2)">월주 ' + mGz + ' · ' + (mGanGod || '') + '</b> 월주는 부모와 청년을 함께 보는 자리입니다 — ' + one(D.PARENT_MONTH_GOD[mGanGod] || '') + ' 월지 ' + mz + '와 일지 ' + dz + '는 ' + monthRel.label + '이라 ' + (monthRel.type === 'samhap' || monthRel.type === 'yukhap' ? '부모의 삶의 방식이 내게 자연스럽게 이어집니다.' : monthRel.type === 'chung' ? '부모가 원한 길과 내가 간 길이 다를 수 있으니 그 다름을 설명해 드리면 오해가 풀립니다.' : '서로의 방식을 크게 간섭하지 않는 사이입니다.') + '</p>' +
+        body1(YEAR_PARENT[yz]) + ' — 년간 ' + D.jko(SC.GAN[r.pillars[0].gan] + '(' + SC.GAN_KO[r.pillars[0].gan] + ')', SC.GAN_KO[r.pillars[0].gan], '이', '가') + ' ' + (yGod || '') + '으로 서 있어 ' + one(PARENT_GOD[yGod] || '') + '. 년지 ' + yz + '와 일지 ' + dz + '는 ' + yearRel.label + '입니다.</p>' +
+      '<p><b style="color:var(--gold-2)">월주 ' + mGz + ' · ' + (mGanGod || '') + '</b> 월주는 부모와 청년을 함께 보는 자리입니다 — ' + one(D.PARENT_MONTH_GOD[mGanGod] || '') + '. 월지 ' + mz + '와 일지 ' + dz + '는 ' + monthRel.label + '이라 ' + (monthRel.type === 'samhap' || monthRel.type === 'yukhap' ? '부모의 삶의 방식이 내게 자연스럽게 이어집니다.' : monthRel.type === 'chung' ? '부모가 원한 길과 내가 간 길이 다를 수 있으니 그 다름을 설명해 드리면 오해가 풀립니다.' : '서로의 방식을 크게 간섭하지 않는 사이입니다.') + '</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">부모님과의 기질적 인연 · 인성 ' + inCnt + ' · 비겁 ' + biCnt + '</b> ' + one(PARENT_COUNT_TEXT(inCnt, biCnt)) + '. 년주 ' + yGz + '의 결이 그 숫자에 그대로 드러납니다' +
+      '<p><b style="color:var(--gold-2)">부모님과의 기질적 인연 · 인성 ' + inCnt + ' · 비겁 ' + biCnt + '</b> ' + one(PARENT_COUNT_TEXT(inCnt, biCnt)) + '. 년주 ' + yGz + '의 결이 그 숫자에 그대로 드러납니다.' +
         (inPos.length ? ' 인성은 ' + inPos.map(function (x) { return x.ko; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join('·') + '에 있어 그 자리의 시기에 부모·스승의 도움이 컸습니다.' : ' 인성이 원국에 없어 도움을 기다리기보다 스스로 여는 쪽으로 자란 사주입니다.') + '</p>' +
-      '<p><b style="color:var(--gold-2)">물려받은 기운</b> ' + dayGanKo(r) + '(' + dayGan(r) + ') 일간의 바탕은 ' + one(dm ? dm.nature : '') + ' — ' + r.iljuKey + '일주에 ' + mz + '월이 겹친 이 사주에서 그 기질이 가장 또렷합니다.' +
+      '<p><b style="color:var(--gold-2)">물려받은 기운</b> ' + dayGanKo(r) + '(' + dayGan(r) + ') 일간의 바탕 — ' + one(dm ? dm.nature : '') + ' — ' + r.iljuKey + '일주에 ' + mz + '월이 겹친 이 사주에서 그 기질이 가장 또렷합니다.' +
         ' 이 기질은 부모님이 직접 가르친 것이 아니라 함께 살아온 시간에 스며든 것이고, 물려받은 재능 ' +
         (dg ? '‘' + dg.talent + '’' : '') + '을 인정하고 키우는 것이 곧 효입니다.' +
         (r.johu ? ' 조후로 보면 ' + r.season.ko + ' 태생에 ' + r.johu.need + ' 기운이 필요한 사주라, 부모님이 채워 준 ' + r.johu.need + '의 온기가 지금도 바탕입니다.' : '') + '</p>' +

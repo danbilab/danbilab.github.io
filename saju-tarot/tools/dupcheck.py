@@ -107,6 +107,25 @@ def jac(a, b):
     return inter / uni if uni else 1.0
 
 
+
+def summary(rendered, names):
+    """전체(06~16 + 6대) 기준 문장 공유율 요약"""
+    all_s, per_chart = {}, {}
+    for label, sec in rendered:
+        seen = set()
+        for n in names:
+            for s in sentences(sec[n]):
+                seen.add(s)
+        per_chart[label] = len(seen)
+        for s in seen:
+            all_s[s] = all_s.get(s, 0) + 1
+    total = sum(all_s.values())
+    shared = sum(v for v in all_s.values() if v >= 2)
+    uni = sum(1 for v in all_s.values() if v == len(rendered))
+    return {'sentences': total, 'distinct': len(all_s), 'shared': shared,
+            'shared_pct': 100.0 * shared / total if total else 0,
+            'universal': uni, 'per_chart': per_chart}
+
 def main():
     ctx = load()
     rendered = []
@@ -144,6 +163,9 @@ def main():
     print('평균 Jaccard %.3f · 쌍누적 동일문장 %d · 전원공통 문장 %d' % (
         sum(r['jac'] for r in body) / len(body), sum(r['same'] for r in body),
         sum(r['universal'] for r in body)))
+    sm = summary(rendered, names[:-1])
+    print('사주 8개 전체 문장 %d개(사주당 평균 %.0f) · 서로 다른 문장 %d개 · 이웃 사주와 겹치는 문장 %d개(%.1f%%) · 전원 공통 %d개' % (
+        sm['sentences'], sm['sentences'] / len(rendered), sm['distinct'], sm['shared'], sm['shared_pct'], sm['universal']))
     if '--verbose' in sys.argv:
         for r in rows:
             if r['sample']:
