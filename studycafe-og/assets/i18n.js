@@ -263,7 +263,8 @@ window.I18N_DATA = {
   "문의 내용을 먼저 적어 주세요.": "Please write your message first.\u001fお問い合わせ内容を先にご記入ください。\u001f请先填写咨询内容。",
   "문자 앱에 내용을 채웠습니다. 전송 버튼을 눌러 주세요.": "Your message is ready in the SMS app. Press send.\u001fSMSアプリに内容を入れました。送信ボタンを押してください。\u001f已将内容填入短信应用，请按下发送键。",
   "복사했습니다. 문자나 SNS로 보내 주세요.": "Copied. Send it by text or SNS.\u001fコピーしました。SMSやSNSでお送りください。\u001f已复制。请通过短信或社交软件发送。",
-  "복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.": "Copy failed. Press and hold the text to copy it.\u001fコピーできませんでした。内容を長押ししてコピーしてください。\u001f复制失败。请长按内容进行复制。"
+  "복사가 되지 않았습니다. 내용을 길게 눌러 복사해 주세요.": "Copy failed. Press and hold the text to copy it.\u001fコピーできませんでした。内容を長押ししてコピーしてください。\u001f复制失败。请长按内容进行复制。",
+  "한국어": "한국어\u001f한국어\u001f한국어"
 };
 /* Danbi Lab — 4-language runtime (KR / EN / JA / ZH)
    Translates the Korean markup in place from an embedded dictionary.
@@ -285,6 +286,7 @@ window.I18N_DATA = {
   };
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1 };
   var ATTRS = ['alt', 'aria-label', 'placeholder', 'title'];
+  var UNITS = window.I18N_UNITS !== false;
 
   var lang = 'kr';
   var recs = [];
@@ -346,7 +348,7 @@ window.I18N_DATA = {
         var v = c.getAttribute(ATTRS[a]);
         if (v && hasHangul(v)) recs.push({ el: c, attr: ATTRS[a], orig: v, key: norm(v) });
       }
-      if (isUnit(c)) recs.push({ el: c, html: true, orig: c.innerHTML, key: norm(c.innerHTML) });
+      if (UNITS && isUnit(c)) recs.push({ el: c, html: true, orig: c.innerHTML, key: norm(c.innerHTML) });
       else walk(c);
     }
   }

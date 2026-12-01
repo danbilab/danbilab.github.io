@@ -465,7 +465,8 @@ window.I18N_DATA = {
   "장작불 가마솥 — 밥맛이 다른 이유": "The wood-fire cauldron — why the rice tastes different\u001f薪の火の釜 — ご飯の味が違う理由\u001f柴火大锅 — 米饭味道不同的原因",
   "치유농업 — 작은 화분 하나를 돌보는 시간": "Care farming — time spent tending one small pot\u001f療癒農業 — 小さな鉢ひとつを世話する時間\u001f疗愈农业 — 照料一个小花盆的时间",
   "이름": "Name\u001fお名前\u001f姓名",
-  "연락처": "Phone\u001fご連絡先\u001f联系方式"
+  "연락처": "Phone\u001fご連絡先\u001f联系方式",
+  "한국어": "한국어\u001f한국어\u001f한국어"
 };
 /* Danbi Lab — 4-language runtime (KR / EN / JA / ZH)
    Translates the Korean markup in place from an embedded dictionary.

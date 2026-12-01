@@ -518,8 +518,14 @@ body.nav-open .nav-toggle span{background:var(--ink)}
   .nav{display:none}
   .nav-toggle{display:block}
   .header__cta{display:none}
-  .lang-switch{margin-left:auto;margin-right:6px}
-  .lang-switch button{padding:8px 4px;font-size:10px;letter-spacing:.04em}
+  .header__inner{gap:10px}
+  .brand{flex:0 0 auto;gap:9px}
+  .brand__mark{width:32px;height:32px;font-size:11px}
+  .brand__text b{font-size:12px;letter-spacing:.16em;white-space:nowrap}
+  .brand__text span{font-size:8.5px;letter-spacing:.2em;white-space:nowrap}
+  .lang-switch{margin-left:auto;margin-right:0}
+  .lang-switch button{padding:8px 3px;font-size:9.5px;letter-spacing:0}
+  .nav-toggle{width:40px;height:40px}
   body.nav-open .nav{
     display:flex;flex-direction:column;align-items:flex-start;gap:0;
     position:fixed;inset:0;background:var(--cream-2);color:var(--ink);
