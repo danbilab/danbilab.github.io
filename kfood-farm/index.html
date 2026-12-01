@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css">
+<link rel="stylesheet" href="./assets/style.css?v=2">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LRGRLEWFW"></script>
 <script>
@@ -104,6 +104,12 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-skip>
+          <button type="button" data-lang-btn="kr" aria-pressed="true" title="한국어">KR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" data-lang-btn="ja" aria-pressed="false" title="日本語">JP</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false" title="中文">CN</button>
+        </div>
         <a class="btn btn-cherry btn-sm nav-cta" href="#reserve">체험 예약</a>
         <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">
           <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1056,6 +1062,7 @@
   <button type="button" class="btn btn-forest" id="privacyClose">확인</button>
 </dialog>
 
-<script src="./assets/main.js"></script>
+<script src="./assets/i18n.js?v=1"></script>
+<script src="./assets/main.js?v=2"></script>
 </body>
 </html>

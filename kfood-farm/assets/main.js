@@ -8,6 +8,10 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   };
 
+  /* -------------------------------------------------------- language helper */
+  function T(s) { return (window.I18N && window.I18N.t) ? window.I18N.t(s) : s; }
+  function L() { return (window.I18N && window.I18N.lang) || 'kr'; }
+
   /* ---------------------------------------------------------------- header */
   var header = $('#siteHeader');
   function onScroll() {
@@ -26,7 +30,7 @@
     if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (toggle) {
       var label = toggle.querySelector('.sr-only');
-      if (label) label.textContent = open ? '메뉴 닫기' : '메뉴 열기';
+      if (label) label.textContent = T(open ? '메뉴 닫기' : '메뉴 열기');
     }
   }
 
@@ -114,13 +118,15 @@
   var lbCap = $('#lbCap');
   var lbClose = $('#lbClose');
   var lastFocused = null;
+  var currentCap = '';
 
   function openLightbox(figure) {
     if (!lb || !lbImg) return;
     lastFocused = document.activeElement;
     lbImg.src = figure.getAttribute('data-src') || '';
     lbImg.alt = (figure.querySelector('img') || {}).alt || '';
-    if (lbCap) lbCap.textContent = figure.getAttribute('data-cap') || '';
+    currentCap = figure.getAttribute('data-cap') || '';
+    if (lbCap) lbCap.textContent = T(currentCap);
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
     if (lbClose) lbClose.focus();
@@ -199,7 +205,8 @@
     if (!value) return '';
     try {
       var d = new Date(value + 'T00:00:00');
-      return new Intl.DateTimeFormat('ko-KR', {
+      var loc = { kr: 'ko-KR', en: 'en-GB', ja: 'ja-JP', zh: 'zh-CN' }[L()] || 'ko-KR';
+      return new Intl.DateTimeFormat(loc, {
         year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
       }).format(d);
     } catch (err) { return value; }
@@ -244,17 +251,17 @@
     var phone = $('#rfPhone');
     var agree = $('#rfAgree');
 
-    if (!program || !program.value) { showError('희망 프로그램을 선택해 주세요.', program); return; }
-    if (!dateInput || !dateInput.value) { showError('희망 날짜를 선택해 주세요.', dateInput); return; }
-    if (dateInput.value < todayISO) { showError('오늘 이후의 날짜를 선택해 주세요.', dateInput); return; }
-    if (!name || !name.value.trim()) { showError('예약자 성함을 적어 주세요.', name); return; }
+    if (!program || !program.value) { showError(T('희망 프로그램을 선택해 주세요.'), program); return; }
+    if (!dateInput || !dateInput.value) { showError(T('희망 날짜를 선택해 주세요.'), dateInput); return; }
+    if (dateInput.value < todayISO) { showError(T('오늘 이후의 날짜를 선택해 주세요.'), dateInput); return; }
+    if (!name || !name.value.trim()) { showError(T('예약자 성함을 적어 주세요.'), name); return; }
 
     var digits = phone ? phone.value.replace(/[^0-9]/g, '') : '';
     if (digits.length < 9 || digits.length > 11) {
-      showError('연락처를 정확히 적어 주세요. (예: 휴대폰 번호)', phone);
+      showError(T('연락처를 정확히 적어 주세요. (예: 휴대폰 번호)'), phone);
       return;
     }
-    if (!agree || !agree.checked) { showError('개인정보 수집·이용에 동의해 주세요.', agree); return; }
+    if (!agree || !agree.checked) { showError(T('개인정보 수집·이용에 동의해 주세요.'), agree); return; }
 
     var adults = $('#rfCount') ? $('#rfCount').value || '0' : '0';
     var kids = $('#rfKids') ? $('#rfKids').value || '0' : '0';
@@ -262,22 +269,44 @@
     var msg = $('#rfMsg') ? $('#rfMsg').value.trim() : '';
     var time = $('#rfTime') ? $('#rfTime').value : '';
 
-    var lines = [
-      '[K푸드농장 체험 예약 문의]',
-      '',
-      '희망 프로그램 : ' + program.value,
-      '희망 날짜 : ' + fmtDate(dateInput.value),
-      '희망 회차 : ' + time,
-      '인원 : 성인 ' + adults + '명, 어린이 ' + kids + '명',
-      '이름 : ' + name.value.trim(),
-      '연락처 : ' + (phone ? phone.value.trim() : ''),
-      '이메일 : ' + (email || '없음'),
-      '',
-      '문의사항 :',
-      (msg || '없음'),
-      '',
-      '— 위 내용은 K푸드농장 홈페이지 예약 문의 폼에서 작성되었습니다.'
-    ];
+    var progText = program.options[program.selectedIndex] ? program.options[program.selectedIndex].textContent.trim() : program.value;
+    var lang = L();
+    var lines;
+    if (lang === 'en') {
+      lines = [
+        T('[K푸드농장 체험 예약 문의]'),
+        '',
+        T('희망 프로그램') + ' : ' + progText,
+        T('희망 날짜') + ' : ' + fmtDate(dateInput.value),
+        T('희망 회차') + ' : ' + (time ? T(time) : T('상담 후 결정')),
+        T('인원') + ' : ' + T('성인') + ' ' + adults + ', ' + T('어린이') + ' ' + kids,
+        T('이름') + ' : ' + name.value.trim(),
+        T('연락처') + ' : ' + (phone ? phone.value.trim() : ''),
+        T('이메일') + ' : ' + (email || T('없음')),
+        '',
+        T('문의사항') + ' :',
+        (msg || T('없음')),
+        '',
+        T('— 위 내용은 K푸드농장 홈페이지 예약 문의 폼에서 작성되었습니다.')
+      ];
+    } else {
+      lines = [
+        T('[K푸드농장 체험 예약 문의]'),
+        '',
+        T('희망 프로그램') + '：' + progText,
+        T('희망 날짜') + '：' + fmtDate(dateInput.value),
+        T('희망 회차') + '：' + (time ? T(time) : T('상담 후 결정')),
+        T('인원') + '：' + T('성인') + ' ' + adults + (lang === 'ja' ? '名' : '人') + '、' + T('어린이') + ' ' + kids + (lang === 'ja' ? '名' : '人'),
+        T('이름') + '：' + name.value.trim(),
+        T('연락처') + '：' + (phone ? phone.value.trim() : ''),
+        T('이메일') + '：' + (email || T('없음')),
+        '',
+        T('문의사항') + '：',
+        (msg || T('없음')),
+        '',
+        T('— 위 내용은 K푸드농장 홈페이지 예약 문의 폼에서 작성되었습니다.')
+      ];
+    }
     var body = lines.join('\n');
 
     if (resultBody) resultBody.textContent = body;
@@ -306,8 +335,8 @@
       var text = resultBody ? resultBody.textContent : '';
       if (!text) return;
       var done = function () {
-        copyBtn.textContent = '복사되었습니다';
-        window.setTimeout(function () { copyBtn.textContent = '내용 복사'; }, 2000);
+        copyBtn.textContent = T('복사되었습니다');
+        window.setTimeout(function () { copyBtn.textContent = T('내용 복사'); }, 2000);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function () { copyText(text, done); });
@@ -316,4 +345,14 @@
       }
     });
   }
+
+  /* ------------------------------------------------- lang change repaint */
+  document.addEventListener('langchange', function () {
+    if (toggle) {
+      var label = toggle.querySelector('.sr-only');
+      var open = document.body.classList.contains('menu-open');
+      if (label) label.textContent = T(open ? '메뉴 닫기' : '메뉴 열기');
+    }
+    if (lb && !lb.hidden && lbCap && currentCap) lbCap.textContent = T(currentCap);
+  });
 })();
