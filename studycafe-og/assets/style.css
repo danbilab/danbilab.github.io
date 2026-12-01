@@ -115,6 +115,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.28;letter-spacing:-.035em}
 /* language switch · KR / EN / JP / CN */
 .lang-switch{display:flex;align-items:center;gap:1px;flex:0 0 auto}
 .lang-switch button{
+  border:0;background:none;cursor:pointer;
   font-size:10.5px;font-weight:600;letter-spacing:.08em;line-height:1;
   color:rgba(245,239,228,.52);padding:7px 5px;border-radius:2px;
   transition:color .25s,background .25s;

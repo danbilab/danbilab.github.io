@@ -177,6 +177,7 @@ h1,h2,h3,h4{margin:0;font-weight:500}
 /* language switch · KR / EN / JP / CN */
 .lang-switch{display:flex;align-items:center;gap:1px;flex:none;margin-right:2px}
 .lang-switch button{
+  border:0;background:none;cursor:pointer;
   font-size:10.5px;font-weight:600;letter-spacing:.06em;line-height:1;padding:7px 5px;border-radius:2px;
   color:rgba(30,58,47,.42);transition:color .2s var(--ease),background .2s var(--ease);
 }
