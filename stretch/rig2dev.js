@@ -470,7 +470,7 @@
       const d = Math.hypot(B[k].x - A[k].x, B[k].y - A[k].y) * w;
       if (d > bestD) { bestD = d; best = k; }
     });
-    if (!best || bestD < 24) return null;
+    if (!best || bestD < 13) return null;
     const shift = (J, key) => {
       if (key === 'headC') { const v = V(J.headA); return { x: J.headC.x + v.x * 34, y: J.headC.y + v.y * 34 }; }
       if (key === 'chest') { const v = V(J.spineA + 90); return { x: J.chest.x + v.x * 44, y: J.chest.y + v.y * 44 }; }
