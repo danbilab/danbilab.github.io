@@ -918,6 +918,7 @@
     if (parts.length <= n) return parts.join('. ');
     return parts.slice(0, n).join('. ') + '.';
   }
+  function dotSent(s) { s = String(s || '').trim(); return /[.!?。]$/.test(s) ? s : s + '.'; }
   function josaGwa(w) { var s = String(w || ''), c = s.charCodeAt(s.length - 1); var has = (c - 0xAC00) % 28 !== 0; return s + (has ? '과' : '와'); }
   function josaRo(w) { var s = String(w || ''), c = s.charCodeAt(s.length - 1), j = (c - 0xAC00) % 28; return s + (j && j !== 8 ? '으로' : '로'); }
 
@@ -1882,7 +1883,7 @@
     var again = $('#tqAgain');
     if (again) again.addEventListener('click', function () { tqSet(card.id, {}); paintAime(card, box); });
     var deep = $('#tqDeep');
-    if (deep) deep.addEventListener('click', function () { renderQuiz(card, box, function () { paintAime(card, box); }); });
+    if (deep) deep.addEventListener('click', function () { renderQuiz(card, box, function () { paintAimeType(card, box); }); });
     var bs = $('#tqBirth'), slot = $('#tqBirthSlot');
     if (bs && slot) bs.addEventListener('click', function () {
       if (!slot.innerHTML) { slot.innerHTML = birthFormHtml(); bindBirthForm(function () { paintAime(card, box); }); }
@@ -2002,7 +2003,7 @@
       chips: ['#' + MLAB[mKey], r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#5문항 진단', r ? '#' + r.yearAnimal + '띠' : '#돈타입'],
       blocks: [
         { i: '💸', t: '돈 버는 방식', p: p.style },
-        { i: '🎯', t: '나한테 맞는 일·부업', p: p.fit + (r && r.dayMaster.work ? ' ' + r.dayMaster.work.split('. ')[0] + '.' : '') },
+        { i: '🎯', t: '나한테 맞는 일·부업', p: p.fit + (r && r.dayMaster.work ? ' ' + dotSent(r.dayMaster.work.split('. ')[0]) : '') },
         { i: '🚧', t: '돈이 새는 구멍', p: p.gap }
       ],
       saju: m ? '🌿 사주로 보면 <b>' + r.ilju.k + '</b> · ' + m.h + '. ' + clipSent(m.style, 1) : '',
@@ -2028,7 +2029,7 @@
       blocks: [
         { i: '💘', t: '끌리는 유형', p: w ? '이런 사람에게 마음이 편해요 — ' + w.partner + '. 서두르지 않아도 오래 곁에 두게 되는 쪽이에요.' : '말보다 행동으로 챙겨 주는 사람에게 마음이 열려요. 화려한 말보다 꾸준한 연락이 오래갑니다.' },
         { i: '💔', t: '자꾸 꼬이는 이유', p: p.why },
-        { i: '🌱', t: '오래 가는 법', p: p.fix + (r && r.ilju.love ? ' ' + r.ilju.love.split('. ')[0] + '.' : '') }
+        { i: '🌱', t: '오래 가는 법', p: p.fix + (r && r.ilju.love ? ' ' + dotSent(r.ilju.love.split('. ')[0]) : '') }
       ],
       saju: g ? '🌿 사주로 보면 <b>' + r.ilju.k + '</b> · ' + g.h + '. ' + g.fix : '',
       warm: '사랑은 <b>표현 한 번</b>으로 달라집니다. 마음에만 두지 말고 한 문장 꺼내 보세요.',
@@ -2085,7 +2086,7 @@
       { i: '⚡', t: WEAPON[tops[1].k][tops[1].pole], p: AX_USE[tops[1].k][tops[1].pole] }
     ];
     if (r) {
-      blocks.push({ i: '🌟', t: '타고난 결 — ' + r.ilju.k, p: clipSent(r.ilju.trait, 2) + ' ' + r.ilju.work.split('. ')[0] + '.' });
+      blocks.push({ i: '🌟', t: '타고난 결 — ' + r.ilju.k, p: clipSent(r.ilju.trait, 2) + ' ' + dotSent(r.ilju.work.split('. ')[0]) });
     } else {
       blocks.push({ i: '🎯', t: WEAPON[tops[2].k][tops[2].pole], p: AX_USE[tops[2].k][tops[2].pole] });
     }
