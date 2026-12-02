@@ -15,7 +15,9 @@ html,body{margin:0;background:#FFF8F1;font-family:"Pretendard","Noto Sans KR",sa
 #i{position:fixed;left:-9999px;top:0;width:480px;height:900px;border:0}
 </style></head>
 <body>
+<div id="err" style="color:#b00;font:700 14px monospace;padding:8px;white-space:pre-wrap"></div>
 <div id="grid"></div>
+<script>window.addEventListener('error', e => { document.getElementById('err').textContent += 'ERR: ' + (e.message||'') + ' @' + (e.lineno||'') + '\n'; });</script>
 <iframe id="i"></iframe>
 <script>
 window.addEventListener('load', () => {
