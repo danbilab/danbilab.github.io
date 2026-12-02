@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>안성 건축사사무소 우리 | 안성·평택 인허가 설계, 단독주택·상가주택·공장·창고</title>
 <meta name="description" content="경기도 안성시 강변로 155, 건축사사무소 우리(우리건축). 안성·평택 단독주택·전원주택·상가주택, 근린생활시설·상가, 공장·창고 인허가와 개발행위허가, 용도변경·대수선 설계를 토지 검토부터 사용승인까지 진행합니다. 상담 031-677-9526.">
-<meta name="keywords" content="안성 건축사사무소, 안성 건축설계, 안성 인허가 설계사무소, 안성 건축사, 공도 건축사사무소, 평택 건축사사무소, 안성 단독주택 설계, 안성 전원주택, 안성 상가주택, 안성 근린생활시설, 안성 공장 설계, 안성 창고 허가, 개발행위허가, 용도변경, 대수선, 건축사사무소 우리, 우리건축, URI Architects">
+<meta name="keywords" content="안성 건축사사무소, 안성 건축설계, 안성 인허가 설계사무소, 안성 건축사, 안성시 건축사회 회장, 신구호 건축사, 공도 건축사사무소, 평택 건축사사무소, 안성 단독주택 설계, 안성 전원주택, 안성 상가주택, 안성 근린생활시설, 안성 공장 설계, 안성 창고 허가, 개발행위허가, 용도변경, 대수선, 건축사사무소 우리, 우리건축, URI Architects">
 <meta name="author" content="건축사사무소 우리">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#111827">
@@ -54,7 +54,7 @@
       "@id": "https://danbilab.github.io/architect-uri/#organization",
       "name": "건축사사무소 우리",
       "alternateName": ["우리건축", "안성 건축사사무소 우리", "안성 우리건축", "안성 인허가 설계사무소", "URI Architects", "Woori Architecture"],
-      "description": "경기도 안성시 강변로 155에 위치한 인허가 전문 건축사설계사무실. 단독주택·전원주택·상가주택, 근린생활시설·상가·사옥, 공장·창고 건축인허가와 개발행위허가, 용도변경·대수선·리모델링 설계를 토지 검토부터 사용승인까지 진행합니다. 안성시 전역과 평택, 경기 남부를 관할합니다.",
+      "description": "경기도 안성시 강변로 155에 위치한 인허가 전문 건축사설계사무실. 안성시 건축사회 회장인 대표 건축사가 이끄는 사무소로, 단독주택·전원주택·상가주택, 근린생활시설·상가·사옥, 공장·창고 건축인허가와 개발행위허가, 용도변경·대수선·리모델링 설계를 토지 검토부터 사용승인까지 진행합니다. 안성시 전역과 평택, 경기 남부를 관할합니다.",
       "url": "https://danbilab.github.io/architect-uri/",
       "logo": "https://danbilab.github.io/architect-uri/assets/og.jpg",
       "image": "https://danbilab.github.io/architect-uri/assets/og.jpg",
@@ -81,6 +81,8 @@
         "longitude": 127.27893
       },
       "sameAs": ["https://maps.google.com/?cid=5518681689140653504"],
+      "founder": { "@id": "https://danbilab.github.io/architect-uri/#architect" },
+      "memberOf": { "@id": "https://danbilab.github.io/architect-uri/#anseong-kira" },
       "hasMap": "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EA%B0%95%EB%B3%80%EB%A1%9C%20155",
       "areaServed": [
         { "@type": "City", "name": "안성시" },
@@ -89,6 +91,7 @@
       ],
       "knowsAbout": [
         "안성 건축사사무소",
+        "안성시 건축사회",
         "안성 건축설계",
         "안성 인허가 설계사무실",
         "공도 건축사사무소",
@@ -117,6 +120,29 @@
         "@type": "GeoCircle",
         "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 37.0043765, "longitude": 127.27893 },
         "geoRadius": "30000"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://danbilab.github.io/architect-uri/#architect",
+      "name": "신구호",
+      "jobTitle": "대표 건축사",
+      "description": "건축사사무소 우리 대표 건축사. 경기도건축사회 안성지역(안성시) 건축사회 회장으로 지역 인허가 현안과 제도 개선을 다뤄 왔다.",
+      "worksFor": { "@id": "https://danbilab.github.io/architect-uri/#organization" },
+      "memberOf": [
+        { "@id": "https://danbilab.github.io/architect-uri/#anseong-kira" },
+        { "@type": "Organization", "name": "대한건축사협회", "alternateName": "KIRA" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://danbilab.github.io/architect-uri/#anseong-kira",
+      "name": "안성시 건축사회",
+      "alternateName": ["경기도건축사회 안성지역 건축사회"],
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "경기도건축사회",
+        "parentOrganization": { "@type": "Organization", "name": "대한건축사협회", "alternateName": "KIRA" }
       }
     },
     {
@@ -182,7 +208,7 @@
           "name": "건축사사무소 우리의 강점은 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "인허가를 중심에 두고 일합니다. 도면을 먼저 그리기보다 용도지역과 조례, 접도와 배수 조건을 먼저 확인해 가능한 규모와 공정을 현실적으로 잡고, 토지 검토부터 인허가 승인, 실시설계, 사용승인까지 한 곳에서 맡습니다. 안성·평택 지역의 조례와 실무 흐름을 계속 다뤄 왔고, 진행 상황과 보완 사유는 수시로 알려 드립니다."
+            "text": "인허가를 중심에 두고 일합니다. 도면을 먼저 그리기보다 용도지역과 조례, 접도와 배수 조건을 먼저 확인해 가능한 규모와 공정을 현실적으로 잡고, 토지 검토부터 인허가 승인, 실시설계, 사용승인까지 한 곳에서 맡습니다. 안성시 건축사회 회장을 맡고 있는 대표 건축사가 이끄는 사무소로, 안성·평택 지역의 조례와 실무 흐름을 계속 다뤄 왔습니다. 진행 상황과 보완 사유는 수시로 알려 드립니다."
           }
         },
         {
@@ -298,6 +324,14 @@ strong{font-weight:700;color:var(--ink)}
   letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin-bottom:26px;
 }
 .eyebrow::before{content:"";width:38px;height:1px;background:var(--bronze);opacity:.6}
+.cred{
+  display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;padding:7px 14px 7px 11px;
+  border:1px solid var(--line-2);border-radius:2px;background:rgba(255,253,248,.55);
+  font-size:12.5px;line-height:1.5;letter-spacing:-.01em;color:var(--ink-2);
+}
+.cred svg{width:15px;height:15px;flex:0 0 15px;color:var(--bronze)}
+.cred b{font-weight:600;color:var(--ink)}
+.cred .cred-sub{color:var(--muted)}
 h1{
   font-family:var(--serif);font-weight:600;color:var(--ink);
   font-size:clamp(32px,4.7vw,58px);line-height:1.28;letter-spacing:-.025em;
@@ -578,6 +612,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.5vw,40px);lin
   .btn{width:100%}
   .eyebrow{font-size:9.5px;letter-spacing:.14em;gap:10px}
   .eyebrow::before{width:22px}
+  .cred{font-size:11.5px;padding:6px 11px 6px 9px;margin-bottom:14px}
   .loc-row{display:block}
   .loc-row dt{margin-bottom:3px}
   .copy-btn{display:inline-block;margin:8px 0 0}
@@ -635,6 +670,10 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.5vw,40px);lin
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
+        <p class="cred">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3.5 14.2 8l5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17.2l.9-5L4.8 8.7l5-.7z" stroke-linejoin="round"/><path d="M9.5 19.5 9 22l3-1.6 3 1.6-.5-2.5" stroke-linejoin="round"/></svg>
+          <span><b>안성시 건축사회 회장</b> · 대표 건축사 신구호</span>
+        </p>
         <p class="eyebrow">안성 · 평택 인허가 설계 — URI Architects</p>
         <h1>
           안성의 땅과 삶을 담는<br>
@@ -790,16 +829,16 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.5vw,40px);lin
         <dd><b>경기도 안성시 강변로 155</b>안성시 전역 · 평택 · 경기 남부</dd>
       </dl>
       <dl class="fact">
+        <dt>Credential</dt>
+        <dd><b>안성시 건축사회 회장</b>경기도건축사회 안성지역 · 대표 건축사</dd>
+      </dl>
+      <dl class="fact">
         <dt>Contact</dt>
         <dd><b class="tel"><a href="tel:031-677-9526">031-677-9526</a></b>전화 · 문자 상담 · 평일 09:00~18:00</dd>
       </dl>
       <dl class="fact">
-        <dt>Scope</dt>
-        <dd><b>인허가 중심 설계</b>주거 · 상업 · 산업 · 리모델링</dd>
-      </dl>
-      <dl class="fact">
         <dt>Service</dt>
-        <dd><b>토지 검토 → 사용승인</b>건축허가 · 개발행위허가 · 용도변경</dd>
+        <dd><b>토지 검토 → 사용승인</b>주거 · 상업 · 산업 · 리모델링 인허가</dd>
       </dl>
     </div>
   </section>
@@ -892,7 +931,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.5vw,40px);lin
       </div>
       <ol class="crit-list">
         <li><b>인허가를 직접 다뤄 온 곳</b><span>도면만 그리는 사무실과, 허가 접수·보완·사용승인까지 책임지는 사무실은 진행 방식이 다릅니다.</span></li>
-        <li><b>지역 조례와 협의 흐름을 아는 곳</b><span>같은 법이라도 지자체 조례와 부서 협의에서 결과가 갈립니다. 안성·평택의 실무 흐름을 계속 다뤄 왔습니다.</span></li>
+        <li><b>지역 조례와 협의 흐름을 아는 곳</b><span>같은 법이라도 지자체 조례와 부서 협의에서 결과가 갈립니다. 안성시 건축사회 회장을 맡고 있는 대표가 안성·평택의 조례와 실무 흐름을 직접 다뤄 왔습니다.</span></li>
         <li><b>토지부터 검토하는 곳</b><span>매입 전에 가능성과 리스크를 먼저 짚어 주는지 확인하세요. 계약 후에는 선택지가 크게 줄어듭니다.</span></li>
         <li><b>비용 항목이 투명한 곳</b><span>업무 범위와 추가 비용(구조·측량·소방·전기 등)을 서면으로 안내하는지가 중요합니다.</span></li>
         <li><b>사용승인까지 책임 범위가 분명한 곳</b><span>착공 이후 누가 무엇을 맡는지 미리 정해 두면 공정이 흔들리지 않습니다.</span></li>
@@ -1053,7 +1092,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.5vw,40px);lin
           <summary><span class="q">Q6</span>건축사사무소 우리의 강점은 무엇인가요?</summary>
           <div class="a">
             <p>인허가를 중심에 두고 일합니다. 도면을 먼저 그리기보다 용도지역과 조례, 접도와 배수 조건을 먼저 확인해 가능한 규모와 공정을 현실적으로 잡고, 토지 검토부터 인허가 승인, 실시설계, 사용승인까지 한 곳에서 맡습니다.</p>
-            <p>안성·평택 지역의 조례와 실무 흐름을 계속 다뤄 왔고, 진행 상황과 보완 사유는 수시로 알려 드립니다.</p>
+            <p>안성시 건축사회 회장을 맡고 있는 대표 건축사가 이끄는 사무소로, 안성·평택 지역의 조례와 실무 흐름을 계속 다뤄 왔습니다. 진행 상황과 보완 사유는 수시로 알려 드립니다.</p>
           </div>
         </details>
 
