@@ -28,7 +28,7 @@ window.addEventListener('load', () => {
   let src = q.get('src') || 'rig2dev.js';
   if (src.indexOf('http') !== 0) src = src + '?t=' + Date.now();
   const fr = document.getElementById('i');
-  const go = async () => {
+  const go = async () => { try {
     const D = fr.contentWindow.DATA;
     if (!D) { return setTimeout(go, 120); }
     const r = await fetch(src, { cache: 'no-store' });
@@ -54,7 +54,7 @@ window.addEventListener('load', () => {
       });
     });
     document.title = 'rig dev · ' + list.length;
-  };
+  } catch (e) { document.getElementById('err').textContent = 'ERR: ' + e.message + '\n' + (e.stack||''); } };
   fr.addEventListener('load', go);
   fr.src = 'index.html?t=' + Date.now();
 });
