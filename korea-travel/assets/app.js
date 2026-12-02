@@ -391,7 +391,7 @@
     const t = T();
     const first = c.courses[0];
     const stops = first.steps.length;
-    return `<button class="card" type="button" data-open="city:${c.id}" data-search="${esc(cityHay(c))}" data-winter="${isWinter(c.seasons) ? '1' : '0'}" style="--tint:${c.tint}">
+    return `<button class="card${c.foodFlow ? ' has-food' : ''}" type="button" data-open="city:${c.id}" data-search="${esc(cityHay(c))}" data-winter="${isWinter(c.seasons) ? '1' : '0'}" style="--tint:${c.tint}">
       <span class="ph">
         <img src="images/${c.cover || c.id + '-cover'}.jpg" alt="${esc(c.name[state.lang])}" loading="lazy" decoding="async" width="1300" height="900">
         <span class="badge"><b aria-hidden="true">${c.emoji}</b>${esc(regionName(c.region))}</span>
