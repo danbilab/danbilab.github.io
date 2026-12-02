@@ -67,8 +67,10 @@
       const h = p['leg' + k][0], kn = p['leg' + k][1];
       o['knee' + k] = add(o['hip' + k], V(h), LEG1);
       o['ankle' + k] = add(o['knee' + k], V(h + kn), LEG2);
-      const fa = h + kn - 90 + (p['foot' + k] || 0);
-      o['toe' + k] = add(o['ankle' + k], V(fa), FOOT);
+      const fa = p.view === 'side'
+        ? h + kn - 90 + (p['foot' + k] || 0)
+        : 96 + (k === 'L' ? -9 : 9) + (p['foot' + k] || 0);
+      o['toe' + k] = add(o['ankle' + k], V(fa), FOOT * (p.view === 'side' ? 1 : .86));
       o['legA' + k] = h;
       o['shinA' + k] = h + kn;
       o['footA' + k] = fa;
@@ -147,16 +149,45 @@
     '<ellipse cx="12.6" cy="6.2" rx="3.8" ry="2.2" fill="' + C.blush + '" opacity=".5"/>';
 
   const HEAD_SIDE =
-    '<circle cx="-15.4" cy="-11.4" r="6.6" fill="' + C.hair2 + '" stroke="' + C.outline + '" stroke-width="1.9"/>' +
-    '<path d="M0 -20.5 C8 -21 15 -16 17.6 -8 C18.5 -5.2 19 -4.2 19.4 -3.3 C21.7 -1.7 23 0.8 21.9 2.7 C21.1 4.3 18.8 4.1 17.8 3.3 C18.7 5.3 18.5 6.7 17.1 7.7 C15.5 8.9 16.1 10.2 12 10.8 C4 11.7 -3 8.7 -7 4.1 C-12 .1 -18 -4 -17.6 -11 C-17.1 -17 -8 -20.9 0 -20.5 Z" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="2.1" stroke-linejoin="round"/>' +
-    '<path d="M17.6 -6.6 C18.6 -14.2 11 -21 1 -20.7 C-8 -20.5 -16.6 -15.4 -17.4 -8.2 C-12 -13.2 -4 -15.1 4 -13.7 C11 -12.5 15.4 -9.8 17.6 -6.6 Z" fill="' + C.hair + '" stroke="' + C.outline + '" stroke-width="1.9" stroke-linejoin="round"/>' +
-    '<path d="M12 -14.6 C7 -17.6 -2 -17.4 -8 -14" fill="none" stroke="' + C.hair2 + '" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>' +
-    '<path d="M-4.4 1.2 C-1.8 1.6 -1.2 3.8 -2.8 4.9" fill="none" stroke="' + C.skinLine + '" stroke-width="1.5" stroke-linecap="round"/>' +
-    '<ellipse cx="8.7" cy="-1.3" rx="2.05" ry="2.8" fill="' + C.ink + '"/>' +
-    '<path d="M5.2 -6.5 Q8.8 -8.5 12.2 -6.2" fill="none" stroke="' + C.hair + '" stroke-width="1.7" stroke-linecap="round"/>' +
-    '<path d="M14.5 6.2 Q17 8.2 19.2 6.1" fill="none" stroke="' + C.ink + '" stroke-width="1.7" stroke-linecap="round"/>' +
-    '<path d="M12.8 10.6 Q14.6 12.6 9.8 13.1" fill="none" stroke="' + C.skinLine + '" stroke-width="1.2" stroke-linecap="round"/>' +
-    '<ellipse cx="9.6" cy="4.4" rx="3.4" ry="2" fill="' + C.blush + '" opacity=".45"/>';
+    '<circle cx="-15" cy="-10.6" r="6.4" fill="' + C.hair2 + '" stroke="' + C.outline + '" stroke-width="1.9"/>' +
+    '<circle r="20" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="2.1"/>' +
+    '<path d="M18.6 -5.4 C19.6 -14 12 -21.2 1.6 -21 C-8 -20.8 -16.6 -15.6 -18.6 -6.6 C-13.4 -13.4 -4.6 -15.6 4.4 -14 C11 -12.8 16.2 -9.8 18.6 -5.4 Z" fill="' + C.hair + '" stroke="' + C.outline + '" stroke-width="1.9" stroke-linejoin="round"/>' +
+    '<path d="M13 -15.4 C8 -18 -2 -17.6 -8 -14.4" fill="none" stroke="' + C.hair2 + '" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>' +
+    '<path d="M-3.6 .6 C-1.2 1 -0.6 3.2 -2.1 4.3" fill="none" stroke="' + C.skinLine + '" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<path d="M16.9 -3.2 C18.9 -2.2 20.6 .2 20.4 2 C20.2 3.6 18.2 3.8 16.9 3.1" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="1.7" stroke-linejoin="round"/>' +
+    '<ellipse cx="9" cy="-1.6" rx="2.05" ry="2.8" fill="' + C.ink + '"/>' +
+    '<path d="M5.4 -6.6 Q9 -8.6 12.4 -6.3" fill="none" stroke="' + C.hair + '" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M14.8 7.2 Q17 8.9 19.1 6.9" fill="none" stroke="' + C.ink + '" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<ellipse cx="10" cy="5" rx="3.3" ry="1.9" fill="' + C.blush + '" opacity=".45"/>';
+
+  /* 손이 매트 아래로 내려가면 팔을 접어 매트 위에 올린다 */
+  function plantHands(J, floor, side) {
+    ['L', 'R'].forEach(k => {
+      const H = J['hand' + k];
+      if (!H || H.y <= floor - 1) return;
+      const R = J['sh' + k];
+      const tgt = { x: H.x - (H.x - J['wrist' + k].x) * .35, y: floor - 1.5 };
+      const ex = J['elbow' + k];
+      const cr = (tgt.x - R.x) * (ex.y - R.y) - (tgt.y - R.y) * (ex.x - R.x);
+      const sign = cr >= 0 ? 1 : -1;
+      const L1 = ARM1, L2 = ARM2 + 8;
+      const dx = tgt.x - R.x, dy = tgt.y - R.y;
+      let d = Math.hypot(dx, dy);
+      d = Math.max(Math.abs(L1 - L2) + .8, Math.min(d, L1 + L2 - .8));
+      const ang = Math.atan2(dy, dx);
+      const cosA = (d * d + L1 * L1 - L2 * L2) / (2 * d * L1);
+      const Aa = Math.acos(Math.max(-1, Math.min(1, cosA)));
+      const ja = ang + sign * Aa;
+      const el = { x: R.x + Math.cos(ja) * L1, y: R.y + Math.sin(ja) * L1 };
+      const ux = Math.cos(ang), uy = Math.sin(ang);
+      const wr = { x: el.x + ux * ARM2, y: el.y + uy * ARM2 };
+      J['elbow' + k] = el;
+      J['wrist' + k] = wr;
+      J['hand' + k] = { x: wr.x + ux * 8, y: wr.y + uy * 8 };
+      J['armA' + k] = Math.atan2(el.x - R.x, -(el.y - R.y)) * 180 / Math.PI;
+      J['foreA' + k] = Math.atan2(ux, -uy) * 180 / Math.PI;
+    });
+  }
 
   /* ---------------- 캐릭터 ---------------- */
   const CAM = new WeakMap();
@@ -274,6 +305,11 @@
       const side = p.view === 'side';
       const face = p.face === -1 ? -1 : 1;
 
+      // 바닥 기준
+      const cam = CAM.get(svg) || {};
+      const floor = cam.floor != null ? cam.floor : Math.max(J.toeL.y, J.toeR.y, J.ankleL.y, J.ankleR.y) + 2;
+      plantHands(J, floor, side);
+
       // 뒤쪽 팔·다리 (불투명 + 어두운 음영)
       fuArm.set(J.shL, J.elbowL);
       ffArm.set(J.elbowL, J.wristL);
@@ -309,22 +345,21 @@
       gHead.setAttribute('transform', 'translate(' + J.headC.x.toFixed(1) + ' ' + J.headC.y.toFixed(1) + ') rotate(' + J.headA.toFixed(1) + ') scale(' + face + ' 1)');
 
       // 바닥·매트
-      const cam = CAM.get(svg) || {};
-      const floor = cam.floor != null ? cam.floor : Math.max(J.toeL.y, J.toeR.y, J.ankleL.y, J.ankleR.y) + 2;
       const vb = cam.vb;
       const x0 = vb ? vb.x - 40 : -120, x1 = vb ? vb.x + vb.w + 40 : 440;
       const matW = x1 - x0;
-      set(matTop, { x: x0, y: floor, width: matW, height: 6 });
-      set(matBody, { x: x0, y: floor + 6, width: matW, height: 12 });
-      set(matEdge, { x1: x0, y1: floor, x2: x1, y2: floor });
+      const floorDraw = floor - 3;
+      set(matTop, { x: x0, y: floorDraw, width: matW, height: 6 });
+      set(matBody, { x: x0, y: floorDraw + 6, width: matW, height: 13 });
+      set(matEdge, { x1: x0, y1: floorDraw, x2: x1, y2: floorDraw });
       // 접지 그림자
       let minX = 1e9, maxX = -1e9, hit = false;
-      [J.toeL, J.toeR, J.ankleL, J.ankleR, J.kneeL, J.kneeR, J.handL, J.handR, J.wristL, J.wristR, J.pelvis, J.hipL, J.hipR, J.chest, J.mid].forEach(pt => {
-        if (pt.y > floor - 9) { minX = Math.min(minX, pt.x); maxX = Math.max(maxX, pt.x); hit = true; }
+      [J.toeL, J.toeR, J.ankleL, J.ankleR, J.kneeL, J.kneeR, J.pelvis, J.hipL, J.hipR, J.chest, J.mid].forEach(pt => {
+        if (pt.y > floor - 11) { minX = Math.min(minX, pt.x); maxX = Math.max(maxX, pt.x); hit = true; }
       });
       if (!hit) { minX = J.pelvis.x - 26; maxX = J.pelvis.x + 26; }
       set(shade, {
-        cx: ((minX + maxX) / 2).toFixed(1), cy: (floor + 2).toFixed(1),
+        cx: ((minX + maxX) / 2).toFixed(1), cy: (floorDraw + 2).toFixed(1),
         rx: Math.max(16, Math.min(110, (maxX - minX) / 2 + 9)).toFixed(1), ry: 5
       });
       shade.style.display = baseNoGround ? 'none' : '';
@@ -337,7 +372,7 @@
   }
 
   /* ---------------- 카메라 ---------------- */
-  const CONTACT = ['toeL', 'toeR', 'ankleL', 'ankleR', 'kneeL', 'kneeR', 'handL', 'handR', 'wristL', 'wristR', 'pelvis', 'hipL', 'hipR', 'chest', 'mid'];
+  const CONTACT = ['toeL', 'toeR', 'ankleL', 'ankleR', 'kneeL', 'kneeR', 'pelvis', 'hipL', 'hipR', 'chest', 'mid'];
   function groundOf(pose) {
     const J = fk(pose);
     let m = -1e9;
