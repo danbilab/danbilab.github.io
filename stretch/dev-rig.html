@@ -23,12 +23,13 @@ window.addEventListener('load', () => {
   const ids = (q.get('ids') || '').split(',').filter(Boolean);
   const cols = +(q.get('cols') || 4);
   const poseMode = q.get('pose') || '';
-  const src = q.get('src') || 'rig2dev.js';
+  let src = q.get('src') || 'rig2dev.js';
+  if (src.indexOf('http') !== 0) src = src + '?t=' + Date.now();
   const fr = document.getElementById('i');
   const go = async () => {
     const D = fr.contentWindow.DATA;
     if (!D) { return setTimeout(go, 120); }
-    const r = await fetch(src + '?t=' + Date.now());
+    const r = await fetch(src, { cache: 'no-store' });
     const t = await r.text();
     (new Function(t))();
     const grid = document.getElementById('grid');
