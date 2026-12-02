@@ -11,9 +11,14 @@
 ```
 garden-calendar/
 ├─ index.html            화면·SEO 메타·JSON-LD
+├─ manifest.webmanifest  홈 화면(바탕화면) 추가용 매니페스트
+├─ sw.js                 통과형 서비스 워커 (설치 요건용, 캐시 없음)
+├─ icons/                앱 아이콘 192·512·maskable·apple-touch 180
 ├─ assets/
 │  ├─ style.css          디자인 (크림 + 세이지, 모바일/PC 반응형)
 │  ├─ app.js             계산 로직·화면 렌더링
+│  ├─ guide.js           탭·제철 보관법·병해충·QR 화면 조작
+│  ├─ share-install.js   공유하기 · 홈 화면 추가 버튼
 │  ├─ data.js            작물 12종 데이터 · 계절 · FAQ
 │  ├─ config.js          ★ 링크·상품·용품 설정 (여기만 고치면 됨)
 │  ├─ hero.jpg           히어로 사진
@@ -21,6 +26,14 @@ garden-calendar/
 │  └─ og-cover.jpg       SNS 공유 이미지 (1200×630)
 └─ README.md
 ```
+
+## 공유 · 홈 화면 아이콘
+
+- 버튼은 `data-share` / `data-install` 속성만 달면 어디든 동작합니다 (헤더·히어로·푸터에 배치).
+- 공유: `navigator.share` → 안 되면 링크 복사 + 토스트.
+- 홈 화면 추가: `beforeinstallprompt` 를 잡아 설치 창을 띄우고, 안 되면 기기별 방법을 시트로 안내.
+- 아이콘은 `python3 tools/make-icons.py` 로 다시 만들 수 있습니다 (Pillow 필요).
+
 
 ## 자주 고치는 곳
 
