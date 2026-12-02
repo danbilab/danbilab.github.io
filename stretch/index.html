@@ -210,11 +210,10 @@ h1.hero-t{max-width:88%}
 .stage{position:relative;margin-top:10px;border-radius:24px;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 0%,#FFFDF9,#FFF3E9);border:1px solid var(--line);
   box-shadow:0 12px 30px rgba(120,80,50,.10)}
-.stage::before{content:"";position:absolute;left:0;right:0;bottom:34px;height:1px;background:linear-gradient(90deg,transparent,#EAD9CB,transparent)}
 .stage .rig-wrap{aspect-ratio:1.18;display:grid;place-items:center;padding:4px}
 .stage .rig-wrap svg{width:100%;height:100%}
-.gpath{fill:none;stroke:#FF7A50;stroke-width:3.8;stroke-linecap:round;stroke-dasharray:8 7;opacity:.8;animation:gdash 1.1s linear infinite}
-.gpath.halo{stroke:#fff;stroke-width:8.5;opacity:.92;animation:none}
+.gpath{fill:none;stroke:#FF7A50;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 6;opacity:.85;animation:gdash 1.1s linear infinite}
+.gpath.halo{stroke:#FFF8F1;stroke-width:5.4;opacity:.9;animation:none}
 .ghead{fill:#FF7A50;opacity:.9}
 @keyframes gdash{to{stroke-dashoffset:-30}}
 .stage-top{position:absolute;left:13px;top:12px;display:flex;align-items:center;gap:7px;z-index:2}
@@ -641,75 +640,513 @@ h1.hero-t{max-width:88%}
 
 <script>
 /* ===================================================================
-   단비랩 스트레칭 캐릭터 리그 (SVG · FK · 2D flat)
+   단비랩 스트레칭 캐릭터 리그 v2 (SVG · FK · 2D flat)
    - 모든 각도: 0=위, 90=오른쪽, 180=아래, 270=왼쪽 (시계방향 +)
    - 신체 부위 각도는 부모(척추/대퇴) 기준 상대각
+   - 앞/뒤 팔·다리 완전 불투명 분리 + 외곽선 + 요가매트 바닥
    =================================================================== */
 (function (global) {
+  'use strict';
   const L1 = 27, L2 = 27, NECK = 5, HEADR = 20;
   const ARM1 = 24, ARM2 = 22, LEG1 = 32, LEG2 = 29, FOOT = 13;
+  const LW = 2.1;
 
   const C = {
-    skin: '#F8CDAE', skinLine: '#E7B08C',
+    outline: '#2A2330',
+    skin: '#F7C6A5', skinLine: '#DE9E7B',
+    skinFar: '#D9A282', skinFarLine: '#B9835F',
+    shirt: '#FF7B54', shirtFar: '#D9633F',
+    pants: '#233963', pantsFar: '#16223D',
+    shoe: '#5B4238', shoeFar: '#3D2C26', sole: '#E9D3C0',
     hair: '#3A2C29', hair2: '#4A3833',
-    shirt: '#FF8A66', shirt2: '#F2704A',
-    pants: '#2F3A57', pants2: '#242D45',
-    shoe: '#4A3630', ink: '#2A2330', blush: '#FFA0A0',
-    far: 0.42
+    ink: '#2A2330', blush: '#FF9E9E',
+    matTop: '#DCEAE0', matBody: '#BDD5C5', matEdge: '#9DBBAA',
+    shadow: '#2A2330'
   };
 
   const rad = d => d * Math.PI / 180;
   const V = a => ({ x: Math.sin(rad(a)), y: -Math.cos(rad(a)) });
   const add = (p, v, k) => ({ x: p.x + v.x * (k === undefined ? 1 : k), y: p.y + v.y * (k === undefined ? 1 : k) });
+  const norm = v => { const l = Math.hypot(v.x, v.y) || 1; return { x: v.x / l, y: v.y / l }; };
+  const perp = v => ({ x: -v.y, y: v.x });
+  const dot = (a, b) => a.x * b.x + a.y * b.y;
 
+  /* ---------------- 정/역운동학 ---------------- */
   function fk(p) {
     const o = {};
     const side = { x: Math.cos(rad(p.rot)), y: Math.sin(rad(p.rot)) };
+    const shrug = p.shrug || 0;
     o.pelvis = { x: p.px, y: p.py };
-    o.hipL = add(o.pelvis, side, -6);
-    o.hipR = add(o.pelvis, side, 6);
+    o.hipL = add(o.pelvis, side, -6.5);
+    o.hipR = add(o.pelvis, side, 6.5);
 
     const a1 = p.rot + (p.s1 || 0);
     const a2 = a1 + (p.s2 || 0);
     o.mid = add(o.pelvis, V(a1), L1);
-    o.chest = add(o.mid, V(a2), L2);
+    o.chest = add(o.mid, V(a2), L2 + (p.belly || 0) * 0.7);
     const a3 = a2 + (p.neck || 0);
     o.neckTop = add(o.chest, V(a3), NECK);
     o.headC = add(o.neckTop, V(a3), HEADR + 1);
     o.headA = a3;
-
-    o.shL = add(o.chest, side, -12);
-    o.shR = add(o.chest, side, 12);
+    const upA = V(a2);
+    o.shL = add(add(o.chest, V(a2), -1.5), side, -11);
+    o.shR = add(add(o.chest, V(a2), -1.5), side, 11);
+    o.shL = add(o.shL, upA, shrug * 0.9);
+    o.shR = add(o.shR, upA, shrug * 0.9);
     o.spineA = a2;
 
     ['L', 'R'].forEach(k => {
       const a = p['arm' + k][0], e = p['arm' + k][1];
-      const aa = a; // 세계 좌표 각도
-      o['elbow' + k] = add(o['sh' + k], V(aa), ARM1);
-      o['wrist' + k] = add(o['elbow' + k], V(aa + e), ARM2);
-      o['hand' + k] = add(o['wrist' + k], V(aa + e + (p['hand' + k] || 0)), 8);
-      o['armA' + k] = aa;
-      o['foreA' + k] = aa + e;
+      o['elbow' + k] = add(o['sh' + k], V(a), ARM1);
+      o['wrist' + k] = add(o['elbow' + k], V(a + e), ARM2);
+      o['hand' + k] = add(o['wrist' + k], V(a + e + (p['hand' + k] || 0)), 8);
+      o['armA' + k] = a;
+      o['foreA' + k] = a + e;
     });
 
     ['L', 'R'].forEach(k => {
       const h = p['leg' + k][0], kn = p['leg' + k][1];
-      const la = h; // 세계 좌표 각도
-      o['knee' + k] = add(o['hip' + k], V(la), LEG1);
-      o['ankle' + k] = add(o['knee' + k], V(la + kn), LEG2);
-      const fa = la + kn - 90 + (p['foot' + k] || 0);
-      o['toe' + k] = add(o['ankle' + k], V(fa), FOOT);
-      o['legA' + k] = la;
-      o['shinA' + k] = la + kn;
+      o['knee' + k] = add(o['hip' + k], V(h), LEG1);
+      o['ankle' + k] = add(o['knee' + k], V(h + kn), LEG2);
+      const fa = p.view === 'side'
+        ? h + kn - 90 + (p['foot' + k] || 0)
+        : 96 + (k === 'L' ? -9 : 9) + (p['foot' + k] || 0);
+      o['toe' + k] = add(o['ankle' + k], V(fa), FOOT * (p.view === 'side' ? 1 : .86));
+      o['legA' + k] = h;
+      o['shinA' + k] = h + kn;
+      o['footA' + k] = fa;
     });
     return o;
   }
 
-  const SVGNS = 'http://www.w3.org/2000/svg';
+  const NS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs) {
-    const n = document.createElementNS(SVGNS, tag);
+    const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
     return n;
+  }
+  function set(n, attrs) { for (const k in attrs) n.setAttribute(k, attrs[k]); }
+
+  /* ---------------- 기하 헬퍼 ---------------- */
+  function roundedPoly(pts, r) {
+    const n = pts.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      const l1 = Math.hypot(p0.x - p1.x, p0.y - p1.y) || 1;
+      const l2 = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      const rr = Math.min(r, l1 * .45, l2 * .45);
+      const v1 = { x: (p0.x - p1.x) / l1, y: (p0.y - p1.y) / l1 };
+      const v2 = { x: (p2.x - p1.x) / l2, y: (p2.y - p1.y) / l2 };
+      const a = { x: p1.x + v1.x * rr, y: p1.y + v1.y * rr };
+      const b = { x: p1.x + v2.x * rr, y: p1.y + v2.y * rr };
+      d += (i === 0 ? 'M' : 'L') + a.x.toFixed(1) + ' ' + a.y.toFixed(1);
+      d += 'Q' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+    }
+    return d + 'Z';
+  }
+
+  function torsoGeom(J, p) {
+    const sp1 = norm({ x: J.mid.x - J.pelvis.x, y: J.mid.y - J.pelvis.y });
+    const sp2 = norm({ x: J.chest.x - J.mid.x, y: J.chest.y - J.mid.y });
+    const q1 = perp(sp1), q2 = perp(sp2);
+    const top = add(J.chest, sp2, 7);
+    const bulge = (p.belly || 0) * .3;
+    return [
+      add(add(J.pelvis, q1, -13.2), sp1, -1),
+      add(J.mid, q1, -(13.6 + bulge)),
+      add(top, q2, -13.4),
+      add(top, q2, 13.4),
+      add(J.mid, q1, 13.6 + bulge),
+      add(add(J.pelvis, q1, 13.2), sp1, -1)
+    ];
+  }
+
+  function shortsGeom(J) {
+    const sp1 = norm({ x: J.mid.x - J.pelvis.x, y: J.mid.y - J.pelvis.y });
+    const q1 = perp(sp1);
+    const waist = add(J.pelvis, sp1, 11.5);
+    return [
+      add(add(J.pelvis, q1, -14.4), sp1, -3),
+      add(waist, q1, -14.2),
+      add(waist, q1, 14.2),
+      add(add(J.pelvis, q1, 14.4), sp1, -3)
+    ];
+  }
+
+  /* ---------------- 머리 ---------------- */
+  const HEAD_FRONT =
+    '<circle r="20" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="2.1"/>' +
+    '<circle cx="-15.6" cy="-12.6" r="6.8" fill="' + C.hair2 + '" stroke="' + C.outline + '" stroke-width="1.9"/>' +
+    '<path d="M-19.7 -1.2 C-20.9 -16 -11.7 -22.3 0.4 -22.3 C12.5 -22.3 20.7 -15.7 19.7 -1.2 C16 -8.3 9 -10.9 0 -10.9 C-9 -10.9 -16 -7.5 -19.7 -1.2 Z" fill="' + C.hair + '" stroke="' + C.outline + '" stroke-width="1.9" stroke-linejoin="round"/>' +
+    '<path d="M-13.6 -14.4 C-8 -18 6 -18.4 12.8 -15.2" fill="none" stroke="' + C.hair2 + '" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>' +
+    '<ellipse cx="-7.6" cy="-.2" rx="2.15" ry="2.95" fill="' + C.ink + '"/>' +
+    '<ellipse cx="7.6" cy="-.2" rx="2.15" ry="2.95" fill="' + C.ink + '"/>' +
+    '<path d="M-10.8 -6.3 Q-7.6 -8.4 -4.6 -6.7" fill="none" stroke="' + C.hair + '" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M4.6 -6.7 Q7.6 -8.4 10.8 -6.3" fill="none" stroke="' + C.hair + '" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M-1.9 2.4 Q0 3.7 1.9 2.4" fill="none" stroke="' + C.skinLine + '" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<path d="M-3.5 7.5 Q0 10.3 3.5 7.5" fill="none" stroke="' + C.ink + '" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<ellipse cx="-12.6" cy="6.2" rx="3.8" ry="2.2" fill="' + C.blush + '" opacity=".5"/>' +
+    '<ellipse cx="12.6" cy="6.2" rx="3.8" ry="2.2" fill="' + C.blush + '" opacity=".5"/>';
+
+  const HEAD_SIDE =
+    '<circle cx="-15" cy="-10.6" r="6.4" fill="' + C.hair2 + '" stroke="' + C.outline + '" stroke-width="1.9"/>' +
+    '<circle r="20" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="2.1"/>' +
+    '<path d="M18.6 -5.4 C19.6 -14 12 -21.2 1.6 -21 C-8 -20.8 -16.6 -15.6 -18.6 -6.6 C-13.4 -13.4 -4.6 -15.6 4.4 -14 C11 -12.8 16.2 -9.8 18.6 -5.4 Z" fill="' + C.hair + '" stroke="' + C.outline + '" stroke-width="1.9" stroke-linejoin="round"/>' +
+    '<path d="M13 -15.4 C8 -18 -2 -17.6 -8 -14.4" fill="none" stroke="' + C.hair2 + '" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>' +
+    '<path d="M-3.6 .6 C-1.2 1 -0.6 3.2 -2.1 4.3" fill="none" stroke="' + C.skinLine + '" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<path d="M16.9 -3.2 C18.9 -2.2 20.6 .2 20.4 2 C20.2 3.6 18.2 3.8 16.9 3.1" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="1.7" stroke-linejoin="round"/>' +
+    '<ellipse cx="9" cy="-1.6" rx="2.05" ry="2.8" fill="' + C.ink + '"/>' +
+    '<path d="M5.4 -6.6 Q9 -8.6 12.4 -6.3" fill="none" stroke="' + C.hair + '" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M14.8 7.2 Q17 8.9 19.1 6.9" fill="none" stroke="' + C.ink + '" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<ellipse cx="10" cy="5" rx="3.3" ry="1.9" fill="' + C.blush + '" opacity=".45"/>';
+
+  /* 발이 매트 아래로 내려가면 무릎을 접어 매트 위에 올린다 */
+  function plantFeet(J, floor) {
+    ['L', 'R'].forEach(k => {
+      const A = J['ankle' + k];
+      if (!A || A.y <= floor - 4) return;
+      const H = J['hip' + k];
+      const tgt = { x: A.x, y: floor - 2 };
+      const KN = J['knee' + k];
+      const cr = (tgt.x - H.x) * (KN.y - H.y) - (tgt.y - H.y) * (KN.x - H.x);
+      const sign = cr >= 0 ? 1 : -1;
+      const L1 = LEG1, L2 = LEG2;
+      const dx = tgt.x - H.x, dy = tgt.y - H.y;
+      let d = Math.hypot(dx, dy);
+      d = Math.max(Math.abs(L1 - L2) + .8, Math.min(d, L1 + L2 - .8));
+      const ang = Math.atan2(dy, dx);
+      const cosA = (d * d + L1 * L1 - L2 * L2) / (2 * d * L1);
+      const Aa = Math.acos(Math.max(-1, Math.min(1, cosA)));
+      const ja = ang + sign * Aa;
+      const kn = { x: H.x + Math.cos(ja) * L1, y: H.y + Math.sin(ja) * L1 };
+      const ux = Math.cos(ang), uy = Math.sin(ang);
+      const an = { x: kn.x + ux * L2, y: kn.y + uy * L2 };
+      const shinA = Math.atan2(ux, -uy) * 180 / Math.PI;
+      const off = (J['footA' + k] || 0) - (J['shinA' + k] || 0);
+      const fa = shinA + off;
+      J['knee' + k] = kn;
+      J['ankle' + k] = an;
+      J['footA' + k] = fa;
+      o_setToe(J, k, an, fa);
+    });
+  }
+  function o_setToe(J, k, an, fa) {
+    J['toe' + k] = add(an, V(fa), FOOT);
+  }
+
+  /* 손이 매트 아래로 내려가면 팔을 접어 매트 위에 올린다 */
+  function plantHands(J, floor, side) {
+    ['L', 'R'].forEach(k => {
+      const H = J['hand' + k];
+      if (!H || H.y <= floor - 1) return;
+      const R = J['sh' + k];
+      const tgt = { x: H.x - (H.x - J['wrist' + k].x) * .35, y: floor - 1.5 };
+      const ex = J['elbow' + k];
+      const cr = (tgt.x - R.x) * (ex.y - R.y) - (tgt.y - R.y) * (ex.x - R.x);
+      const sign = cr >= 0 ? 1 : -1;
+      const L1 = ARM1, L2 = ARM2 + 8;
+      const dx = tgt.x - R.x, dy = tgt.y - R.y;
+      let d = Math.hypot(dx, dy);
+      d = Math.max(Math.abs(L1 - L2) + .8, Math.min(d, L1 + L2 - .8));
+      const ang = Math.atan2(dy, dx);
+      const cosA = (d * d + L1 * L1 - L2 * L2) / (2 * d * L1);
+      const Aa = Math.acos(Math.max(-1, Math.min(1, cosA)));
+      const ja = ang + sign * Aa;
+      const el = { x: R.x + Math.cos(ja) * L1, y: R.y + Math.sin(ja) * L1 };
+      const ux = Math.cos(ang), uy = Math.sin(ang);
+      const wr = { x: el.x + ux * ARM2, y: el.y + uy * ARM2 };
+      J['elbow' + k] = el;
+      J['wrist' + k] = wr;
+      J['hand' + k] = { x: wr.x + ux * 8, y: wr.y + uy * 8 };
+      J['armA' + k] = Math.atan2(el.x - R.x, -(el.y - R.y)) * 180 / Math.PI;
+      J['foreA' + k] = Math.atan2(ux, -uy) * 180 / Math.PI;
+    });
+  }
+
+  /* ---------------- 캐릭터 ---------------- */
+  const CAM = new WeakMap();
+
+  function createCharacter(host, prop) {
+    const svg = el('svg', { viewBox: '0 0 320 300', class: 'rig-svg', preserveAspectRatio: 'xMidYMid meet' });
+
+    const gBg = el('g', { class: 'rig-bg' });
+    const gGuide = el('g', { class: 'guide', 'pointer-events': 'none' });
+    const gFarArm = el('g', { class: 'far-arm' });
+    const gFarLeg = el('g', { class: 'far-leg' });
+    const gBody = el('g', { class: 'body' });
+    const gNearLeg = el('g', { class: 'near-leg' });
+    const gNearArm = el('g', { class: 'near-arm' });
+    const gHead = el('g', { class: 'head' });
+    const gPropFront = el('g', { class: 'prop-front' });
+
+    const matBody = el('rect', { fill: C.matBody });
+    const matTop = el('rect', { fill: C.matTop });
+    const matEdge = el('line', { stroke: C.matEdge, 'stroke-width': 1.8 });
+    const shade = el('ellipse', { fill: C.shadow, opacity: .10 });
+    gBg.append(matBody, matTop, matEdge, shade);
+
+    svg.append(gBg, gGuide, gFarArm, gFarLeg, gBody, gNearLeg, gNearArm, gHead, gPropFront);
+
+    const gPropBack = el('g', { class: 'prop-back' });
+    if (prop) svg.insertBefore(gPropBack, gFarArm);
+    const propObj = prop ? buildProp(prop, gPropBack, gPropFront) : null;
+    const baseNoGround = !!(host.classList && host.classList.contains('thumb'));
+
+    /* --- 팔·다리 체인 --- */
+    function chain(g, w, color) {
+      const o = el('path', { fill: 'none', stroke: C.outline, 'stroke-width': w + LW * 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      const f = el('path', { fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      g.append(o, f);
+      return {
+        set(a, b) {
+          const d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'L' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+          o.setAttribute('d', d); f.setAttribute('d', d);
+        },
+        fill(c) { f.setAttribute('stroke', c); }
+      };
+    }
+
+    /* --- 손 --- */
+    function handShape(g, color) {
+      const gg = el('g', {});
+      const palm = el('path', {
+        d: 'M-5.2 -4.4 Q-5.2 -7.2 -2.4 -7.2 L4.2 -7.2 Q8.2 -7.2 8.2 -2.6 Q8.2 2 4.2 2 L-2.4 2 Q-5.2 2 -5.2 -0.6 Z',
+        fill: color, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round'
+      });
+      const thumb = el('ellipse', { cx: -0.4, cy: -6.6, rx: 3.6, ry: 2.6, fill: color, stroke: C.outline, 'stroke-width': 1.6, transform: 'rotate(-18)' });
+      gg.append(palm, thumb);
+      g.append(gg);
+      return {
+        set(at, ang) { gg.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')'); },
+        fill(c) { palm.setAttribute('fill', c); thumb.setAttribute('fill', c); }
+      };
+    }
+
+    /* --- 발 --- */
+    function footShape(g, color) {
+      const gg = el('g', {});
+      const shoe = el('path', {
+        d: 'M-7.4 -5.2 L3.6 -5.2 C8.2 -5.2 10.6 -3.6 10.6 -1.8 C10.6 .2 8.6 2.2 4.4 2.2 L-4.4 2.2 C-6.2 2.2 -7.4 1.2 -7.4 -.8 Z',
+        fill: color, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round'
+      });
+      const sole = el('path', { d: 'M-6.4 1.4 L8.6 1.4', fill: 'none', stroke: C.sole, 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .8 });
+      const cuff = el('path', { d: 'M-7.2 -3.6 L-1.4 -3.6', fill: 'none', stroke: C.sole, 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: .55 });
+      gg.append(shoe, sole, cuff);
+      g.append(gg);
+      return {
+        set(at, ang, sq) {
+          gg.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')' + (sq ? ' scale(' + sq[0] + ' ' + sq[1] + ')' : ''));
+        },
+        fill(c) { shoe.setAttribute('fill', c); }
+      };
+    }
+
+    /* --- 몸통 --- */
+    const neck = chain(gBody, 10.5, C.skin);
+    const torso = el('path', { fill: C.shirt, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round' });
+    const shorts = el('path', { fill: C.pants, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round' });
+    gBody.append(torso);
+    gBody.append(shorts);
+    const shortsHi = el('path', { fill: 'none', stroke: '#3C5688', 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .55 });
+    gBody.append(shortsHi);
+
+    /* --- 머리 --- */
+    const headF = el('g', { class: 'head-front' });
+    const headS = el('g', { class: 'head-side' });
+    headF.innerHTML = HEAD_FRONT;
+    headS.innerHTML = HEAD_SIDE;
+    gHead.append(headF, headS);
+
+    /* --- 체인 인스턴스 --- */
+    const fuArm = chain(gFarArm, 10, C.shirtFar);
+    const ffArm = chain(gFarArm, 8.6, C.skinFar);
+    const fHand = handShape(gFarArm, C.skinFar);
+    const fThigh = chain(gFarLeg, 11, C.pantsFar);
+    const fShin = chain(gFarLeg, 9.6, C.skinFar);
+    const fFoot = footShape(gFarLeg, C.shoeFar);
+
+    const nThigh = chain(gNearLeg, 11.6, C.pants);
+    const nShin = chain(gNearLeg, 10, C.skin);
+    const nFoot = footShape(gNearLeg, C.shoe);
+
+    const nuArm = chain(gNearArm, 10.6, C.shirt);
+    const nfArm = chain(gNearArm, 9.2, C.skin);
+    const nHand = handShape(gNearArm, C.skin);
+
+    host.appendChild(svg);
+
+    /* --- 그리기 --- */
+    function draw(p) {
+      const J = fk(p);
+      const side = p.view === 'side';
+      const face = p.face === -1 ? -1 : 1;
+
+      // 바닥 기준
+      const cam = CAM.get(svg) || {};
+      const floor = cam.floor != null ? cam.floor : Math.max(J.toeL.y, J.toeR.y, J.ankleL.y, J.ankleR.y) + 2;
+      plantFeet(J, floor);
+      plantHands(J, floor, side);
+
+      // 뒤쪽 팔·다리 (불투명 + 어두운 음영)
+      fuArm.set(J.shL, J.elbowL);
+      ffArm.set(J.elbowL, J.wristL);
+      fHand.set(J.wristL, J.foreAL);
+      fThigh.set(J.hipL, J.kneeL);
+      fShin.set(J.kneeL, J.ankleL);
+      fFoot.set(J.ankleL, J.footAL, side ? null : [1.14, .92]);
+
+      // 몸통
+      torso.setAttribute('d', roundedPoly(torsoGeom(J, p), 8));
+      shorts.setAttribute('d', roundedPoly(shortsGeom(J), 5));
+      const sp1 = norm({ x: J.mid.x - J.pelvis.x, y: J.mid.y - J.pelvis.y });
+      const q1 = perp(sp1);
+      const w0 = add(J.pelvis, sp1, 10.5), w1 = add(J.pelvis, sp1, 13.2);
+      shortsHi.setAttribute('d', 'M' + add(w0, q1, -11.5).x.toFixed(1) + ' ' + add(w0, q1, -11.5).y.toFixed(1) +
+        'Q' + (J.pelvis.x + sp1.x * 14.6).toFixed(1) + ' ' + (J.pelvis.y + sp1.y * 14.6).toFixed(1) + ' ' +
+        add(w1, q1, 11.5).x.toFixed(1) + ' ' + add(w1, q1, 11.5).y.toFixed(1));
+
+      // 앞쪽 다리·팔
+      nThigh.set(J.hipR, J.kneeR);
+      nShin.set(J.kneeR, J.ankleR);
+      nFoot.set(J.ankleR, J.footAR, side ? null : [1.14, .92]);
+      nuArm.set(J.shR, J.elbowR);
+      nfArm.set(J.elbowR, J.wristR);
+      nHand.set(J.wristR, J.foreAR);
+
+      // 목
+      neck.set(J.chest, J.headC);
+
+      // 머리
+      headF.style.display = side ? 'none' : '';
+      headS.style.display = side ? '' : 'none';
+      gHead.setAttribute('transform', 'translate(' + J.headC.x.toFixed(1) + ' ' + J.headC.y.toFixed(1) + ') rotate(' + J.headA.toFixed(1) + ') scale(' + face + ' 1)');
+
+      // 바닥·매트
+      const vb = cam.vb;
+      const x0 = vb ? vb.x - 40 : -120, x1 = vb ? vb.x + vb.w + 40 : 440;
+      const matW = x1 - x0;
+      const floorDraw = floor - 2;
+      set(matTop, { x: x0, y: floorDraw, width: matW, height: 6 });
+      set(matBody, { x: x0, y: floorDraw + 6, width: matW, height: 13 });
+      set(matEdge, { x1: x0, y1: floorDraw, x2: x1, y2: floorDraw });
+      // 접지 그림자
+      let minX = 1e9, maxX = -1e9, hit = false;
+      [J.toeL, J.toeR, J.ankleL, J.ankleR, J.kneeL, J.kneeR, J.pelvis, J.hipL, J.hipR, J.chest, J.mid].forEach(pt => {
+        if (pt.y > floor - 11) { minX = Math.min(minX, pt.x); maxX = Math.max(maxX, pt.x); hit = true; }
+      });
+      if (!hit) { minX = J.pelvis.x - 26; maxX = J.pelvis.x + 26; }
+      set(shade, {
+        cx: ((minX + maxX) / 2).toFixed(1), cy: (floorDraw + 2).toFixed(1),
+        rx: Math.max(16, Math.min(110, (maxX - minX) / 2 + 9)).toFixed(1), ry: 5
+      });
+      shade.style.display = baseNoGround ? 'none' : '';
+
+      if (propObj) propObj.update(J);
+      return J;
+    }
+
+    return { svg, draw, fk, guide: gGuide };
+  }
+
+  /* ---------------- 카메라 ---------------- */
+  const CONTACT = [['toeL', 4], ['toeR', 4], ['ankleL', 4], ['ankleR', 4], ['kneeL', 6], ['kneeR', 6]];
+  function groundOf(pose) {
+    const J = fk(pose);
+    let m = -1e9;
+    CONTACT.forEach(([k, r]) => { if (J[k]) m = Math.max(m, J[k].y + r); });
+    ['pelvis', 'mid', 'chest'].forEach(k => { m = Math.max(m, J[k].y + 11.5); });
+    return m;
+  }
+  function bounds(pose) {
+    const J = fk(pose);
+    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    for (const k in J) {
+      const v = J[k];
+      if (!v || typeof v.x !== 'number') continue;
+      minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
+      minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
+    }
+    minX -= 10; maxX += 10; minY -= 10; maxY += 10;
+    minX = Math.min(minX, J.headC.x - HEADR - 6); maxX = Math.max(maxX, J.headC.x + HEADR + 6);
+    minY = Math.min(minY, J.headC.y - HEADR - 6); maxY = Math.max(maxY, J.headC.y + HEADR + 6);
+    return { minX, minY, maxX, maxY };
+  }
+
+  function fitViewBox(svg, poses, pad, prop, extra) {
+    pad = pad === undefined ? 18 : pad;
+    let b = { minX: 1e9, minY: 1e9, maxX: -1e9, maxY: -1e9 };
+    poses.forEach(p => {
+      const q = bounds(p);
+      b.minX = Math.min(b.minX, q.minX); b.maxX = Math.max(b.maxX, q.maxX);
+      b.minY = Math.min(b.minY, q.minY); b.maxY = Math.max(b.maxY, q.maxY);
+      if (prop) propPoints(fk(p), prop).forEach(pt => {
+        b.minX = Math.min(b.minX, pt.x); b.maxX = Math.max(b.maxX, pt.x);
+        b.minY = Math.min(b.minY, pt.y); b.maxY = Math.max(b.maxY, pt.y);
+      });
+    });
+    (extra || []).forEach(pt => {
+      b.minX = Math.min(b.minX, pt.x); b.maxX = Math.max(b.maxX, pt.x);
+      b.minY = Math.min(b.minY, pt.y); b.maxY = Math.max(b.maxY, pt.y);
+    });
+    const floor = groundOf(poses[0]);
+    b.maxY = Math.max(b.maxY, floor + 14);
+    const W = 320, H = 300, AR = W / H;
+    let w = b.maxX - b.minX + pad * 2, h = b.maxY - b.minY + pad * 2;
+    if (w / h < AR) w = h * AR; else h = w / AR;
+    const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+    const vb = { x: +(cx - w / 2).toFixed(1), y: +(cy - h / 2).toFixed(1), w: +w.toFixed(1), h: +h.toFixed(1) };
+    svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
+    CAM.set(svg, { floor, vb });
+  }
+
+  /* ---------------- 동작 화살표 ---------------- */
+  function guideGeom(ex) {
+    if (ex.noGuide) return null;
+    const seq = ex._seq || ex.poses;
+    const A = fk(seq[0]), B = fk(seq[1] || seq[0]);
+    let best = null, bestD = 0;
+    [['headC', .95], ['chest', .85], ['handR', 1], ['wristR', .9], ['kneeR', 1], ['ankleR', .8], ['pelvis', 1.05], ['elbowR', .85]].forEach(([k, w]) => {
+      const d = Math.hypot(B[k].x - A[k].x, B[k].y - A[k].y) * w;
+      if (d > bestD) { bestD = d; best = k; }
+    });
+    if (!best || bestD < 24) return null;
+    const shift = (J, key) => {
+      if (key === 'headC') { const v = V(J.headA); return { x: J.headC.x + v.x * 34, y: J.headC.y + v.y * 34 }; }
+      if (key === 'chest') { const v = V(J.spineA + 90); return { x: J.chest.x + v.x * 44, y: J.chest.y + v.y * 44 }; }
+      return J[key];
+    };
+    const sa = shift(A, best), sb = shift(B, best);
+    const dx = sb.x - sa.x, dy = sb.y - sa.y, len = Math.hypot(dx, dy);
+    if (len < 10) return null;
+    const u = { x: dx / len, y: dy / len };
+    const center = { x: (A.pelvis.x + A.chest.x + A.headC.x) / 3, y: (A.pelvis.y + A.chest.y + A.headC.y) / 3 };
+    let n = perp(u);
+    const mx0 = (sa.x + sb.x) / 2, my0 = (sa.y + sb.y) / 2;
+    if (dot(n, { x: mx0 - center.x, y: my0 - center.y }) < 0) n = { x: -n.x, y: -n.y };
+    const off = Math.max(26, Math.min(58, 22 + len * .22));
+    const a = { x: sa.x - u.x * 6 + n.x * 12, y: sa.y - u.y * 6 + n.y * 12 };
+    const b = { x: sb.x + u.x * 10 + n.x * 12, y: sb.y + u.y * 10 + n.y * 12 };
+    const ctrl = { x: (sa.x + sb.x) / 2 + n.x * off + u.x * 4, y: (sa.y + sb.y) / 2 + n.y * off + u.y * 4 };
+    const headAng = Math.atan2(b.y - ctrl.y, b.x - ctrl.x) * 180 / Math.PI;
+    return { a, b, ctrl, headAng, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, pts: [a, b, ctrl] };
+  }
+
+  function drawGuide(ch, ex) {
+    const g = guideGeom(ex);
+    if (!g || !ch.guide) return;
+    const d = 'M' + g.a.x.toFixed(1) + ' ' + g.a.y.toFixed(1) + 'Q' + g.ctrl.x.toFixed(1) + ' ' + g.ctrl.y.toFixed(1) + ' ' + g.b.x.toFixed(1) + ' ' + g.b.y.toFixed(1);
+    const halo = el('path', { d, class: 'gpath halo' });
+    const line = el('path', { d, class: 'gpath' });
+    const head = el('g', { transform: 'translate(' + g.b.x.toFixed(1) + ' ' + g.b.y.toFixed(1) + ') rotate(' + g.headAng.toFixed(1) + ')' });
+    head.appendChild(el('path', { d: 'M1 0 L-10 -5 L-10 5 Z', class: 'ghead' }));
+    ch.guide.append(halo, line, head);
+  }
+
+  function guideExtra(ex) {
+    const g = guideGeom(ex);
+    if (!g) return null;
+    return [g.a, g.b, g.ctrl, { x: g.b.x + Math.cos(g.headAng * Math.PI / 180) * 12, y: g.b.y + Math.sin(g.headAng * Math.PI / 180) * 12 }];
   }
 
   /* ===================================================================
@@ -780,29 +1217,32 @@ h1.hero-t{max-width:88%}
   function buildProp(kind, gb, gf) {
     const mk = (g, tag, attrs) => { const n = el(tag, attrs); g.appendChild(n); return n; };
     if (kind === 'towel' || kind === 'towelFoot') {
+      const edge = mk(gf, 'path', { fill: 'none', stroke: C.outline, 'stroke-width': 13.6, 'stroke-linecap': 'round', opacity: .9 });
       const outer = mk(gf, 'path', { fill: 'none', stroke: PC.towel, 'stroke-width': 11, 'stroke-linecap': 'round' });
-      const inner = mk(gf, 'path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .85 });
+      const inner = mk(gf, 'path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .9 });
       return {
         update(J) {
           const G = propGeom(J, kind), A = G.A, B = G.B;
           const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + G.sag;
-          const d = `M${A.x.toFixed(1)} ${A.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
-          outer.setAttribute('d', d); inner.setAttribute('d', d);
+          const d = 'M' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + B.x.toFixed(1) + ' ' + B.y.toFixed(1);
+          edge.setAttribute('d', d); outer.setAttribute('d', d); inner.setAttribute('d', d);
         }
       };
     }
     if (kind === 'bottle') {
       const gs = [mk(gf, 'g', {}), mk(gf, 'g', {})];
       gs.forEach(g => {
-        mk(g, 'rect', { x: -6, y: -14, width: 12, height: 26, rx: 5.4, fill: PC.bottle, stroke: PC.bottle2, 'stroke-width': 1.5 });
+        mk(g, 'rect', { x: -6.9, y: -14.9, width: 13.8, height: 27.8, rx: 6, fill: C.outline, opacity: .92 });
+        mk(g, 'rect', { x: -6, y: -14, width: 12, height: 26, rx: 5.4, fill: PC.bottle });
         mk(g, 'rect', { x: -6, y: -5, width: 12, height: 9, fill: PC.label, opacity: .95 });
         mk(g, 'rect', { x: -6, y: 1.4, width: 12, height: 2.2, fill: PC.bottle2, opacity: .55 });
+        mk(g, 'rect', { x: -3.9, y: -19.8, width: 7.8, height: 7, rx: 2.2, fill: C.outline, opacity: .92 });
         mk(g, 'rect', { x: -3.2, y: -19, width: 6.4, height: 6, rx: 1.6, fill: PC.cap });
       });
       return {
         update(J) {
-          gs[0].setAttribute('transform', `translate(${J.handL.x.toFixed(1)} ${J.handL.y.toFixed(1)})`);
-          gs[1].setAttribute('transform', `translate(${J.handR.x.toFixed(1)} ${J.handR.y.toFixed(1)})`);
+          gs[0].setAttribute('transform', 'translate(' + J.handL.x.toFixed(1) + ' ' + J.handL.y.toFixed(1) + ')');
+          gs[1].setAttribute('transform', 'translate(' + J.handR.x.toFixed(1) + ' ' + J.handR.y.toFixed(1) + ')');
         }
       };
     }
@@ -814,204 +1254,56 @@ h1.hero-t{max-width:88%}
       return {
         update(J) {
           const G = propGeom(J, 'wall');
-          face.setAttribute('x', G.x); face.setAttribute('y', G.top); face.setAttribute('width', G.w); face.setAttribute('height', G.bottom - G.top); face.setAttribute('rx', 7);
-          seam.setAttribute('x1', G.x + 8); seam.setAttribute('y1', G.top); seam.setAttribute('x2', G.x + 8); seam.setAttribute('y2', G.bottom);
-          edge.setAttribute('x1', G.edge); edge.setAttribute('y1', G.top); edge.setAttribute('x2', G.edge); edge.setAttribute('y2', G.bottom);
-          base.setAttribute('x', G.x); base.setAttribute('y', G.bottom - 13); base.setAttribute('width', G.w); base.setAttribute('height', 13);
+          set(face, { x: G.x, y: G.top, width: G.w, height: G.bottom - G.top, rx: 7 });
+          set(seam, { x1: G.x + 8, y1: G.top, x2: G.x + 8, y2: G.bottom });
+          set(edge, { x1: G.edge, y1: G.top, x2: G.edge, y2: G.bottom });
+          set(base, { x: G.x, y: G.bottom - 13, width: G.w, height: 13 });
         }
       };
     }
     if (kind === 'chair') {
-      const rail = mk(gb, 'rect', { rx: 6, fill: PC.wood });
-      const post1 = mk(gb, 'line', { stroke: PC.wood2, 'stroke-width': 7, 'stroke-linecap': 'round' });
-      const post2 = mk(gb, 'line', { stroke: PC.wood2, 'stroke-width': 7, 'stroke-linecap': 'round' });
-      const seat = mk(gb, 'line', { stroke: PC.wood, 'stroke-width': 11, 'stroke-linecap': 'round' });
+      const rail = mk(gb, 'rect', { rx: 6, fill: PC.wood, stroke: C.outline, 'stroke-width': 1.8 });
+      const post1 = mk(gb, 'line', { stroke: C.outline, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: .9 });
+      const post2 = mk(gb, 'line', { stroke: C.outline, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: .9 });
+      const post1b = mk(gb, 'line', { stroke: PC.wood2, 'stroke-width': 7, 'stroke-linecap': 'round' });
+      const post2b = mk(gb, 'line', { stroke: PC.wood2, 'stroke-width': 7, 'stroke-linecap': 'round' });
+      const seat = mk(gb, 'line', { stroke: PC.wood, 'stroke-width': 12, 'stroke-linecap': 'round' });
+      const seatE = mk(gb, 'line', { stroke: C.outline, 'stroke-width': 14.6, 'stroke-linecap': 'round', opacity: .9 });
+      mk(gb, 'g', {});
       const leg1 = mk(gb, 'line', { stroke: PC.wood3, 'stroke-width': 6, 'stroke-linecap': 'round' });
       const leg2 = mk(gb, 'line', { stroke: PC.wood3, 'stroke-width': 6, 'stroke-linecap': 'round' });
-      const set = (n, a, b) => { n.setAttribute('x1', a.x.toFixed(1)); n.setAttribute('y1', a.y.toFixed(1)); n.setAttribute('x2', b.x.toFixed(1)); n.setAttribute('y2', b.y.toFixed(1)); };
+      const st = (n, a, b) => { set(n, { x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1) }); };
       return {
         update(J) {
           const G = propGeom(J, 'chair'), { hx, hy, side, seatY, floor } = G;
-          rail.setAttribute('x', hx - 24); rail.setAttribute('y', hy - 6.5); rail.setAttribute('width', 48); rail.setAttribute('height', 13);
-          set(post1, { x: hx - 17, y: hy }, { x: hx - 17, y: seatY + 2 });
-          set(post2, { x: hx + 17, y: hy }, { x: hx + 17, y: seatY + 2 });
-          set(seat, { x: hx - 21 * side, y: seatY }, { x: hx + 52 * side, y: seatY });
-          set(leg1, { x: hx + 6 * side, y: seatY + 3 }, { x: hx + 6 * side, y: floor });
-          set(leg2, { x: hx + 44 * side, y: seatY + 3 }, { x: hx + 44 * side, y: floor });
+          set(rail, { x: hx - 24, y: hy - 6.5, width: 48, height: 13 });
+          st(post1, { x: hx - 17, y: hy }, { x: hx - 17, y: seatY + 2 });
+          st(post2, { x: hx + 17, y: hy }, { x: hx + 17, y: seatY + 2 });
+          st(post1b, { x: hx - 17, y: hy }, { x: hx - 17, y: seatY + 2 });
+          st(post2b, { x: hx + 17, y: hy }, { x: hx + 17, y: seatY + 2 });
+          st(seatE, { x: hx - 21 * side, y: seatY }, { x: hx + 52 * side, y: seatY });
+          st(seat, { x: hx - 21 * side, y: seatY }, { x: hx + 52 * side, y: seatY });
+          st(leg1, { x: hx + 6 * side, y: seatY + 3 }, { x: hx + 6 * side, y: floor });
+          st(leg2, { x: hx + 44 * side, y: seatY + 3 }, { x: hx + 44 * side, y: floor });
         }
       };
     }
     if (kind === 'cushion') {
       const g = mk(gf, 'g', {});
-      mk(g, 'path', { fill: PC.cushion, d: 'M-13.5 -4 Q-13.5 -9 -8 -9 L8 -9 Q13.5 -9 13.5 -4 L13.5 4 Q13.5 9 8 9 L-8 9 Q-13.5 9 -13.5 4 Z' });
+      const body = mk(g, 'path', { fill: PC.cushion, stroke: C.outline, 'stroke-width': 1.8, d: 'M-13.5 -4 Q-13.5 -9 -8 -9 L8 -9 Q13.5 -9 13.5 -4 L13.5 4 Q13.5 9 8 9 L-8 9 Q-13.5 9 -13.5 4 Z' });
       mk(g, 'path', { fill: 'none', stroke: PC.cushion2, 'stroke-width': 1.7, 'stroke-linecap': 'round', d: 'M-8 -5 Q0 -2.2 8 -5' });
       return {
         update(J) {
           const G = propGeom(J, 'cushion');
-          g.setAttribute('transform', `translate(${G.cx.toFixed(1)} ${G.cy.toFixed(1)}) rotate(${G.ang.toFixed(1)})`);
+          g.setAttribute('transform', 'translate(' + G.cx.toFixed(1) + ' ' + G.cy.toFixed(1) + ') rotate(' + G.ang.toFixed(1) + ')');
         }
       };
     }
     return { update() { } };
   }
 
-  /* ---------- 캐릭터 DOM ---------- */
-  function createCharacter(host, prop) {
-    const svg = el('svg', { viewBox: '0 0 320 300', class: 'rig-svg', preserveAspectRatio: 'xMidYMid meet' });
-    const shade = el('ellipse', { cx: 160, cy: 266, rx: 62, ry: 9, fill: '#2A2330', opacity: .08 });
-    const gPropBack = el('g', {});
-    const gFarArm = el('g', {});
-    const gFarLeg = el('g', {});
-    const gBody = el('g', {});
-    const gNearLeg = el('g', {});
-    const gNearArm = el('g', {});
-    const gHead = el('g', {});
-    const gPropFront = el('g', {});
-    svg.append(shade, gPropBack, gFarArm, gFarLeg, gBody, gNearLeg, gNearArm, gHead, gPropFront);
-    const propObj = prop ? buildProp(prop, gPropBack, gPropFront) : null;
-
-    function limb(g, color, w) {
-      const line = el('line', { stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', x1: 0, y1: 0, x2: 0, y2: 0 });
-      g.appendChild(line); return line;
-    }
-    const parts = {};
-    // far arm
-    parts.fuArmL = limb(gFarArm, C.shirt2, 11);
-    parts.ffArmL = limb(gFarArm, C.skin, 9.5);
-    parts.fhandL = limb(gFarArm, C.skin, 9);
-    // far leg
-    parts.fthighL = limb(gFarLeg, C.pants2, 11.5);
-    parts.fshinL = limb(gFarLeg, C.skin, 10.5);
-    parts.ffootL = limb(gFarLeg, C.shoe, 9);
-    // torso
-    parts.torsoLow = limb(gBody, C.shirt, 27);
-    parts.torsoUp = limb(gBody, C.shirt, 26);
-    parts.hips = limb(gBody, C.pants, 23);
-    // near leg
-    parts.thighR = limb(gNearLeg, C.pants, 12);
-    parts.shinR = limb(gNearLeg, C.skin, 11);
-    parts.footR = limb(gNearLeg, C.shoe, 9.5);
-    // near arm
-    parts.uArmR = limb(gNearArm, C.shirt, 12);
-    parts.fArmR = limb(gNearArm, C.skin, 10);
-    parts.handR = limb(gNearArm, C.skin, 9.5);
-    const sleeveR = el('circle', { r: 8.5, fill: C.shirt }); gNearArm.insertBefore(sleeveR, parts.uArmR);
-
-    // head
-    const face = el('g', {});
-    parts.head = el('g', {});
-    parts.skull = el('circle', { r: HEADR, fill: C.skin });
-    const hairBack = el('path', { fill: C.hair, d: 'M -20 3 C -21 -16 -12 -22 0 -22 C 12 -22 21 -16 20 3 C 20 -6 12 -10 0 -10 C -12 -10 -20 -6 -20 3 Z' });
-    const bun = el('circle', { cx: -16, cy: -13, r: 7.5, fill: C.hair2 });
-    const hairTop = el('path', { fill: C.hair, d: 'M -20 2 C -22 -18 -10 -24 1 -24 C 13 -24 22 -16 20 2 C 17 -6 10 -9 1 -9 C -9 -9 -16 -5 -20 2 Z' });
-    const eyeL = el('ellipse', { cx: -7.5, cy: -1, rx: 1.9, ry: 2.6, fill: C.ink });
-    const eyeR = el('ellipse', { cx: 7.5, cy: -1, rx: 1.9, ry: 2.6, fill: C.ink });
-    const mouth = el('path', { d: 'M -3.6 7 Q 0 10 3.6 7', stroke: C.ink, 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round' });
-    const blushL = el('ellipse', { cx: -12, cy: 6, rx: 4, ry: 2.4, fill: C.blush, opacity: .55 });
-    const blushR = el('ellipse', { cx: 12, cy: 6, rx: 4, ry: 2.4, fill: C.blush, opacity: .55 });
-    parts.nose = el('path', { d: 'M 18 0 q 4 1.5 0 3.2', stroke: C.skinLine, 'stroke-width': 1.5, fill: 'none', 'stroke-linecap': 'round' });
-    parts.head.append(parts.skull, bun, hairBack, hairTop, eyeL, eyeR, mouth, blushL, blushR, parts.nose);
-    gHead.appendChild(parts.head);
-
-    host.appendChild(svg);
-
-    function setLine(n, a, b, w) {
-      n.setAttribute('x1', a.x.toFixed(2)); n.setAttribute('y1', a.y.toFixed(2));
-      n.setAttribute('x2', b.x.toFixed(2)); n.setAttribute('y2', b.y.toFixed(2));
-      if (w) n.setAttribute('stroke-width', w);
-    }
-
-    function draw(p) {
-      const J = fk(p);
-      const side = p.view === 'side';
-      const face = p.face === -1 ? -1 : 1;
-      // far limbs (side view: opposite side, faded)
-      const farK = 'L', nearK = 'R';
-      parts.fuArmL.setAttribute('stroke', p.farShirt || C.shirt2);
-      parts.fuArmL.setAttribute('opacity', side ? .5 : .95);
-      parts.ffArmL.setAttribute('opacity', side ? .5 : .95);
-      parts.fhandL.setAttribute('opacity', side ? .5 : .95);
-      parts.fthighL.setAttribute('opacity', side ? .5 : .95);
-      parts.fshinL.setAttribute('opacity', side ? .5 : .95);
-      parts.ffootL.setAttribute('opacity', side ? .5 : .95);
-      setLine(parts.fuArmL, J.shL, J.elbowL);
-      setLine(parts.ffArmL, J.elbowL, J.wristL);
-      setLine(parts.fhandL, J.wristL, J.handL);
-      setLine(parts.fthighL, J.hipL, J.kneeL);
-      setLine(parts.fshinL, J.kneeL, J.ankleL);
-      setLine(parts.ffootL, J.ankleL, J.toeL);
-
-      // torso
-      setLine(parts.torsoLow, J.pelvis, J.mid, 27);
-      setLine(parts.torsoUp, J.mid, J.chest, 26);
-      setLine(parts.hips, J.hipL, J.hipR, 21);
-
-      // near leg / arm
-      setLine(parts.thighR, J.hipR, J.kneeR);
-      setLine(parts.shinR, J.kneeR, J.ankleR);
-      setLine(parts.footR, J.ankleR, J.toeR);
-      setLine(parts.uArmR, J.shR, J.elbowR);
-      setLine(parts.fArmR, J.elbowR, J.wristR);
-      sleeveR.setAttribute('cx', J.shR.x.toFixed(2)); sleeveR.setAttribute('cy', J.shR.y.toFixed(2));
-      setLine(parts.handR, J.wristR, J.handR);
-
-      // head
-      parts.head.setAttribute('transform', `translate(${J.headC.x.toFixed(2)} ${J.headC.y.toFixed(2)}) rotate(${J.headA.toFixed(2)}) scale(${face} 1)`);
-      parts.nose.style.display = side ? '' : 'none';
-      eyeL.style.display = side ? 'none' : '';
-      blushL.style.display = side ? 'none' : '';
-      if (side) { eyeR.setAttribute('cx', 9); mouth.setAttribute('d', 'M 8 7 Q 11 9.6 14 7'); }
-      else { eyeR.setAttribute('cx', 7.5); mouth.setAttribute('d', 'M -3.6 7 Q 0 10 3.6 7'); }
-
-      // shadow follows body
-      const lowest = Math.max(J.pelvis.y, J.kneeL.y, J.kneeR.y, J.ankleL.y, J.ankleR.y);
-      shade.setAttribute('cx', ((J.pelvis.x + (J.chest.x - J.pelvis.x) * .3)).toFixed(1));
-      shade.setAttribute('cy', Math.min(p.shadowY || 272, lowest + 6).toFixed(1));
-      shade.setAttribute('rx', (side ? 72 : 58).toFixed(1));
-      if (propObj) propObj.update(J);
-      return J;
-    }
-    return { svg, draw, fk };
-  }
-
-  /* ---------- 자동 카메라: 동작 전체가 화면에 꽉 차게 ---------- */
-  function bounds(pose) {
-    const J = fk(pose);
-    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-    for (const k in J) {
-      const v = J[k];
-      if (!v || typeof v.x !== 'number') continue;
-      minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
-      minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
-    }
-    // 머리 반지름 보정
-    minX = Math.min(minX, J.headC.x - HEADR - 12); maxX = Math.max(maxX, J.headC.x + HEADR + 12);
-    minY = Math.min(minY, J.headC.y - HEADR - 12); maxY = Math.max(maxY, J.headC.y + HEADR + 12);
-    return { minX, minY, maxX, maxY };
-  }
-
-  function fitViewBox(svg, poses, pad, prop) {
-    pad = pad === undefined ? 16 : pad;
-    let b = { minX: 1e9, minY: 1e9, maxX: -1e9, maxY: -1e9 };
-    poses.forEach(p => {
-      const q = bounds(p);
-      b.minX = Math.min(b.minX, q.minX); b.maxX = Math.max(b.maxX, q.maxX);
-      b.minY = Math.min(b.minY, q.minY); b.maxY = Math.max(b.maxY, q.maxY);
-      if (prop) propPoints(fk(p), prop).forEach(pt => {
-        b.minX = Math.min(b.minX, pt.x); b.maxX = Math.max(b.maxX, pt.x);
-        b.minY = Math.min(b.minY, pt.y); b.maxY = Math.max(b.maxY, pt.y);
-      });
-    });
-    const W = 320, H = 300, AR = W / H;
-    let w = b.maxX - b.minX + pad * 2, h = b.maxY - b.minY + pad * 2;
-    if (w / h < AR) w = h * AR; else h = w / AR;
-    const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
-    svg.setAttribute('viewBox', `${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
-  }
-
-  global.DanbiRig = { createCharacter, fk, bounds, fitViewBox, V, add, C, propGeom, propPoints };
+  global.DanbiRig = { createCharacter, fk, bounds, fitViewBox, V, add, C, propGeom, propPoints, guideGeom, drawGuide, guideExtra, CAM };
 })(window);
-
 </script>
 <script>
 /* ===================================================================
@@ -1974,10 +2266,10 @@ h1.hero-t{max-width:88%}
   }
   function makeActor(host, ex, playing, t0) {
     const ch = DanbiRig.createCharacter(host, ex.prop);
-    DanbiRig.fitViewBox(ch.svg, seqOf(ex), 14, ex.prop);
+    DanbiRig.fitViewBox(ch.svg, seqOf(ex), 16, ex.prop, DanbiRig.guideExtra(ex));
     const a = { ch, ex, playing: !!playing, t0: t0 || performance.now() };
     actors.push(a); ch.draw(samplePose(ex, 0));
-    addGuide(ch, ex);
+    DanbiRig.drawGuide(ch, ex);
     return a;
   }
   function dropActorsFor(host) {
@@ -1997,102 +2289,6 @@ h1.hero-t{max-width:88%}
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-
-  /* ---------------- 동작 가이드 화살표 ---------------- */
-  function addGuide(ch, ex) {
-    if (ex.noGuide) return;
-    const g = { at: 'auto' };
-    if (true) {
-      const seq = seqOf(ex);
-      const A = DanbiRig.fk(seq[0]), B = DanbiRig.fk(seq[1] || seq[0]);
-      let best = null, bestD = 0;
-      [['headC', 0.9], ['chest', 0.8], ['handR', 0.9], ['kneeR', 0.9], ['pelvis', 1], ['wristR', 0.8], ['ankleR', 0.7]].forEach(([k, w]) => {
-        const d = Math.hypot(B[k].x - A[k].x, B[k].y - A[k].y) * w;
-        if (d > bestD) { bestD = d; best = k; }
-      });
-      if (!best || bestD < 26) return;
-      const V = DanbiRig.V;
-      const shift = (J, key, off) => {
-        if (key === 'headC') { const v = V(J.headA); return { x: J.headC.x + v.x * 30, y: J.headC.y + v.y * 30 }; }
-        if (key === 'chest') { const v = V(J.spineA + 90); return { x: J.chest.x + v.x * 42, y: J.chest.y + v.y * 42 }; }
-        return J[key];
-      };
-      const sa = shift(A, best, 0), sb = shift(B, best, 0);
-      const dx = sb.x - sa.x, dy = sb.y - sa.y, len = Math.hypot(dx, dy) || 1;
-      if (len < 8) return;
-      const ux = dx / len, uy = dy / len;
-      const a = { x: sa.x - ux * 6, y: sa.y - uy * 6 };
-      const b = { x: sb.x + ux * 8, y: sb.y + uy * 8 };
-      const off = Math.min(38, 12 + len * 0.14);
-      const mx = a.x + (b.x - a.x) / 2 - uy * off, my = a.y + (b.y - a.y) / 2 + ux * off;
-      const svg = ch.svg;
-      const layer = document.createElementNS(NS, 'g'); layer.setAttribute('class', 'guide'); layer.setAttribute('pointer-events', 'none');
-      const d = `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
-      const h = document.createElementNS(NS, 'path'); h.setAttribute('d', d); h.setAttribute('class', 'gpath halo'); layer.appendChild(h);
-      const p2 = document.createElementNS(NS, 'path'); p2.setAttribute('d', d); p2.setAttribute('class', 'gpath'); layer.appendChild(p2);
-      const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-      const tip = b;
-      layer.appendChild(arrowHead(tip, ang));
-      svg.appendChild(layer);
-      return;
-    }
-    const seq = seqOf(ex);
-    const A = DanbiRig.fk(seq[0]), B = DanbiRig.fk(seq[1] || seq[0]);
-    const svg = ch.svg;
-    const layer = document.createElementNS(NS, 'g');
-    layer.setAttribute('class', 'guide');
-    layer.setAttribute('pointer-events', 'none');
-    const P = (c, ang, r) => ({ x: c.x + Math.sin(ang * Math.PI / 180) * r, y: c.y - Math.cos(ang * Math.PI / 180) * r });
-    const path = d => {
-      const h = document.createElementNS(NS, 'path'); h.setAttribute('d', d); h.setAttribute('class', 'gpath halo'); layer.appendChild(h);
-      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'gpath'); layer.appendChild(p);
-    };
-    if (g.mode === 'line' || g.mode === 'curve') {
-      if (g.mode === 'curve') {
-        const a = A.mid, b = B.mid;
-        const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
-        if (len < 6) return;
-        const ux = dx / len, uy = dy / len, off = g.bow || 26;
-        const mx = a.x + dx / 2 - uy * off, my = a.y + dy / 2 + ux * off;
-        path(`M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
-        layer.appendChild(arrowHead(b, Math.atan2(dy, dx) * 180 / Math.PI));
-        svg.appendChild(layer);
-        return;
-      }
-      const a = g.at === 'kneeR' ? A.kneeR : (g.at === 'handR' ? A.wristR : A.pelvis);
-      const b = g.at === 'kneeR' ? B.kneeR : (g.at === 'handR' ? B.wristR : B.pelvis);
-      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
-      if (len < 8) return;
-      const ux = dx / len, uy = dy / len, off = 22;
-      const mx = a.x + dx / 2 - uy * off, my = a.y + dy / 2 + ux * off;
-      const p1 = { x: a.x - uy * off, y: a.y + ux * off }, p2 = { x: b.x - uy * off, y: b.y + ux * off };
-      path(`M${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`);
-      const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-      layer.appendChild(arrowHead(p2, ang));
-      svg.appendChild(layer);
-      return;
-    }
-    const map = { head: ['neckTop', 'headA', 34], chest: ['pelvis', 'spineA', 76], handR: ['shR', 'armAR', 52], elbowR: ['shR', 'foreAR', 38], kneeR: ['hipR', 'legAR', 50], pelvis: ['pelvis', 'spineA', 76] };
-    const m = map[g.at] || map.chest;
-    const c = A[m[0]], a0 = A[m[1]], a1 = B[m[1]];
-    let d = ((a1 - a0 + 540) % 360) - 180;
-    if (Math.abs(d) < 9) return;
-    const r = g.r || m[2];
-    const q0 = P(c, a0, r), q1 = P(c, a1, r);
-    const large = Math.abs(d) > 180 ? 1 : 0;
-    const sweep = d > 0 ? 1 : 0;
-    path(`M${q0.x.toFixed(1)} ${q0.y.toFixed(1)} A${r} ${r} 0 ${large} ${sweep} ${q1.x.toFixed(1)} ${q1.y.toFixed(1)}`);
-    layer.appendChild(arrowHead(q1, a1 + (d > 0 ? 90 : -90)));
-    svg.appendChild(layer);
-  }
-  function arrowHead(p, angDeg) {
-    const g = document.createElementNS(NS, 'g');
-    g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angDeg.toFixed(1)})`);
-    const poly = document.createElementNS(NS, 'path');
-    poly.setAttribute('d', 'M1 0 L-11 -5.6 L-11 5.6 Z');
-    poly.setAttribute('class', 'ghead');
-    g.appendChild(poly); return g;
-  }
 
   /* ---------------- 오디오 ---------------- */
   let AC = null;

@@ -1,6 +1,6 @@
 /* 단비랩 · 집에서 하는 부위별 스트레칭 — 서비스워커
    배포 위치: /stretch/sw.js  (index.html 과 같은 폴더) */
-const CACHE = 'danbi-stretch-v2';
+const CACHE = 'danbi-stretch-v3';
 const ASSETS = [
   './',
   './index.html',
