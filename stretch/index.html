@@ -1198,7 +1198,7 @@ h1.hero-t{max-width:88%}
       const h = pMid(J.handL, J.handR);
       const side = h.x >= J.pelvis.x ? 1 : -1;
       const w = 26;
-      const x = side > 0 ? J.pelvis.x + 76 : J.pelvis.x - 76 - w;
+      const x = side > 0 ? Math.max(h.x + 3, J.pelvis.x + 32) : Math.min(h.x - 3 - w, J.pelvis.x - 32 - w);
       const top = J.headC.y - 46;
       return { x, w, side, edge: side > 0 ? x : x + w, top, bottom: floor + 2, floor };
     }
