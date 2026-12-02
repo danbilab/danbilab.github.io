@@ -10,6 +10,13 @@
 <meta name="author" content="단비랩 (Danbi Lab)">
 <meta name="theme-color" content="#faf9f5">
 <link rel="canonical" href="https://danbilab.github.io/garden-calendar/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="텃밭 도우미">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="단비 농촌·텃밭 만능 도우미">
 <meta property="og:locale" content="ko_KR">
@@ -31,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261202d">
+<link rel="stylesheet" href="assets/style.css?v=20261202e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -174,6 +181,8 @@
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="6.4" height="6.4" rx="1.2"/><rect x="14" y="3.6" width="6.4" height="6.4" rx="1.2"/><rect x="3.6" y="14" width="6.4" height="6.4" rx="1.2"/><path d="M14 14h2.6v2.6H14zM18 18h2.4v2.4H18z"/><path d="M14 20.4h1.6M20.4 14v1.6"/></symbol>
   <symbol id="i-won" viewBox="0 0 24 24"><path d="M4 5.5 7.2 18.5 12 7l4.8 11.5L20 5.5"/><path d="M3 10.4h18M3 14.4h18"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2 21 19.8H3z"/><path d="M12 9.6v4.2"/><path d="M12 16.8h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.4V4"/><path d="m8.2 7.6 3.8-3.6 3.8 3.6"/><path d="M5 13.4v5.3A1.8 1.8 0 0 0 6.8 20.5h10.4A1.8 1.8 0 0 0 19 18.7v-5.3"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.2" y="2.4" width="11.6" height="19.2" rx="3"/><path d="M12 6.8v5.6"/><path d="m9.4 10 2.6 2.6L14.6 10"/><path d="M10.6 18.4h2.8"/></symbol>
 </svg>
 
 <header class="site-head">
@@ -185,7 +194,15 @@
         <em>AI와 글을 쓰는 단비랩입니다.</em>
       </span>
     </a>
-    <a class="head-book" href="#books">단비랩 책 <svg class="ic"><use href="#i-arrow"/></svg></a>
+    <div class="head-act">
+      <button type="button" class="head-ic" data-share aria-label="이 페이지 공유하기">
+        <svg class="ic"><use href="#i-share"/></svg><span>공유</span>
+      </button>
+      <button type="button" class="head-ic" data-install aria-label="홈 화면에 추가 — 텃밭 도우미">
+        <svg class="ic"><use href="#i-install"/></svg><span>홈 화면</span>
+      </button>
+      <a class="head-book" href="#books">단비랩 책 <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
   <nav class="tabbar wrap" role="tablist" aria-label="도우미 기능">
     <button type="button" class="tab is-on" id="tab-grow" role="tab" aria-selected="true" aria-controls="panel-grow" data-tab="grow"><span class="tab-ic" aria-hidden="true">🌱</span><span class="tab-tx">파종·물주기</span></button>
@@ -207,6 +224,14 @@
         <p class="eyebrow"><span class="dot"></span>무료 · 회원가입 없음 · 2026년 12월 기준</p>
         <h1>심는 날부터<br><span class="hl">장보고 남은 채소까지</span></h1>
         <p class="lede">텃밭에 언제 심고 언제 물 줄지, 마트에서 사 온 대파와 고구마를 어디에 둘지. 농사와 살림에 필요한 다섯 가지를 한 화면에 모았어요.</p>
+        <div class="hero-actions">
+          <button type="button" class="act-btn" data-install>
+            <svg class="ic"><use href="#i-install"/></svg>홈 화면에 추가
+          </button>
+          <button type="button" class="act-btn is-ghost" data-share>
+            <svg class="ic"><use href="#i-share"/></svg>공유하기
+          </button>
+        </div>
         <div class="quick-grid">
           <button type="button" class="quick-card" data-tab="keep"><span class="qc-ic" aria-hidden="true">🥦</span><b>제철 보관법</b><em>대파·감자부터 딸기까지 20가지</em></button>
           <button type="button" class="quick-card" data-tab="pest"><span class="qc-ic" aria-hidden="true">🐛</span><b>병해충 진단</b><em>증상만 고르면 원인과 방제법</em></button>
@@ -754,6 +779,14 @@
         <p>AI와 글을 쓰는 단비랩입니다.</p>
       </div>
     </div>
+    <div class="foot-app">
+      <b>바탕화면에 두고 쓰기</b>
+      <p>아이콘을 홈 화면에 추가하면 주소를 찾지 않아도 됩니다.</p>
+      <div class="foot-app-btns">
+        <button type="button" class="foot-btn" data-install><svg class="ic"><use href="#i-install"/></svg>홈 화면에 추가</button>
+        <button type="button" class="foot-btn" data-share><svg class="ic"><use href="#i-share"/></svg>공유하기</button>
+      </div>
+    </div>
     <div class="foot-links">
       <a href="https://smartstore.naver.com/danbilab" target="_blank" rel="noopener noreferrer">스마트스토어</a>
       <a href="https://store.kakao.com/danbilab" target="_blank" rel="noopener noreferrer">톡스토어</a>
@@ -767,11 +800,30 @@
   </div>
 </footer>
 
+<dialog class="sheet app-sheet" id="appSheet" aria-labelledby="appSheetTitle">
+  <div class="sheet-inner">
+    <button type="button" class="sheet-x" data-app-close aria-label="닫기">×</button>
+    <div class="app-head">
+      <img class="app-ic" src="icons/icon-192.png" width="56" height="56" alt="텃밭 도우미 앱 아이콘">
+      <div class="app-hd-tx">
+        <p class="app-kicker">홈 화면에 추가</p>
+        <h2 id="appSheetTitle">텃밭 도우미</h2>
+        <p class="app-sub">앱처럼 바로 열립니다 · 무료 · 회원가입 없음</p>
+      </div>
+    </div>
+    <p class="app-lead">바탕화면에 아이콘을 두면 다음부터는 주소를 찾지 않아도 됩니다. 아이콘을 누르면 텃밭 도우미가 바로 열립니다.</p>
+    <button type="button" class="app-now" id="appNow" data-app-now hidden>지금 바로 추가</button>
+    <ul class="app-steps" id="appSteps"></ul>
+    <p class="app-note">아이콘과 이름은 위 그림과 같습니다. 지우고 싶을 때는 아이콘을 길게 눌러 삭제하세요.</p>
+  </div>
+</dialog>
+
 <script src="assets/qrcode.min.js?v=1.4.4"></script>
 <script src="assets/config.js?v=20261202d"></script>
 <script src="assets/data.js?v=20261202d"></script>
 <script src="assets/guide-data.js?v=20261202d"></script>
 <script src="assets/app.js?v=20261202d"></script>
 <script src="assets/guide.js?v=20261202d"></script>
+<script src="assets/share-install.js?v=20261202a"></script>
 </body>
 </html>

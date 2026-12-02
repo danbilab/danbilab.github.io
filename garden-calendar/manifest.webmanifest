@@ -1,0 +1,57 @@
+{
+  "id": "/garden-calendar/",
+  "scope": "/garden-calendar/",
+  "start_url": "/garden-calendar/",
+  "name": "단비 농촌·텃밭 만능 도우미",
+  "short_name": "텃밭 도우미",
+  "description": "제철 농산물 보관법 20가지, 증상으로 찾는 텃밭 병해충 진단, 농업경영체·지원금 조건, 생산자 QR 명함까지. 회원가입 없이 무료로 쓰는 농촌·텃밭 도우미.",
+  "lang": "ko",
+  "dir": "ltr",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#faf9f5",
+  "theme_color": "#faf9f5",
+  "categories": ["lifestyle", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "파종·물주기",
+      "short_name": "파종",
+      "url": "/garden-calendar/#grow"
+    },
+    {
+      "name": "제철 보관법",
+      "short_name": "보관법",
+      "url": "/garden-calendar/#keep"
+    },
+    {
+      "name": "병해충 진단",
+      "short_name": "병해충",
+      "url": "/garden-calendar/#pest"
+    },
+    {
+      "name": "지원금·경영체",
+      "short_name": "지원금",
+      "url": "/garden-calendar/#help"
+    }
+  ]
+}

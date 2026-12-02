@@ -806,3 +806,85 @@ body.sheet-open{overflow:hidden}
   .section{padding:24px 0}
   .panel[hidden]{display:none !important}
 }
+
+/* ---------- 공유 · 홈 화면(바탕화면) 추가 ---------- */
+.head-act{display:flex;align-items:center;gap:7px;flex:none}
+.head-ic{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:36px;padding:0 13px;border-radius:999px;
+  background:var(--paper);border:1.5px solid var(--line-2);
+  font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--green-700);
+  white-space:nowrap;transition:background .18s,border-color .18s;
+}
+.head-ic .ic{font-size:15px}
+.head-ic:hover{background:var(--green-50);border-color:var(--green-100)}
+@media (max-width:620px){
+  .head-ic{width:36px;padding:0;border-radius:12px}
+  .head-ic span{display:none}
+}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.act-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 20px;border-radius:999px;
+  background:var(--green);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 14px 28px -20px rgba(44,84,55,.95);
+  transition:background .18s,transform .18s,box-shadow .18s;
+}
+.act-btn .ic{font-size:17px}
+.act-btn:hover{background:var(--green-700);transform:translateY(-2px)}
+.act-btn.is-ghost{background:var(--paper);color:var(--green-700);border:1.5px solid var(--green-100);box-shadow:var(--shadow-sm)}
+.act-btn.is-ghost:hover{background:var(--green-50);border-color:var(--green-300)}
+
+.foot-app{max-width:290px}
+.foot-app b{font-size:14.5px;letter-spacing:-.02em}
+.foot-app p{font-size:13px;color:rgba(239,235,220,.62);line-height:1.6;margin-top:4px}
+.foot-app-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.foot-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 15px;border-radius:999px;
+  border:1px solid rgba(239,235,220,.24);background:rgba(239,235,220,.1);
+  color:#f4f1e6;font-size:13.5px;font-weight:800;
+  transition:background .18s,border-color .18s;
+}
+.foot-btn .ic{font-size:15px}
+.foot-btn:hover{background:rgba(239,235,220,.2);border-color:rgba(239,235,220,.4)}
+
+/* 앱으로 열려 있으면 '추가' 버튼은 감춘다 */
+html.is-app [data-install]{display:none !important}
+
+/* ---------- 홈 화면 추가 안내 시트 ---------- */
+.app-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;clear:both}
+.app-ic{width:56px;height:56px;border-radius:16px;flex:none;box-shadow:0 10px 22px -14px rgba(30,42,32,.7)}
+.app-kicker{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--green-700);text-transform:uppercase}
+.app-hd-tx h2{font-size:clamp(20px,4.6vw,24px);letter-spacing:-.04em;line-height:1.25}
+.app-sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+.app-lead{font-size:15.5px;line-height:1.78;color:var(--ink-2);margin-bottom:14px;word-break:keep-all}
+.app-now{
+  width:100%;padding:14px 16px;border-radius:16px;margin-bottom:14px;
+  background:var(--green);color:#fff;font-size:16px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 16px 32px -22px rgba(44,84,55,.95);
+  transition:background .18s;
+}
+.app-now:hover{background:var(--green-700)}
+.app-steps{display:flex;flex-direction:column;gap:8px}
+.app-step{padding:12px 14px;border-radius:16px;border:1.5px solid var(--line-2);background:#fff}
+.app-step.is-you{border-color:var(--green-300);background:var(--green-50)}
+.app-step-tx em{
+  display:inline-block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.02em;
+  color:#fff;background:var(--green);border-radius:999px;padding:2px 9px;margin-bottom:5px;
+}
+.app-step-tx b{display:block;font-size:15px;letter-spacing:-.02em;line-height:1.45}
+.app-step-tx span{display:block;font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:2px;word-break:keep-all}
+.app-note{font-size:12.5px;line-height:1.65;color:var(--muted);margin-top:12px}
+body.app-lock{overflow:hidden}
+
+@media (max-width:520px){
+  .hero-actions{gap:8px}
+  .act-btn{padding:11px 17px;font-size:15px}
+  .foot-app{max-width:none}
+}
+
+@media print{
+  .head-act,.hero-actions,.foot-app,.app-sheet{display:none !important}
+}
