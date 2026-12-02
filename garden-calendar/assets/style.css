@@ -112,6 +112,12 @@ dl,dd,dt{margin:0}
 .tab:hover{background:var(--green-50);color:var(--green-700)}
 .tab.is-on{background:var(--green);color:#fff;box-shadow:0 8px 18px -12px rgba(44,84,55,.9)}
 .tab.is-on:hover{background:var(--green-700);color:#fff}
+@media (min-width:820px){
+  .tabbar{display:flex;justify-content:center;gap:8px;padding-bottom:10px}
+  .tab{flex-direction:row;gap:8px;padding:10px 20px;font-size:14.5px;border-radius:999px;border:1px solid transparent}
+  .tab .tab-ic{font-size:18px}
+  .tab .tab-tx{overflow:visible}
+}
 
 /* ---------- 패널 ---------- */
 .panel{display:none}

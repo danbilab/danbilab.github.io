@@ -181,6 +181,12 @@
   var keepCat = '전체';
   var keepQuery = '';
 
+  function shortLife(life) {
+    var s = String(life || '').split('(')[0].trim();
+    s = s.replace(/^(실온|냉장|냉동)[\s·]*/, '').replace(/^(실온|냉장|냉동)[\s·]*/, '').trim();
+    return s || String(life || '');
+  }
+
   function renderKeep() {
     keepReady = true;
     var chips = $('#keepChips');
@@ -197,7 +203,7 @@
         '<span class="pc-emoji" aria-hidden="true">' + (it.emoji || '🥬') + '</span>' +
         '<span class="pick-name">' + esc(it.name) + '</span>' +
         '<span class="pick-badge" data-best="' + esc(it.best) + '">' + esc(it.best) + '</span>' +
-        '<span class="pick-meta">' + esc(it.life.split(' ')[0]) + '</span>' +
+        '<span class="pick-meta">' + esc(shortLife(it.life)) + '</span>' +
       '</button>';
     }).join('');
 
