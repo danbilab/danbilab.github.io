@@ -194,7 +194,7 @@ h1.hero-t{max-width:88%}
   box-shadow:0 4px 14px rgba(120,80,50,.05);text-align:left;transition:transform .14s}
 .mrow:active{transform:scale(.99)}
 .mrow .thumb{flex:0 0 auto;width:62px;height:62px;border-radius:14px;background:var(--cbg);overflow:hidden;position:relative}
-.mrow .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.mrow .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.22)}
 .mrow .txt{flex:1;min-width:0}
 .mrow .txt b{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em}
 .mrow .txt span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1560,7 +1560,7 @@ h1.hero-t{max-width:88%}
   /* ---------------- 동작 시범 (3D 일러스트 2컷 크로스페이드) ---------------- */
   const poseViews = [];
   const FADE_MS = 2100;    // 시작↔끝 포즈 전환 주기 (약 2.1초)
-  const FADE_FRAC = .34;   // 그중 서로 겹쳐 바뀌는 구간
+  const FADE = 460;        // 한 번 바뀔 때 부드럽게 겹치는 시간
   function dropPoseViewsFor(host) {
     for (let i = poseViews.length - 1; i >= 0; i--) if (poseViews[i].host === host) poseViews.splice(i, 1);
     host.innerHTML = '';
@@ -1583,16 +1583,16 @@ h1.hero-t{max-width:88%}
   let lastT = 0;
   function loop(t) {
     const dt = Math.min(.06, (t - lastT) / 1000 || 0); lastT = t;
-    const f = FADE_FRAC;
+    const half = FADE_MS / 2, h = FADE / 2;
     poseViews.forEach(v => {
       if (!v.animate) return;
       v.t = (v.t + dt * 1000) % FADE_MS;
-      const u = v.t / FADE_MS;
       let o;
-      if (u < .5 - f / 2) o = 0;
-      else if (u < .5 + f / 2) o = (u - (.5 - f / 2)) / f;
-      else if (u < 1 - f / 2) o = 1;
-      else o = 1 - (u - (1 - f / 2)) / f;
+      if (v.t < half - h) o = 0;
+      else if (v.t < half + h) o = (v.t - (half - h)) / FADE;
+      else if (v.t < FADE_MS - h) o = 1;
+      else o = 1 - (v.t - (FADE_MS - h)) / FADE;
+      o = Math.max(0, Math.min(1, o));
       v.b.style.opacity = o < .004 ? 0 : o.toFixed(3);
     });
     tick(dt);
