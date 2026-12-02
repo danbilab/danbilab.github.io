@@ -300,6 +300,10 @@ body.sheet-lock{overflow:hidden}
 }
 .warm b{font-weight:800}
 
+/* 사주로 보면 — 생년월일을 넣었을 때만 */
+.saju-note{margin-top:12px;padding:14px 15px;border-radius:16px;background:#F4F1FF;border:1px solid #E4DDF8;font-size:15.5px;line-height:1.68;color:#4B3A78}
+.saju-note b{font-weight:800}
+
 /* 접기 */
 .acc{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
 .acc > summary{

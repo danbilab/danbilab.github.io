@@ -422,7 +422,7 @@
     compat: { label: '궁합', title: '궁합', sub: '보고 싶은 궁합을 누르면 두 사람 케미가 바로 떠요.', chips: ['전체', '연애', '돈', '일', '친구', '가족', '반전'] },
     physio: { label: '손금·관상', title: '손금·관상', sub: '사진 한 장, 또는 그림으로 골라서 봐요.', chips: ['전체', '손금', '관상'] },
     world: { label: '세계 점술', title: '세계 점술', sub: '룬·수정구·주역, 다른 결의 지혜.', chips: ['전체', '룬', '수정구', '주역', '오라'] },
-    aime: { label: 'AI 성향', title: 'AI 성향', sub: '카드를 고르면 내 성향을 바로 풀어 드려요.', chips: ['전체', '성향', '돈', '연애', '멘탈', '강점'] }
+    aime: { label: 'AI 성향', title: 'AI 성향', sub: '카드를 고르면 5문항으로 내 성향을 풀어 드려요.', chips: ['전체', '성향', '돈', '연애', '멘탈', '강점'] }
   };
 
   var CARDS = {
@@ -471,10 +471,10 @@
     ],
     aime: [
       { id: 'type', title: '3분 컷! 내 본성 팩폭 테스트', tags: ['성향'], thumb: 'brain', desc: '10문항이면 내 타입 바로 나옴', theme: 'aime' },
-      { id: 'aMoney', title: '내가 돈 버는 진짜 스타일은?', tags: ['돈'], thumb: 'coin', desc: '나한테 맞는 일·부업·사업 방식', theme: 'aime' },
-      { id: 'aLove', title: '연애할 때 자꾸 꼬이는 진짜 이유', tags: ['연애'], thumb: 'heart', desc: '끌리는 유형과 지치는 순간', theme: 'aime' },
-      { id: 'aMental', title: '지금 내 멘탈 배터리 몇 %?', tags: ['멘탈'], thumb: 'leaf', desc: '오늘 컨디션과 10분 충전법', theme: 'aime' },
-      { id: 'aPower', title: '남들이 부러워하는 내 숨은 무기 3가지', tags: ['강점'], thumb: 'spark', desc: '아직 안 꺼낸 강점 찾기', theme: 'aime' }
+      { id: 'aMoney', title: '내가 돈 버는 진짜 스타일은?', tags: ['돈'], thumb: 'coin', desc: '5문항이면 내 돈 타입 나옴', theme: 'aime' },
+      { id: 'aLove', title: '연애할 때 자꾸 꼬이는 진짜 이유', tags: ['연애'], thumb: 'heart', desc: '5문항이면 꼬이는 이유가 보여요', theme: 'aime' },
+      { id: 'aMental', title: '지금 내 멘탈 배터리 몇 %?', tags: ['멘탈'], thumb: 'leaf', desc: '5문항이면 오늘 배터리 확인', theme: 'aime' },
+      { id: 'aPower', title: '남들이 부러워하는 내 숨은 무기 3가지', tags: ['강점'], thumb: 'spark', desc: '5문항이면 내 무기 3가지', theme: 'aime' }
     ]
   };
 
@@ -1697,49 +1697,227 @@
     } catch (e) { return null; }
   }
 
-  function paintAime(card, box) {
-    var ax = quickDone() ? quickAxes() : deepAxes();
-    var r = safeR();
-    if (card.id === 'type') { paintAimeType(card, box); return; }
-    if (!ax && !r) { paintAimeGate(card, box); return; }
-    var q = card.id === 'aMoney' ? aiMoney(ax, r)
-      : card.id === 'aLove' ? aiLove(ax, r)
-        : card.id === 'aMental' ? aiMental(ax, r)
-          : aiPower(ax, r);
-    box.innerHTML = themeHero(q) + blocksHtml(q.blocks) +
-      (q.warm ? '<div class="warm">' + q.warm + '</div>' : '') +
-      (q.note ? '<p class="note" style="margin-top:10px">' + esc(q.note) + '</p>' : '') +
-      (!ax ? '<div class="acc" style="margin-top:14px"><details><summary>🧠 10문항 더 하면 더 정확해져요</summary><div class="acc-body" id="aiQuizSlot"></div></details></div>' : '') +
-      '<p class="note" style="margin-top:10px">답과 생년월일은 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>';
-    var slot = $('#aiQuizSlot');
-    if (slot) {
-      slot.innerHTML = '<p class="note" style="margin-bottom:10px">질문 열 개에 답하면 내 본성까지 함께 풀어 드려요.</p>' +
-        '<button class="btn btn-primary btn-sm" type="button" id="aiGoQuiz">3분 컷 테스트 시작</button>';
-      var g = $('#aiGoQuiz');
-      if (g) g.addEventListener('click', function () { renderQuiz(card, box, function () { paintAime(card, box); }); });
-    }
+  /* ====================== AI 성향: 주제별 5문항 테스트 ====================== */
+  var TQKEY = 'danbi.aime.topic.v1';
+  var QHEAD = { aMoney: '돈 테스트', aLove: '연애 테스트', aMental: '멘탈 테스트', aPower: '강점 테스트' };
+  var TQ = {
+    aMoney: [
+      { id: 'm1', q: '통장에 돈이 들어왔다. 제일 먼저 하는 건?', o: [
+        { l: '고정 지출과 저축부터 자동으로 빼 둔다', w: { act: -2, decide: -2, think: -1 } },
+        { l: '이번 달에 쓸 곳을 정리해 둔다', w: { act: -1, decide: 0, think: -1 } },
+        { l: '일단 두고 필요할 때 꺼내 쓴다', w: { act: 2, decide: 2, think: 1 } }
+      ] },
+      { id: 'm2', q: "아는 사람이 '이거 하면 돈 된다'고 한다. 나는?", o: [
+        { l: '얼마나 남는지 계산부터 해 본다', w: { act: -1, decide: -1, think: -2 } },
+        { l: '작은 금액으로 먼저 해 보고 정한다', w: { act: 2, decide: -1, think: 0 } },
+        { l: '재밌어 보이면 바로 시작한다', w: { act: 1, decide: 2, think: 2 } }
+      ] },
+      { id: 'm3', q: '큰 지출 앞에서 나는?', o: [
+        { l: '하루 자고 다시 생각한다', w: { act: -1, decide: -2, think: -1 } },
+        { l: '가격을 비교해 제일 나은 걸 고른다', w: { act: -1, decide: 0, think: -2 } },
+        { l: '필요하면 그 자리에서 결제한다', w: { act: 1, decide: 2, think: 1 } }
+      ] },
+      { id: 'm4', q: '돈 버는 방식 중 제일 끌리는 건?', o: [
+        { l: '매달 같은 날 들어오는 안정', w: { act: -2, decide: -2, think: -2 } },
+        { l: '내 손으로 만들어 파는 것', w: { act: 1, decide: -1, think: 1 } },
+        { l: '크게 한 번 잡는 판', w: { act: 2, decide: 2, think: 2 } }
+      ] },
+      { id: 'm5', q: '통장 잔고를 볼 때 드는 생각은?', o: [
+        { l: '숫자가 늘었는지 확인하고 안심한다', w: { act: -1, decide: -1, think: -2 } },
+        { l: '어디에 썼는지 훑어본다', w: { act: -1, decide: 0, think: -1 } },
+        { l: '다음에 뭘 할지 생각한다', w: { act: 1, decide: 1, think: 1 } }
+      ] }
+    ],
+    aLove: [
+      { id: 'l1', q: '좋아하는 사람이 생겼다. 나는?', o: [
+        { l: '티 안 내고 혼자 마음을 키운다', w: { emotion: -2, relation: 1 }, s: -3 },
+        { l: '가끔 표현하며 반응을 살핀다', w: { emotion: 1, relation: 0 }, s: 1 },
+        { l: '먼저 다가가 마음을 말한다', w: { emotion: 2, relation: -1 }, s: 3 }
+      ] },
+      { id: 'l2', q: '연락이 반나절 없다. 드는 생각은?', o: [
+        { l: '각자의 시간이니 괜찮다', w: { emotion: 0, relation: 2 }, s: 2 },
+        { l: '괜찮은 척하다가 나중에 서운하다고 말한다', w: { emotion: -1, relation: -1 }, s: -2 },
+        { l: '먼저 연락해서 뭐 하는지 물어본다', w: { emotion: 1, relation: -2 }, s: 0 }
+      ] },
+      { id: 'l3', q: '다툰 다음 날, 나는?', o: [
+        { l: '먼저 말을 걸어 풀고 싶다', w: { emotion: 2, relation: -1 }, s: 3 },
+        { l: '시간을 두고 정리한 뒤 말한다', w: { emotion: -2, relation: 1 }, s: 1 },
+        { l: '상대가 먼저 오길 기다린다', w: { emotion: -1, relation: -1 }, s: -3 }
+      ] },
+      { id: 'l4', q: '나에게 편한 사랑은?', o: [
+        { l: '자주 보고 하루 종일 붙어 있어도 좋다', w: { emotion: 1, relation: -2 }, s: 1 },
+        { l: '각자 생활을 지키는 사이', w: { emotion: 0, relation: 2 }, s: 2 },
+        { l: '상대에 따라 달라진다', w: { emotion: 0, relation: 0 }, s: 0 }
+      ] },
+      { id: 'l5', q: '마음이 식는 순간은?', o: [
+        { l: '대화가 점점 줄어들 때', w: { emotion: 1, relation: -1 }, s: -1 },
+        { l: '내 마음을 몰라 줄 때', w: { emotion: 1, relation: -2 }, s: -2 },
+        { l: '구속하려 할 때', w: { emotion: -1, relation: 2 }, s: 1 }
+      ] }
+    ],
+    aMental: [
+      { id: 't1', q: '오늘 아침, 눈을 떴을 때 기분은?', o: [
+        { l: '개운하게 바로 일어났다', s: 6, w: { energy: 1 } },
+        { l: '그럭저럭 일어났다', s: 0, w: { energy: 0 } },
+        { l: '몸이 무거워 겨우 일어났다', s: -6, w: { energy: -1 } }
+      ] },
+      { id: 't2', q: '오늘 하루, 머리에 제일 자주 떠오른 건?', o: [
+        { l: '해야 할 일 목록', s: -2, w: { energy: 0, emotion: -1 } },
+        { l: '그냥 멍하니 쉬고 싶다', s: -4, w: { energy: -2 } },
+        { l: '빨리 끝내고 내 시간 갖고 싶다', s: 2, w: { energy: 1 } }
+      ] },
+      { id: 't3', q: '속이 상했을 때 나는?', o: [
+        { l: '그 자리에서 말하고 턴다', s: 2, w: { emotion: 2 } },
+        { l: '혼자 삭이고 잊으려 한다', s: -5, w: { emotion: -2 } },
+        { l: '잠깐 멈추고 천천히 정리한다', s: 3, w: { emotion: 0 } }
+      ] },
+      { id: 't4', q: '갑자기 한 시간이 생겼다.', o: [
+        { l: '밀린 일을 조금이라도 한다', s: -1, w: { energy: 0 } },
+        { l: '눕거나 산책하며 쉰다', s: 6, w: { energy: -2 } },
+        { l: '누군가를 만나 이야기한다', s: 3, w: { energy: 2 } }
+      ] },
+      { id: 't5', q: '요즘 잠은?', o: [
+        { l: '잘 자고 아침이 가볍다', s: 5, w: { energy: 1 } },
+        { l: '자다 깨는 날이 많다', s: -5, w: { energy: -1 } },
+        { l: '늦게 자지만 푹 잔다', s: 0, w: { energy: 0 } }
+      ] }
+    ],
+    aPower: [
+      { id: 'p1', q: '갑자기 문제가 터졌다. 제일 먼저 하는 건?', o: [
+        { l: '원인부터 차근차근 정리한다', w: { think: -2, act: -1 } },
+        { l: '일단 움직여서 막는다', w: { act: 2, think: 1 } },
+        { l: '누구에게 알리고 함께 방법을 찾는다', w: { energy: 2, relation: -1 } }
+      ] },
+      { id: 'p2', q: '여럿이 모인 자리에서 나는?', o: [
+        { l: '자료와 근거로 설명한다', w: { think: -2, energy: -1 } },
+        { l: '분위기를 띄우고 말을 잇는다', w: { energy: 2, think: 1 } },
+        { l: '아무도 안 꺼낸 아이디어를 던진다', w: { think: 2, act: 2 } }
+      ] },
+      { id: 'p3', q: '까다로운 사람을 대할 때?', o: [
+        { l: '하고 싶은 말을 정면으로 한다', w: { emotion: 2, relation: 1 } },
+        { l: '상대 입장을 먼저 들어 본다', w: { relation: -2, emotion: -1 } },
+        { l: '거리를 두고 지켜본다', w: { relation: 2, emotion: -1 } }
+      ] },
+      { id: 'p4', q: '일을 맡으면?', o: [
+        { l: '순서를 짜서 하나씩 끝낸다', w: { act: -2, think: -1 } },
+        { l: '큰 그림부터 그리고 달린다', w: { act: 2, think: 1 } },
+        { l: '같이 할 사람부터 찾는다', w: { energy: 2, relation: -1 } }
+      ] },
+      { id: 'p5', q: '주변에서 자주 듣는 말은?', o: [
+        { l: "'네가 정리해 주면 편해'", w: { think: -1, act: -1 } },
+        { l: "'너랑 있으면 재밌어'", w: { energy: 2, emotion: 1 } },
+        { l: "'너는 일단 해보는구나'", w: { act: 2, think: 1 } }
+      ] }
+    ]
+  };
+  var SMT = {
+    energy: { L: '혼자 깊어짐', R: '사람 잇기' },
+    think: { L: '근거 찾기', R: '감 알아채기' },
+    act: { L: '미리 그리기', R: '일단 시작' },
+    emotion: { L: '온도 낮추기', R: '마음 드러냄' },
+    decide: { L: '안 잃기', R: '순간에 잡기' },
+    relation: { L: '곁 챙기기', R: '거리 지키기' }
+  };
+
+  function tqStore() { return loadJSON(TQKEY) || {}; }
+  function tqAns(id) { var o = tqStore()[id]; return (o && o.a) || {}; }
+  function tqSet(id, a) { var o = tqStore(); o[id] = { a: a }; saveJSON(TQKEY, o); }
+  function tqList(id) { return TQ[id] || []; }
+  function tqDone(id) {
+    var a = tqAns(id), qs = tqList(id);
+    if (!qs.length) return false;
+    for (var i = 0; i < qs.length; i++) if (a[qs[i].id] == null) return false;
+    return true;
+  }
+  function tqCursor(id) {
+    var a = tqAns(id), qs = tqList(id);
+    for (var i = 0; i < qs.length; i++) if (a[qs[i].id] == null) return i;
+    return qs.length;
+  }
+  function tqMood(id) {
+    var a = tqAns(id), s = 0;
+    tqList(id).forEach(function (q) {
+      var oi = a[q.id]; if (oi == null || !q.o[oi]) return;
+      s += (q.o[oi].s || 0);
+    });
+    return s;
+  }
+  function tqAxes(id) {
+    var a = tqAns(id), sum = {}, mx = {};
+    QAX.forEach(function (x) { sum[x.k] = 0; mx[x.k] = 0; });
+    tqList(id).forEach(function (q) {
+      var oi = a[q.id]; if (oi == null || !q.o[oi]) return;
+      var sel = q.o[oi];
+      QAX.forEach(function (x) {
+        var best = 0;
+        q.o.forEach(function (o) { var v = Math.abs((o.w || {})[x.k] || 0); if (v > best) best = v; });
+        mx[x.k] += best;
+        sum[x.k] += ((sel.w || {})[x.k] || 0);
+      });
+    });
+    var out = {};
+    QAX.forEach(function (x) { out[x.k] = mx[x.k] ? clampN(Math.round(50 + 50 * sum[x.k] / mx[x.k]), 6, 94) : 50; });
+    return out;
   }
 
-  var GATE_HEAD = {
-    aMoney: '10문항이면 내 돈 타입이 나와요',
-    aLove: '10문항이면 내 연애 패턴이 보여요',
-    aMental: '10문항이면 오늘 배터리가 보여요',
-    aPower: '10문항이면 내 무기가 보여요'
-  };
-  function paintAimeGate(card, box) {
-    box.innerHTML = themeHero({ kicker: 'AI 성향 · 1분이면 충분', h1: GATE_HEAD[card.id] || '10문항이면 바로 보여드려요', chips: ['#10문항', '#익명'] }) +
-      '<p class="note" style="margin-top:12px">10문항에 답하면 내 본성부터 돈·연애·멘탈까지 한 번에 풀어 드려요. 생년월일을 넣으면 사주까지 겹쳐 더 정확해져요.</p>' +
-      '<div class="gate-btns">' +
-      '<button class="btn btn-primary" type="button" id="gateQuiz">🧠 10문항으로 바로 보기</button>' +
-      '<button class="btn btn-ghost" type="button" id="gateBirthBtn">생년월일 넣기</button></div>' +
-      '<div id="gateBirth" hidden style="margin-top:14px"></div>';
-    var gq = $('#gateQuiz');
-    if (gq) gq.addEventListener('click', function () { renderQuiz(card, box, function () { paintAime(card, box); }); });
-    var gb = $('#gateBirthBtn'), slot = $('#gateBirth');
-    if (gb && slot) gb.addEventListener('click', function () {
+  function paintAime(card, box) {
+    if (card.id === 'type') { paintAimeType(card, box); return; }
+    if (!tqDone(card.id)) { renderTopicQuiz(card, box); return; }
+    var ax = tqAxes(card.id), mood = tqMood(card.id), r = safeR();
+    var q = card.id === 'aMoney' ? aiMoney(ax, r)
+      : card.id === 'aLove' ? aiLove(ax, r, mood)
+        : card.id === 'aMental' ? aiMental(ax, r, mood)
+          : aiPower(ax, r);
+    box.innerHTML = themeHero(q) + blocksHtml(q.blocks) +
+      (q.saju ? '<div class="saju-note">' + q.saju + '</div>' : '') +
+      (q.warm ? '<div class="warm">' + q.warm + '</div>' : '') +
+      (q.note ? '<p class="note" style="margin-top:10px">' + esc(q.note) + '</p>' : '') +
+      '<div class="gate-btns" style="margin-top:16px">' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="tqAgain">다시 하기</button>' +
+      (!quickDone() ? '<button class="btn btn-ghost btn-sm" type="button" id="tqDeep">본성 10문항 테스트</button>' : '') +
+      (!r ? '<button class="btn btn-ghost btn-sm" type="button" id="tqBirth">생년월일 넣기</button>' : '') +
+      '</div>' +
+      '<div id="tqBirthSlot" hidden style="margin-top:14px"></div>' +
+      '<p class="note" style="margin-top:10px">답과 생년월일은 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>';
+    var again = $('#tqAgain');
+    if (again) again.addEventListener('click', function () { tqSet(card.id, {}); paintAime(card, box); });
+    var deep = $('#tqDeep');
+    if (deep) deep.addEventListener('click', function () { renderQuiz(card, box, function () { paintAime(card, box); }); });
+    var bs = $('#tqBirth'), slot = $('#tqBirthSlot');
+    if (bs && slot) bs.addEventListener('click', function () {
       if (!slot.innerHTML) { slot.innerHTML = birthFormHtml(); bindBirthForm(function () { paintAime(card, box); }); }
       slot.hidden = !slot.hidden;
     });
+  }
+
+  /* 주제별 5문항 퀴즈 화면 — 3분 컷 테스트와 같은 카드·큰 글씨·진행도 */
+  function renderTopicQuiz(card, box) {
+    var id = card.id, qs = tqList(id), a = tqAns(id), i = tqCursor(id);
+    if (i >= qs.length) { paintAime(card, box); return; }
+    var q = qs[i];
+    box.innerHTML = '<div class="qz-top"><span class="qz-step">' + (i + 1) + ' / ' + qs.length + ' · ' + esc(QHEAD[id] || '성향 테스트') + '</span>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="qzClose">그만두기</button></div>' +
+      '<div class="qz-prog"><i style="width:' + Math.round(i / qs.length * 100) + '%"></i></div>' +
+      '<h3 class="qz-q">' + esc(q.q) + '</h3><div class="qz-opts">' +
+      q.o.map(function (o, oi) {
+        return '<button class="qz-opt" type="button" data-oi="' + oi + '"><span class="n">' + String.fromCharCode(65 + oi) + '</span><span>' + esc(o.l) + '</span></button>';
+      }).join('') + '</div>' +
+      (i > 0 ? '<button class="btn btn-ghost btn-sm qz-back" type="button" id="qzPrev">← 이전 질문</button>' : '') +
+      '<p class="note" style="margin-top:14px">' + (i === 0 ? '마음에 드는 답을 누르면 바로 다음으로 넘어가요. ' : '') + '답은 이 브라우저에만 저장돼요.</p>';
+    $$('.qz-opt', box).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var st = tqAns(id); st[q.id] = +btn.getAttribute('data-oi'); tqSet(id, st);
+        renderTopicQuiz(card, box);
+      });
+    });
+    var prev = $('#qzPrev');
+    if (prev) prev.addEventListener('click', function () {
+      var st = tqAns(id), p = qs[Math.max(0, i - 1)];
+      delete st[p.id]; tqSet(id, st);
+      renderTopicQuiz(card, box);
+    });
+    var cl = $('#qzClose');
+    if (cl) cl.addEventListener('click', function () { closeSheet(); });
   }
 
   function renderQuiz(card, box, doneFn) {
@@ -1809,50 +1987,59 @@
   }
 
   function aiMoney(ax, r) {
+    var mKey = (ax.act >= 55 ? 'R' : 'L') + (ax.decide >= 55 ? 'R' : 'L');
+    var p = AI_MONEY_P[mKey] || AI_MONEY_P['LL'];
     var m = r ? (AI_MONEY[r.topGroup] || AI_MONEY['재성']) : null;
-    var mKey = ax ? ((ax.act >= 55 ? 'R' : 'L') + (ax.decide >= 55 ? 'R' : 'L')) : 'LL';
-    var p = ax ? AI_MONEY_P[mKey] : null;
     var MLAB = { LL: '모으는형', LR: '계획형', RL: '시험형', RR: '승부형' };
-    var base = m || p;
-    var chips = ['#돈타입', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#' + MLAB[mKey]];
     return {
-      kicker: 'AI 성향 · 돈 버는 스타일',
-      h1: base.h, chips: chips,
-      blocks: [
-        { i: '💸', t: '돈 버는 방식', p: base.style },
-        { i: '🎯', t: '나한테 맞는 일·부업', p: base.fit + (r && r.dayMaster.work ? ' ' + r.dayMaster.work.split('. ')[0] + '.' : '') },
-        { i: '🚧', t: '돈이 새는 구멍', p: base.gap + (ax ? ' 성향으로 보면 ' + (ax.decide >= 50 ? '결정이 빨라 기회를 잡는 대신 지출도 빨라요. 큰 결제는 하루 묻히세요.' : '확인하고 정하는 편이라 크게 잃지는 않지만, 기회를 놓칠 수 있어요.') : '') }
+      kicker: 'AI 성향 · 돈 버는 스타일 · 5문항',
+      h1: p.h,
+      meters: [
+        { k: '모으는 힘', v: clampN(Math.round(96 - ax.act * 0.6 - ax.decide * 0.2), 18, 96), c: '#E0A63A' },
+        { k: '벌리는 힘', v: clampN(Math.round(ax.act * 0.7 + ax.decide * 0.2), 18, 96), c: '#DB5C7B' },
+        { k: '숫자로 보기', v: clampN(Math.round(102 - ax.think * 0.9), 18, 96), c: '#4A6FBF' }
       ],
+      chips: ['#' + MLAB[mKey], r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#5문항 진단', r ? '#' + r.yearAnimal + '띠' : '#돈타입'],
+      blocks: [
+        { i: '💸', t: '돈 버는 방식', p: p.style },
+        { i: '🎯', t: '나한테 맞는 일·부업', p: p.fit + (r && r.dayMaster.work ? ' ' + r.dayMaster.work.split('. ')[0] + '.' : '') },
+        { i: '🚧', t: '돈이 새는 구멍', p: p.gap }
+      ],
+      saju: m ? '🌿 사주로 보면 <b>' + r.ilju.k + '</b> · ' + m.h + '. ' + clipSent(m.style, 1) : '',
       warm: '돈은 <b>버는 힘보다 남기는 습관</b>이 오래 갑니다. 오늘 한 가지만 정해 보세요.',
-      note: '생년월일과 10문항 응답으로 본 참고 결과예요. 투자 판단의 근거는 아닙니다.'
+      note: '5문항 응답' + (r ? '과 생년월일' : '') + '로 본 참고 결과예요. 투자 판단의 근거는 아닙니다.'
     };
   }
 
-  function aiLove(ax, r) {
-    var key = ax ? ((ax.emotion >= 55 ? 'R' : 'L') + (ax.relation >= 55 ? 'R' : 'L')) : null;
-    var p = key ? AI_LOVE_P[key] : null;
+  function aiLove(ax, r, mood) {
+    var key = (ax.emotion >= 55 ? 'R' : 'L') + (ax.relation >= 55 ? 'R' : 'L');
+    var p = AI_LOVE_P[key] || AI_LOVE_P['LL'];
     var g = r ? (AI_LOVE_G[r.topGroup] || AI_LOVE_G['비겁']) : null;
-    var base = p || g;
     var w = r ? IX.wealth(r) : null;
     return {
-      kicker: 'AI 성향 · 연애·인간관계',
-      h1: base.h,
-      chips: ['#연애스타일', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#' + quickType(ax).name.replace(/\s+/g, '')],
+      kicker: 'AI 성향 · 연애 패턴 · 5문항',
+      h1: p.h,
+      meters: [
+        { k: '표현 온도', v: clampN(ax.emotion, 10, 96), c: '#DB5C7B' },
+        { k: '가까이 붙기', v: clampN(100 - ax.relation, 10, 96), c: '#E9A23B' },
+        { k: '갈등 회복', v: clampN(Math.round(58 + mood * 3.2), 16, 96), c: '#3FA07A' }
+      ],
+      chips: ['#연애스타일', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#5문항 진단'],
       blocks: [
         { i: '💘', t: '끌리는 유형', p: w ? '이런 사람에게 마음이 편해요 — ' + w.partner + '. 서두르지 않아도 오래 곁에 두게 되는 쪽이에요.' : '말보다 행동으로 챙겨 주는 사람에게 마음이 열려요. 화려한 말보다 꾸준한 연락이 오래갑니다.' },
-        { i: '💔', t: '자꾸 꼬이는 이유', p: base.why },
-        { i: '🌱', t: '오래 가는 법', p: base.fix + (r ? ' ' + r.ilju.love.split('. ')[0] + '.' : '') }
+        { i: '💔', t: '자꾸 꼬이는 이유', p: p.why },
+        { i: '🌱', t: '오래 가는 법', p: p.fix + (r && r.ilju.love ? ' ' + r.ilju.love.split('. ')[0] + '.' : '') }
       ],
+      saju: g ? '🌿 사주로 보면 <b>' + r.ilju.k + '</b> · ' + g.h + '. ' + g.fix : '',
       warm: '사랑은 <b>표현 한 번</b>으로 달라집니다. 마음에만 두지 말고 한 문장 꺼내 보세요.',
-      note: '생년월일과 10문항 응답으로 본 참고 결과예요. 관계는 결국 서로의 노력으로 깊어집니다.'
+      note: '5문항 응답' + (r ? '과 생년월일' : '') + '로 본 참고 결과예요. 관계는 결국 서로의 노력으로 깊어집니다.'
     };
   }
 
-  function aiMental(ax, r) {
-    var score = 68, mi = null, ext = ax ? extAxis(ax) : null;
-    if (r) { mi = monthInfo(r); score += mi.score >= 0 ? 10 : -6; score += r.strength.label === '중화' ? 6 : 2; }
-    if (ax) { score += Math.round((ax.energy - 50) * 0.12) + Math.round((ax.emotion - 50) * 0.08); }
-    score = clampN(score, 34, 96);
+  function aiMental(ax, r, mood) {
+    var score = 68 + Math.round(mood * 1.1), mi = null;
+    if (r) { mi = monthInfo(r); score += mi.score >= 0 ? 8 : -6; score += r.strength.label === '중화' ? 5 : 2; }
+    score = clampN(score, 26, 98);
     var bd = score >= 85 ? 'high' : score >= 70 ? 'good' : score >= 55 ? 'mid' : 'low';
     var head = {
       high: '멘탈 배터리 ' + score + '% — 지금이 제일 잘 나가는 때',
@@ -1866,7 +2053,8 @@
       mid: '절반쯤 닳았어요. 오늘은 새 일을 벌이기보다 마무리에 쓰면 만족감이 남아요.',
       low: '배터리가 낮아요. 오늘은 나를 위한 시간이 먼저예요. 큰 결정은 내일로 미뤄도 괜찮아요.'
     }[bd];
-    var drain = ext ? DRAIN[ext.k][ext.pole] : (mi && mi.level === 'care' ? '이번 달은 일정이 몰리기 쉬워요. 사이사이 빈 시간을 먼저 달력에 넣으세요.' : '해야 할 일을 다 안고 있으면 지쳐요. 오늘 하나는 내일로 미뤄도 괜찮아요.');
+    var ext = extAxis(ax);
+    var drain = DRAIN[ext.k][ext.pole];
     var charge = '';
     if (r) {
       var gw = IX.gaewoon(r);
@@ -1875,39 +2063,44 @@
       charge = '10분만 해 보세요 — 물 한 잔 마시고 천천히 걷기, 자기 전 30분 화면 끄기. 이 둘만으로도 절반은 회복돼요.';
     }
     return {
-      kicker: 'AI 성향 · 오늘의 멘탈', h1: head, score: score, scoreLabel: '멘탈 배터리', stars: starsOf(score),
+      kicker: 'AI 성향 · 오늘의 멘탈 · 5문항',
+      h1: head, score: score, scoreLabel: '멘탈 배터리', stars: starsOf(score),
       chips: ['#' + (bd === 'low' ? '충전 필요' : bd === 'mid' ? '절반 충전' : '충전 양호'), r ? '#' + r.minEl.key + ' 보충' : '#10분 충전'],
       blocks: [
         { i: '🔋', t: '지금 배터리', p: body },
         { i: '🪫', t: '방전되는 순간', p: drain },
         { i: '⚡', t: '10분 충전법', p: charge }
       ],
+      saju: (r && mi) ? '🌿 사주로 보면 <b>' + r.ilju.k + '</b> · 이번 달은 ' + mi.el + ' 기운이 들어와요. ' + (mi.level === 'care' ? '일정이 몰리기 쉬우니 빈 시간을 먼저 달력에 넣으세요.' : '몸을 가볍게 움직이는 일이 잘 맞아요.') : '',
       warm: '배터리가 낮은 날은 <b>아무것도 안 한 하루</b>도 잘한 하루예요. 오늘은 나를 먼저 챙기세요.',
       note: '재미로 보는 컨디션 이야기예요. 몸이 불편하면 병원 진료가 먼저입니다.'
     };
   }
 
   function aiPower(ax, r) {
-    var ext = ax ? extAxis(ax) : null;
-    var t = ax ? quickType(ax) : null;
-    var dm = r ? r.dayMaster : null;
-    var blocks = [];
+    var t = quickType(ax);
+    var tops = topAxes(ax, 3);
+    var blocks = [
+      { i: '💪', t: WEAPON[tops[0].k][tops[0].pole], p: AX_USE[tops[0].k][tops[0].pole] },
+      { i: '⚡', t: WEAPON[tops[1].k][tops[1].pole], p: AX_USE[tops[1].k][tops[1].pole] }
+    ];
     if (r) {
-      blocks.push({ i: '🌟', t: '타고난 결', p: r.ilju.trait });
-      blocks.push(ext ? { i: '💪', t: WEAPON[ext.k][ext.pole], p: AX_USE[ext.k][ext.pole] } : { i: '💪', t: '사람이 부러워하는 점', p: dm.strength });
-      blocks.push({ i: '🎯', t: '이걸로 이기는 자리', p: r.ilju.work });
+      blocks.push({ i: '🌟', t: '타고난 결 — ' + r.ilju.k, p: clipSent(r.ilju.trait, 2) + ' ' + r.ilju.work.split('. ')[0] + '.' });
     } else {
-      topAxes(ax, 3).forEach(function (x, i) {
-        blocks.push({ i: ['🌟', '💪', '🎯'][i] || '✨', t: WEAPON[x.k][x.pole], p: AX_USE[x.k][x.pole] });
-      });
+      blocks.push({ i: '🎯', t: WEAPON[tops[2].k][tops[2].pole], p: AX_USE[tops[2].k][tops[2].pole] });
     }
+    var MC = ['#DB5C7B', '#E9A23B', '#4A6FBF'];
     return {
-      kicker: 'AI 성향 · 숨은 강점',
-      h1: r ? (r.ilju.k + '의 무기 3가지') : (t.name + '의 무기 3가지'),
-      chips: ['#숨은무기', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#강점', r ? '#' + r.yearAnimal + '띠' : '#3가지'],
+      kicker: 'AI 성향 · 숨은 무기 · 5문항',
+      h1: t.name + '의 무기 3가지',
+      meters: tops.map(function (x, i) {
+        return { k: SMT[x.k][x.pole], v: clampN(Math.round(x.pole === 'R' ? ax[x.k] : 100 - ax[x.k]), 16, 96), c: MC[i] };
+      }),
+      chips: ['#숨은무기', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#5문항 진단', r ? '#' + r.yearAnimal + '띠' : '#3가지'],
       blocks: blocks,
+      saju: r ? '🌿 사주로 보면 <b>' + r.ilju.k + '</b> · ' + clipSent(r.dayMaster.strength, 1) : '',
       warm: '무기는 자랑하는 게 아니라 <b>한 번씩 꺼내 쓰는 것</b>이에요. 오늘 한 번만 써 보세요.',
-      note: '생년월일과 10문항 응답으로 본 참고 결과예요.'
+      note: '5문항 응답' + (r ? '과 생년월일' : '') + '로 본 참고 결과예요.'
     };
   }
 

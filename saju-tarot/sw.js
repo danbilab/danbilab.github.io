@@ -1,7 +1,7 @@
 /* 단비 사주·타로 — 통과형 서비스 워커 (캐시 없음)
    "홈 화면에 추가"를 위해 존재하며, 아무것도 저장하지 않습니다.
    scope: ./ 로 좁혀 기존 상위 서비스워커와 간섭하지 않습니다.
-   v20261202CARDS2 — 주제별 세부 카드(궁합·AI 성향·별자리) 화면, 한국어·영어·일본어·중국어 4개국어 유지 */
+   v20261202TOPIC5 — AI 성향 4개 카드(돈·연애·멘탈·강점)에 5문항 선택 테스트 추가, 4개국어 유지 */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) { event.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function () {
