@@ -873,7 +873,7 @@ const CITIES = [
         { when: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, where: { ko: '담양터미널', ja: '潭陽ターミナル', zh: '潭阳客运站', en: 'Damyang terminal' }, eat: { ko: '잔치국수·국밥', ja: 'チャンチククス・クッパ', zh: '宴会面、汤饭', en: 'Janchi-guksu · soup rice' } },
         { when: { ko: '점심', ja: '昼', zh: '午餐', en: 'Lunch' }, where: { ko: '죽녹원 근처', ja: '竹緑苑の近く', zh: '竹绿苑附近', en: 'Near Juknokwon' }, eat: { ko: '떡갈비·국수', ja: 'トッカルビ・麺', zh: '排骨饼、面', en: 'Tteokgalbi · noodles' } },
         { when: { ko: '오후', ja: '午後', zh: '下午', en: 'Afternoon' }, where: { ko: '관방제림·메타세쿼이아길', ja: '官防堤林・メタセコイア並木', zh: '官防堤林、水杉路', en: 'Gwanbangjerim · metasequoia road' }, eat: { ko: '딸기·죽순·커피', ja: 'イチゴ・タケノコ・コーヒー', zh: '草莓、竹笋、咖啡', en: 'Strawberries · bamboo shoots · coffee' } },
-        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '담양읍', ja: '潭陽邑', zh: '潭阳邑', en: 'Damyang town' }, eat: { ko: '떡갈비·전·막걸리', ja: 'トッカルビ・チヂミ・マッコリ', zh: '排骨饼、煎饼、马格利', en: 'Tteokgalbi · pancakes · makgeolli' } }
+        { when: { ko: '저녁', ja: '夜', zh: '晚餐', en: 'Dinner' }, where: { ko: '담양읍', ja: '潭陽邑', zh: '潭阳邑', en: 'Damyang town' }, eat: { ko: '전·떡갈비·막걸리', ja: 'チヂミ・トッカルビ・マッコリ', zh: '煎饼、排骨饼、马格利', en: 'Pancakes · tteokgalbi · makgeolli' } }
       ],
       note: { ko: '대나무숲 사이로 걷다가 먹는 하루입니다. 떡갈비는 두 번 먹어도 좋으니 점심과 저녁에 나눠 보세요.', ja: '竹藪を歩きながら食べる一日です。トッカルビは二度食べてもいいので、昼と夜に分けてください。', zh: '这是在竹林间走、顺便吃的一天。排骨饼吃两次也不腻，午饭晚饭各来一次。', en: 'A day of walking the bamboo and eating in between. Tteokgalbi is good twice — split it between lunch and dinner.' }
     },
