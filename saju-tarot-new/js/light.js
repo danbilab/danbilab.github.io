@@ -37,7 +37,7 @@
     for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? '' : 'off') + '">★</span>';
     return '<span class="stars" aria-label="별점 ' + n + '점">' + s + '</span>';
   }
-  function starsOf(v) { return v >= 90 ? 5 : v >= 80 ? 4 : v >= 70 ? 3 : v >= 60 ? 2 : 1; }
+  function starsOf(v) { return v >= 90 ? 5 : v >= 82 ? 4 : v >= 72 ? 3 : 2; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   var toastTimer;
@@ -94,7 +94,8 @@
     var score = Math.round((RELS[rel.type] + eS[diff]) * 10) / 10;
     return { m: now.getMonth() + 1, gz: gz, rel: rel, god: god, el: el, score: score, level: score >= 3 ? 'good' : score >= 0.6 ? 'ok' : 'care' };
   }
-  function mScore(base, m) { return clamp(Math.round(base + m.score * 2.1), 68, 96); }
+  function monthKicker() { var d = new Date(); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 · 이번 달'; }
+  function mScore(base, m) { return clamp(Math.round(base + m.score * 2.1), 72, 96); }
 
   var REL_CARE = {
     chung: '부딪히는 달이에요. 큰 결정과 큰 지출은 하루만 미뤄 보세요.',
@@ -134,7 +135,7 @@
     var m = monthInfo(r), g = MONEY[m.god] || MONEY['비겁'];
     var s = mScore(g.base, m);
     return {
-      kicker: m.m + '월 재물운', h1: g.h, score: s, scoreLabel: '이번 달 재물 지수', stars: starsOf(s),
+      kicker: monthKicker(), h1: g.h, score: s, scoreLabel: '이번 달 재물 지수', stars: starsOf(s),
       chips: ['#재물운', '#' + ELW[m.el] + ' 기운', '#' + (r.topGroup === '재성' ? '모으는 사람' : r.topGroup === '식상' ? '만들어내는 사람' : r.topGroup === '관성' ? '책임지는 사람' : r.topGroup === '인성' ? '배우는 사람' : '사람 모으는 힘')],
       blocks: [
         { i: '💰', t: '돈이 들어오는 길', p: g.b },
@@ -176,7 +177,7 @@
     var w = IX.wealth(r);
     var il = r.ilju;
     return {
-      kicker: m.m + '월 애정운', h1: g.h, score: s, scoreLabel: '이번 달 애정 지수', stars: starsOf(s),
+      kicker: monthKicker(), h1: g.h, score: s, scoreLabel: '이번 달 애정 지수', stars: starsOf(s),
       chips: ['#애정운', '#' + r.sign.name, '#' + (r.strength.label === '신강' ? '끌면 다가오는 사람' : '천천히 깊어지는 사람')],
       blocks: [
         { i: '💗', t: '이번 달 마음의 흐름', p: g.b },
@@ -191,7 +192,7 @@
   function qHealth(r) {
     var m = monthInfo(r), h = IX.health(r);
     var base = m.level === 'good' ? 88 : m.level === 'ok' ? 80 : 72;
-    var s = clamp(base + (r.strength.label === '신강' ? 4 : 0), 68, 95);
+    var s = clamp(base + (r.strength.label === '신강' ? 4 : 0), 72, 95);
     var relTip = {
       chung: '일정이 몰리기 쉬운 달이에요. 잠을 줄이는 일부터 줄이세요.',
       hyung: '긴장이 오래가는 달이에요. 하루 한 번은 온전히 쉬어 주세요.',
@@ -204,7 +205,7 @@
       plain: '무난한 달이에요. 규칙적인 식사와 수면이 최고의 보약이에요.'
     };
     return {
-      kicker: m.m + '월 건강운', h1: '이번 달은 ' + h.part.split('·')[0] + ' 쪽을 먼저 챙기면 좋아요',
+      kicker: monthKicker(), h1: '이번 달은 ' + h.part.split('·')[0] + ' 쪽을 먼저 챙기면 좋아요',
       score: s, scoreLabel: '이번 달 컨디션 지수', stars: starsOf(s),
       chips: ['#건강운', '#' + h.food.split('·')[0], '#' + ELW[r.minEl.key] + ' 보충'],
       blocks: [
@@ -230,7 +231,7 @@
     var s = mScore(g.base, m);
     var w = IX.wealth(r);
     return {
-      kicker: m.m + '월 직업·일운', h1: g.h, score: s, scoreLabel: '이번 달 일 지수', stars: starsOf(s),
+      kicker: monthKicker(), h1: g.h, score: s, scoreLabel: '이번 달 일 지수', stars: starsOf(s),
       chips: ['#직업운', '#' + (r.ilju ? r.ilju.k.replace(/\s/g, '') : '내 일'), '#' + ELW[m.el] + ' 기운'],
       blocks: [
         { i: '💼', t: '이번 달 일의 흐름', p: g.b },
@@ -245,7 +246,7 @@
     var il = r.ilju, dm = r.dayMaster;
     var el = r.elements;
     var spread = Math.max.apply(null, el.map(function (e) { return e.pct; })) - Math.min.apply(null, el.map(function (e) { return e.pct; }));
-    var balance = clamp(Math.round(100 - spread * 0.95), 70, 97);
+    var balance = clamp(Math.round(100 - spread * 0.95), 72, 97);
     return {
       kicker: '내 사주 총평 · ' + r.yearAnimal + '띠 · ' + r.dayGanKo + '일생',
       h1: il ? il.k : dm.kw[0] + ' 사람',
@@ -265,7 +266,7 @@
     var best = mon.best.map(function (x) { return x.m; });
     var care = mon.care.map(function (x) { return x.m; });
     var good = best.length;
-    var s = clamp(70 + good * 6, 68, 94);
+    var s = clamp(72 + good * 6, 72, 94);
     return {
       kicker: '2027년 흐름', h1: good >= 3 ? '새 일을 펼치기 좋은 해예요' : good === 2 ? '한 해를 정리하며 가는 해예요' : '쉬엄쉬엄 채워 가는 해예요',
       score: s, scoreLabel: '2027년 흐름 지수', stars: starsOf(s),
@@ -657,7 +658,7 @@
       '<div class="res-kicker">' + esc(q.kicker) + '</div>' +
       '<h2 class="res-h1">' + esc(q.h1) + '</h2>' +
       (q.score != null ? '<div class="res-score"><b>' + q.score + '<em>점</em></b><span>' + esc(q.scoreLabel || '') + '</span></div>' : '') +
-      (q.stars ? '<div class="res-stars">' + stars(q.stars) + '<span>이번 달 흐름</span></div>' : '') +
+      (q.stars ? '<div class="res-stars">' + stars(q.stars) + '</div>' : '') +
       elBarHtml(r) +
       (q.chips && q.chips.length ? '<div class="res-chips">' + q.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '') +
       '</div>';
