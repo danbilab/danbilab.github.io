@@ -604,33 +604,50 @@
     if (!kind) return [];
     const G = propGeom(J, kind);
     if (kind === 'towel' || kind === 'towelFoot') {
-      return [G.A, G.B, { x: (G.A.x + G.B.x) / 2, y: (G.A.y + G.B.y) / 2 + G.sag + 6 }];
-    }
-    if (kind === 'bottle') return [G.A, G.B].reduce((o, p) => o.concat([{ x: p.x - 10, y: p.y - 25 }, { x: p.x + 10, y: p.y + 18 }]), []);
-    if (kind === 'wall') return [{ x: G.x - 3, y: G.top }, { x: G.x + G.w + 3, y: G.bottom }];
-    if (kind === 'chair') return [{ x: G.minX - 4, y: G.hy - 10 }, { x: G.maxX + 4, y: G.floor + 2 }];
-    if (kind === 'cushion') return G.corners;
-    return [];
-  }
-
-  function buildProp(kind, gb, gf) {
-    const mk = (g, tag, attrs) => { const n = el(tag, attrs); g.appendChild(n); return n; };
-    if (kind === 'towel' || kind === 'towelFoot') {
       const wrap = el('g', {});
       gf.appendChild(wrap);
-      const edge = el('path', { fill: 'none', stroke: C.outline, 'stroke-width': 12.2, 'stroke-linecap': 'round', opacity: .9 });
-      const outer = el('path', { fill: 'none', stroke: PC.towel, 'stroke-width': 9.6, 'stroke-linecap': 'round' });
-      const inner = el('path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .9 });
-      wrap.append(edge, outer, inner);
+      const band = el('path', { fill: PC.towel, stroke: C.outline, 'stroke-width': 1.9, 'stroke-linejoin': 'round' });
+      const fold1 = el('path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: .95 });
+      const fold2 = el('path', { fill: 'none', stroke: '#FFFFFF', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: .45 });
+      wrap.append(band, fold1, fold2);
+      const ribbon = (A, B, sag, w) => {
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + sag;
+        const top = [], bot = [];
+        const N = 12;
+        for (let i = 0; i <= N; i++) {
+          const t = i / N, it = 1 - t;
+          const x = it * it * A.x + 2 * it * t * mx + t * t * B.x;
+          const y = it * it * A.y + 2 * it * t * my + t * t * B.y;
+          const dx = 2 * it * (mx - A.x) + 2 * t * (B.x - mx);
+          const dy = 2 * it * (my - A.y) + 2 * t * (B.y - my);
+          const l = Math.hypot(dx, dy) || 1;
+          const nx = -dy / l * w / 2, ny = dx / l * w / 2;
+          top.push({ x: x + nx, y: y + ny });
+          bot.push({ x: x - nx, y: y - ny });
+        }
+        const f = p => p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+        const r = [];
+        for (let i = 0; i < N; i++) {
+          const t = i / N, it = 1 - t;
+          r.push({ x: it * it * A.x + 2 * it * t * mx + t * t * B.x, y: it * it * A.y + 2 * it * t * my + t * t * B.y });
+        }
+        return {
+          d: 'M' + top.map(f).join('L') + 'L' + bot.reverse().map(f).join('L') + 'Z',
+          mid: 'M' + r.map(f).join('L'),
+          top: 'M' + top.map(f).join('L')
+        };
+      };
       return {
         update(J) {
           const G = propGeom(J, kind), A = G.A, B = G.B;
-          const mx = (A.x + B.x) / 2;
-          let my = (A.y + B.y) / 2 + G.sag;
+          let sag = G.sag;
           const hd = J.headC;
-          if (Math.hypot(mx - hd.x, my - hd.y) < HEADR + 14) my = Math.min(my, hd.y - HEADR - 14);
-          const d = 'M' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + B.x.toFixed(1) + ' ' + B.y.toFixed(1);
-          edge.setAttribute('d', d); outer.setAttribute('d', d); inner.setAttribute('d', d);
+          const cxm = (A.x + B.x) / 2, cym = (A.y + B.y) / 2 + sag;
+          if (Math.hypot(cxm - hd.x, cym - hd.y) < HEADR + 12) sag = Math.min(sag, Math.max(0, hd.y - HEADR - 12 - (A.y + B.y) / 2));
+          const R = ribbon(A, B, sag, 8.6);
+          band.setAttribute('d', R.d);
+          fold1.setAttribute('d', R.mid);
+          fold2.setAttribute('d', R.top);
           const behind = ((A.y + B.y) / 2) < J.chest.y + 6;
           const target = behind ? gb : gf;
           if (wrap.parentNode !== target) target.appendChild(wrap);
