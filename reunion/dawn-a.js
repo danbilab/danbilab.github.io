@@ -346,6 +346,9 @@
     }
   ];
 
+  D.HOME = HOME;
+  D.ROOMS = [{ tab: 0, emoji: '🏠', name: '홈', desc: '오늘의 마음 입구 · 감정 선택' }].concat(HOME.flatMap(g => g.items));
+
   function buildHome() {
     const p = document.getElementById('p0');
     if (!p) return;
@@ -1162,6 +1165,8 @@
   D.init = function () {
     buildHome();
     Object.keys(D.F).forEach(k => { try { D.F[k].build(); } catch (e) { console.warn('build fail', k, e); } });
+
+    if (D.initNav) { try { D.initNav(); } catch (e) { console.warn('nav', e); } }
 
     /* 탭 가로 스크롤: 끝에 닿으면 오른쪽 화살표 숨김 */
     const tabsEl = $('.tabs'), wrapEl = $('.tabs-wrap');

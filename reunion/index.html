@@ -622,26 +622,16 @@ details.how p b{color:var(--txt-dim)}
         </button>
       </div>
     </div>
-    <nav class="tabs-wrap" aria-label="마음의 새벽 메뉴">
-      <div class="tabs" role="tablist" aria-label="마음의 새벽 탭">
-        <button class="tab on" role="tab" aria-selected="true" data-tab="0" id="tabBtn0"><em>🏠</em><span>홈</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="16" id="tabBtn16"><em>🆘</em><span>응급</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="12" id="tabBtn12"><em>💬</em><span>마음</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="13" id="tabBtn13"><em>💭</em><span>질문</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="9" id="tabBtn9"><em>💌</em><span>편지</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="17" id="tabBtn17"><em>🗂️</em><span>서랍</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="14" id="tabBtn14"><em>⏰</em><span>24시간</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="15" id="tabBtn15"><em>🌱</em><span>14일</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="11" id="tabBtn11"><em>🧧</em><span>부적</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="4" id="tabBtn4"><em>👀</em><span>점유</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="5" id="tabBtn5"><em>📱</em><span>신호</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="7" id="tabBtn7"><em>⏳</em><span>골든</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="10" id="tabBtn10"><em>💬</em><span>답장</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="6" id="tabBtn6"><em>🛑</em><span>검열</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="3" id="tabBtn3"><em>📩</em><span>선톡</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="2" id="tabBtn2"><em>🕯️</em><span>타로</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="8" id="tabBtn8"><em>⚖️</em><span>시뮬</span></button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="1" id="tabBtn1"><em>📊</em><span>확률</span></button>
+    <nav class="roomnav" aria-label="마음의 새벽 메뉴">
+      <button class="rn-home" id="navHome" aria-label="홈으로" hidden>🏠</button>
+      <button class="rn-all" id="navAll">
+        <span class="rn-ic" aria-hidden="true">☰</span>
+        <span class="rn-tx"><b>모든 방</b><small id="navNow">18개의 방 · 천천히 둘러보세요</small></span>
+        <span class="rn-go" aria-hidden="true">›</span>
+      </button>
+      <div class="rn-steps" id="navSteps" hidden>
+        <button id="navPrev" aria-label="이전 방">‹</button>
+        <button id="navNext" aria-label="다음 방">›</button>
       </div>
     </nav>
   </div>
@@ -746,6 +736,30 @@ details.how p b{color:var(--txt-dim)}
     <div id="sheetContent"></div>
   </div>
 </div>
+
+<div class="rooms-veil" id="roomsVeil" hidden>
+  <div class="rooms-panel" role="dialog" aria-modal="true" aria-label="모든 방">
+    <div class="rooms-head">
+      <b>모든 방</b><span id="roomsCount"></span>
+      <button class="rooms-close" id="roomsClose">닫기 ✕</button>
+    </div>
+    <div class="rooms-body" id="roomsBody"><div id="roomsList"></div></div>
+  </div>
+</div>
+
+<div class="bgm" id="bgmBar" hidden>
+  <div class="bgm-bar">
+    <button class="bgm-play" id="bgmPlay" aria-label="음악 재생">▶</button>
+    <button class="bgm-info" id="bgmTrack" aria-label="다음 곡으로">
+      <b id="bgmTitle">이별은 어디서 시작해요?</b>
+      <small id="bgmSub">밤새 듣는 이별 노래 · 한량고고</small>
+    </button>
+    <input type="range" class="bgm-vol" id="bgmVol" min="0" max="100" value="55" aria-label="볼륨">
+    <a class="bgm-link" id="bgmLink" href="https://www.youtube.com/watch?v=tGBq-0M8n_c" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 원곡 듣기">↗</a>
+    <button class="bgm-min" id="bgmMin" aria-label="플레이어 접기">×</button>
+  </div>
+</div>
+<button class="bgm-fab" id="bgmFab" hidden aria-label="음악 열기">🎵</button>
 
 <div class="toast" id="toast">복사했어요</div>
 <script>
@@ -1830,6 +1844,7 @@ function switchTab(n, scroll=true){
     }
   });
   $$('.panel').forEach(p => p.classList.toggle('on', p.id === `p${n}`));
+  if (window.DW && DW.updateNav) { try { DW.updateNav(n); } catch (e) {} }
   const h = HERO[n];
   if (h) { $('#heroTitle').innerHTML = h[0]; $('#heroSub').innerHTML = h[1]; }
   if (scroll) window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -2978,6 +2993,7 @@ document.addEventListener('DOMContentLoaded', boot);
 <script src="dawn-b.js?v=20261202"></script>
 <script src="dawn-c.js?v=20261202"></script>
 <script src="dawn-d.js?v=20261202"></script>
+<script src="dawn-e.js?v=20261202"></script>
 <script>
 /* 확장 도구 8종 초기화 (코어가 모두 로드된 뒤) */
 function danbiInitTools() {
