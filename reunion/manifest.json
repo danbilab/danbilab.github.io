@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "새벽 2시 재회 연구소 · 단비랩",
-  "short_name": "재회 연구소",
-  "description": "재회 확률 · 속마음 3장 타로 · 선톡 판독까지, 새벽에 조용히 보는 재회 전용 3탭. 단비랩(DANBI LAB) 무료 웹앱.",
+  "name": "마음의 새벽 · 새벽 2시 재회 연구소",
+  "short_name": "마음의 새벽",
+  "description": "혼자여도 괜찮은, 마음을 내려놓는 공간. 내 마음 번역기 · 묻지 못한 질문 · 보내지 못할 편지 · 24시간 타이머 · 14일 마음 회복 여정 · 재회 확률 · 타로 · 선톡 판독까지. 단비랩 무료 웹앱.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,7 +12,7 @@
   "theme_color": "#08060d",
   "lang": "ko",
   "dir": "ltr",
-  "categories": ["lifestyle", "entertainment"],
+  "categories": ["lifestyle", "health", "entertainment"],
   "icons": [
     { "src": "reunion_icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "reunion_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
@@ -20,8 +20,9 @@
     { "src": "reunion_apple_touch_icon_180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "재회 확률", "short_name": "재회 확률", "url": "./#tab1" },
-    { "name": "속마음 타로", "short_name": "타로", "url": "./#tab2" },
-    { "name": "선톡 판독", "short_name": "선톡", "url": "./#tab3" }
+    { "name": "내 마음 번역기", "short_name": "마음", "url": "./#tab12" },
+    { "name": "14일의 여정", "short_name": "14일", "url": "./#tab15" },
+    { "name": "보내지 못할 편지", "short_name": "편지", "url": "./#tab9" },
+    { "name": "재회 확률", "short_name": "확률", "url": "./#tab1" }
   ]
 }

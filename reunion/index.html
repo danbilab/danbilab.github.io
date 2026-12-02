@@ -7,13 +7,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="reunion_apple_touch_icon_180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="reunion_icon_192.png">
-<title>새벽 2시 재회 연구소 · 단비랩</title>
-<meta name="description" content="전애인 재회 확률 판독 · 속마음 3장 타로 · 선톡 판독 & 멘트. 새벽에 조용히 보는 재회 전용 3탭. 단비랩(DANBI LAB) 무료 웹앱.">
+<title>마음의 새벽 · 새벽 2시 재회 연구소 | 단비랩</title>
+<meta name="description" content="마음의 새벽 — 혼자여도 괜찮은, 마음을 내려놓는 공간. 내 마음 번역기·묻지 못한 질문·보내지 못할 편지·24시간 타이머·14일 마음 회복 여정부터 재회 확률·타로·선톡 판독까지. 단비랩(DANBI LAB) 무료 웹앱, 로그인 없음.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="단비랩 (DANBI LAB)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="새벽 2시 재회 연구소 · 단비랩">
-<meta property="og:description" content="재회 확률 판독 · 속마음 3장 타로 · 선톡 판독 &amp; 멘트까지, 새벽에 조용히 보는 재회 전용 3탭. 무료, 로그인 없음.">
+<meta property="og:title" content="마음의 새벽 · 새벽 2시 재회 연구소 | 단비랩">
+<meta property="og:description" content="혼자여도 괜찮은, 마음을 내려놓는 공간. 마음 번역기 · 묻지 못한 질문 · 보내지 못할 편지 · 14일 마음 회복 여정까지. 무료, 로그인 없음.">
 <meta property="og:url" content="https://danbilab.github.io/reunion/">
 <meta property="og:image" content="https://danbilab.github.io/reunion/og-reunion.png">
 <meta property="og:image:secure_url" content="https://danbilab.github.io/reunion/og-reunion.png">
@@ -22,8 +22,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="밤하늘의 초승달과 타로 카드 세 장, 그리고 '새벽 2시 재회 연구소'라는 제목">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="새벽 2시 재회 연구소 · 단비랩">
-<meta name="twitter:description" content="재회 확률 · 속마음 3장 타로 · 선톡 판독까지, 한 번에.">
+<meta name="twitter:title" content="마음의 새벽 · 새벽 2시 재회 연구소">
+<meta name="twitter:description" content="그리워하는 마음까지 미워하지 마세요. 혼자여도 괜찮은 마음 쉼터.">
 <meta name="twitter:image" content="https://danbilab.github.io/reunion/og-reunion.png">
 <style>
 /* ============ RESET & TOKENS ============ */
@@ -607,6 +607,7 @@ details.how p b{color:var(--txt-dim)}
   *{animation-duration:.001ms !important;transition-duration:.06s !important}
 }
 </style>
+<link rel="stylesheet" href="dawn-tools.css?v=20261202">
 </head>
 <body>
 <div class="stars" id="stars" aria-hidden="true"></div>
@@ -638,30 +639,43 @@ details.how p b{color:var(--txt-dim)}
         </button>
       </div>
     </div>
-    <nav class="tabs" role="tablist" aria-label="재회 연구소 탭">
-      <button class="tab on" role="tab" aria-selected="true" data-tab="1" id="tabBtn1">
-        <em>📊</em><span>재회 확률</span>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="2" id="tabBtn2">
-        <em>🕯️</em><span>속마음 타로</span>
-      </button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="3" id="tabBtn3">
-        <em>📩</em><span>선톡 판독</span>
-      </button>
+    <nav class="tabs-wrap" aria-label="마음의 새벽 메뉴">
+      <div class="tabs" role="tablist" aria-label="마음의 새벽 탭">
+        <button class="tab on" role="tab" aria-selected="true" data-tab="0" id="tabBtn0"><em>🏠</em><span>홈</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="12" id="tabBtn12"><em>💬</em><span>마음</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="13" id="tabBtn13"><em>💭</em><span>질문</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="9" id="tabBtn9"><em>💌</em><span>편지</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="14" id="tabBtn14"><em>⏰</em><span>24시간</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="15" id="tabBtn15"><em>🌱</em><span>14일</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="11" id="tabBtn11"><em>🧧</em><span>부적</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="4" id="tabBtn4"><em>👀</em><span>점유</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="5" id="tabBtn5"><em>📱</em><span>신호</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="7" id="tabBtn7"><em>⏳</em><span>골든</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="10" id="tabBtn10"><em>💬</em><span>답장</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="6" id="tabBtn6"><em>🛑</em><span>검열</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="3" id="tabBtn3"><em>📩</em><span>선톡</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="2" id="tabBtn2"><em>🕯️</em><span>타로</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="8" id="tabBtn8"><em>⚖️</em><span>시뮬</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="1" id="tabBtn1"><em>📊</em><span>확률</span></button>
+      </div>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <div class="hero-eyebrow">Dawn Reunion Lab · 02:00 AM</div>
-    <h1 class="display" id="heroTitle">새벽 두 시,<br>그 사람 마음이 궁금할 때</h1>
-    <p id="heroSub">재회 확률부터 속마음 타로, 보낼까 말까 선톡까지.<br>세 개의 탭, <b>로그인 없이 3분</b>이면 끝나요.</p>
+    <div class="hero-eyebrow">마음의 새벽 · 02:00 AM</div>
+    <h1 class="display" id="heroTitle">마음의 새벽,<br>혼자여도 괜찮은 곳</h1>
+    <p id="heroSub">오늘도 그 사람이 생각났나요?<br><b>괜찮은 척하지 않아도 돼요.</b><br>오늘만큼은 마음을 꺼내놓아도 괜찮아요.</p>
   </section>
 
   <div class="panels">
+    <!-- ================= HOME ================= -->
+    <section class="panel on" id="p0" role="tabpanel" aria-labelledby="tabBtn0">
+      <p class="dw-intro">불러오는 중이에요…</p>
+    </section>
     <!-- ================= TAB 1 ================= -->
-    <section class="panel on" id="p1" role="tabpanel" aria-labelledby="tabBtn1">
+    <section class="panel" id="p1" role="tabpanel" aria-labelledby="tabBtn1">
       <div class="card" id="p1Form">
         <div class="progress" id="p1Prog" aria-hidden="true"></div>
         <div id="p1Qs"></div>
@@ -702,12 +716,34 @@ details.how p b{color:var(--txt-dim)}
       </div>
       <div id="p3Result" hidden></div>
     </section>
+
+    <!-- ================= NEW PANELS (JS가 채움) ================= -->
+    <section class="panel" id="p4" role="tabpanel" aria-labelledby="tabBtn4"></section>
+    <section class="panel" id="p5" role="tabpanel" aria-labelledby="tabBtn5"></section>
+    <section class="panel" id="p6" role="tabpanel" aria-labelledby="tabBtn6"></section>
+    <section class="panel" id="p7" role="tabpanel" aria-labelledby="tabBtn7"></section>
+    <section class="panel" id="p8" role="tabpanel" aria-labelledby="tabBtn8"></section>
+    <section class="panel" id="p9" role="tabpanel" aria-labelledby="tabBtn9"></section>
+    <section class="panel" id="p10" role="tabpanel" aria-labelledby="tabBtn10"></section>
+    <section class="panel" id="p11" role="tabpanel" aria-labelledby="tabBtn11"></section>
+    <section class="panel" id="p12" role="tabpanel" aria-labelledby="tabBtn12"></section>
+    <section class="panel" id="p13" role="tabpanel" aria-labelledby="tabBtn13"></section>
+    <section class="panel" id="p14" role="tabpanel" aria-labelledby="tabBtn14"></section>
+    <section class="panel" id="p15" role="tabpanel" aria-labelledby="tabBtn15"></section>
   </div>
 
+  <section class="promise">
+    <div class="pmark">🌙</div>
+    <h4>단비랩의 다정한 약속</h4>
+    <p class="quote">억지로 잊으려 애쓰지 마세요.<br>상처가 아니라, 내 계절의 소중한 추억으로 남겨둘 수 있도록.</p>
+    <p>이곳은 불안을 자극해 당신을 붙잡아두지 않습니다. 단정하지 않고, 강요하지 않으며, 나갈 때 당신의 마음이 조금이나마 가벼워지기를 바랍니다.</p>
+    <p class="small">모든 글과 선택은 오직 당신의 기기 안에만 머뭅니다. 로그인도, 서버 전송도 없어요.</p>
+  </section>
+
   <footer class="foot">
-    <div class="fbrand">단비랩 · DANBI LAB</div>
-    <p>재미로 보는 콘텐츠예요. 어떤 답도 당신을 재단하지 않아요.<br>입력한 내용은 어디에도 저장·전송되지 않고 이 기기 안에서만 계산됩니다.</p>
-    <p class="ck">새벽에도 혼자가 아니라고 느껴지길, 오늘도 🌙</p>
+    <div class="fbrand">마음의 새벽 · DANBI LAB</div>
+    <p>재미와 위로를 위한 콘텐츠예요. 어떤 답도 당신을 재단하지 않아요.<br>로그인 없이, 입력한 내용은 이 기기 안에서만 계산돼요.</p>
+    <p class="ck">그리워하는 마음까지 미워하지 마세요.<br>억지로 잊지 않아도 괜찮아요, 오늘도 🌙</p>
     <div class="btn-row" style="max-width:330px;margin:14px auto 0">
       <button class="btn ghost" id="btnShareFoot" style="font-size:12.5px;padding:11px 10px">🔗 친구에게 공유</button>
       <button class="btn ghost" id="btnInstallFoot" style="font-size:12.5px;padding:11px 10px">📲 홈 화면에 추가</button>
@@ -1792,15 +1828,33 @@ function openInstallSheet(){
 
 /* ---------- 탭 ---------- */
 const HERO = {
-  1: ['새벽 두 시,<br>그 사람 마음이 궁금할 때', '재회 확률부터 속마음 타로, 보낼까 말까 선톡까지.<br>세 개의 탭, <b>로그인 없이 3분</b>이면 끝나요.'],
+  0: ['마음의 새벽,<br>혼자여도 괜찮은 곳', '오늘도 그 사람이 생각났나요?<br><b>괜찮은 척하지 않아도 돼요.</b><br>오늘만큼은 마음을 꺼내놓아도 괜찮아요.'],
+  1: ['새벽 두 시,<br>그 사람 마음이 궁금할 때', '재회 확률부터 속마음 타로, 보낼까 말까 선톡까지.<br>로그인 없이 <b>3분</b>이면 끝나요.'],
   2: ['세 장이 말해 주는,<br>그 사람의 지금', '카드를 직접 골라 뒤집어 보세요.<br><b>속마음 · 방해물 · 이번 주 행동</b>, 20장 × 정역방향 리딩.'],
-  3: ['보낼까 말까,<br>그 손가락이 멈출 때', '4개만 고르면 <b>판정 · 예상 답장 · 멘트 3종</b>.<br>이불킥은 여기서 막고 가요.']
+  3: ['보낼까 말까,<br>그 손가락이 멈출 때', '4개만 고르면 <b>판정 · 예상 답장 · 멘트 3종</b>.<br>이불킥은 여기서 막고 가요.'],
+  4: ['지금 이 시간,<br>걔도 내 생각할까', '헤어진 기간과 이유로 읽는 <b>새벽 생각 점유율</b>.<br>그 사람의 지금 감정과 머릿속을 들여다봐요.'],
+  5: ['프사도, 차단도,<br>다 이유가 있어서', '행동 뒤에 숨은 <b>무의식·미련·자존심</b>을 읽어드려요.<br>신호는 신호일 뿐, 당신을 흔들지 않게요.'],
+  6: ['보내기 전에<br>딱 10초만', '지금 보내면 <b>을이 될 확률</b>부터, 상대가 느낄 감정,<br>답장 확률을 올리는 수정 멘트까지.'],
+  7: ['우리 재회,<br>지금 몇 번째 계절일까', '헤어진 날을 넣으면 <b>1–4단계 타임라인</b> 위에<br>지금이 어디인지 표시해 드려요.'],
+  8: ['다시 만나면<br>3개월 뒤는 어떨까', '같은 이유로 또 깨질 확률과 안정으로 갈 확률,<br>이번에 꼭 짚고 갈 <b>약속 3가지</b>.'],
+  9: ['보내지 못한 마음,<br>여기 두고 가세요', '기기 속에 간직하거나, <b>밤하늘에 태워</b> 흔적 없이.<br>적은 글은 어디에도 남지 않아요.'],
+  10: ['그 애매한 답장,<br>무슨 뜻일까', '심리와 <b>가장 안전한 다음 턴</b>을 번역해 드려요.<br>한 문장으로 모든 걸 판단하지 않아도 돼요.'],
+  11: ['오늘 내 마음에<br>필요한 부적 한 장', '연락 참기, 염탐 금지, 자존감, 선톡 유도.<br><b>이미지로 저장</b>해 오늘 하루 곁에 두세요.'],
+  12: ['내 마음은<br>어떤 말을 하고 있을까', '모순되고 복잡한 감정을 골라 보세요.<br>정답이 아니라, <b>나를 이해하기 위한 거울</b>이에요.'],
+  13: ['그 사람에게<br>묻지 못한 질문', '왜 변했을까, 정말 사랑했을까, 내 탓이었을까.<br>대신 <b>마음의 관점</b>에서 같이 들여다볼게요.'],
+  14: ['딱 24시간만,<br>연락 버튼 앞에서', '새벽의 충동은 몇 시간이면 지나가요.<br><b>나를 위한 숨 고르기</b>를 시작해 보세요.'],
+  15: ['14일 동안,<br>마음을 안아주는 시간', '억지로 잊지 않아도 괜찮아요.<br>좋았던 기억을 하나씩 <b>고맙게 떠나보내는</b> 시간이에요.']
 };
+
 function switchTab(n, scroll=true){
+  n = String(n);
   $$('.tab').forEach(b => {
-    const on = b.dataset.tab === String(n);
+    const on = b.dataset.tab === n;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', String(on));
+    if (on && b.scrollIntoView) {
+      try { b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) {}
+    }
   });
   $$('.panel').forEach(p => p.classList.toggle('on', p.id === `p${n}`));
   const h = HERO[n];
@@ -2955,13 +3009,24 @@ function boot(){
   });
 
   // 해시로 탭 열기 (#tab2 등)
-  const m = /tab([123])/.exec(location.hash || '');
+  const m = /tab(\d+)/.exec(location.hash || '');
   if (m) switchTab(m[1], false);
 
   // 마지막 탭 기억
-  document.title = '새벽 2시 재회 연구소 · 단비랩';
+  document.title = '마음의 새벽 · 새벽 2시 재회 연구소';
 }
 document.addEventListener('DOMContentLoaded', boot);
+</script>
+<script src="dawn-a.js?v=20261202"></script>
+<script src="dawn-b.js?v=20261202"></script>
+<script src="dawn-c.js?v=20261202"></script>
+<script>
+/* 확장 도구 8종 초기화 (코어가 모두 로드된 뒤) */
+function danbiInitTools() {
+  if (window.DW && DW.init) { try { DW.init(); } catch (e) { console.warn('DW init', e); } }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', danbiInitTools);
+else danbiInitTools();
 </script>
 <script>
 /* PWA: 정적 매니페스트 + 통과형 서비스워커 (설치 프롬프트용, 아무것도 캐시하지 않음) */
