@@ -2099,7 +2099,7 @@
       }),
       chips: ['#숨은무기', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#5문항 진단', r ? '#' + r.yearAnimal + '띠' : '#3가지'],
       blocks: blocks,
-      saju: r ? '🌿 사주로 보면 <b>' + r.ilju.k + '</b> · ' + clipSent(r.dayMaster.strength, 1) : '',
+      saju: '',
       warm: '무기는 자랑하는 게 아니라 <b>한 번씩 꺼내 쓰는 것</b>이에요. 오늘 한 번만 써 보세요.',
       note: '5문항 응답' + (r ? '과 생년월일' : '') + '로 본 참고 결과예요.'
     };
