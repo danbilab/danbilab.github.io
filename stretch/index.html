@@ -926,19 +926,37 @@ h1.hero-t{max-width:88%}
     /* --- 발 --- */
     function footShape(g, color) {
       const gg = el('g', {});
+      const side = el('g', {});
+      const front = el('g', {});
       const shoe = el('path', {
         d: 'M-7.4 -5.2 L3.6 -5.2 C8.2 -5.2 10.6 -3.6 10.6 -1.8 C10.6 .2 8.6 2.2 4.4 2.2 L-4.4 2.2 C-6.2 2.2 -7.4 1.2 -7.4 -.8 Z',
         fill: color, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round'
       });
       const sole = el('path', { d: 'M-6.4 1.4 L8.6 1.4', fill: 'none', stroke: C.sole, 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .8 });
       const cuff = el('path', { d: 'M-7.2 -3.6 L-1.4 -3.6', fill: 'none', stroke: C.sole, 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: .55 });
-      gg.append(shoe, sole, cuff);
+      side.append(shoe, sole, cuff);
+      const fshoe = el('path', {
+        d: 'M-6.2 -1.4 Q-6.2 -4.4 -3.4 -4.4 L3.4 -4.4 Q6.2 -4.4 6.2 -1.4 L6.2 3.6 Q6.2 7.4 3.4 7.6 L-3.4 7.6 Q-6.2 7.4 -6.2 3.6 Z',
+        fill: color, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round'
+      });
+      const fsole = el('path', { d: 'M-4.6 6.2 Q0 7.4 4.6 6.2', fill: 'none', stroke: C.sole, 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .8 });
+      const fcuff = el('path', { d: 'M-5.6 -1.6 Q0 -2.8 5.6 -1.6', fill: 'none', stroke: C.sole, 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: .5 });
+      front.append(fshoe, fsole, fcuff);
+      front.style.display = 'none';
+      gg.append(side, front);
       g.append(gg);
       return {
-        set(at, ang, sq) {
-          gg.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')' + (sq ? ' scale(' + sq[0] + ' ' + sq[1] + ')' : ''));
+        set(at, ang, opt) {
+          const isFront = opt && opt.front;
+          side.style.display = isFront ? 'none' : '';
+          front.style.display = isFront ? '' : 'none';
+          if (isFront) {
+            gg.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + (ang - 90).toFixed(1) + ')');
+          } else {
+            gg.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+        }
         },
-        fill(c) { shoe.setAttribute('fill', c); }
+        fill(c) { shoe.setAttribute('fill', c); fshoe.setAttribute('fill', c); }
       };
     }
 
@@ -994,7 +1012,7 @@ h1.hero-t{max-width:88%}
       fHand.set(J.wristL, J.foreAL);
       fThigh.set(J.hipL, J.kneeL);
       fShin.set(J.kneeL, J.ankleL);
-      fFoot.set(J.ankleL, J.footAL, side ? null : [1.22, .76]);
+      fFoot.set(J.ankleL, J.footAL, { front: !side });
 
       // 몸통
       torso.setAttribute('d', roundedPoly(torsoGeom(J, p), 8));
@@ -1009,7 +1027,7 @@ h1.hero-t{max-width:88%}
       // 앞쪽 다리·팔
       nThigh.set(J.hipR, J.kneeR);
       nShin.set(J.kneeR, J.ankleR);
-      nFoot.set(J.ankleR, J.footAR, side ? null : [1.22, .76]);
+      nFoot.set(J.ankleR, J.footAR, { front: !side });
       nuArm.set(J.shR, J.elbowR);
       nfArm.set(J.elbowR, J.wristR);
       nHand.set(J.wristR, J.foreAR);
@@ -1026,7 +1044,7 @@ h1.hero-t{max-width:88%}
       const vb = cam.vb;
       const x0 = vb ? vb.x - 40 : -120, x1 = vb ? vb.x + vb.w + 40 : 440;
       const matW = x1 - x0;
-      const floorDraw = floor - 2;
+      const floorDraw = floor - 4;
       set(matTop, { x: x0, y: floorDraw, width: matW, height: 6 });
       set(matBody, { x: x0, y: floorDraw + 6, width: matW, height: 13 });
       set(matEdge, { x1: x0, y1: floorDraw, x2: x1, y2: floorDraw });
