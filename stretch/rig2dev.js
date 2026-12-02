@@ -69,8 +69,8 @@
       o['ankle' + k] = add(o['knee' + k], V(h + kn), LEG2);
       const fa = p.view === 'side'
         ? h + kn - 90 + (p['foot' + k] || 0)
-        : 96 + (k === 'L' ? -9 : 9) + (p['foot' + k] || 0);
-      o['toe' + k] = add(o['ankle' + k], V(fa), FOOT * (p.view === 'side' ? 1 : .86));
+        : 98 + (k === 'L' ? -7 : 7) + (p['foot' + k] || 0);
+      o['toe' + k] = add(o['ankle' + k], V(fa), FOOT * (p.view === 'side' ? 1 : .55));
       o['legA' + k] = h;
       o['shinA' + k] = h + kn;
       o['footA' + k] = fa;
@@ -353,7 +353,7 @@
       fHand.set(J.wristL, J.foreAL);
       fThigh.set(J.hipL, J.kneeL);
       fShin.set(J.kneeL, J.ankleL);
-      fFoot.set(J.ankleL, J.footAL, side ? null : [1.14, .92]);
+      fFoot.set(J.ankleL, J.footAL, side ? null : [1.22, .76]);
 
       // 몸통
       torso.setAttribute('d', roundedPoly(torsoGeom(J, p), 8));
@@ -368,7 +368,7 @@
       // 앞쪽 다리·팔
       nThigh.set(J.hipR, J.kneeR);
       nShin.set(J.kneeR, J.ankleR);
-      nFoot.set(J.ankleR, J.footAR, side ? null : [1.14, .92]);
+      nFoot.set(J.ankleR, J.footAR, side ? null : [1.22, .76]);
       nuArm.set(J.shR, J.elbowR);
       nfArm.set(J.elbowR, J.wristR);
       nHand.set(J.wristR, J.foreAR);
@@ -598,15 +598,24 @@
   function buildProp(kind, gb, gf) {
     const mk = (g, tag, attrs) => { const n = el(tag, attrs); g.appendChild(n); return n; };
     if (kind === 'towel' || kind === 'towelFoot') {
-      const edge = mk(gf, 'path', { fill: 'none', stroke: C.outline, 'stroke-width': 12.2, 'stroke-linecap': 'round', opacity: .9 });
-      const outer = mk(gf, 'path', { fill: 'none', stroke: PC.towel, 'stroke-width': 9.6, 'stroke-linecap': 'round' });
-      const inner = mk(gf, 'path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .9 });
+      const wrap = el('g', {});
+      gf.appendChild(wrap);
+      const edge = el('path', { fill: 'none', stroke: C.outline, 'stroke-width': 12.2, 'stroke-linecap': 'round', opacity: .9 });
+      const outer = el('path', { fill: 'none', stroke: PC.towel, 'stroke-width': 9.6, 'stroke-linecap': 'round' });
+      const inner = el('path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .9 });
+      wrap.append(edge, outer, inner);
       return {
         update(J) {
           const G = propGeom(J, kind), A = G.A, B = G.B;
-          const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + G.sag;
+          const mx = (A.x + B.x) / 2;
+          let my = (A.y + B.y) / 2 + G.sag;
+          const hd = J.headC;
+          if (Math.hypot(mx - hd.x, my - hd.y) < HEADR + 14) my = Math.min(my, hd.y - HEADR - 14);
           const d = 'M' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + B.x.toFixed(1) + ' ' + B.y.toFixed(1);
           edge.setAttribute('d', d); outer.setAttribute('d', d); inner.setAttribute('d', d);
+          const behind = ((A.y + B.y) / 2) < J.chest.y + 6;
+          const target = behind ? gb : gf;
+          if (wrap.parentNode !== target) target.appendChild(wrap);
         }
       };
     }
