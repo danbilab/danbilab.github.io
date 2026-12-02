@@ -1030,6 +1030,7 @@ h1.hero-t{max-width:88%}
       set(matTop, { x: x0, y: floorDraw, width: matW, height: 6 });
       set(matBody, { x: x0, y: floorDraw + 6, width: matW, height: 13 });
       set(matEdge, { x1: x0, y1: floorDraw, x2: x1, y2: floorDraw });
+      [matTop, matBody, matEdge].forEach(n => { n.style.display = baseNoGround ? 'none' : ''; });
       // 접지 그림자
       let minX = 1e9, maxX = -1e9, hit = false;
       [J.toeL, J.toeR, J.ankleL, J.ankleR, J.kneeL, J.kneeR, J.pelvis, J.hipL, J.hipR, J.chest, J.mid].forEach(pt => {
@@ -1344,9 +1345,9 @@ h1.hero-t{max-width:88%}
       tip: '시선은 손끝 쪽을 따라가면 목이 편안합니다.',
       camera: { y: 0, zoom: 1 },
       poses: [
-        P({ px: 108, py: 249, rot: 86, s1: -36, s2: 50, neck: 34, view: 'side', face: 1,
+        P({ px: 108, py: 247, rot: 86, s1: -48, s2: 62, neck: 6, view: 'side', face: 1,
             armL: [172, -10], armR: [178, -6], legL: [180, 88], legR: [184, 86], footL: 88, footR: 86 }),
-        P({ px: 108, py: 249, rot: 86, s1: 14, s2: -30, neck: -30, view: 'side', face: 1,
+        P({ px: 108, py: 247, rot: 86, s1: 16, s2: -28, neck: -18, view: 'side', face: 1,
             armL: [176, -8], armR: [182, -4], legL: [180, 88], legR: [184, 86], footL: 88, footR: 86 })
       ], cycle: 3400
     },
