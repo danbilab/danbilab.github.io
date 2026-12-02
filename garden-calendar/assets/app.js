@@ -651,7 +651,7 @@
     });
 
     // 스크롤 등장 효과 (JS가 있을 때만 적용해, 없을 때도 내용은 그대로 보입니다)
-    var revealEls = $$('.panel, .crop-grid, .grid-note, .calc-grid, .table-shell, .legend, .season-grid, .feature, .book-grid, .store-strip, .sub-head, .supply-grid, .faq');
+    var revealEls = $$('.crop-grid, .grid-note, .calc-grid, .table-shell, .legend, .season-grid, .feature, .book-grid, .store-strip, .sub-head, .supply-grid, .faq');
     revealEls.forEach(function (el) { el.classList.add('reveal'); });
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var io = new IntersectionObserver(function (entries) {

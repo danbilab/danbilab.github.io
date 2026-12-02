@@ -15,43 +15,43 @@ window.GARDEN_CONFIG = {
     youtube: 'https://www.youtube.com/@K%ED%91%B8%EB%93%9C%EB%86%8D%EC%9E%A5'
   },
 
-  /* 단비랩 전자책·활동지 (스마트스토어 실상품) */
+  /* 단비랩 전자책 (스마트스토어 실상품) */
   books: [
     {
-      tag: '체험·활동지',
-      title: '프린트 한 장으로 끝내는 체험농장 활동지 4권 세트',
-      desc: '봄·여름·가을·겨울 365일 A4 활동지 PDF. 아이와 함께 계절을 기록하기 좋아요.',
-      price: '19,000원',
-      oldPrice: '',
-      url: 'https://smartstore.naver.com/danbilab/products/13889877434',
-      cta: '활동지 4권 보기'
+      tag: '제철·살림',
+      title: '제철 농산물 보관·손질 대백과 (장보고 3분, 한 달 식비가 남기 시작했다)',
+      desc: '141쪽 큰글씨판. 50품목의 보관 온도·손질법·상하는 신호·남은 재료 레시피를 한 권에.',
+      price: '9,000원',
+      oldPrice: '10,000원',
+      url: 'https://smartstore.naver.com/danbilab/products/13881127304',
+      cta: '보관 대백과 보기'
     },
     {
-      tag: '올인원',
-      title: '체험농장 1년 프로그램 올인원 풀패키지',
-      desc: '운영 대백과 PDF + 365일 엑셀 + 계절 활동지 4권을 한 번에.',
-      price: '29,000원',
+      tag: '농장 AI',
+      title: '내 농장에 똑똑한 AI 비서 들이기',
+      desc: '118쪽. 농사 기록과 판매 문구, 홍보글까지 AI에게 맡기는 실전 방법.',
+      price: '12,600원',
+      oldPrice: '14,000원',
+      url: 'https://smartstore.naver.com/danbilab/products/13899350232',
+      cta: 'AI 비서 책 보기'
+    },
+    {
+      tag: '체험농장',
+      title: '체험농장 1년 프로그램, 더 이상 머리 싸매지 마세요',
+      desc: '97쪽. 24절기·명절·제철음식·도예·원예치유까지 365일 운영 대백과.',
+      price: '19,000원',
       oldPrice: '',
-      url: 'https://smartstore.naver.com/danbilab/products/13889881347',
-      cta: '풀패키지 보기'
+      url: 'https://smartstore.naver.com/danbilab/products/13889854489',
+      cta: '체험농장 책 보기'
     },
     {
       tag: '1인 농가',
       title: '혼자 농사짓고 혼자 다 파는 AI 프롬프트 50',
-      desc: '씨앗 고르기부터 판매 문구까지, 1인 농가가 AI로 처리하는 실전 프롬프트.',
+      desc: '203쪽. 씨앗 고르기부터 판매 문구까지, 1인 농가가 AI로 처리하는 실전 프롬프트.',
       price: '17,100원',
       oldPrice: '19,000원',
       url: 'https://smartstore.naver.com/danbilab/products/13881137515',
       cta: '자세히 보기'
-    },
-    {
-      tag: '판매 워크북',
-      title: '농산물 판매 AI 프롬프트 50선 (복붙 워크북)',
-      desc: '수확한 작물을 팔 때 바로 쓰는 상품명·상세·홍보 문구 50가지.',
-      price: '4,900원',
-      oldPrice: '',
-      url: 'https://smartstore.naver.com/danbilab/products/13881917912',
-      cta: '워크북 보기'
     }
   ],
 
