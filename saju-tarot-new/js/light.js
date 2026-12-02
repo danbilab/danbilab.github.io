@@ -250,7 +250,7 @@
     var head = il && il.img ? il.img + ' 같은 사람' : (dm.image ? dm.image + ' 같은 사람' : (il ? il.k : dm.kw[0] + ' 사람'));
     var tail = r.strength.label === '신강' ? '한 번씩 힘을 덜어내는 연습' : r.strength.label === '신약' ? '내 편을 먼저 챙기는 습관' : '지금의 균형';
     return {
-      kicker: '내 사주 총평 · ' + r.yearAnimal + '띠 · ' + r.iljuKey + '(' + r.dayGanKo + ')',
+      kicker: '내 사주 총평 · ' + r.yearAnimal + '띠 · ' + r.season.ko + ' 태생',
       h1: head,
       score: balance, scoreLabel: '기운 균형', stars: starsOf(balance),
       chips: r.tags.map(function (t) { return String(t).replace(/^#/, '#'); }).slice(0, 4),
@@ -299,15 +299,13 @@
       };
     }
     var blocks = act.map(function (a) {
-      return { i: a.emoji || '✨', t: a.tag || a.name, p: clip(a.read, 96) + ' ' + clip(a.tip, 54) };
+      return { i: a.emoji || '✨', t: a.tag || a.name, p: clip(a.read, 78) };
     });
-    if (blocks.length < 2) {
-      blocks.push({ i: '🔑', t: '이 재능을 쓰는 법', p: '이 기운은 억지로 만들 수 없어요. 이미 가진 결이라, 한 번씩 의식해서 꺼내 쓰면 훨씬 커집니다.' });
-    }
+    blocks.push({ i: '🔑', t: '오늘 한 번 써 보기', p: clip(act[0].tip || '이 기운은 억지로 만들 수 없어요. 이미 가진 결이라 한 번씩 꺼내 쓰면 훨씬 커집니다.', 88) });
     return {
       kicker: '숨은 재능 찾기', h1: (act[0].tag || act[0].name) + ' — 타고난 무기예요',
       score: 74 + act.length * 6, scoreLabel: '재능 지수', stars: starsOf(74 + act.length * 6),
-      chips: act.map(function (a) { return '#' + (a.tag || a.name).split('·')[0].trim(); }),
+      chips: act.map(function (a) { return '#' + String(a.name || '').replace(/살$/, ''); }),
       blocks: blocks,
       warm: '재능은 자랑하는 게 아니라 <b>한 번씩 꺼내 쓰는 것</b>이에요. 오늘 한 번만 써 보세요.'
     };
@@ -668,7 +666,7 @@
     if (q.warm) html += '<div class="warm">' + q.warm + '</div>';
     if (q.note) html += '<p class="note" style="margin-top:10px">' + esc(q.note) + '</p>';
     html += '<details class="acc"><summary>내 생년월일 바꾸기</summary><div class="acc-body" id="bdSlot"></div></details>';
-    html += '<details class="acc"><summary>원국·자세히 보기 (공부용)</summary><div class="acc-body" id="deepSlot"></div></details>';
+    html += '<details class="acc"><summary>사주 8글자·자세히 보기</summary><div class="acc-body" id="deepSlot"></div></details>';
     html += '<div style="margin-top:16px"><button class="btn btn-ghost btn-sm" type="button" id="fullReportBtn">사주 전체 리포트 펼치기</button></div>';
     main.insertAdjacentHTML('beforeend', html);
 
