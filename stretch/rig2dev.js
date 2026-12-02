@@ -160,6 +160,40 @@
     '<path d="M14.8 7.2 Q17 8.9 19.1 6.9" fill="none" stroke="' + C.ink + '" stroke-width="1.7" stroke-linecap="round"/>' +
     '<ellipse cx="10" cy="5" rx="3.3" ry="1.9" fill="' + C.blush + '" opacity=".45"/>';
 
+  /* 발이 매트 아래로 내려가면 무릎을 접어 매트 위에 올린다 */
+  function plantFeet(J, floor) {
+    ['L', 'R'].forEach(k => {
+      const A = J['ankle' + k];
+      if (!A || A.y <= floor - 4) return;
+      const H = J['hip' + k];
+      const tgt = { x: A.x, y: floor - 2 };
+      const KN = J['knee' + k];
+      const cr = (tgt.x - H.x) * (KN.y - H.y) - (tgt.y - H.y) * (KN.x - H.x);
+      const sign = cr >= 0 ? 1 : -1;
+      const L1 = LEG1, L2 = LEG2;
+      const dx = tgt.x - H.x, dy = tgt.y - H.y;
+      let d = Math.hypot(dx, dy);
+      d = Math.max(Math.abs(L1 - L2) + .8, Math.min(d, L1 + L2 - .8));
+      const ang = Math.atan2(dy, dx);
+      const cosA = (d * d + L1 * L1 - L2 * L2) / (2 * d * L1);
+      const Aa = Math.acos(Math.max(-1, Math.min(1, cosA)));
+      const ja = ang + sign * Aa;
+      const kn = { x: H.x + Math.cos(ja) * L1, y: H.y + Math.sin(ja) * L1 };
+      const ux = Math.cos(ang), uy = Math.sin(ang);
+      const an = { x: kn.x + ux * L2, y: kn.y + uy * L2 };
+      const shinA = Math.atan2(ux, -uy) * 180 / Math.PI;
+      const off = (J['footA' + k] || 0) - (J['shinA' + k] || 0);
+      const fa = shinA + off;
+      J['knee' + k] = kn;
+      J['ankle' + k] = an;
+      J['footA' + k] = fa;
+      o_setToe(J, k, an, fa);
+    });
+  }
+  function o_setToe(J, k, an, fa) {
+    J['toe' + k] = add(an, V(fa), FOOT);
+  }
+
   /* 손이 매트 아래로 내려가면 팔을 접어 매트 위에 올린다 */
   function plantHands(J, floor, side) {
     ['L', 'R'].forEach(k => {
@@ -308,6 +342,7 @@
       // 바닥 기준
       const cam = CAM.get(svg) || {};
       const floor = cam.floor != null ? cam.floor : Math.max(J.toeL.y, J.toeR.y, J.ankleL.y, J.ankleR.y) + 2;
+      plantFeet(J, floor);
       plantHands(J, floor, side);
 
       // 뒤쪽 팔·다리 (불투명 + 어두운 음영)
@@ -348,7 +383,7 @@
       const vb = cam.vb;
       const x0 = vb ? vb.x - 40 : -120, x1 = vb ? vb.x + vb.w + 40 : 440;
       const matW = x1 - x0;
-      const floorDraw = floor - 3;
+      const floorDraw = floor - 2;
       set(matTop, { x: x0, y: floorDraw, width: matW, height: 6 });
       set(matBody, { x: x0, y: floorDraw + 6, width: matW, height: 13 });
       set(matEdge, { x1: x0, y1: floorDraw, x2: x1, y2: floorDraw });
@@ -372,11 +407,12 @@
   }
 
   /* ---------------- 카메라 ---------------- */
-  const CONTACT = ['toeL', 'toeR', 'ankleL', 'ankleR', 'kneeL', 'kneeR', 'pelvis', 'hipL', 'hipR', 'chest', 'mid'];
+  const CONTACT = [['toeL', 4], ['toeR', 4], ['ankleL', 4], ['ankleR', 4], ['kneeL', 6], ['kneeR', 6]];
   function groundOf(pose) {
     const J = fk(pose);
     let m = -1e9;
-    CONTACT.forEach(k => { if (J[k]) m = Math.max(m, J[k].y); });
+    CONTACT.forEach(([k, r]) => { if (J[k]) m = Math.max(m, J[k].y + r); });
+    ['pelvis', 'mid', 'chest'].forEach(k => { m = Math.max(m, J[k].y + 11.5); });
     return m;
   }
   function bounds(pose) {
@@ -410,8 +446,7 @@
       b.minX = Math.min(b.minX, pt.x); b.maxX = Math.max(b.maxX, pt.x);
       b.minY = Math.min(b.minY, pt.y); b.maxY = Math.max(b.maxY, pt.y);
     });
-    let floor = -1e9;
-    poses.forEach(p => { floor = Math.max(floor, groundOf(p)); });
+    const floor = groundOf(poses[0]);
     b.maxY = Math.max(b.maxY, floor + 14);
     const W = 320, H = 300, AR = W / H;
     let w = b.maxX - b.minX + pad * 2, h = b.maxY - b.minY + pad * 2;
