@@ -389,7 +389,8 @@
     brain: '<path d="M60 30c-12 0-21 8-21 19 0 4 1 8 4 11-2 3-3 6-3 9 0 8 6 13 14 13h12c8 0 14-5 14-13 0-3-1-6-3-9 3-3 4-7 4-11 0-11-9-19-21-19z" fill="#fff"' + sw() + '/><path d="M60 34v44" stroke="' + INK + '" stroke-width="2.4" opacity=".45"/><circle cx="50" cy="52" r="2.6" fill="' + INK + '"/><circle cx="70" cy="52" r="2.6" fill="' + INK + '"/><circle cx="60" cy="68" r="2.6" fill="' + INK + '"/>',
     ring: '<circle cx="48" cy="60" r="17" fill="#fff"' + sw() + '/><circle cx="72" cy="60" r="17" fill="#fff"' + sw() + '/>',
     friends: '<circle cx="48" cy="54" r="13" fill="#fff"' + sw() + '/><circle cx="74" cy="60" r="13" fill="#fff"' + sw() + '/><path d="M34 88c2-8 7-13 14-13s12 5 14 13" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><path d="M62 88c2-7 6-11 12-11s10 4 12 11" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>',
-    num: '<path d="M46 34h28a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z" fill="#fff"' + sw() + '/><path d="M49 52h14M49 64h22M49 76h10"' + sw() + '/><text x="76" y="46" font-size="14" font-weight="800" fill="' + INK + '" font-family="sans-serif">7</text>'
+    num: '<path d="M46 34h28a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z" fill="#fff"' + sw() + '/><path d="M49 52h14M49 64h22M49 76h10"' + sw() + '/><text x="76" y="46" font-size="14" font-weight="800" fill="' + INK + '" font-family="sans-serif">7</text>',
+    paw: '<g fill="#fff"' + sw() + '><ellipse cx="60" cy="73" rx="17" ry="14"/><circle cx="41" cy="51" r="7"/><circle cx="55" cy="43" r="7.5"/><circle cx="70" cy="43" r="7.5"/><circle cx="83" cy="53" r="7"/></g>'
   };
 
   function thumb(key) {
@@ -398,7 +399,7 @@
       coin: 'peach', heart: 'rose', leaf: 'mint', brief: 'sky', star: 'lemon', cal: 'peach', compass: 'sky',
       spark: 'lav', tag: 'lemon', tarot: 'lav', moon: 'sky', zodiac: 'sky', hand: 'peach', handHeart: 'rose',
       camera: 'mint', face: 'peach', ball: 'lav', rune: 'lav', coin3: 'lemon', aura: 'mint', brain: 'sky',
-      ring: 'rose', friends: 'mint', num: 'lemon'
+      ring: 'rose', friends: 'mint', num: 'lemon', paw: 'peach'
     };
     pal = map[artKey] || 'peach';
     if (!ART[artKey]) artKey = 'star';
@@ -446,7 +447,7 @@
       { id: 'match', title: '나랑 찰떡 vs 삐걱거리는 별자리', tags: ['궁합'], thumb: 'ring', desc: '잘 맞는 별자리 Top 3 공개', theme: 'daily' },
       { id: 'sMoney', title: '별자리로 보는 내 돈 새는 구멍', tags: ['돈'], thumb: 'coin', desc: '이번 달 소비 주의점까지', theme: 'daily' },
       { id: 'style', title: '별자리 성격·일 스타일', tags: ['성격'], thumb: 'moon', desc: '숨은 매력과 일할 때 빛나는 순간', theme: 'daily' },
-      { id: 'zodiacYear', title: '내 띠로 보는 올해 대박 타이밍', tags: ['띠'], thumb: 'zodiac', desc: '돈이 들어오는 달은 언제?', theme: 'daily' }
+      { id: 'zodiacYear', title: '내 띠로 보는 올해 대박 타이밍', tags: ['띠'], thumb: 'paw', desc: '돈이 들어오는 달은 언제?', theme: 'daily' }
     ],
     compat: [
       { id: 'love', title: '눈만 마주쳐도 통하는 설렘 궁합', tags: ['연애'], thumb: 'heart', desc: '우리, 연애하면 몇 점일까?', theme: 'compat' },
@@ -912,6 +913,11 @@
   function pickR(r, arr) { return arr[Math.floor(r() * arr.length) % arr.length]; }
   function rngOf(seed) { return TR.rnd(TR.hash(seed)); }
   function monthsKo(list) { return list.map(function (m) { return m + '월'; }).join(' · '); }
+  function clipSent(t, n) {
+    var parts = String(t || '').split('. ');
+    if (parts.length <= n) return parts.join('. ');
+    return parts.slice(0, n).join('. ') + '.';
+  }
   function josaGwa(w) { var s = String(w || ''), c = s.charCodeAt(s.length - 1); var has = (c - 0xAC00) % 28 !== 0; return s + (has ? '과' : '와'); }
   function josaRo(w) { var s = String(w || ''), c = s.charCodeAt(s.length - 1), j = (c - 0xAC00) % 28; return s + (j && j !== 8 ? '으로' : '로'); }
 
@@ -1067,7 +1073,7 @@
     if (card.id === 'money') {
       var s2 = sc.money || 70, b2 = band3(s2);
       chips[0] = (b2 === 'high' || b2 === 'good') ? '#부자궁합' : '#돈궁합';
-      var h2 = { high: '같이 손잡으면 돈이 트이는 사이', good: '한 사람이 벌고 한 사람이 지키면 딱 좋은 사이', mid: '쓰는 속도가 달라 — 기준만 맞추면 돈이 모여요', low: '통장은 따로, 큰돈만 같이 정하면 편해요' }[b2];
+      var h2 = { high: '같이 손잡으면 돈이 트이는 사이', good: '한 사람이 벌고 한 사람이 지키면 딱 좋은 사이', mid: '쓰는 속도가 달라 — 기준만 맞추면 돈이 모여요', low: '각자 통장에 규칙 하나면 같이 돈 모여요' }[b2];
       var ga = TG[D.tenGod.aToB.name] || '비겁';
       var div = {
         '식상': '한 사람이 만들고 다른 사람이 알리는 구조가 잘 맞아요. 만드는 사람이 영업까지 하면 지치니, 꼭 나누세요.',
@@ -1388,7 +1394,7 @@
       var head = { 5: '오늘은 밀어붙이면 그대로 되는 날', 4: '오늘은 먼저 말 거는 쪽이 이기는 날', 3: '오늘은 한 가지만 확실히 끝내면 되는 날', 2: '오늘은 속도보다 확인이 이기는 날', 1: '오늘은 쉬어 가도 괜찮은 날' }[total];
       var act = { 5: '미뤄 둔 제안·연락·결제를 오늘 안에 끝내세요. 타이밍이 좋아요.', 4: '먼저 인사하고 먼저 말 거세요. 오늘은 그 한마디가 기회를 데려와요.', 3: '해야 할 일 세 개만 적고 위에서둥 하나를 끝내세요.', 2: '확인 없이 넘기지 마세요. 문자·송금·약속을 한 번 더 보세요.', 1: '큰 결정은 미루세요. 잘 먹고 일찍 자는 게 오늘의 최고 선택이에요.' }[total];
       return {
-        kicker: '오늘의 별자리 · ' + sign.symbol + ' ' + sign.name + ' · ' + dateStr(), h1: head, score: total * 20, scoreLabel: '오늘의 별자리 지수',
+        kicker: '오늘의 별자리 · ' + sign.symbol + ' ' + sign.name + ' · ' + dateStr(), h1: head, score: 62 + total * 7, scoreLabel: '오늘의 별자리 지수',
         stars: total, chips: ['#' + sign.name, '#오늘의운세', '#' + color],
         blocks: [
           { i: '🌤️', t: '오늘의 기운', p: general },
@@ -1408,8 +1414,9 @@
       var rank = list.indexOf(me) + 1;
       var bd = band3(me.v);
       var head2 = rank <= 3 ? '올해 별자리 운세 ' + rank + '위 — 흐름이 나를 밀어 줘요'
-        : rank <= 8 ? '올해 ' + rank + '위 — 중간에서 확실히 챙기면 좋아요'
-          : '올해 ' + rank + '위 — 내실을 다지는 해예요';
+        : me.v >= 86 ? '올해 ' + rank + '위 — 흐름이 좋아요, 한 번 더 밀어붙이면 됩니다'
+          : rank <= 8 ? '올해 ' + rank + '위 — 중간에서 확실히 챙기면 좋아요'
+            : '올해 ' + rank + '위 — 내실을 다지는 해예요';
       var mm = monthPicks(SIGN_EL5[sg.el] || '토', YEAR_AHEAD, 3);
       var rankRows = list.map(function (x, i) {
         return '<div class="rk' + (x.s.key === sg.key ? ' me' : '') + '"><span class="n">' + (i + 1) + '</span><span class="nm">' + x.s.symbol + ' ' + x.s.name + '</span><span class="sc">' + x.v + '</span></div>';
@@ -1458,7 +1465,7 @@
       var mBetter = { 5: '오늘은 돈이 들어오는 날이에요. 미뤄 둔 청구·정산을 오늘 처리하세요.', 4: '작은 수입이 생길 수 있어요. 들어온 돈의 10%는 먼저 떼어 두세요.', 3: '무난한 날이에요. 계획한 지출만 하면 남아요.', 2: '충동 결제가 나오기 쉬워요. 장바구니에만 넣고 오늘은 닫으세요.', 1: '지출을 줄이는 게 돈 버는 일이에요. 오늘은 결제 앱을 닫아 두세요.' }[mStar];
       return {
         kicker: '별자리 재물운 · ' + dateStr(), h1: sp.head,
-        score: mStar * 20, scoreLabel: '오늘의 돈 지수', stars: mStar, chips: ['#' + sm.name, '#재물운', '#' + sm.el + ' 기운'],
+        score: 58 + mStar * 8, scoreLabel: '오늘의 돈 지수', stars: mStar, chips: ['#' + sm.name, '#재물운', '#' + sm.el + ' 기운'],
         blocks: [
           { i: '🕳️', t: '돈이 새는 구멍', p: sp.hole },
           { i: '💰', t: '돈이 모이는 습관', p: sp.habit },
@@ -1497,10 +1504,10 @@
     var yAnimal = C.ZODIAC[yz] ? C.ZODIAC[yz].name : '';
     return {
       kicker: YEAR_AHEAD + '년 띠 운세 · ' + zi.emoji + ' ' + zi.name, h1: yr.h,
-      score: score, scoreLabel: '올해 띠 운세 지수', stars: starsOf(score), chips: ['#' + zi.name, '#' + YEAR_AHEAD, '#' + yAnimal + '의 해'],
+      score: score, scoreLabel: '올해 띠 운세 지수', stars: starsOf(score), chips: ['#' + zi.name, '#' + YEAR_AHEAD + ' 띠운세', '#대박타이밍'],
       blocks: [
-        { i: '🐉', t: '올해 내 띠의 흐름', p: yr.s + ' ' + (zi.base || '') },
-        { i: '💸', t: '돈이 들어오는 달', p: monthsKo(bp.best) + ' — 이 달에 계약·정산·판매를 몰아서 하면 결과가 남아요. ' + monthsKo(bp.best) + '에 미뤄 둔 일을 하나씩 꺼내 보세요.' },
+        { i: '🐉', t: '올해 내 띠의 흐름', p: yr.s + ' ' + clipSent(zi.base, 2) },
+        { i: '💸', t: '돈이 들어오는 달', p: monthsKo(bp.best) + ' — 이 달에 계약·정산·판매를 몰아서 하면 결과가 남아요. 미뤄 둔 일도 이 달에 하나씩 꺼내 보세요.' },
         { i: '🛑', t: '한 번 멈출 달', p: monthsKo(bp.care) + ' — 큰 지출과 무리한 약속은 이 달을 피하세요. 대신 정리와 휴식으로 쓰면 다음 달이 편해져요.' }
       ],
       warm: '띠는 <b>올해의 리듬</b>을 알려 주는 지도예요. 좋은 달에 한 번 더 움직이면 충분합니다.',
@@ -1677,8 +1684,8 @@
   }
   function axisRowsHtml(ax) {
     return '<div class="ax-rows">' + QAX.map(function (x) {
-      var v = ax[x.k], right = v >= 50;
-      return '<div class="ax-row"><span class="k">' + x.l + '</span><span class="t"><i style="width:' + v + '%;background:' + x.c + '"></i></span><span class="v">' + (right ? x.R : x.L) + ' ' + v + '%</span></div>';
+      var v = ax[x.k], lbl = Math.abs(v - 50) <= 5 ? '중간' : (v > 50 ? x.R : x.L);
+      return '<div class="ax-row"><span class="k">' + x.l + '</span><span class="t"><i style="width:' + v + '%;background:' + x.c + '"></i></span><span class="v">' + lbl + ' ' + v + '%</span></div>';
     }).join('') + '</div>';
   }
   function safeR() { try { return getR(); } catch (e) { return null; } }
