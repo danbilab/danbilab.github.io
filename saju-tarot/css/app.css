@@ -738,6 +738,61 @@ body.app-lock{overflow:hidden}
 .app-step.is-you{background:var(--tint);border-radius:12px}
 .app-note{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-4)}
 
+/* ---------------- 주제별 세부 카드 (궁합 · AI 성향 · 별자리) ---------------- */
+/* 두 사람 입력 */
+.cp-form{display:flex;flex-direction:column;gap:12px}
+.cp-p{border:1px solid var(--line-2);border-radius:16px;padding:14px;background:var(--tint)}
+.cp-ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cp-ph b{font-size:16px;font-weight:800;letter-spacing:-.02em;flex:none;color:var(--ink)}
+.cp-ph input{padding:10px 12px;font-size:15px;border-radius:10px}
+.cp-p .date-row{margin-bottom:10px}
+
+/* 점수 미터 */
+.mx-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.mx{display:grid;grid-template-columns:82px 1fr 48px;align-items:center;gap:10px}
+.mx-k{font-size:14px;font-weight:700;color:var(--ink-2)}
+.mx-track{display:block;height:12px;border-radius:99px;background:var(--bg-3);overflow:hidden}
+.mx-track i{display:block;height:100%;border-radius:99px}
+.mx b{font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mx b em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink-4);margin-left:1px}
+
+/* 10문항 퀵 테스트 */
+.qz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qz-step{font-size:13.5px;font-weight:800;color:var(--accent-2)}
+.qz-prog{height:8px;border-radius:99px;background:var(--bg-3);overflow:hidden;margin-bottom:18px}
+.qz-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E9A23B,#DB5C7B)}
+.qz-q{font-size:clamp(19px,4.8vw,23px);font-weight:800;letter-spacing:-.03em;line-height:1.45;margin:0 0 16px;color:var(--ink)}
+.qz-opts{display:flex;flex-direction:column;gap:10px}
+.qz-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line-2);border-radius:16px;padding:16px 15px;font-family:var(--sans);font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.5;cursor:pointer}
+.qz-opt:hover{border-color:var(--ink);background:var(--tint)}
+.qz-opt:active{transform:translateY(1px)}
+.qz-opt .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg-3);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink-3)}
+.qz-back{margin-top:14px}
+
+/* 성향 축 막대 */
+.ax-rows{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.ax-row{display:grid;grid-template-columns:46px 1fr 92px;align-items:center;gap:9px}
+.ax-row .k{font-size:13.5px;font-weight:800;color:var(--ink-2)}
+.ax-row .t{display:block;height:10px;border-radius:99px;background:var(--bg-3);overflow:hidden}
+.ax-row .t i{display:block;height:100%;border-radius:99px}
+.ax-row .v{font-size:12.5px;font-weight:700;color:var(--ink-3);text-align:right;white-space:nowrap}
+
+/* 별자리·띠 빠른 선택 */
+.pk-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:8px 0 8px;flex-wrap:nowrap}
+.pk-row::-webkit-scrollbar{display:none}
+.pk-row .chip{padding:8px 12px;font-size:13.5px;white-space:nowrap}
+
+.gate-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.gate-btns .btn{padding:14px 18px;font-size:15.5px}
+
+/* 별자리 순위 */
+.rk-list{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.rk{display:grid;grid-template-columns:30px 1fr 46px;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;font-size:14.5px}
+.rk.me{background:var(--lemon);font-weight:800}
+.rk .n{font-weight:800;color:var(--ink-4);text-align:center;font-size:13px}
+.rk .nm{color:var(--ink-2)}
+.rk .sc{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+
 /* ---------------- 반응형 ---------------- */
 @media(min-width:720px){
   .sheet{height:auto;max-height:88vh;border-radius:22px;margin:auto 0}

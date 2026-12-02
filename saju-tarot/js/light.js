@@ -417,11 +417,11 @@
   var TABS = {
     saju: { label: '사주', title: '오늘의 운세', sub: '보고 싶은 카드를 누르면 바로 보여드려요.', chips: ['전체', '재물운', '애정운', '건강운', '직업운', '성향'] },
     tarot: { label: '타로', title: '타로', sub: '마음속 질문을 정하고 카드를 뽑아 보세요.', chips: ['전체', '오늘', '연애', '고민'] },
-    daily: { label: '별자리', title: '별자리·띠 운세', sub: '오늘 하루의 기운을 확인해 보세요.', chips: ['전체', '오늘', '내 별자리'] },
-    compat: { label: '궁합', title: '궁합', sub: '두 사람의 생년월일만 넣으면 돼요.', chips: ['전체', '연인', '친구'] },
+    daily: { label: '별자리', title: '별자리·띠', sub: '오늘부터 올해 궁합까지, 별자리로 한눈에.', chips: ['전체', '오늘', '올해', '궁합', '돈', '띠', '성격'] },
+    compat: { label: '궁합', title: '궁합', sub: '보고 싶은 궁합을 누르면 두 사람 케미가 바로 떠요.', chips: ['전체', '연애', '돈', '일', '친구', '가족', '반전'] },
     physio: { label: '손금·관상', title: '손금·관상', sub: '사진 한 장, 또는 그림으로 골라서 봐요.', chips: ['전체', '손금', '관상'] },
     world: { label: '세계 점술', title: '세계 점술', sub: '룬·수정구·주역, 다른 결의 지혜.', chips: ['전체', '룬', '수정구', '주역', '오라'] },
-    aime: { label: 'AI 성향', title: 'AI 성향', sub: '몇 가지 질문으로 내 성향을 찾아요.', chips: ['전체'] }
+    aime: { label: 'AI 성향', title: 'AI 성향', sub: '카드를 고르면 내 성향을 바로 풀어 드려요.', chips: ['전체', '성향', '돈', '연애', '멘탈', '강점'] }
   };
 
   var CARDS = {
@@ -441,14 +441,20 @@
       { id: 'decide3', title: '선택의 기로 3장', tags: ['고민', '타로'], thumb: 'compass', desc: '지금 상황 · 조언 · 결과', engine: 'tarot', preset: function () { presetTarot('decide', 3); } }
     ],
     daily: [
-      { id: 'zodiac', title: '오늘의 띠 운세', tags: ['오늘', '12띠'], thumb: 'zodiac', desc: '내 띠로 보는 오늘 하루', engine: 'daily', preset: function () { presetZodiac(); } },
-      { id: 'signDaily', title: '오늘의 별자리 운세', tags: ['오늘', '별자리'], thumb: 'moon', desc: '12별자리 오늘의 흐름', engine: 'daily', preset: function () { presetSign(); } },
-      { id: 'sign', title: '내 별자리 이야기', tags: ['내 별자리', '성향'], thumb: 'zodiac', desc: '타고난 별자리 성향' },
-      { id: 'num', title: '내 숫자로 보는 성향', tags: ['내 별자리', '숫자'], thumb: 'num', desc: '생년월일로 보는 내 숫자', engine: 'world', scrollTo: '#worldNum', preset: function () { presetNumero(); } }
+      { id: 'today', title: '오늘 내 별자리 한 줄 승부수', tags: ['오늘'], thumb: 'star', desc: '오늘의 기운 · 행운 컬러와 숫자', theme: 'daily' },
+      { id: 'yearRank', title: '올해 제일 잘 풀리는 별자리 TOP', tags: ['올해'], thumb: 'cal', desc: '내 별자리 순위까지 한눈에', theme: 'daily' },
+      { id: 'match', title: '나랑 찰떡 vs 삐걱거리는 별자리', tags: ['궁합'], thumb: 'ring', desc: '잘 맞는 별자리 Top 3 공개', theme: 'daily' },
+      { id: 'sMoney', title: '별자리로 보는 내 돈 새는 구멍', tags: ['돈'], thumb: 'coin', desc: '이번 달 소비 주의점까지', theme: 'daily' },
+      { id: 'style', title: '별자리 성격·일 스타일', tags: ['성격'], thumb: 'moon', desc: '숨은 매력과 일할 때 빛나는 순간', theme: 'daily' },
+      { id: 'zodiacYear', title: '내 띠로 보는 올해 대박 타이밍', tags: ['띠'], thumb: 'zodiac', desc: '돈이 들어오는 달은 언제?', theme: 'daily' }
     ],
     compat: [
-      { id: 'couple', title: '연인·부부 궁합', tags: ['연인', '궁합'], thumb: 'ring', desc: '두 사람, 몇 점일까요?', engine: 'compat', preset: function () { presetCompat(); } },
-      { id: 'friend', title: '친구·동료 케미', tags: ['친구', '궁합'], thumb: 'friends', desc: '같이 일할 때 잘 맞는지', engine: 'compat', preset: function () { presetCompat(); } }
+      { id: 'love', title: '눈만 마주쳐도 통하는 설렘 궁합', tags: ['연애'], thumb: 'heart', desc: '우리, 연애하면 몇 점일까?', theme: 'compat' },
+      { id: 'money', title: '같이 손잡으면 돈 모이는 부자 궁합', tags: ['돈'], thumb: 'coin', desc: '동업·사업 파트너 재물 케미', theme: 'compat' },
+      { id: 'work', title: '일할 때 대박 나는 환상의 파트너', tags: ['일'], thumb: 'brief', desc: '직장 동료·상사와의 일 호흡', theme: 'compat' },
+      { id: 'friend', title: '평생 안 끊어지는 찐친 케미', tags: ['친구'], thumb: 'friends', desc: '이 사람과 친구로 오래 갈 수 있을까?', theme: 'compat' },
+      { id: 'family', title: '말 한마디로 분위기 바뀌는 가족 궁합', tags: ['가족'], thumb: 'ring', desc: '부모·자식·형제, 대화법까지', theme: 'compat' },
+      { id: 'reveal', title: '첫인상과 속마음, 온도차 몇 도?', tags: ['반전'], thumb: 'spark', desc: '겉궁합 vs 속궁합 반전 체크', theme: 'compat' }
     ],
     physio: [
       { id: 'moneyHand', title: '돈 잘 버는 손금', tags: ['손금', '재물'], thumb: 'hand', desc: '재물선 모양별 특징', layout: 'grid', kind: 'info', info: 'money' },
@@ -463,7 +469,11 @@
       { id: 'aura', title: '오늘의 오라 색', tags: ['오라', '오늘'], thumb: 'aura', desc: '오늘 나를 감싸는 기운', engine: 'world', scrollTo: '#worldAura' }
     ],
     aime: [
-      { id: 'aime', title: '여섯 가지로 보는 내 성향', tags: ['성향', 'AI'], thumb: 'brain', desc: '몇 가지 질문이면 충분해요', engine: 'aime' }
+      { id: 'type', title: '3분 컷! 내 본성 팩폭 테스트', tags: ['성향'], thumb: 'brain', desc: '10문항이면 내 타입 바로 나옴', theme: 'aime' },
+      { id: 'aMoney', title: '내가 돈 버는 진짜 스타일은?', tags: ['돈'], thumb: 'coin', desc: '나한테 맞는 일·부업·사업 방식', theme: 'aime' },
+      { id: 'aLove', title: '연애할 때 자꾸 꼬이는 진짜 이유', tags: ['연애'], thumb: 'heart', desc: '끌리는 유형과 지치는 순간', theme: 'aime' },
+      { id: 'aMental', title: '지금 내 멘탈 배터리 몇 %?', tags: ['멘탈'], thumb: 'leaf', desc: '오늘 컨디션과 10분 충전법', theme: 'aime' },
+      { id: 'aPower', title: '남들이 부러워하는 내 숨은 무기 3가지', tags: ['강점'], thumb: 'spark', desc: '아직 안 꺼낸 강점 찾기', theme: 'aime' }
     ]
   };
 
@@ -580,6 +590,7 @@
       '<div><h2 class="detail-title">' + esc(titleOf(card)) + '</h2>' +
       '<div class="detail-tags">' + (card.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>');
 
+    if (card.theme) { renderThemeCard(card, main); return; }
     if (card.engine) { mountEngine(card, main); return; }
     var box = document.createElement('div');
     box.setAttribute('data-no-i18n', '');
@@ -882,6 +893,1015 @@
     if (!y) return;
     y.value = b.y; m.value = b.m; d.value = b.d;
     setTimeout(function () { var btn = $('#numBtn'); if (btn) btn.click(); }, 30);
+  }
+
+  /* ====================== 주제별 세부 카드 (궁합 · 별자리 · AI 성향) ====================== */
+  /* 카드를 누르면 그 주제에 맞는 결론 한 줄 + 점수/별점 + 포인트 3개를 바로 보여 줍니다.
+     계산은 모두 브라우저 안에서만 하고, 저장한 값은 이 기기에만 남습니다. */
+  var TR = window.Tarot || {};
+  var CKEY = 'danbi.compat.v1', DKEY = 'danbi.daily.pick.v1', QKEY = 'danbi.aime.quick.v1';
+  var NOW = new Date();
+  var YEAR_AHEAD = (NOW.getMonth() + 1) >= 11 ? NOW.getFullYear() + 1 : NOW.getFullYear();
+
+  function loadJSON(k) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function saveJSON(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { } }
+  function dateStr() { var d = new Date(); return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+  function dayKey() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function band3(s) { return s >= 86 ? 'high' : s >= 74 ? 'good' : s >= 60 ? 'mid' : 'low'; }
+  function clampN(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function pickR(r, arr) { return arr[Math.floor(r() * arr.length) % arr.length]; }
+  function rngOf(seed) { return TR.rnd(TR.hash(seed)); }
+  function monthsKo(list) { return list.map(function (m) { return m + '월'; }).join(' · '); }
+  function josaGwa(w) { var s = String(w || ''), c = s.charCodeAt(s.length - 1); var has = (c - 0xAC00) % 28 !== 0; return s + (has ? '과' : '와'); }
+  function josaRo(w) { var s = String(w || ''), c = s.charCodeAt(s.length - 1), j = (c - 0xAC00) % 28; return s + (j && j !== 8 ? '으로' : '로'); }
+
+  function metersHtml(list) {
+    return '<div class="mx-list">' + list.map(function (m) {
+      return '<div class="mx"><span class="mx-k">' + esc(m.k) + '</span>' +
+        '<span class="mx-track"><i style="width:' + clampN(Math.round(m.v), 2, 100) + '%;background:' + (m.c || '#1F2937') + '"></i></span>' +
+        '<b>' + Math.round(m.v) + '<em>점</em></b></div>';
+    }).join('') + '</div>';
+  }
+
+  function themeHero(q) {
+    return '<div class="res-hero"><div class="res-kicker">' + esc(q.kicker || '') + '</div>' +
+      '<h2 class="res-h1">' + esc(q.h1 || '') + '</h2>' +
+      (q.score != null ? '<div class="res-score"><b>' + q.score + '<em>점</em></b><span>' + esc(q.scoreLabel || '') + '</span></div>' : '') +
+      (q.stars ? '<div class="res-stars">' + stars(q.stars) + '</div>' : '') +
+      (q.meters ? metersHtml(q.meters) : '') +
+      (q.axis ? q.axis : '') +
+      (q.chips && q.chips.length ? '<div class="res-chips">' + q.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '') +
+      '</div>';
+  }
+
+  function renderThemeCard(card, main) {
+    var box = document.createElement('div');
+    box.setAttribute('data-no-i18n', '');
+    main.appendChild(box);
+    try {
+      if (card.theme === 'compat') paintCompat(card, box);
+      else if (card.theme === 'daily') paintDaily(card, box);
+      else paintAime(card, box);
+    } catch (e) {
+      box.innerHTML = '<div class="res-hero"><h2 class="res-h1">잠시만요, 다시 열어 볼게요</h2>' +
+        '<p class="note" style="margin-top:8px">화면을 새로 고침하고 한 번 더 눌러 주세요.</p></div>';
+    }
+  }
+
+  /* ---------------- 궁합: 쉬운 말로 바꾸기 ---------------- */
+  var PLAIN_REL = {
+    same: { t: '닮아서 편한 사이', s: '생각하는 속도가 비슷해 금방 친해져요. 다만 둘 다 물러서지 않으면 답답해질 수 있어요.' },
+    samhap: { t: '서로의 빈자리를 채워 주는 사이', s: '한 사람에게 없는 것을 다른 사람이 갖고 있어요. 같이 있으면 일이 자연스럽게 커져요.' },
+    yukhap: { t: '눈만 마주쳐도 통하는 사이', s: '말을 길게 하지 않아도 마음이 먼저 가요. 처음부터 낯설지 않은 인연이에요.' },
+    plain: { t: '잔잔하게 오래 가는 사이', s: '크게 부딪히지도, 확 끌리지도 않아요. 대신 오래 곁에 두기 좋은 담백한 사이예요.' },
+    chung: { t: '부딪히면서 서로를 움직이는 사이', s: '취향과 속도가 달라 자주 부딪혀요. 그런데 그 다름이 서로를 앞으로 나아가게 해요.' },
+    hyung: { t: '가까울수록 약점을 건드리는 사이', s: '편한 만큼 말이 세져요. 말투 하나만 부드러워져도 사이가 확 달라져요.' },
+    wonjin: { t: '끌리다가 서운해지는 사이', s: '좋아서 가까워졌는데 자꾸 서운한 순간이 와요. 그 마음을 그날 안에 말하면 오히려 더 깊어져요.' },
+    hae: { t: '작은 오해가 끼어드는 사이', s: '설명 없이 넘겨짚으면 오해가 쌓여요. 한 번 더 물어보는 습관이 이 사이를 지켜요.' },
+    pa: { t: '작은 금이 가기 쉬운 사이', s: '큰 사건은 없는데 약속이 자꾸 어긋나요. 작은 약속을 지키는 게 이 사이의 접착제예요.' }
+  };
+  var PLAIN_EL = {
+    same: { t: '결이 비슷한 사이', s: '비슷한 기질이라 통하는 게 빨라요. 같은 약점도 함께 갖고 있어서 빈 곳은 서로 의식적으로 메워야 해요.' },
+    saeng: { t: '한쪽이 다른 쪽을 살려 주는 사이', s: '한 사람이 곁에 있으면 다른 사람이 편안해져요. 기운이 자연스럽게 흘러서 오래 곁에 두게 돼요.' },
+    geuk: { t: '한쪽이 다른 쪽을 누르는 사이', s: '한 사람이 자꾸 주도하려는 힘이 있어요. 역할을 나누면 눌리는 느낌이 훨씬 줄어요.' },
+    plain: { t: '서로 간섭하지 않는 사이', s: '담백하게 지내는 사이예요. 각자의 방식을 인정하면 편하고, 챙기는 말을 조금 보태면 더 가까워져요.' }
+  };
+  function plainRel(rel) { return PLAIN_REL[rel && rel.type] || PLAIN_REL.plain; }
+  function plainEl(rel) { return PLAIN_EL[rel && rel.type] || PLAIN_EL.plain; }
+
+  function compatState() {
+    var o = loadJSON(CKEY) || {};
+    var b = state.birth;
+    if (b && !o.a) o.a = { y: b.y, m: b.m, d: b.d, g: b.gender || 'f', n: '나' };
+    if (b && o.a && !o.a.n) o.a.n = '나';
+    return o;
+  }
+  function personInput(p) { return { cal: 'solar', y: +p.y, m: +p.m, d: +p.d, hour: -1, gender: p.g || 'f', name: (p.n || '') }; }
+
+  function numOpts(from, to, v, unit) {
+    var s = '';
+    for (var i = from; i <= to; i++) s += '<option value="' + i + '"' + (+v === i ? ' selected' : '') + '>' + i + unit + '</option>';
+    return s;
+  }
+  function personBlock(pre, label, p) {
+    p = p || {};
+    return '<div class="cp-p"><div class="cp-ph"><b>' + esc(label) + '</b>' +
+      '<input type="text" id="cp-' + pre + '-n" maxlength="10" placeholder="이름·별명 (선택)" value="' + esc(p.n || '') + '"></div>' +
+      '<div class="date-row">' +
+      '<select id="cp-' + pre + '-y" aria-label="' + esc(label) + ' 태어난 해">' + numOpts(1925, 2026, p.y || 1985, '년') + '</select>' +
+      '<select id="cp-' + pre + '-m" aria-label="' + esc(label) + ' 태어난 달">' + numOpts(1, 12, p.m || 1, '월') + '</select>' +
+      '<select id="cp-' + pre + '-d" aria-label="' + esc(label) + ' 태어난 날">' + numOpts(1, 31, p.d || 1, '일') + '</select>' +
+      '</div>' +
+      '<div class="seg wide" id="cp-' + pre + '-g">' +
+      '<button type="button" data-g="f" aria-pressed="' + ((p.g || 'f') === 'f' ? 'true' : 'false') + '">여성</button>' +
+      '<button type="button" data-g="m" aria-pressed="' + (p.g === 'm' ? 'true' : 'false') + '">남성</button></div></div>';
+  }
+  function compatFormHtml(st) {
+    return '<div class="cp-form">' +
+      personBlock('a', '① 나', st.a || {}) +
+      personBlock('b', '② 상대', st.b || { y: 1985, m: 1, d: 1, g: 'm' }) +
+      '<div class="form-foot"><button class="btn btn-primary" type="button" id="cpGo">💞 궁합 보기</button>' +
+      '<span class="note">한 번 넣으면 저장돼서 다른 궁합 카드에서도 그대로 써요.</span></div></div>';
+  }
+  function readPerson(pre, g) {
+    var q = function (x) { var el = $('#cp-' + pre + '-' + x); return el ? el.value : ''; };
+    return { y: +q('y'), m: +q('m'), d: +q('d'), g: g, n: (q('n') || '').trim() };
+  }
+  function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+  function bindCompatForm(card, box) {
+    var g = { a: 'f', b: 'm' };
+    ['a', 'b'].forEach(function (pre) {
+      var seg = $('#cp-' + pre + '-g');
+      if (!seg) return;
+      $$('button', seg).forEach(function (btn) {
+        if (btn.getAttribute('aria-pressed') === 'true') g[pre] = btn.getAttribute('data-g');
+        btn.addEventListener('click', function () {
+          g[pre] = btn.getAttribute('data-g');
+          $$('button', seg).forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        });
+      });
+    });
+    var go = $('#cpGo');
+    if (!go) return;
+    go.addEventListener('click', function () {
+      var st = { a: readPerson('a', g.a), b: readPerson('b', g.b) };
+      if (st.a.d > daysInMonth(st.a.y, st.a.m) || st.b.d > daysInMonth(st.b.y, st.b.m)) {
+        toast('그 달에 없는 날짜예요. 생년월일을 다시 확인해 주세요.');
+        return;
+      }
+      saveJSON(CKEY, st);
+      toast('두 사람 정보를 저장했어요. 다른 궁합 카드에서도 그대로 써요.');
+      paintCompat(card, box);
+    });
+  }
+
+  function compatQuick(card, res, st) {
+    var D = res.detail, sc = {};
+    (D.scores || []).forEach(function (s) { sc[s.key] = s.score; });
+    var outer = Math.round((res.zodiac.score || 0) * 100);
+    var inner = Math.round((res.dayZhi.score || 0) * 100);
+    var social = Math.round((res.social.score || 0) * 100);
+    var elS = Math.round((res.el.score || 0) * 100);
+    var n1 = (res.A.input.name || '나').trim() || '나';
+    var n2 = (res.B.input.name || '상대').trim() || '상대';
+    var tags = { love: '#설렘궁합', money: '#부자궁합', work: '#파트너궁합', friend: '#찐친케미', family: '#가족궁합', reveal: '#반전케미' };
+    var chips = [tags[card.id] || '#궁합', n1 + ' ' + res.A.yearAnimal + '띠', n2 + ' ' + res.B.yearAnimal + '띠'];
+    var oRel = plainRel(res.zodiac), iRel = plainRel(res.dayZhi), eRel = plainEl(res.el);
+    var fix = (D.conflict.fixes && D.conflict.fixes[0]) || '다툰 날에는 결론을 미루고 하루 뒤에 다시 이야기해 보세요.';
+
+    if (card.id === 'love') {
+      var s = sc.love || 70, b = band3(s);
+      var h = { high: '눈만 마주쳐도 통하는 사이 — 그냥 편해요', good: '천천히 데워지면 오래 가는 사이', mid: '끌리고 서운하고, 그래도 자꾸 생각나는 사이', low: '천천히 알아 가면 더 깊어지는 사이' }[b];
+      return {
+        kicker: '연애·결혼 궁합 · ' + dateStr(), h1: h, score: s, scoreLabel: '애정 케미 지수', stars: starsOf(s), chips: chips,
+        blocks: [
+          { i: '💗', t: '첫 만남의 온도', p: oRel.t + ' — ' + oRel.s },
+          { i: '🏡', t: '가까워지면 드러나는 것', p: iRel.t + ' — ' + iRel.s + (res.dayZhi.type === 'samhap' || res.dayZhi.type === 'yukhap' ? ' 함께 사는 이야기도 자연스럽게 이어질 수 있어요.' : ' 같이 사는 이야기는 생활 리듬을 먼저 맞춰 보고 정하세요.') },
+          { i: '🌬️', t: '다툴 때 푸는 법', p: fix }
+        ],
+        warm: { high: '좋아하는 마음이 생활로 이어지는 사이예요. <b>표현을 아끼지 않는 것</b>만으로 훨씬 편안해져요.', good: '서로의 속도만 맞추면 오래 갈 사이예요. <b>고마운 것을 말로</b> 한 번씩 꺼내 보세요.', mid: '끌림과 서운함이 번갈아 와도 괜찮아요. <b>그날 안에 한 문장</b>만 풀어 두면 쌓이지 않아요.', low: '지금 점수는 출발점일 뿐이에요. <b>서로를 알아 가는 시간</b>이 점수를 바꿔요.' }[b],
+        note: '재미로 보는 궁합이에요. 사람 사이는 결국 서로의 노력으로 가까워집니다.',
+        full: '궁합 전체 리포트 펼치기'
+      };
+    }
+    if (card.id === 'money') {
+      var s2 = sc.money || 70, b2 = band3(s2);
+      chips[0] = (b2 === 'high' || b2 === 'good') ? '#부자궁합' : '#돈궁합';
+      var h2 = { high: '같이 손잡으면 돈이 트이는 사이', good: '한 사람이 벌고 한 사람이 지키면 딱 좋은 사이', mid: '쓰는 속도가 달라 — 기준만 맞추면 돈이 모여요', low: '통장은 따로, 큰돈만 같이 정하면 편해요' }[b2];
+      var ga = TG[D.tenGod.aToB.name] || '비겁';
+      var div = {
+        '식상': '한 사람이 만들고 다른 사람이 알리는 구조가 잘 맞아요. 만드는 사람이 영업까지 하면 지치니, 꼭 나누세요.',
+        '재성': '숫자와 사람을 나누면 좋아요. 한 사람은 매출·지출을, 다른 사람은 손님·거래처를 맡으세요.',
+        '관성': '기준을 세우는 사람과 마무리하는 사람으로 나누면 실수가 줄어요.',
+        '인성': '준비하는 사람과 실행하는 사람으로 나누면 완성도가 올라가요. 다만 준비가 길어지지 않게 날짜를 정하세요.',
+        '비겁': '둘 다 앞에 나서려는 힘이 있어요. 시작 전에 역할과 몫을 문서로 남기세요.'
+      }[ga] || '역할을 먼저 나누면 돈이 새지 않아요.';
+      return {
+        kicker: '돈·사업 궁합 · ' + dateStr(), h1: h2, score: s2, scoreLabel: '재물 케미 지수', stars: starsOf(s2), chips: chips,
+        blocks: [
+          { i: '💰', t: '같이 돈 모으는 방식', p: { high: '돈을 보는 눈이 비슷해요. 같이 계획을 세우면 한 사람이 할 때보다 빨리 불어나요.', good: '한 사람은 벌고 한 사람은 지키는 구조가 잘 맞아요. 역할을 정해 두면 새는 돈이 줄어요.', mid: '한 사람은 크게 쓰고 한 사람은 아끼려 해요. 공동 통장과 각자 통장을 나누면 갈등이 사라져요.', low: '돈을 대하는 기준이 달라요. 같이 쓰는 돈은 금액과 한도를 먼저 정해 두세요.' }[b2] },
+          { i: '🚧', t: '돈이 새는 구멍', p: res.el.type === 'geuk' ? '한 사람이 결정하고 다른 사람이 따라가면 지출이 새기 쉬워요. 큰 지출은 꼭 같이 보고 정하세요.' : (b2 === 'low' || b2 === 'mid' ? '작은 지출이 쌓여서 새요. 커피·배달·모임비 중 하나만 정해 줄여도 남아요.' : '크게 새는 곳은 적어요. 대신 서로의 취미 지출은 간섭하지 말고 각자 예산으로 두세요.') },
+          { i: '🤝', t: '같이 벌면 좋은 일', p: div }
+        ],
+        warm: { high: '같이 계산할 때 재산이 늘어나는 사이예요. <b>한 통장</b>을 같이 들여다보는 습관 하나면 충분해요.', good: '역할만 나눠도 돈이 모여요. <b>큰 지출은 달력에 날짜를 정해</b> 함께 보세요.', mid: '기준만 맞추면 돼요. <b>공동 통장 하나</b>를 만들고 매달 같은 날 정산해 보세요.', low: '각자 통장을 지키되, <b>공동 지출은 금액을 먼저</b> 정해 두세요. 그 선만 지키면 사이도 돈도 편해요.' }[b2],
+        note: '재미로 보는 궁합이에요. 돈 문제는 규칙 하나만 정해도 훨씬 편해집니다.',
+        full: '궁합 전체 리포트 펼치기'
+      };
+    }
+    if (card.id === 'work') {
+      var s3 = sc.work || 70, b3 = band3(s3);
+      var h3 = { high: '일할 때 대박 나는 환상의 파트너', good: '역할만 나누면 오래 같이 일할 수 있어요', mid: '속도가 달라 — 마감만 맞추면 편해요', low: '각자 맡고 결과만 맞추면 오히려 편한 사이' }[b3];
+      var gb = TG[D.tenGod.bToA.name] || '비겁';
+      var div2 = {
+        '식상': '한 사람이 기획하고 다른 사람이 실행하면 결과물이 빨리 나와요. 아이디어만 내는 사람, 만드는 사람을 정하세요.',
+        '재성': '한 사람은 목표와 숫자, 다른 사람은 사람과 일정을 맡으면 좋아요.',
+        '관성': '한 사람이 기준을 잡고 다른 사람이 속도를 내면 완성도와 속도를 다 잡아요.',
+        '인성': '한 사람이 조사하고 다른 사람이 발표하면 설득력이 올라가요.',
+        '비겁': '둘 다 추진력이 좋아요. 대신 같은 일을 두 번 하지 않게 담당을 먼저 정하세요.'
+      }[gb] || '담당을 먼저 정하면 일이 두 번 돌지 않아요.';
+      var stress = {
+        chung: '일정을 잡는 방식이 정반대라 답답할 수 있어요. 마감과 확인 시점을 미리 정해 두세요.',
+        hyung: '한 사람의 지적이 다른 사람에게 잔소리로 들려요. “이건 좋았고, 이 부분만” 순서로 말하세요.',
+        wonjin: '잘하다가도 서운함이 쌓여요. 일 얘기와 감정 얘기를 섞지 마세요.',
+        hae: '전달이 어긋나기 쉬워요. 구두로 한 일은 문자로 한 번 남기세요.',
+        pa: '작은 약속이 어긋나요. 둘이 같이 보는 체크리스트 하나를 쓰세요.',
+        same: '비슷해서 편하지만 둘 다 놓치는 부분이 같아요. 다른 눈 하나를 더 두세요.',
+        samhap: '손발이 잘 맞아요. 다만 너무 편해서 확인을 생략하지 마세요.',
+        yukhap: '말이 잘 통해요. 대신 결정은 기록으로 남기세요.',
+        plain: '부딪힐 일은 적어요. 다만 서로 기대만 하면 일이 굴러가지 않아요.'
+      }[res.social.type] || '부딪힐 일은 적어요. 확인만 자주 하세요.';
+      return {
+        kicker: '직장·동료 궁합 · ' + dateStr(), h1: h3, score: s3, scoreLabel: '일 호흡 지수', stars: starsOf(s3), chips: chips,
+        blocks: [
+          { i: '⏱️', t: '일할 때의 호흡', p: iRel.t + ' — ' + plainRel(res.social).s },
+          { i: '🧩', t: '누가 뭘 맡으면 좋을까', p: div2 },
+          { i: '😮‍💨', t: '스트레스 포인트', p: stress }
+        ],
+        warm: { high: '함께 일하면 시너지가 큰 사이예요. <b>칭찬을 먼저</b> 하는 것만으로 오래 갑니다.', good: '일의 템포가 비슷해요. <b>역할만 나누면</b> 오래 함께 일할 수 있어요.', mid: '속도가 달라요. <b>마감과 확인 시점</b>만 정해 두면 편해져요.', low: '작업 방식이 달라요. 같이 하기보다 <b>각자 맡고 결과만</b> 맞추는 쪽이 서로 편해요.' }[b3],
+        note: '재미로 보는 궁합이에요. 일은 규칙과 역할로 풀리는 부분이 큽니다.',
+        full: '궁합 전체 리포트 펼치기'
+      };
+    }
+    if (card.id === 'friend') {
+      var s4 = Math.round((sc.talk || 70) * 0.6 + outer * 0.4), b4 = band3(s4);
+      var h4 = { high: '평생 안 끊어지는 찐친 케미', good: '편하게 오래 가는 단짝 사이', mid: '가끔 연락해도 반가운 사이', low: '거리를 지키면 오래 가는 사이' }[b4];
+      var talk = {
+        high: '연락 텀이 길어도 서운하지 않아요. 만나면 어제 만난 것처럼 이어져요.',
+        good: '대화의 온도가 비슷해요. 한 사람이 말을 독점하지만 않으면 오래가요.',
+        mid: '연락하는 방식이 달라요. 답장이 늦어도 마음이 없는 건 아니라고 생각해 주세요.',
+        low: '같은 말도 다르게 들려요. 요점을 세 문장으로 줄여 말하면 오해가 줄어요.'
+      }[band3(sc.talk || 70)];
+      return {
+        kicker: '친구·우정 궁합 · ' + dateStr(), h1: h4, score: s4, scoreLabel: '찐친 케미 지수', stars: starsOf(s4), chips: chips,
+        blocks: [
+          { i: '🫂', t: '왜 편한가 하면', p: oRel.t + ' — ' + oRel.s },
+          { i: '⏳', t: '오래 가는 포인트', p: talk },
+          { i: '🌧️', t: '이 사이가 흔들릴 때', p: fix }
+        ],
+        warm: { high: '이런 친구는 흔치 않아요. <b>먼저 연락하는 쪽</b>이 되어 주면 평생 갑니다.', good: '편한 게 가장 큰 재산이에요. <b>생일과 안부</b>만 챙겨도 오래가요.', mid: '자주 못 봐도 괜찮아요. <b>한 번 만나면 오래 이야기하는 것</b>이 이 사이의 방식이에요.', low: '가까이 붙으면 부딪혀요. <b>적당한 거리</b>가 이 우정을 지켜 줍니다.' }[b4],
+        note: '재미로 보는 궁합이에요. 오래 가는 우정은 서로의 사정을 이해하는 데서 나옵니다.',
+        full: '궁합 전체 리포트 펼치기'
+      };
+    }
+    if (card.id === 'family') {
+      var s5 = Math.round(outer * 0.45 + inner * 0.35 + elS * 0.2), b5 = band3(s5);
+      var h5 = { high: '집안 분위기를 밝히는 복덩이 궁합', good: '말이 통하면 더 가까워지는 사이', mid: '표현이 서툴러도 정은 깊은 사이', low: '서로의 생활을 존중하면 더 가까워지는 관계' }[b5];
+      var talkF = {
+        chung: '결론부터 말하면 부딪혀요. “요즘 어때?”로 시작해서 듣는 쪽을 먼저 하세요.',
+        hyung: '잔소리처럼 들리기 쉬워요. “밥은 먹었어?” 한마디가 잔소리 열 마디보다 나아요.',
+        wonjin: '서운함이 오래 남아요. 그때그때 짧게 말해 두면 쌓이지 않아요.',
+        hae: '말이 다르게 전해져요. 중요한 이야기는 얼굴 보고 하세요.',
+        pa: '약속을 가볍게 여기면 서운해져요. 작은 약속부터 지키세요.',
+        same: '비슷해서 통하지만 둘 다 고집이 세요. 한 번은 상대 말을 그대로 따라 해 보세요.',
+        samhap: '말이 잘 통해요. 다만 편하다고 함부로 말하지 않기로 해요.',
+        yukhap: '마음이 먼저 통해요. 말보다 함께 밥 먹는 시간이 약이에요.',
+        plain: '잔잔해요. 대화를 먼저 꺼내는 쪽이 되어 보세요.'
+      }[res.dayZhi.type] || '대화를 먼저 꺼내는 쪽이 되어 보세요.';
+      return {
+        kicker: '가족 궁합 · ' + dateStr(), h1: h5, score: s5, scoreLabel: '가족 케미 지수', stars: starsOf(s5), chips: chips,
+        blocks: [
+          { i: '🏠', t: '집안 기운', p: oRel.t + ' — ' + oRel.s },
+          { i: '💬', t: '말 통하는 대화법', p: talkF },
+          { i: '🤐', t: '서로 조심할 한마디', p: res.el.type === 'geuk' ? '“네가 늘 그렇지” 같은 말은 금지어예요. 한 번 물러서서 “나는 이게 힘들어”로 바꿔 말하세요.' : '고마운 것을 당연하게 여기는 순간 사이가 서운해져요. “고마워”를 하루 한 번 말해 보세요.' }
+        ],
+        warm: { high: '집안에 이런 사람이 있으면 분위기가 밝아져요. <b>먼저 웃는 사람</b>이 되어 주세요.', good: '말로 표현하면 훨씬 가까워지는 사이예요. <b>전화 한 통</b>이면 충분해요.', mid: '표현이 서툴러도 정은 깊어요. <b>밥 한 끼 같이</b> 먹는 것만으로도 통해요.', low: '가끔은 거리가 약이에요. <b>서로의 생활을 존중</b>하면 오히려 가까워져요.' }[b5],
+        note: '재미로 보는 궁합이에요. 가족은 노력으로 더 가까워지는 사이입니다.',
+        full: '궁합 전체 리포트 펼치기'
+      };
+    }
+    /* 겉궁합 vs 속궁합 */
+    var d = outer - inner;
+    var h6 = Math.abs(d) >= 18
+      ? (d > 0 ? '첫인상은 좋은데, 가까워지면 온도가 달라지는 반전 케미' : '처음엔 무던한데, 가까워질수록 좋아지는 반전 케미')
+      : '겉과 속이 비슷해서 예측 가능한 사이';
+    return {
+      kicker: '겉궁합 vs 속궁합 · ' + dateStr(), h1: h6,
+      score: Math.round((outer + inner) / 2), scoreLabel: '겉+속 평균', stars: null,
+      meters: [{ k: '첫인상', v: outer, c: '#E9A23B' }, { k: '가까워진 뒤', v: inner, c: '#8B6BD6' }, { k: '대화 호흡', v: sc.talk || 70, c: '#4A7FC1' }],
+      chips: chips,
+      blocks: [
+        { i: '👀', t: '첫 만남에서 보이는 것', p: oRel.t + ' — ' + oRel.s },
+        { i: '🔥', t: '가까워지면 드러나는 것', p: iRel.t + ' — ' + iRel.s },
+        { i: '✨', t: '반전을 살리는 법', p: Math.abs(d) >= 18 ? (d > 0 ? '첫인상만 보고 다 알았다고 생각하지 마세요. 같이 있는 시간이 늘수록 다른 면이 나와요. 그 다름을 “원래 이런 사람이구나”로 받아들이면 훨씬 편해져요.' : '처음엔 튀지 않지만 알수록 좋아지는 타입이에요. 상대에게 “알면 알수록 좋다”고 말해 주면 이 사이가 확 깊어져요.') : '겉과 속이 비슷해서 서로 예측이 돼요. 편한 대신 설렘이 줄 수 있으니, 가끔은 새로운 걸 같이 해 보세요.' }
+      ],
+      warm: Math.abs(d) >= 18 ? '온도차는 약점이 아니라 <b>알아 갈 거리</b>예요. 한 번 더 만나 보면 판이 달라집니다.' : '편안함이 이 관계의 힘이에요. <b>작은 새로움</b> 하나만 더하면 오래갑니다.',
+      note: '재미로 보는 궁합이에요. 첫인상보다 함께한 시간이 사람을 더 정확히 보여 줍니다.',
+      full: '궁합 전체 리포트 펼치기'
+    };
+  }
+
+  function paintCompat(card, box) {
+    var st = compatState();
+    var lead = '<p class="acc-lead" style="margin-bottom:12px">두 사람 생년월일만 넣으면 돼요. ' +
+      (state.birth ? '내 정보는 저장된 생일로 채워 뒀어요.' : '한 번 넣으면 다음부터는 묻지 않아요.') + '</p>';
+    if (!st.a || !st.b) {
+      box.innerHTML = lead + compatFormHtml(st);
+      bindCompatForm(card, box);
+      return;
+    }
+    var res = null;
+    try { res = SC.compatibility(personInput(st.a), personInput(st.b)); } catch (e) { res = null; }
+    if (!res || !res.ok) {
+      box.innerHTML = '<p class="note" style="margin-bottom:12px">' + esc((res && res.error) || '생년월일을 다시 확인해 주세요.') + '</p>' + compatFormHtml(st);
+      bindCompatForm(card, box);
+      return;
+    }
+    var q = compatQuick(card, res, st);
+    box.innerHTML = themeHero(q) + blocksHtml(q.blocks) +
+      (q.warm ? '<div class="warm">' + q.warm + '</div>' : '') +
+      (q.note ? '<p class="note" style="margin-top:10px">' + esc(q.note) + '</p>' : '') +
+      '<details class="acc"><summary>두 사람 정보 바꾸기</summary><div class="acc-body">' + compatFormHtml(st) + '</div></details>' +
+      '<div style="margin-top:14px"><button class="btn btn-ghost btn-sm" type="button" id="cpFull">' + esc(q.full || '궁합 전체 리포트 펼치기') + '</button></div>' +
+      '<p class="note" style="margin-top:10px">두 사람 정보는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>';
+    bindCompatForm(card, box);
+    var full = $('#cpFull');
+    if (full) full.addEventListener('click', function () { fullCompatReport(box); });
+  }
+
+  function fullCompatReport(box) {
+    var st = compatState();
+    if (!st.a || !st.b) { toast('두 사람 생년월일을 먼저 넣어 주세요.'); return; }
+    mountEngine({
+      engine: 'compat',
+      preset: function () {
+        [['c1', st.a], ['c2', st.b]].forEach(function (pair) {
+          var pre = pair[0], p = pair[1];
+          var y = $('#' + pre + 'y'), m = $('#' + pre + 'm'), d = $('#' + pre + 'd'), n = $('#' + pre + 'name');
+          if (!y) return;
+          y.value = p.y; if (m) m.value = p.m; if (d) d.value = p.d;
+          if (n) n.value = p.n || '';
+          var g = $('#' + pre + 'gender button[data-g="' + (p.g || 'f') + '"]'); if (g) g.click();
+        });
+        var f = $('#compatForm');
+        if (f) { if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true })); }
+      }
+    }, box);
+    toast('아래에 자세한 궁합 리포트를 폈어요.');
+  }
+
+  /* ---------------- 별자리 · 띠 ---------------- */
+  var SIGN_EL5 = { '불': '화', '흙': '토', '공기': '목', '물': '수' };
+  var GOOD_EL = { '불': ['불', '공기'], '공기': ['공기', '불'], '흙': ['흙', '물'], '물': ['물', '흙'] };
+  var BAD_EL = { '불': '물', '물': '불', '흙': '공기', '공기': '흙' };
+  function signByKey(k) { var o = C.SIGN.filter(function (s) { return s.key === k; })[0]; return o || C.SIGN[0]; }
+  function pairLine(a, b) {
+    if (a === b) return '같은 결이라 말이 통하고 템포도 비슷해요.';
+    if ((a === '불' && b === '공기') || (a === '공기' && b === '불')) return '바람이 불을 키워요. 같이 있으면 서로의 아이디어가 살아나요.';
+    if ((a === '흙' && b === '물') || (a === '물' && b === '흙')) return '물이 흙을 적셔요. 곁에 있으면 마음이 편안해져요.';
+    return '서로 다른 결이라 배울 게 많아요.';
+  }
+  function yearEl5(y) { var gi = SC.yearGanzhiIndex(y); return SC.EL[SC.EL_GAN[SC.mod(gi, 10)]]; }
+  function signYearScore(sign, y) {
+    var rel = SC.elRelation(SIGN_EL5[sign.el] || '토', yearEl5(y));
+    var base = { saeng: 88, same: 82, plain: 76, geuk: 70 }[rel.type] || 76;
+    return clampN(base + (TR.hash('sy' + y + sign.key) % 9) - 4, 62, 96);
+  }
+  function monthPicks(el5, y, n) {
+    var arr = [], m, gz, mel, rel;
+    for (m = 1; m <= 12; m++) {
+      gz = monthGZ(y, m); mel = SC.EL[SC.EL_ZHI[gz.zhiIdx]];
+      rel = SC.elRelation(el5, mel);
+      arr.push({ m: m, s: ({ saeng: 30, same: 20, plain: 10, geuk: 0 }[rel.type] || 10) + (TR.hash('mp' + y + m + el5) % 10) });
+    }
+    arr.sort(function (a, b) { return b.s - a.s; });
+    return {
+      best: arr.slice(0, n).map(function (x) { return x.m; }).sort(function (a, b) { return a - b; }),
+      care: arr.slice(-2).map(function (x) { return x.m; }).sort(function (a, b) { return a - b; })
+    };
+  }
+  function branchMonthPicks(zhi, y, n) {
+    var arr = [], m, rel;
+    for (m = 1; m <= 12; m++) {
+      rel = SC.branchRelation(zhi, monthGZ(y, m).zhi);
+      arr.push({ m: m, s: Math.round(rel.score * 100) + (TR.hash('bp' + y + m + zhi) % 7) });
+    }
+    arr.sort(function (a, b) { return b.s - a.s; });
+    return {
+      best: arr.slice(0, n).map(function (x) { return x.m; }).sort(function (a, b) { return a - b; }),
+      care: arr.slice(-2).map(function (x) { return x.m; }).sort(function (a, b) { return a - b; })
+    };
+  }
+  function signPicker(cur) {
+    return '<div class="pk-row">' + C.SIGN.map(function (s) {
+      return '<button class="chip" type="button" data-sign="' + s.key + '" aria-pressed="' + (s.key === cur ? 'true' : 'false') + '">' + s.symbol + ' ' + s.name + '</button>';
+    }).join('') + '</div>';
+  }
+  function zhiPicker(cur) {
+    return '<div class="pk-row">' + SC.ZHI.map(function (z) {
+      var info = C.ZODIAC[z] || { emoji: '', name: z };
+      return '<button class="chip" type="button" data-zhi="' + z + '" aria-pressed="' + (z === cur ? 'true' : 'false') + '">' + (info.emoji || '') + ' ' + info.name + '</button>';
+    }).join('') + '</div>';
+  }
+
+  var SIGN_SPEND = {
+    '불': { head: '새는 건 기분 좋은 날의 결제예요', hole: '기분이 오르면 바로 결제해요. 사람 만나는 날 식비·모임비가 확 늘어요.', habit: '큰 지출은 하루 묵히기. 장바구니에 넣고 다음 날 보면 절반은 안 사요.', warn: '이번 달은 모임·식비에서 돈이 새기 쉬워요. 약속은 두 번에 한 번만 잡아 보세요.' },
+    '흙': { head: '큰 지출은 집·가전 쪽에서 나와요', hole: '안전하다고 믿는 큰 지출 — 가전·가구·집·보증금에서 새요.', habit: '살 물건은 3일 뒤에도 필요한지 확인하세요. 큰 건은 세 곳을 비교해 보세요.', warn: '이번 달은 집·가전 쪽 지출이 나올 수 있어요. 예산을 미리 정해 두세요.' },
+    '공기': { head: '구독료가 조용히 새고 있어요', hole: '구독·강의·정보처럼 작은 결제가 여러 개로 새요.', habit: '구독 목록을 한 장에 적고, 안 쓰는 건 이번 주에 정리하세요.', warn: '이번 달은 “이거 배우면 좋겠다” 결제를 한 번 묵히세요.' },
+    '물': { head: '마음 약한 날, 선물로 새요', hole: '감정이 흔들릴 때 선물·위로 소비로 새요.', habit: '기분이 가라앉을 때는 결제 앱을 닫고 10분만 걸으세요.', warn: '이번 달은 마음이 약해지는 날 지출이 몰려요. 그날은 카드 대신 현금을 쓰세요.' }
+  };
+  var SIGN_WORK = {
+    '불': { fit: '무대 앞에서 말하는 일 — 영업·발표·방송·콘텐츠', why: '사람을 향해 말할 때 에너지가 올라가요. 혼자 하는 일보다 누군가 앞에 있을 때 결과가 커져요.', hidden: '먼저 분위기를 밝히는 힘이 있어요. 어색한 자리에서 한마디 던지는 사람이 바로 나예요.' },
+    '흙': { fit: '기반을 다지는 일 — 운영·관리·부동산·교육·요리', why: '한 번 잡은 자리를 오래 지켜요. 급하게 바뀌는 일보다 쌓아 올리는 일에서 인정받아요.', hidden: '사람들이 기대어 쉬는 자리가 되어 줘요. 말은 적어도 한마디에 무게가 있어요.' },
+    '공기': { fit: '말과 아이디어로 잇는 일 — 기획·강의·글·마케팅', why: '정보를 빨리 흡수하고 재미있게 전달해요. 사람과 사람 사이를 이어 주는 역할이 잘 맞아요.', hidden: '대화가 막힐 때 판을 바꾸는 재치가 있어요. 모르는 사이도 금방 편해져요.' },
+    '물': { fit: '마음을 읽는 일 — 상담·돌봄·글쓰기·디자인', why: '상대의 기분을 먼저 알아채요. 사람의 마음이 얽힌 일에서 다른 사람이 못 보는 걸 봐요.', hidden: '말하지 않아도 필요한 걸 알아채요. 그래서 곁에 있는 사람이 편안해져요.' }
+  };
+  var YEAR_REL = {
+    samhap: { h: '올해 기운이 내 편이에요 — 밀어붙이면 됩니다', s: '새로 시작하는 일, 오래 미뤄 둔 일을 올해 안에 꺼내면 잘 풀려요.' },
+    yukhap: { h: '올해는 인연이 힘이 되는 해예요', s: '사람을 통해 기회가 와요. 소개와 모임을 피하지 마세요.' },
+    same: { h: '올해는 내 페이스대로 가는 해예요', s: '힘이 겹쳐 결정이 빨라져요. 다만 지출도 빨라지니 통장을 나눠 두세요.' },
+    plain: { h: '올해는 크게 흔들리지 않는 해예요', s: '새로 벌이기보다 잘 챙기는 쪽이 이득이에요. 하나씩 정리하면 남아요.' },
+    chung: { h: '올해는 판이 바뀌는 해 — 서두르면 흔들려요', s: '이사·이직·큰 계약은 하루만 더 생각하세요. 대신 미뤄 둔 정리는 지금 하면 잘 돼요.' },
+    hyung: { h: '올해는 사람 사이를 조심하면 좋은 해예요', s: '가까운 사이일수록 말투를 부드럽게. 보증과 동업은 한 번 더 확인하세요.' },
+    wonjin: { h: '올해는 마음이 오가는 해예요', s: '좋다가 서운해지는 일이 생겨요. 그날 안에 말해 두면 오히려 깊어져요.' },
+    hae: { h: '올해는 확인이 약이 되는 해예요', s: '송금·약속·서류를 한 번 더 확인하세요. 그 습관이 손해를 막아요.' },
+    pa: { h: '올해는 작은 약속이 큰 힘이 되는 해예요', s: '큰일보다 작은 약속을 꾸준히 지키면 신뢰가 쌓이고 돈도 따라와요.' }
+  };
+
+  function bindPick(card, box) {
+    $$('[data-sign]', box).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pk = loadJSON(DKEY) || {}; pk.sign = btn.getAttribute('data-sign'); saveJSON(DKEY, pk);
+        dailyOverride.sign = pk.sign;
+        paintDaily(card, box);
+      });
+    });
+    $$('[data-zhi]', box).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pk = loadJSON(DKEY) || {}; pk.zhi = btn.getAttribute('data-zhi'); saveJSON(DKEY, pk);
+        dailyOverride.zhi = pk.zhi;
+        paintDaily(card, box);
+      });
+    });
+  }
+
+  var dailyOverride = {};
+  function paintDaily(card, box) {
+    var b = state.birth;
+    var autoSign = b ? SC.sunSign(b.m, b.d) : null;
+    var autoZhi = b ? SC.ZHI[SC.mod(b.y - 4, 60) % 12] : null;
+    var stored = loadJSON(DKEY) || {};
+    var isZhi = card.id === 'zodiacYear';
+    var cur = isZhi ? (dailyOverride.zhi || autoZhi || stored.zhi) : (dailyOverride.sign || autoSign || stored.sign);
+    if (!cur) {
+      box.innerHTML = '<p class="acc-lead">' + (isZhi ? '내 띠' : '내 별자리') + '를 고르면 바로 보여드려요. 생년월일을 넣으면 자동으로 골라 드려요.</p>' +
+        (isZhi ? zhiPicker('') : signPicker('')) +
+        '<details class="acc"><summary>생년월일로 자동으로 고르기</summary><div class="acc-body" id="dBirth"></div></details>';
+      bindPick(card, box);
+      var slot = $('#dBirth');
+      if (slot) { slot.innerHTML = birthFormHtml(); bindBirthForm(function () { paintDaily(card, box); }); }
+      return;
+    }
+    var q = dailyQuick(card, isZhi, cur);
+    box.innerHTML = themeHero(q) + blocksHtml(q.blocks) +
+      (q.warm ? '<div class="warm">' + q.warm + '</div>' : '') +
+      (q.note ? '<p class="note" style="margin-top:10px">' + esc(q.note) + '</p>' : '') +
+      (q.extra || '') +
+      '<details class="acc"' + (b ? '' : ' open') + '><summary>' + (isZhi ? '다른 띠로 보기' : '다른 별자리로 보기') + '</summary><div class="acc-body">' +
+      (isZhi ? zhiPicker(cur) : signPicker(cur)) + '</div></details>' +
+      (card.id === 'today' ? '<div style="margin-top:14px"><button class="btn btn-ghost btn-sm" type="button" id="dFull">오늘 운세 전체 보기</button></div>' : '');
+    bindPick(card, box);
+    var full = $('#dFull');
+    if (full) full.addEventListener('click', function () {
+      var key = signByKey(cur).key;
+      mountEngine({ engine: 'daily', preset: function () { presetDailyEngine('sign', key); } }, box);
+      toast('아래에 오늘 운세 전체를 폈어요.');
+    });
+  }
+
+  function presetDailyEngine(mode, key) {
+    var mb = $('#dailyMode button[data-mode="' + mode + '"]'); if (mb) mb.click();
+    setTimeout(function () {
+      var c = $('#dailyPicker .chip[data-key="' + key + '"]'); if (c) c.click();
+    }, 40);
+  }
+
+  function dailyQuick(card, isZhi, cur) {
+    if (card.id === 'today') {
+      var sign = signByKey(cur);
+      var r = rngOf(dayKey() + '|sign|' + cur);
+      var total = 1 + Math.floor(r() * 5);
+      var money = 1 + Math.floor(r() * 5), love = 1 + Math.floor(r() * 5), health = 1 + Math.floor(r() * 5), work = 1 + Math.floor(r() * 5);
+      var color = pickR(r, C.LUCKY_COLORS), num = pickR(r, C.LUCKY_NUMS), dir = pickR(r, C.LUCKY_DIRS);
+      var times = ['오전 7–9시', '오전 9–11시', '오전 11시–오후 1시', '오후 1–3시', '오후 3–5시', '오후 5–7시', '저녁 7–9시'];
+      var time = times[Math.floor(r() * 7) % 7];
+      var general = C.TODAY_TEXT.general[clampN(total, 1, 5)][Math.floor(r() * 2) % 2];
+      var head = { 5: '오늘은 밀어붙이면 그대로 되는 날', 4: '오늘은 먼저 말 거는 쪽이 이기는 날', 3: '오늘은 한 가지만 확실히 끝내면 되는 날', 2: '오늘은 속도보다 확인이 이기는 날', 1: '오늘은 쉬어 가도 괜찮은 날' }[total];
+      var act = { 5: '미뤄 둔 제안·연락·결제를 오늘 안에 끝내세요. 타이밍이 좋아요.', 4: '먼저 인사하고 먼저 말 거세요. 오늘은 그 한마디가 기회를 데려와요.', 3: '해야 할 일 세 개만 적고 위에서둥 하나를 끝내세요.', 2: '확인 없이 넘기지 마세요. 문자·송금·약속을 한 번 더 보세요.', 1: '큰 결정은 미루세요. 잘 먹고 일찍 자는 게 오늘의 최고 선택이에요.' }[total];
+      return {
+        kicker: '오늘의 별자리 · ' + sign.symbol + ' ' + sign.name + ' · ' + dateStr(), h1: head, score: total * 20, scoreLabel: '오늘의 별자리 지수',
+        stars: total, chips: ['#' + sign.name, '#오늘의운세', '#' + color],
+        blocks: [
+          { i: '🌤️', t: '오늘의 기운', p: general },
+          { i: '🍀', t: '오늘의 행운', p: '행운의 색 ' + color + ' · 숫자 ' + num + ' · 방향 ' + dir + ' · 시간 ' + time },
+          { i: '🎯', t: '오늘의 한 수', p: act }
+        ],
+        warm: '별자리는 정답이 아니라 <b>오늘을 정리하는 말</b>이에요. 마음에 드는 한 줄만 가져가세요.',
+        note: '재미와 참고로 보는 운세입니다. 오늘 하루는 내가 만드는 거예요.'
+      };
+    }
+
+    if (card.id === 'yearRank') {
+      var sg = signByKey(cur);
+      var list = C.SIGN.map(function (s) { return { s: s, v: signYearScore(s, YEAR_AHEAD) }; });
+      list.sort(function (a, b) { return b.v - a.v; });
+      var me = list.filter(function (x) { return x.s.key === sg.key; })[0];
+      var rank = list.indexOf(me) + 1;
+      var bd = band3(me.v);
+      var head2 = rank <= 3 ? '올해 별자리 운세 ' + rank + '위 — 흐름이 나를 밀어 줘요'
+        : rank <= 8 ? '올해 ' + rank + '위 — 중간에서 확실히 챙기면 좋아요'
+          : '올해 ' + rank + '위 — 내실을 다지는 해예요';
+      var mm = monthPicks(SIGN_EL5[sg.el] || '토', YEAR_AHEAD, 3);
+      var rankRows = list.map(function (x, i) {
+        return '<div class="rk' + (x.s.key === sg.key ? ' me' : '') + '"><span class="n">' + (i + 1) + '</span><span class="nm">' + x.s.symbol + ' ' + x.s.name + '</span><span class="sc">' + x.v + '</span></div>';
+      }).join('');
+      return {
+        kicker: YEAR_AHEAD + '년 별자리 총운 · ' + sg.symbol + ' ' + sg.name,
+        h1: head2, score: me.v, scoreLabel: '올해 흐름 지수', stars: starsOf(me.v),
+        chips: ['#' + YEAR_AHEAD, '#' + rank + '위', '#' + sg.name],
+        blocks: [
+          { i: '🏅', t: '올해의 별자리 TOP 3', p: list.slice(0, 3).map(function (x) { return x.s.symbol + ' ' + x.s.name + ' ' + x.v + '점'; }).join(' · ') + ' — 좋은 순서대로 흐름이 열려요. ' + (list.slice(0, 3).some(function (x) { return x.s.key === sg.key; }) ? '내 별자리도 그 안에 있어요.' : '내 별자리는 ' + rank + '위, ' + sg.name + '만의 페이스로 가면 됩니다.') },
+          { i: '🌈', t: '잘 풀리는 시기', p: monthsKo(mm.best) + ' — 이 달에 미뤄 둔 일을 시작하면 잘 풀려요. ' + (mm.care.length ? monthsKo(mm.care) + '은 쉬어 가는 달이에요.' : '') },
+          { i: '🧭', t: '올해 쓰는 법', p: { high: '벌리는 해예요. 새 일을 하나만 정해서 밀어붙이세요. 두 개를 벌이면 둘 다 어려워져요.', good: '좋은 달에 벌이고 쉬는 달에 정리하세요. 그 리듬만 지켜도 한 해가 가볍게 지나가요.', mid: '잘 풀리는 달에 한 번 더 움직이면 돼요. 아닌 달에는 모으는 쪽에 집중하세요.', low: '내실을 다지는 해예요. 새로 벌이기보다 지금 가진 걸 단단히 다듬으면 다음 해가 편해요.' }[bd] }
+        ],
+        extra: '<div class="acc" style="margin-top:14px"><details><summary>12별자리 올해 순위 전부 보기</summary><div class="acc-body"><div class="rk-list">' + rankRows + '</div><p class="note" style="margin-top:8px">재미로 보는 순위예요. 내 별자리 순위가 낮아도 마음 쓰지 마세요.</p></div></details></div>',
+        warm: '순위는 오늘의 출발점일 뿐이에요. <b>잘 풀리는 달에 한 번 더</b>, 그거면 충분해요.',
+        note: '재미와 참고로 보는 운세입니다.'
+      };
+    }
+
+    if (card.id === 'match') {
+      var my = signByKey(cur);
+      var goods = GOOD_EL[my.el] || [];
+      var pool = C.SIGN.filter(function (s) { return s.key !== my.key && goods.indexOf(s.el) >= 0; });
+      pool.sort(function (a, b) { return (TR.hash('cm' + my.key + a.key) % 100) - (TR.hash('cm' + my.key + b.key) % 100); });
+      var top3 = pool.slice(0, 3);
+      var bad = C.SIGN.filter(function (s) { return s.el === BAD_EL[my.el]; }).slice(0, 2);
+      var mets = top3.map(function (s, i) { return { k: s.symbol + ' ' + s.name, v: 92 - i * 5, c: ['#DB5C7B', '#E9A23B', '#8B6BD6'][i] }; });
+      return {
+        kicker: '별자리 궁합 · ' + my.symbol + ' ' + my.name, h1: '나랑 찰떡인 별자리는 ' + top3.map(function (s) { return s.name; }).join(', '),
+        score: null, stars: null, meters: mets, chips: ['#찰떡궁합', '#' + my.el + ' 기운', '#' + my.kw[0]],
+        blocks: [
+          { i: '💞', t: '찰떡 별자리 Top 3', p: top3.map(function (s) { return s.symbol + ' ' + s.name + ' — ' + pairLine(my.el, s.el); }).join(' ') },
+          { i: '😅', t: '삐걱거리는 별자리', p: bad.length ? bad.map(function (s) { return s.symbol + ' ' + s.name; }).join(', ') + ' — 결이 반대라 처음엔 서로가 이해되지 않을 수 있어요. 다르다는 것뿐이지 잘못된 건 아니에요. 상대의 방식을 바꾸려 하지 말고 이유를 물어보면 오히려 배울 게 많은 사이가 돼요.' : '특별히 부딪히는 별자리는 드물어요. 대신 익숙해지면 무심해지기 쉬우니 표현을 아끼지 마세요.' },
+          { i: '💡', t: '내 연애 습관', p: signByKey(cur).text.split('. ')[0] + '. 이 결을 알면 상대를 고를 때 훨씬 편해져요.' }
+        ],
+        warm: '별자리 궁합은 <b>시작을 편하게 만드는 지도</b>예요. 결국 사람이 답입니다.',
+        note: '재미로 보는 궁합이에요. 나와 다른 사람을 이해하는 데 써 보세요.'
+      };
+    }
+
+    if (card.id === 'sMoney') {
+      var sm = signByKey(cur);
+      var rr = rngOf(dayKey() + '|money|' + cur);
+      var mStar = 1 + Math.floor(rr() * 5);
+      var sp = SIGN_SPEND[sm.el] || SIGN_SPEND['흙'];
+      var mBetter = { 5: '오늘은 돈이 들어오는 날이에요. 미뤄 둔 청구·정산을 오늘 처리하세요.', 4: '작은 수입이 생길 수 있어요. 들어온 돈의 10%는 먼저 떼어 두세요.', 3: '무난한 날이에요. 계획한 지출만 하면 남아요.', 2: '충동 결제가 나오기 쉬워요. 장바구니에만 넣고 오늘은 닫으세요.', 1: '지출을 줄이는 게 돈 버는 일이에요. 오늘은 결제 앱을 닫아 두세요.' }[mStar];
+      return {
+        kicker: '별자리 재물운 · ' + dateStr(), h1: sp.head,
+        score: mStar * 20, scoreLabel: '오늘의 돈 지수', stars: mStar, chips: ['#' + sm.name, '#재물운', '#' + sm.el + ' 기운'],
+        blocks: [
+          { i: '🕳️', t: '돈이 새는 구멍', p: sp.hole },
+          { i: '💰', t: '돈이 모이는 습관', p: sp.habit },
+          { i: '📅', t: '이번 달 소비 주의', p: sp.warn + ' ' + mBetter }
+        ],
+        warm: '돈은 <b>한 번 참는 습관</b>에서 모여요. 오늘 한 번만 참아 보세요.',
+        note: '재미로 보는 운세예요. 큰 지출은 하루 묵혀 결정하세요.'
+      };
+    }
+
+    if (card.id === 'style') {
+      var st2 = signByKey(cur);
+      var wk = SIGN_WORK[st2.el] || SIGN_WORK['흙'];
+      var rs = rngOf(dayKey() + '|work|' + cur);
+      var wStar = 3 + Math.floor(rs() * 3);
+      return {
+        kicker: '별자리 성격 · ' + st2.symbol + ' ' + st2.name, h1: josaGwa(st2.kw[0]) + ' ' + josaRo(st2.kw[1]) + ' 움직이는 사람',
+        score: null, stars: wStar, chips: st2.kw.map(function (k) { return '#' + k; }).concat(['#' + st2.el + ' 기운']),
+        blocks: [
+          { i: '✨', t: '숨은 매력', p: wk.hidden + ' ' + st2.text.split('. ')[0] + '.' },
+          { i: '💼', t: '일할 때 빛나는 순간', p: wk.fit + ' — ' + wk.why },
+          { i: '🪐', t: '나를 살리는 것', p: '수호행성 ' + st2.planet + ', 탄생석 ' + st2.stone + '. 이 둘을 곁에 두면 마음이 정리돼요.' }
+        ],
+        warm: '내 결을 알면 <b>억지로 바꾸지 않아도</b> 됩니다. 잘하는 걸 더 잘하면 돼요.',
+        note: '재미로 보는 이야기예요. 별자리는 나를 설명하는 여러 말 중 하나일 뿐이에요.'
+      };
+    }
+
+    /* 내 띠 올해 대박 타이밍 */
+    var zi = C.ZODIAC[cur] || { emoji: '', name: cur, base: '' };
+    var yz = SC.ZHI[SC.mod(SC.yearGanzhiIndex(YEAR_AHEAD), 12)];
+    var rel = SC.branchRelation(cur, yz);
+    var yr = YEAR_REL[rel.type] || YEAR_REL.plain;
+    var score = clampN(Math.round(66 + rel.score * 30), 62, 96);
+    var bp = branchMonthPicks(cur, YEAR_AHEAD, 3);
+    var yAnimal = C.ZODIAC[yz] ? C.ZODIAC[yz].name : '';
+    return {
+      kicker: YEAR_AHEAD + '년 띠 운세 · ' + zi.emoji + ' ' + zi.name, h1: yr.h,
+      score: score, scoreLabel: '올해 띠 운세 지수', stars: starsOf(score), chips: ['#' + zi.name, '#' + YEAR_AHEAD, '#' + yAnimal + '의 해'],
+      blocks: [
+        { i: '🐉', t: '올해 내 띠의 흐름', p: yr.s + ' ' + (zi.base || '') },
+        { i: '💸', t: '돈이 들어오는 달', p: monthsKo(bp.best) + ' — 이 달에 계약·정산·판매를 몰아서 하면 결과가 남아요. ' + monthsKo(bp.best) + '에 미뤄 둔 일을 하나씩 꺼내 보세요.' },
+        { i: '🛑', t: '한 번 멈출 달', p: monthsKo(bp.care) + ' — 큰 지출과 무리한 약속은 이 달을 피하세요. 대신 정리와 휴식으로 쓰면 다음 달이 편해져요.' }
+      ],
+      warm: '띠는 <b>올해의 리듬</b>을 알려 주는 지도예요. 좋은 달에 한 번 더 움직이면 충분합니다.',
+      note: '재미와 참고로 보는 운세입니다.'
+    };
+  }
+
+  /* ---------------- AI 성향 ---------------- */
+  var QUICK = [
+    { id: 'q1', q: '약속이 갑자기 취소됐다. 그 시간, 가장 먼저 드는 생각은?', o: [
+      { l: '잘됐다, 혼자만의 시간을 쓴다', w: [-2, 0, 0, -1, 0, 1] },
+      { l: '바로 다른 사람에게 연락한다', w: [2, 0, 0, 1, 0, -1] },
+      { l: '밀린 일을 정리한다', w: [0, 0, -2, 0, -1, 0] }] },
+    { id: 'q2', q: '결정을 내려야 할 때 나는?', o: [
+      { l: '자료를 모아 비교한다', w: [0, -2, 0, 0, -1, -1] },
+      { l: '느낌이 오는 쪽으로 바로 정한다', w: [0, 2, 0, 0, 2, 0] },
+      { l: '일단 해보고 고친다', w: [0, 1, 2, 0, 1, 0] }] },
+    { id: 'q3', q: '기분이 상했을 때 나는?', o: [
+      { l: '티를 내지 않고 담아둔다', w: [0, 0, 0, -2, 0, 1] },
+      { l: '그 자리에서 말한다', w: [0, 0, 0, 2, 1, -1] },
+      { l: '혼자 정리하고 나중에 말한다', w: [-1, 1, 0, -1, 0, 1] }] },
+    { id: 'q4', q: '새 일을 시작할 때 나는?', o: [
+      { l: '계획표부터 만든다', w: [0, -1, -2, 0, -1, 0] },
+      { l: '일단 첫 걸음을 뗀다', w: [0, 0, 2, 0, 2, 0] },
+      { l: '누구와 할지부터 정한다', w: [2, 0, 0, 0, 0, -2] }] },
+    { id: 'q5', q: '사람을 만나고 집에 돌아온 뒤 나는?', o: [
+      { l: '충전됐다, 다음 약속도 잡는다', w: [2, 0, 0, 1, 1, -1] },
+      { l: '좋았지만 혼자 있어야 한다', w: [-2, 0, 0, -1, 0, 1] }] },
+    { id: 'q6', q: '누군가 고민을 털어놓을 때 내 방식은?', o: [
+      { l: '해결책을 같이 찾는다', w: [0, -2, 1, 0, 0, 0] },
+      { l: '마음을 먼저 읽어 준다', w: [0, 1, 0, 2, 0, -1] },
+      { l: '내 경험을 들려준다', w: [0, -1, 0, 0, -1, 0] }] },
+    { id: 'q7', q: '마감이 다가올 때 나는?', o: [
+      { l: '미리미리 끝내 둔다', w: [0, 0, -2, 0, -1, 0] },
+      { l: '마감 직전에 몰입해서 끝낸다', w: [0, 0, 2, 0, 2, 0] }] },
+    { id: 'q8', q: '관계에서 편한 쪽은?', o: [
+      { l: '자주 연락하고 가까이 지내는 것', w: [0, 0, 0, 1, 0, -2] },
+      { l: '각자의 공간을 지키는 것', w: [0, 0, 0, 0, 0, 2] },
+      { l: '상대에 따라 달라진다', w: [0, 1, 0, 0, 0, 0] }] },
+    { id: 'q9', q: '돈을 쓸 때 나는?', o: [
+      { l: '계획한 것만 쓴다', w: [0, 0, -1, 0, -2, 0] },
+      { l: '기분 따라 그때그때 쓴다', w: [0, 0, 1, 1, 2, 0] },
+      { l: '사람과 경험에는 아깝지 않다', w: [0, 0, 0, 2, 1, -1] }] },
+    { id: 'q10', q: '지금 나에게 가장 필요한 것은?', o: [
+      { l: '확실한 계획과 정리', w: [0, 0, -2, 0, -1, 0] },
+      { l: '새로운 자극과 도전', w: [0, 1, 2, 0, 1, 0] },
+      { l: '사람과의 연결, 위로', w: [2, 0, 0, 2, 0, -1] },
+      { l: '혼자 쉬는 시간', w: [-2, 0, 0, -1, 0, 1] }] }
+  ];
+  var QAX = [
+    { k: 'energy', l: '에너지', L: '혼자', R: '사람', c: '#8B6BD6' },
+    { k: 'think', l: '판단', L: '근거', R: '감', c: '#4A6FBF' },
+    { k: 'act', l: '실행', L: '계획', R: '즉흥', c: '#3FA07A' },
+    { k: 'emotion', l: '감정', L: '담음', R: '표현', c: '#E4594F' },
+    { k: 'decide', l: '결정', L: '신중', R: '속도', c: '#E0A63A' },
+    { k: 'relation', l: '관계', L: '밀착', R: '거리', c: '#8B97A8' }
+  ];
+  var AX_USE = {
+    energy: { L: '혼자 조용히 정리해서, 회의가 끝난 뒤 가장 정확한 답을 들고 오는 사람이에요.', R: '모르는 자리에서도 금방 말이 트여, 사람 사이에서 일이 풀리는 사람이에요.' },
+    think: { L: '남들이 감으로 넘기는 지점에서 근거를 찾아 사고를 미리 막아요.', R: '설명이 안 되는 걸 먼저 알아채서, 나중에 “그때 그 말이 맞았다”는 소리를 들어요.' },
+    act: { L: '일이 커지기 전에 순서를 잡아 두어, 팀이 두 번 일하지 않게 해요.', R: '아무도 손대지 않던 일을 일단 시작해 보는 힘이 있어요. 그 시작이 판을 열어요.' },
+    emotion: { L: '흥분한 자리에서도 목소리를 낮출 수 있어, 갈등의 온도를 내려요.', R: '기분이 얼굴에 그대로 나와서, 사람들이 내 마음을 의심하지 않아요.' },
+    decide: { L: '크게 잃지 않는 결정을 반복해 왔고, 그 선택이 지금의 안정을 만들었어요.', R: '기회가 열린 순간에 몸이 먼저 움직이는 사람은 흔치 않아요.' },
+    relation: { L: '곁에 있는 사람을 실제로 편하게 만드는 힘이 있어요. 말이 아니라 생활로 보여 줘요.', R: '기대지 않고 서로를 세워 주는 관계를 만들 줄 알아요. 오래 가는 관계가 이런 모양이에요.' }
+  };
+  var AX_WATCH = {
+    energy: { L: '혼자만의 시간이 없으면 말수가 확 줄고 마음이 상해요. 약속을 잡을 때 회복 시간을 먼저 넣으세요.', R: '사람을 만나느라 내 일이 밀려요. 주 1회는 아무 약속 없는 날로 비워 두세요.' },
+    think: { L: '근거가 없으면 상대의 말을 가볍게 들어요. 그 사람의 경험이 곧 근거일 수 있어요.', R: '감이 틀렸을 때 설명할 말이 없어 답답해요. 결정 뒤에 근거 한 줄을 적어 두세요.' },
+    act: { L: '완벽해질 때까지 시작을 미뤄요. 70%면 충분할 때가 많아요.', R: '벌여 놓고 마무리가 약해져요. 시작한 것 중 하나만 끝내도 결과가 달라져요.' },
+    emotion: { L: '서운함을 쌓아 두었다가 한 번에 터뜨려요. 그날 안에 한 문장으로 말하세요.', R: '기분이 그대로 나와서 상대가 놀라요. 말하기 전에 숨 한 번 고르세요.' },
+    decide: { L: '확인하느라 기회를 놓쳐요. 작은 결정은 3초 안에 정하는 연습을 해 보세요.', R: '빨리 정한 일을 나중에 후회해요. 사람이 얽힌 결정만 하루 묵히세요.' },
+    relation: { L: '남의 일을 다 떠안아 지쳐요. “저는 어려워요”라고 말해도 괜찮아요.', R: '거리를 두다 보면 외로워져요. 편한 사람에게 먼저 연락해 보세요.' }
+  };
+  var AX_ACTION = {
+    energy: { L: '10분, 아무에게도 답하지 않고 창밖을 보세요.', R: '10분, 오래 연락 못 한 사람 한 명에게 안부를 보내세요.' },
+    think: { L: '10분, 미뤄 둔 서류 하나만 읽고 핵심 세 줄을 적으세요.', R: '10분, 떠오른 생각 하나를 메모장에 적어 두세요.' },
+    act: { L: '10분, 내일 할 일을 세 개만 적고 나머지는 지우세요.', R: '10분, 가장 미루고 싶은 일에 손만 대 보세요.' },
+    emotion: { L: '10분, 오늘 서운했던 일 한 줄을 적어 보세요.', R: '10분, 고마웠던 사람에게 짧게 인사를 전하세요.' },
+    decide: { L: '10분, 미뤄 둔 작은 결정 세 개를 바로 정하세요.', R: '10분, 큰 지출 하나를 장바구니에 묻어 두세요.' },
+    relation: { L: '10분, 나를 챙겨 준 사람에게 고맙다고 말하세요.', R: '10분, 혼자만의 시간을 달력에 먼저 넣으세요.' }
+  };
+  var AI_MONEY = {
+    '재성': { h: '버는 손보다 남기는 손이 강한 사람', style: '돈이 들어오는 길과 새는 곳을 빨리 알아채요. 크게 벌기보다 남기는 힘이 좋아서 시간이 지날수록 통장이 두터워지는 타입이에요.', fit: '정산·관리·판매처럼 숫자가 눈에 보이는 일, 또는 작은 가게를 오래 굴리는 일이 잘 맞아요.', gap: '수입이 늘면 지출도 같이 늘어요. 새 수입의 20%는 손대지 않는 통장으로 먼저 옮기세요.' },
+    '식상': { h: '만들어서 파는 사람 — 손에서 나온 게 돈이 돼요', style: '말·글·콘텐츠·요리처럼 내 손에서 나온 것이 값이 되는 구조에 강해요. 완벽해질 때까지 기다리면 기회가 지나가니, 80점에 한 번 내놓는 게 이기는 법이에요.', fit: '콘텐츠·강의·온라인 판매·핸드메이드처럼 만든 것을 바로 팔 수 있는 일이 맞아요.', gap: '만드는 데 쓰는 재료비·도구비가 새는 구멍이에요. 만들기 전에 재료 예상를 먼저 정하세요.' },
+    '관성': { h: '맡은 자리에서 돈이 되는 사람', style: '정해진 틀 안에서 성과를 내는 힘이 좋아요. 직함·자격·계약처럼 이름이 붙은 자리가 돈을 데려옵니다.', fit: '전문직·관리직·자격 기반 일처럼 책임을 맡는 자리가 맞아요.', gap: '체면과 관계로 쓰는 돈이 새요. 경조사·모임비는 한 달 예상를 정해 두세요.' },
+    '인성': { h: '배운 것을 돈으로 바꾸는 사람', style: '공부·자격·문서가 곧 무기가 되는 타입이에요. 급하게 벌기보다 준비한 것이 값이 되는 순간이 와요.', fit: '교육·연구·자문·글쓰기처럼 아는 것이 상품이 되는 일이 맞아요.', gap: '강의·도서·구독처럼 배우는 데 쓰는 돈이 새요. 한 번에 하나만 결제하세요.' },
+    '비겁': { h: '사람을 통해 돈이 오가는 사람', style: '소개·모임·동업에서 기회가 와요. 혼자 벌기보다 같이 벌 때 판이 커지는 타입이에요.', fit: '영업·중개·공동사업·서비스처럼 사람이 통로가 되는 일이 맞아요.', gap: '빌려주는 돈과 같이 쓰는 돈에서 새요. 동업은 시작 전에 몫을 문서로 남기세요.' }
+  };
+  var AI_MONEY_P = {
+    'LL': { h: '계획해서 모으는 사람 — 통장이 조용히 불어나요', style: '쓸 돈과 모을 돈을 미루 나누는 편이라 크게 새지 않아요. 다만 기회가 왔을 때 너무 오래 재면 놓칠 수 있어요.', fit: '정해진 수입을 오래 굴리는 일, 관리·정산·저축형 부업이 맞아요.', gap: '준비만 하다 시작을 미루는 게 구멍이에요. 3개월 안에 작게 한 번 시작해 보세요.' },
+    'LR': { h: '계획대로 밀어붙여 버는 사람', style: '목표를 정하면 순서대로 해내요. 속도를 내면서도 예상 안에서 움직여서 남는 게 있어요.', fit: '목표가 숫자로 보이는 일, 정해진 기간에 결과를 내는 프로젝트가 맞아요.', gap: '목표에 몰입하다 내 생활비를 뒤로 미뤄요. 고정 지출은 자동이체로 먼저 때어 두세요.' },
+    'RL': { h: '일단 해보고 살피는 사람 — 작게 여러 번 버는 타입', style: '일단 시작해 보고 반응을 보며 고쳐요. 크게 잃기보다 작게 여러 번 시도하는 쪽이라 배우는 속도가 빨라요.', fit: '테스트 판매·체험단·소규모 부업처럼 작게 시작해 키우는 일이 맞아요.', gap: '시도가 많아지면 구독·도구 결제가 쌓여요. 새로 시작할 때 하나는 정리하세요.' },
+    'RR': { h: '일단 벌이는 승부사 — 크게 벌고 크게 나가요', style: '판이 보이면 크게 움직여요. 성과도 크지만 지출도 같이 커져요.', fit: '사업·투자·신규 런칭처럼 큰 판을 여는 일이 맞아요.', gap: '크게 벌었을 때가 가장 위험해요. 벌자마자 30%를 손대지 않는 통장으로 옮기세요.' }
+  };
+  var AI_LOVE_P = {
+    'LL': { h: '마음은 깊은데 표현이 늦어 늘 아쉬운 사람', why: '좋아하는 마음이 커도 말로 꺼내는 데 시간이 걸려요. 상대는 마음을 모른 채 지나가고, 나는 혼자 서운해져요.', fix: '완벽한 말을 고르지 말고 “나 요즘 네 생각 많이 해” 한 문장만 먼저 보내세요.' },
+    'LR': { h: '혼자 정리하다 타이밍을 놓치는 사람', why: '감정이 올라오면 말보다 정리가 먼저라, 그 사이 상대의 마음이 식어요.', fix: '정리되기 전이라도 “지금 좀 생각 중이야”라고 먼저 알려 주세요.' },
+    'RL': { h: '좋아하면 먼저 다가가는, 뜨거운 쪽', why: '마음을 숨기지 못해 시작은 빠른데, 상대가 따라오는 속도를 기다리지 못할 때가 있어요.', fix: '한 걸음 다가갔으면 상대가 오는지 반 발자국 기다려 주세요.' },
+    'RR': { h: '쿨해 보이지만 한 번 마음 주면 오래 가는 사람', why: '겉은 담담한데 속은 깊어요. 상대는 내 마음의 크기를 잘 몰라요.', fix: '말은 짧아도 되니, 하루 한 번은 마음을 소리 내어 표현하세요.' }
+  };
+  var AI_LOVE_G = {
+    '관성': { h: '사랑을 책임으로 보여 주는 사람', why: '좋다는 말보다 챙기는 일로 마음을 보여요. 상대는 고맙지만 말로 한마디 더 듣고 싶어 해요.', fix: '고마우면 고맙다고, 좋으면 좋다고 말로도 해 주세요.' },
+    '재성': { h: '마음이 표현으로 잘 드러나는 사람', why: '좋아하는 마음이 행동으로 보여요. 다만 상대의 속도를 앞지르면 부담이 될 수 있어요.', fix: '한 걸음 다가갔으면 반 발자국은 기다려 주세요.' },
+    '식상': { h: '말과 웃음으로 사랑하는 사람', why: '대화가 잘 통해 시작이 빨라요. 다만 가벼운 대화로만 흘러가면 마음이 얕게 보여요.', fix: '가끔은 농담 없이 진지하게 “나 너 좋아해”를 말해 보세요.' },
+    '인성': { h: '마음이 큰데 말이 늦는 사람', why: '혼자 생각이 길어져 표현이 늦어요. 상대는 마음을 모른 채 기다리다 지칠 수 있어요.', fix: '완벽한 말을 고르지 말고, 지금 느낌 한 줄만 보내세요.' },
+    '비겁': { h: '친구처럼 편해져야 사랑이 되는 사람', why: '편한 사이에서 시작해야 마음이 열려요. 그 전에는 좋아해도 표현이 어색해요.', fix: '편한 사람에게 “너랑 있으면 좋다”고 한 번 말해 보세요. 그게 시작이에요.' }
+  };
+  var DRAIN = {
+    energy: { L: '사람이 많은 자리에 오래 있으면 방전돼요. 약속 사이에 30분 빈 시간을 꼭 넣으세요.', R: '혼자 오래 있으면 오히려 가라앉아요. 하루 한 번은 누군가에게 말을 거세요.' },
+    think: { L: '답이 안 나오는데 계속 따지면 지쳐요. 30분만 손에서 놓으세요.', R: '생각이 여러 갈래로 뻗으면 지쳐요. 한 가지에 표시하고 나머지는 내일로 미루세요.' },
+    act: { L: '계획이 안 맞으면 시작을 못 해서 조급해져요. 3분만 손대면 풀려요.', R: '일을 벌여 놓고 마무리가 안 되면 지쳐요. 오늘 하나만 끝내세요.' },
+    emotion: { L: '서운함을 담아두면 밤에 뒤척여요. 한 줄이라도 적어 두세요.', R: '감정을 다 쏟아내고 나면 허무해요. 말한 뒤에 스스로를 위로해 주세요.' },
+    decide: { L: '결정을 미루는 동안 에너지가 새요. 작은 건 3초 안에 정하세요.', R: '빠르게 정하고 나서 후회가 오래가요. 큰 결정만 하루 묵히세요.' },
+    relation: { L: '남의 일을 다 떠안으면 지쳐요. 오늘 한 번은 “저는 어려워요”라고 말해도 괜찮아요.', R: '거리를 두다 보면 외로움이 와요. 편한 사람에게 먼저 연락해 보세요.' }
+  };
+  var WEAPON = {
+    energy: { L: '혼자서 깊어지는 힘', R: '사람 사이를 여는 힘' },
+    think: { L: '근거로 잡아내는 힘', R: '먼저 알아채는 감각' },
+    act: { L: '미리 그려 놓는 힘', R: '일단 시작하는 힘' },
+    emotion: { L: '온도를 낮추는 힘', R: '마음이 그대로 보이는 힘' },
+    decide: { L: '크게 잃지 않는 힘', R: '순간에 움직이는 힘' },
+    relation: { L: '곁을 편하게 만드는 힘', R: '서로를 세워 주는 힘' }
+  };
+  function topAxes(ax, n) {
+    var arr = QAX.map(function (x) {
+      return { k: x.k, l: x.l, pole: ax[x.k] >= 55 ? 'R' : 'L', d: Math.abs(ax[x.k] - 50) };
+    });
+    arr.sort(function (a, b) { return b.d - a.d; });
+    return arr.slice(0, n);
+  }
+
+  function quickAnswer() { var o = loadJSON(QKEY) || {}; return o.a || {}; }
+  function quickDone() {
+    var a = quickAnswer();
+    for (var i = 0; i < QUICK.length; i++) if (a[QUICK[i].id] == null) return false;
+    return true;
+  }
+  function quickCursor() {
+    var a = quickAnswer();
+    for (var i = 0; i < QUICK.length; i++) if (a[QUICK[i].id] == null) return i;
+    return QUICK.length;
+  }
+  function quickAxes() {
+    var a = quickAnswer(), sum = {}, mx = {};
+    QAX.forEach(function (x) { sum[x.k] = 0; mx[x.k] = 0; });
+    QUICK.forEach(function (q) {
+      var oi = a[q.id]; if (oi == null || !q.o[oi]) return;
+      var sel = q.o[oi];
+      QAX.forEach(function (x, xi) {
+        var best = 0;
+        q.o.forEach(function (o) { var v = Math.abs(o.w[xi] || 0); if (v > best) best = v; });
+        mx[x.k] += best; sum[x.k] += (sel.w[xi] || 0);
+      });
+    });
+    var out = {};
+    QAX.forEach(function (x) { out[x.k] = mx[x.k] ? clampN(Math.round(50 + 50 * sum[x.k] / mx[x.k]), 4, 96) : 50; });
+    return out;
+  }
+  function quickType(ax) {
+    var k = (ax.energy >= 55 ? 'R' : 'L') + (ax.act >= 55 ? 'R' : 'L');
+    var T = {
+      LL: { n: '조용한 설계자', l: '말보다 순서로 이기는 사람' },
+      LR: { n: '혼자서 벌리는 승부사', l: '조용히 시작해 조용히 해내는 사람' },
+      RL: { n: '판을 짜는 분위기 메이커', l: '사람을 모아 판을 만드는 사람' },
+      RR: { n: '일단 부딪히는 돌파형', l: '생각보다 발이 먼저 나가는 사람' }
+    }[k] || { n: '균형 잡힌 사람', l: '상황에 따라 양쪽을 다 쓰는 사람' };
+    var sub = (ax.think >= 50 ? '감으로 먼저 알아채고' : '근거를 확인하고') + ' ' + (ax.relation >= 50 ? '각자의 거리를 지키는 편' : '가까이 붙어 챙기는 편');
+    return { name: T.n, line: T.l, sub: sub, key: k };
+  }
+  function extAxis(ax) {
+    var best = QAX[0], bv = -1;
+    QAX.forEach(function (x) { var d = Math.abs(ax[x.k] - 50); if (d > bv) { bv = d; best = x; } });
+    return { k: best.k, l: best.l, pole: ax[best.k] >= 50 ? 'R' : 'L', d: bv };
+  }
+  function axisRowsHtml(ax) {
+    return '<div class="ax-rows">' + QAX.map(function (x) {
+      var v = ax[x.k], right = v >= 50;
+      return '<div class="ax-row"><span class="k">' + x.l + '</span><span class="t"><i style="width:' + v + '%;background:' + x.c + '"></i></span><span class="v">' + (right ? x.R : x.L) + ' ' + v + '%</span></div>';
+    }).join('') + '</div>';
+  }
+  function safeR() { try { return getR(); } catch (e) { return null; } }
+  function deepAxes() {
+    try {
+      var A = window.AIMe; if (!A || !A.state || !A.analyze) return null;
+      var an = A.analyze(A.state().mods);
+      return an && an.count ? an.axes : null;
+    } catch (e) { return null; }
+  }
+
+  function paintAime(card, box) {
+    var ax = quickDone() ? quickAxes() : deepAxes();
+    var r = safeR();
+    if (card.id === 'type') { paintAimeType(card, box); return; }
+    if (!ax && !r) { paintAimeGate(card, box); return; }
+    var q = card.id === 'aMoney' ? aiMoney(ax, r)
+      : card.id === 'aLove' ? aiLove(ax, r)
+        : card.id === 'aMental' ? aiMental(ax, r)
+          : aiPower(ax, r);
+    box.innerHTML = themeHero(q) + blocksHtml(q.blocks) +
+      (q.warm ? '<div class="warm">' + q.warm + '</div>' : '') +
+      (q.note ? '<p class="note" style="margin-top:10px">' + esc(q.note) + '</p>' : '') +
+      (!ax ? '<div class="acc" style="margin-top:14px"><details><summary>🧠 10문항 더 하면 더 정확해져요</summary><div class="acc-body" id="aiQuizSlot"></div></details></div>' : '') +
+      '<p class="note" style="margin-top:10px">답과 생년월일은 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>';
+    var slot = $('#aiQuizSlot');
+    if (slot) {
+      slot.innerHTML = '<p class="note" style="margin-bottom:10px">질문 열 개에 답하면 내 본성까지 함께 풀어 드려요.</p>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="aiGoQuiz">3분 컷 테스트 시작</button>';
+      var g = $('#aiGoQuiz');
+      if (g) g.addEventListener('click', function () { renderQuiz(card, box, function () { paintAime(card, box); }); });
+    }
+  }
+
+  var GATE_HEAD = {
+    aMoney: '10문항이면 내 돈 타입이 나와요',
+    aLove: '10문항이면 내 연애 패턴이 보여요',
+    aMental: '10문항이면 오늘 배터리가 보여요',
+    aPower: '10문항이면 내 무기가 보여요'
+  };
+  function paintAimeGate(card, box) {
+    box.innerHTML = themeHero({ kicker: 'AI 성향 · 1분이면 충분', h1: GATE_HEAD[card.id] || '10문항이면 바로 보여드려요', chips: ['#10문항', '#익명'] }) +
+      '<p class="note" style="margin-top:12px">10문항에 답하면 내 본성부터 돈·연애·멘탈까지 한 번에 풀어 드려요. 생년월일을 넣으면 사주까지 겹쳐 더 정확해져요.</p>' +
+      '<div class="gate-btns">' +
+      '<button class="btn btn-primary" type="button" id="gateQuiz">🧠 10문항으로 바로 보기</button>' +
+      '<button class="btn btn-ghost" type="button" id="gateBirthBtn">생년월일 넣기</button></div>' +
+      '<div id="gateBirth" hidden style="margin-top:14px"></div>';
+    var gq = $('#gateQuiz');
+    if (gq) gq.addEventListener('click', function () { renderQuiz(card, box, function () { paintAime(card, box); }); });
+    var gb = $('#gateBirthBtn'), slot = $('#gateBirth');
+    if (gb && slot) gb.addEventListener('click', function () {
+      if (!slot.innerHTML) { slot.innerHTML = birthFormHtml(); bindBirthForm(function () { paintAime(card, box); }); }
+      slot.hidden = !slot.hidden;
+    });
+  }
+
+  function renderQuiz(card, box, doneFn) {
+    var i = quickCursor();
+    if (i >= QUICK.length) { (doneFn || function () { paintAimeType(card, box); })(); return; }
+    var q = QUICK[i];
+    box.innerHTML = '<div class="qz-top"><span class="qz-step">' + (i + 1) + ' / ' + QUICK.length + ' · 3분 컷</span>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="qzClose">그만두기</button></div>' +
+      '<div class="qz-prog"><i style="width:' + Math.round(i / QUICK.length * 100) + '%"></i></div>' +
+      '<h3 class="qz-q">' + esc(q.q) + '</h3><div class="qz-opts">' +
+      q.o.map(function (o, oi) {
+        return '<button class="qz-opt" type="button" data-oi="' + oi + '"><span class="n">' + String.fromCharCode(65 + oi) + '</span><span>' + esc(o.l) + '</span></button>';
+      }).join('') + '</div>' +
+      (i > 0 ? '<button class="btn btn-ghost btn-sm qz-back" type="button" id="qzPrev">← 이전 질문</button>' : '') +
+      '<p class="note" style="margin-top:14px">답은 이 브라우저에만 저장돼요. 언제든 다시 할 수 있어요.</p>';
+    $$('.qz-opt', box).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var st = loadJSON(QKEY) || {}; st.a = st.a || {};
+        st.a[q.id] = +btn.getAttribute('data-oi');
+        saveJSON(QKEY, st);
+        renderQuiz(card, box, doneFn);
+      });
+    });
+    var prev = $('#qzPrev');
+    if (prev) prev.addEventListener('click', function () {
+      var st = loadJSON(QKEY) || {}; st.a = st.a || {};
+      var p = QUICK[Math.max(0, i - 1)];
+      delete st.a[p.id];
+      saveJSON(QKEY, st);
+      renderQuiz(card, box, doneFn);
+    });
+    var cl = $('#qzClose');
+    if (cl) cl.addEventListener('click', function () { closeSheet(); });
+  }
+
+  function paintAimeType(card, box) {
+    var ax = quickDone() ? quickAxes() : null;
+    if (!ax) { renderQuiz(card, box, function () { paintAimeType(card, box); }); return; }
+    var t = quickType(ax), ext = extAxis(ax), r = safeR();
+    var q = {
+      kicker: 'AI 성향 · 10문항 진단 · ' + dateStr(),
+      h1: t.name + ' — ' + t.line,
+      chips: ['#' + t.name.replace(/\s+/g, ''), '#' + (ax.energy >= 55 ? '사람 충전' : '혼자 충전'), '#' + (ax.act >= 55 ? '즉흥' : '계획')],
+      axis: axisRowsHtml(ax),
+      blocks: [
+        { i: '💪', t: '이게 내 무기', p: AX_USE[ext.k][ext.pole] },
+        { i: '⚠️', t: '이렇게 하면 지쳐요', p: AX_WATCH[ext.k][ext.pole] },
+        { i: '🌱', t: '오늘 10분', p: AX_ACTION[ext.k][ext.pole] }
+      ],
+      warm: '타입은 나를 가두는 이름이 아니라 <b>내가 편하게 쓰는 말</b>이에요. 잘하는 걸 더 잘하면 됩니다.',
+      note: '정식 심리검사가 아닌 자기이해용 참고 리포트입니다. 응답은 이 브라우저에만 저장돼요.'
+    };
+    box.innerHTML = themeHero(q) + blocksHtml(q.blocks) +
+      '<div class="warm">' + q.warm + '</div>' +
+      (r ? '<p class="note" style="margin-top:10px">사주로 보면 ' + esc(r.ilju.k) + ' — ' + esc(clip(r.ilju.trait, 70)) + '</p>' : '') +
+      '<p class="note" style="margin-top:10px">' + esc(q.note) + '</p>' +
+      '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="qzAgain">다시 검사하기</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="qzDeep">정밀 성향 검사 보기</button></div>';
+    var ag = $('#qzAgain');
+    if (ag) ag.addEventListener('click', function () { saveJSON(QKEY, { a: {} }); renderQuiz(card, box, function () { paintAimeType(card, box); }); });
+    var dp = $('#qzDeep');
+    if (dp) dp.addEventListener('click', function () {
+      mountEngine({ engine: 'aime' }, box);
+      toast('아래에 정밀 성향 검사를 폈어요. 모듈부터 골라 진행하세요.');
+    });
+  }
+
+  function aiMoney(ax, r) {
+    var m = r ? (AI_MONEY[r.topGroup] || AI_MONEY['재성']) : null;
+    var mKey = ax ? ((ax.act >= 55 ? 'R' : 'L') + (ax.decide >= 55 ? 'R' : 'L')) : 'LL';
+    var p = ax ? AI_MONEY_P[mKey] : null;
+    var MLAB = { LL: '모으는형', LR: '계획형', RL: '시험형', RR: '승부형' };
+    var base = m || p;
+    var chips = ['#돈타입', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#' + MLAB[mKey]];
+    return {
+      kicker: 'AI 성향 · 돈 버는 스타일',
+      h1: base.h, chips: chips,
+      blocks: [
+        { i: '💸', t: '돈 버는 방식', p: base.style },
+        { i: '🎯', t: '나한테 맞는 일·부업', p: base.fit + (r && r.dayMaster.work ? ' ' + r.dayMaster.work.split('. ')[0] + '.' : '') },
+        { i: '🚧', t: '돈이 새는 구멍', p: base.gap + (ax ? ' 성향으로 보면 ' + (ax.decide >= 50 ? '결정이 빨라 기회를 잡는 대신 지출도 빨라요. 큰 결제는 하루 묻히세요.' : '확인하고 정하는 편이라 크게 잃지는 않지만, 기회를 놓칠 수 있어요.') : '') }
+      ],
+      warm: '돈은 <b>버는 힘보다 남기는 습관</b>이 오래 갑니다. 오늘 한 가지만 정해 보세요.',
+      note: '생년월일과 10문항 응답으로 본 참고 결과예요. 투자 판단의 근거는 아닙니다.'
+    };
+  }
+
+  function aiLove(ax, r) {
+    var key = ax ? ((ax.emotion >= 55 ? 'R' : 'L') + (ax.relation >= 55 ? 'R' : 'L')) : null;
+    var p = key ? AI_LOVE_P[key] : null;
+    var g = r ? (AI_LOVE_G[r.topGroup] || AI_LOVE_G['비겁']) : null;
+    var base = p || g;
+    var w = r ? IX.wealth(r) : null;
+    return {
+      kicker: 'AI 성향 · 연애·인간관계',
+      h1: base.h,
+      chips: ['#연애스타일', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#' + quickType(ax).name.replace(/\s+/g, '')],
+      blocks: [
+        { i: '💘', t: '끌리는 유형', p: w ? '이런 사람에게 마음이 편해요 — ' + w.partner + '. 서두르지 않아도 오래 곁에 두게 되는 쪽이에요.' : '말보다 행동으로 챙겨 주는 사람에게 마음이 열려요. 화려한 말보다 꾸준한 연락이 오래갑니다.' },
+        { i: '💔', t: '자꾸 꼬이는 이유', p: base.why },
+        { i: '🌱', t: '오래 가는 법', p: base.fix + (r ? ' ' + r.ilju.love.split('. ')[0] + '.' : '') }
+      ],
+      warm: '사랑은 <b>표현 한 번</b>으로 달라집니다. 마음에만 두지 말고 한 문장 꺼내 보세요.',
+      note: '생년월일과 10문항 응답으로 본 참고 결과예요. 관계는 결국 서로의 노력으로 깊어집니다.'
+    };
+  }
+
+  function aiMental(ax, r) {
+    var score = 68, mi = null, ext = ax ? extAxis(ax) : null;
+    if (r) { mi = monthInfo(r); score += mi.score >= 0 ? 10 : -6; score += r.strength.label === '중화' ? 6 : 2; }
+    if (ax) { score += Math.round((ax.energy - 50) * 0.12) + Math.round((ax.emotion - 50) * 0.08); }
+    score = clampN(score, 34, 96);
+    var bd = score >= 85 ? 'high' : score >= 70 ? 'good' : score >= 55 ? 'mid' : 'low';
+    var head = {
+      high: '멘탈 배터리 ' + score + '% — 지금이 제일 잘 나가는 때',
+      good: '멘탈 배터리 ' + score + '% — 쓸 만해요, 조금만 아껴 쓰면 좋아요',
+      mid: '멘탈 배터리 ' + score + '% — 절반쯤 닳았어요',
+      low: '멘탈 배터리 ' + score + '% — 오늘은 충전이 먼저예요'
+    }[bd];
+    var body = {
+      high: '에너지가 넘쳐요. 미뤄 둔 연락과 제안을 오늘 처리하면 결과가 남아요. 다만 이럴 때일수록 잠을 줄이지 마세요.',
+      good: '쓸 만큼 있어요. 오전에 중요한 일을 끝내고 오후에는 가벼운 일로 바꾸면 하루가 편해져요.',
+      mid: '절반쯤 닳았어요. 오늘은 새 일을 벌이기보다 마무리에 쓰면 만족감이 남아요.',
+      low: '배터리가 낮아요. 오늘은 나를 위한 시간이 먼저예요. 큰 결정은 내일로 미뤄도 괜찮아요.'
+    }[bd];
+    var drain = ext ? DRAIN[ext.k][ext.pole] : (mi && mi.level === 'care' ? '이번 달은 일정이 몰리기 쉬워요. 사이사이 빈 시간을 먼저 달력에 넣으세요.' : '해야 할 일을 다 안고 있으면 지쳐요. 오늘 하나는 내일로 미뤄도 괜찮아요.');
+    var charge = '';
+    if (r) {
+      var gw = IX.gaewoon(r);
+      charge = '이런 걸로 채워 보세요 — ' + gw.hobby + '. 그리고 ' + gw.space + '에서 10분만 쉬어도 금방 올라와요.';
+    } else {
+      charge = '10분만 해 보세요 — 물 한 잔 마시고 천천히 걷기, 자기 전 30분 화면 끄기. 이 둘만으로도 절반은 회복돼요.';
+    }
+    return {
+      kicker: 'AI 성향 · 오늘의 멘탈', h1: head, score: score, scoreLabel: '멘탈 배터리', stars: starsOf(score),
+      chips: ['#' + (bd === 'low' ? '충전 필요' : bd === 'mid' ? '절반 충전' : '충전 양호'), r ? '#' + r.minEl.key + ' 보충' : '#10분 충전'],
+      blocks: [
+        { i: '🔋', t: '지금 배터리', p: body },
+        { i: '🪫', t: '방전되는 순간', p: drain },
+        { i: '⚡', t: '10분 충전법', p: charge }
+      ],
+      warm: '배터리가 낮은 날은 <b>아무것도 안 한 하루</b>도 잘한 하루예요. 오늘은 나를 먼저 챙기세요.',
+      note: '재미로 보는 컨디션 이야기예요. 몸이 불편하면 병원 진료가 먼저입니다.'
+    };
+  }
+
+  function aiPower(ax, r) {
+    var ext = ax ? extAxis(ax) : null;
+    var t = ax ? quickType(ax) : null;
+    var dm = r ? r.dayMaster : null;
+    var blocks = [];
+    if (r) {
+      blocks.push({ i: '🌟', t: '타고난 결', p: r.ilju.trait });
+      blocks.push(ext ? { i: '💪', t: WEAPON[ext.k][ext.pole], p: AX_USE[ext.k][ext.pole] } : { i: '💪', t: '사람이 부러워하는 점', p: dm.strength });
+      blocks.push({ i: '🎯', t: '이걸로 이기는 자리', p: r.ilju.work });
+    } else {
+      topAxes(ax, 3).forEach(function (x, i) {
+        blocks.push({ i: ['🌟', '💪', '🎯'][i] || '✨', t: WEAPON[x.k][x.pole], p: AX_USE[x.k][x.pole] });
+      });
+    }
+    return {
+      kicker: 'AI 성향 · 숨은 강점',
+      h1: r ? (r.ilju.k + '의 무기 3가지') : (t.name + '의 무기 3가지'),
+      chips: ['#숨은무기', r ? '#' + r.ilju.k.replace(/\s+/g, '') : '#강점', r ? '#' + r.yearAnimal + '띠' : '#3가지'],
+      blocks: blocks,
+      warm: '무기는 자랑하는 게 아니라 <b>한 번씩 꺼내 쓰는 것</b>이에요. 오늘 한 번만 써 보세요.',
+      note: '생년월일과 10문항 응답으로 본 참고 결과예요.'
+    };
   }
 
   /* ====================== 공유 ====================== */
