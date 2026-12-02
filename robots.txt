@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 
+# 공개 안내 페이지 (지역 사업장)
+Allow: /architect-uri/
+
 # 개인용·비공개 페이지
 Disallow: /queen-office-q9m2
 Disallow: /vault-ideas-k9m4
