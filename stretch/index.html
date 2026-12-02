@@ -1091,11 +1091,11 @@ h1.hero-t{max-width:88%}
       b.minY = Math.min(b.minY, pt.y); b.maxY = Math.max(b.maxY, pt.y);
     });
     const floor = groundOf(poses[0]);
-    b.maxY = Math.max(b.maxY, floor + 14);
+    b.maxY = Math.max(b.maxY, floor + 12);
     const W = 320, H = 300, AR = W / H;
     let w = b.maxX - b.minX + pad * 2, h = b.maxY - b.minY + pad * 2;
     if (w / h < AR) w = h * AR; else h = w / AR;
-    const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+    const cx = (b.minX + b.maxX) / 2, cy = (b.maxY + pad * .6) - h / 2;
     const vb = { x: +(cx - w / 2).toFixed(1), y: +(cy - h / 2).toFixed(1), w: +w.toFixed(1), h: +h.toFixed(1) };
     svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
     CAM.set(svg, { floor, vb });
