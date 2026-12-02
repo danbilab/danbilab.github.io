@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>rig dev</title>
+<style>
+html,body{margin:0;background:#FFF8F1;font-family:"Pretendard","Noto Sans KR",sans-serif}
+#grid{display:grid;gap:8px;padding:10px}
+.cell{background:#fff;border:1px solid #EADBCE;border-radius:12px;padding:6px}
+.host{width:100%;background:#FFF6EC;border-radius:9px;overflow:hidden;position:relative}
+.cap{font:700 12px/1.35 "Noto Sans KR",sans-serif;padding:5px 3px 2px;color:#241F2B;text-align:center}
+#i{position:fixed;left:-9999px;top:0;width:480px;height:900px;border:0}
+</style></head>
+<body>
+<div id="grid"></div>
+<iframe id="i" src="index.html"></iframe>
+<script>
+window.addEventListener('load', () => {
+  const q = new URLSearchParams(location.search);
+  const ids = (q.get('ids') || '').split(',').filter(Boolean);
+  const cols = +(q.get('cols') || 4);
+  const poseMode = q.get('pose') || '';
+  const src = q.get('src') || 'rig2dev.js';
+  const fr = document.getElementById('i');
+  const go = async () => {
+    const D = fr.contentWindow.DATA;
+    if (!D) { return setTimeout(go, 120); }
+    const r = await fetch(src + '?t=' + Date.now());
+    const t = await r.text();
+    (new Function(t))();
+    const grid = document.getElementById('grid');
+    grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
+    const list = ids.length ? ids.map(id => D.EX.find(e => e.id === id)).filter(Boolean) : D.EX;
+    list.forEach(e => {
+      const seq = e.seq === 'alt' && e.poses.length === 2 ? [e.poses[0], e.poses[1], e.poses[0]] : e.poses;
+      const poses = poseMode === 'all' ? seq : [seq[0]];
+      poses.forEach((p, pi) => {
+        const cell = document.createElement('div'); cell.className = 'cell';
+        const host = document.createElement('div'); host.className = 'host';
+        host.style.aspectRatio = cols === 1 ? '1.1' : '1.12';
+        const cap = document.createElement('div'); cap.className = 'cap';
+        cap.textContent = e.name + (poses.length > 1 ? ' · ' + (pi + 1) + '/' + poses.length : '');
+        cell.append(host, cap); grid.appendChild(cell);
+        const ch = DanbiRig2.createCharacter(host, e.prop);
+        DanbiRig2.fitViewBox(ch.svg, seq, 14, e.prop, pi === 0 ? DanbiRig2.guideExtra(e) : null);
+        ch.draw(p);
+        if (pi === 0) DanbiRig2.drawGuide(ch, e);
+      });
+    });
+    document.title = 'rig dev · ' + list.length;
+  };
+  fr.addEventListener('load', go);
+  if (fr.contentDocument && fr.contentDocument.readyState === 'complete') go();
+});
+</script>
+</body></html>
