@@ -380,7 +380,7 @@
           </div>`);
         out.querySelector('[data-act="again2"]').onclick = () => D.resetPanel(p);
         out.querySelector('[data-act="talis"]').onclick = () => switchTab(11);
-        out.querySelector('[data-act="home2"]').onclick = () => switchTab(0);
+        out.querySelector('[data-act="home2"]').onclick = () => (D.goAll ? D.goAll() : switchTab(0));
         out.querySelector('[data-act="share2"]').onclick = () => {
           copyText(`🌙 새벽 두 시, 보내지 못한 마음을 밤하늘에 보내고 왔어요.\n\n“당신의 마음은 조금 가벼워졌어요. 그 마음은 밤하늘이 대신 가져갔습니다.”\n\n${siteUrl()}`, '이 밤의 문장을 복사했어요 🌙');
         };

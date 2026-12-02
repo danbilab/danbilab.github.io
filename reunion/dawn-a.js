@@ -129,7 +129,7 @@
     bind('share', o.share);
     bind('save', o.save);
     bind('again', o.again || (() => D.resetPanel(panel)));
-    bind('home', () => switchTab(0));
+    bind('home', () => (D.goAll ? D.goAll() : switchTab(0)));
   };
 
   D.shareCard = function (text, title, canvasPromise) {
