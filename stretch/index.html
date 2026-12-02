@@ -1560,7 +1560,7 @@ h1.hero-t{max-width:88%}
   /* ---------------- 동작 시범 (3D 일러스트 2컷 크로스페이드) ---------------- */
   const poseViews = [];
   const FADE_MS = 2100;    // 시작↔끝 포즈 전환 주기 (약 2.1초)
-  const FADE = 460;        // 한 번 바뀔 때 부드럽게 겹치는 시간
+  const FADE = 340;        // 한 번 바뀔 때 부드럽게 겹치는 시간
   function dropPoseViewsFor(host) {
     for (let i = poseViews.length - 1; i >= 0; i--) if (poseViews[i].host === host) poseViews.splice(i, 1);
     host.innerHTML = '';
