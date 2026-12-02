@@ -104,19 +104,19 @@
           const r = simCompute(state);
           const out = D.show(p, `
             <div class="card result-card dw-res">
-              <div class="dw-chip" style="color:#e9c69a">⚖️ 3개월 뒤 시뮬레이션</div>
+              <div class="dw-chip" style="color:#a9763f">⚖️ 3개월 뒤 시뮬레이션</div>
               <p class="dw-under" style="margin-bottom:12px">「${r.c.label}」 + 「${r.m.label}」 조합이에요.</p>
               <div class="split">
                 <div class="a" style="width:${r.breakP}%"><b>${r.breakP}%</b><span>같은 이유로 또 깨짐</span></div>
                 <div class="b" style="width:${r.stayP}%"><b>${r.stayP}%</b><span>안정적인 연애로</span></div>
               </div>
-              <p class="dw-under">${r.breakP >= 60 ? '지금 그대로 다시 만나면, 같은 자리로 돌아올 가능성이 커요. 나쁜 사람이라서가 아니라, <b style="color:#fff">방식이 그대로</b>이기 때문이에요.' : r.breakP >= 40 ? '반반이에요. 어느 쪽으로도 갈 수 있는, 솔직히 가장 현실적인 숫자예요.' : '가능성이 낮은 편이에요. 다만 확률이 낮다고 마음이 가벼워지는 건 아니죠.'}</p>
+              <p class="dw-under">${r.breakP >= 60 ? '지금 그대로 다시 만나면, 같은 자리로 돌아올 가능성이 커요. 나쁜 사람이라서가 아니라, <b style="color:#1e1b26">방식이 그대로</b>이기 때문이에요.' : r.breakP >= 40 ? '반반이에요. 어느 쪽으로도 갈 수 있는, 솔직히 가장 현실적인 숫자예요.' : '가능성이 낮은 편이에요. 다만 확률이 낮다고 마음이 가벼워지는 건 아니죠.'}</p>
 
               <div class="read-block" style="text-align:left">
                 <h3><i>🎬</i>3개월 뒤의 두 장면</h3>
-                <p style="margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:#ff9db2;font-weight:700">약속을 지키지 않으면</p>
+                <p style="margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:#c2245a;font-weight:700">약속을 지키지 않으면</p>
                 <ul>${r.s.breakPath.map(t => `<li>${t}</li>`).join('')}</ul>
-                <p style="margin:14px 0 6px;font-size:12px;letter-spacing:.1em;color:#9df5cf;font-weight:700">약속을 지킨다면</p>
+                <p style="margin:14px 0 6px;font-size:12px;letter-spacing:.1em;color:#0f8f6b;font-weight:700">약속을 지킨다면</p>
                 <ul>${r.s.stablePath.map(t => `<li>${t}</li>`).join('')}</ul>
               </div>
 
@@ -172,23 +172,23 @@
   function drawerHtml() {
     const list = getLetters();
     if (!list.length) return `<p style="margin:0;font-size:12px;color:var(--txt-dim);line-height:1.8">아직 간직한 편지가 없어요.<br>마음에 남은 문장이 있다면, 조용히 담아두어도 괜찮아요.</p>`;
-    return list.map((l, i) => `<div style="padding:12px 13px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);margin-bottom:8px">
+    return list.map((l, i) => `<div style="padding:12px 13px;border-radius:13px;background:#fcfaff;border:1px solid var(--line-soft);margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
         <span style="font-size:12px;color:var(--gold);letter-spacing:.08em">${l.at}</span>
         <button data-del="${i}" style="background:none;border:0;color:var(--txt-mute);font-size:12px;cursor:pointer;font-family:var(--sans)">비우기</button>
       </div>
-      <p style="margin:0;font-family:var(--serif);font-size:12px;line-height:1.85;color:#eee5ef;white-space:pre-wrap">${esc(l.text.length > 220 ? l.text.slice(0, 220) + '…' : l.text)}</p>
+      <p style="margin:0;font-family:var(--serif);font-size:12px;line-height:1.85;color:#3f3648;white-space:pre-wrap">${esc(l.text.length > 220 ? l.text.slice(0, 220) + '…' : l.text)}</p>
     </div>`).join('');
   }
 
   function openDrawer(panel) {
     openSheet(`
-      <h3 style="font-family:var(--serif);margin:0 0 4px;font-size:16px;color:#fff">마음 서랍</h3>
+      <h3 style="font-family:var(--serif);margin:0 0 4px;font-size:16px;color:#1e1b26">마음 서랍</h3>
       <p style="margin:0 0 14px;font-size:12px;color:var(--txt-mute);line-height:1.7">이 기기 안에만 간직한 편지예요. 언제든 비울 수 있어요.</p>
       <div id="drawerList" style="max-height:52vh;overflow:auto">${drawerHtml()}</div>
       <div style="display:grid;gap:8px;margin-top:12px">
         <button class="btn ghost" id="drawerClose">닫기</button>
-        <button class="btn ghost" id="drawerClear" style="font-size:12.5px;color:#ffb3c9">모두 비우기</button>
+        <button class="btn ghost" id="drawerClear" style="font-size:12.5px;color:#c2245a">모두 비우기</button>
       </div>`);
     const bind = () => {
       $$('#drawerList [data-del]').forEach(b => b.addEventListener('click', () => {
@@ -249,7 +249,7 @@
             vy: -1.2 - Math.random() * 2.1,
             r: .8 + Math.random() * 2,
             life: 1, d: .004 + Math.random() * .005,
-            col: Math.random() < .6 ? '255,235,200' : '220,200,255'
+            col: Math.random() < .6 ? '196,150,236' : '236,120,160'
           });
         }
       }
@@ -277,7 +277,7 @@
           sky.addColorStop(1, 'rgba(120,110,190,0)');
           x.fillStyle = sky; x.fillRect(0, 0, W, H);
         }
-        x.globalCompositeOperation = 'lighter';
+        x.globalCompositeOperation = 'source-over';
         parts.forEach(q => {
           q.x += q.vx; q.y += q.vy; q.vy *= .995; q.life -= q.d;
           if (q.life <= 0) return;
@@ -340,7 +340,7 @@
         ta.value = ''; cnt.textContent = '0'; syncN();
         const out = D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#e9c69a">🗂️ 마음 서랍</div>
+            <div class="dw-chip" style="color:#a9763f">🗂️ 마음 서랍</div>
             <div class="occ-wrap"><div class="occ-moon">🌙</div><div class="dw-big" style="font-size:40px">${getLetters().length}통</div><div class="occ-cap">이 기기에 간직된 편지</div></div>
             <p class="block-quote" style="text-align:left">마음에 남은 문장을 여기 잘 담아두었어요.<br>보내지 않아도, 이 마음은 사라지지 않아요. 다만 조금 가벼워질 수는 있어요.</p>
             <p class="dw-under">이 편지는 오직 이 기기 안에만 있어요. 다른 곳으로 전송되지 않아요.</p>
@@ -394,7 +394,7 @@
      ============================================================ */
   const REPLIES = [
     {
-      id: 'why', emoji: '😅', quote: '"갑자기 왜? ㅋㅋ"', tag: '단순 호기심 + 살짝 경계', color: '#ffd479',
+      id: 'why', emoji: '😅', quote: '"갑자기 왜? ㅋㅋ"', tag: '단순 호기심 + 살짝 경계', color: '#8a5c2c',
       mix: { '호기심': 55, '경계': 25, '미련': 15, '자존심': 5 },
       read: ['"왜"가 먼저 나온 건, 반가움보다 놀람이 앞섰다는 뜻이에요.', 'ㅋㅋ는 분위기를 가볍게 만들려는 방어예요. 진짜 이유를 묻고 싶지만, 들키기 싫은 거죠.', '지금은 호기심이 열린 상태예요. 여기서 길게 쓰면 문이 닫혀요.'],
       main: '그냥 문득 생각나서. 별일 아니야 :)',
@@ -402,7 +402,7 @@
       dont: '놀란 상대에게 "왜냐면 보고 싶어서"라고 바로 답하면, 대화가 무거워져요.'
     },
     {
-      id: 'fine', emoji: '🙂', quote: '"응 잘 지내지 넌?"', tag: '여지 + 자존심', color: '#9df5cf',
+      id: 'fine', emoji: '🙂', quote: '"응 잘 지내지 넌?"', tag: '여지 + 자존심', color: '#0f8f6b',
       mix: { '호기심': 40, '자존심': 30, '미련': 25, '경계': 5 },
       read: ['답장이 왔다는 것 자체가 여지예요. 완전히 닫힌 사람은 이렇게 묻지 않아요.', '"넌?"은 대화를 넘겨주는 말이에요. 상대도 이어지길 바라지만 먼저 티는 안 내는 거죠.', '여기서 길게 쓰면 부담, 짧게 쓰면 여운이 남아요.'],
       main: '나도 잘 지내. 네가 잘 지내다니 다행이다.',
@@ -410,7 +410,7 @@
       dont: '"나 너 없어서 힘들었어"를 여기서 꺼내면, 애써 열린 문이 닫혀요.'
     },
     {
-      id: 'whatsup', emoji: '😶', quote: '"어… 무슨 일 있어?"', tag: '걱정 + 경계', color: '#cdbcff',
+      id: 'whatsup', emoji: '😶', quote: '"어… 무슨 일 있어?"', tag: '걱정 + 경계', color: '#6b4bb0',
       mix: { '경계': 45, '걱정': 30, '미련': 20, '자존심': 5 },
       read: ['"어…"에서 멈칫한 게 보여요. 당신의 연락을 나쁘게 본 게 아니라, 예상 못 했을 뿐이에요.', '무슨 일인지 먼저 확인하려는 건, 감정적인 대화를 피하고 싶어서예요.', '용건을 명확히 주면 안심하고 대화를 이어가요.'],
       main: '별일은 아니고, 그냥 궁금해서. 용건은 없어.',
@@ -418,7 +418,7 @@
       dont: '여기서 "우리 이야기 좀 하자"고 하면, 상대는 바로 경계해요.'
     },
     {
-      id: 'read', emoji: '📖', quote: '읽씹 / 안읽씹', tag: '자존심 + 회피', color: '#ffb3c9',
+      id: 'read', emoji: '📖', quote: '읽씹 / 안읽씹', tag: '자존심 + 회피', color: '#c2245a',
       mix: { '자존심': 45, '회피': 30, '미련': 20, '경계': 5 },
       read: ['읽었다는 건 알림을 봤다는 뜻이에요. 답을 고민하다가 지운 가능성이 커요.', '안 읽었다면 아직 열어보지 않았거나, 열어볼 용기가 안 난 거예요. 어느 쪽이든 당신 잘못은 아니에요.', '이 상태에서 재촉하면 상대는 더 깊이 숨을 거예요.'],
       main: '지금은 보내지 마세요. 최소 3일, 가능하면 일주일 뒤에 아무 일 없던 것처럼.',
@@ -426,7 +426,7 @@
       dont: '"읽었으면서 왜 답이 없어?" — 이 문장은 절대 보내지 마세요.'
     },
     {
-      id: 'no', emoji: '🚪', quote: '"미안한데 연락 안 했으면 좋겠어"', tag: '철벽 · 거리두기', color: '#ff9db2',
+      id: 'no', emoji: '🚪', quote: '"미안한데 연락 안 했으면 좋겠어"', tag: '철벽 · 거리두기', color: '#c2245a',
       mix: { '경계': 60, '자존심': 25, '미련': 10, '호기심': 5 },
       read: ['이 문장은 감정이 아니라 경계의 문장이에요. 상대는 지금 자기 공간을 지키고 싶어 해요.', '미안하다는 말이 붙은 건, 당신을 미워해서가 아니에요. 다만 지금은 거리를 두는 게 서로에게 낫다고 판단한 거예요.', '여기서 더 밀면 좋은 기억까지 방어 대상이 돼요.'],
       main: '알겠어. 연락하지 않을게. 잘 지내.',
@@ -434,7 +434,7 @@
       dont: '설득·해명·재차 연락은 전부 역효과예요. 지금은 물러나는 것이 가장 강한 대답이에요.'
     },
     {
-      id: 'busy', emoji: '⏳', quote: '"바빠서 이따 연락할게"', tag: '여지 · 시간 벌기', color: '#cdbcff',
+      id: 'busy', emoji: '⏳', quote: '"바빠서 이따 연락할게"', tag: '여지 · 시간 벌기', color: '#6b4bb0',
       mix: { '미련': 35, '경계': 30, '호기심': 25, '자존심': 10 },
       read: ['"이따"는 완전한 거절이 아니에요. 다만 지금은 대화할 마음의 준비가 안 된 거예요.', '정말 바쁠 수도 있고, 정리할 시간을 벌고 싶을 수도 있어요.', '기다려 주는 태도가 오히려 상대의 마음을 움직여요.'],
       main: '응, 천천히 해. 나도 바쁘게 지내고 있을게.',
@@ -442,7 +442,7 @@
       dont: '"이따가 언제?"라고 시간을 정해 달라고 하면 부담이 돼요.'
     },
     {
-      id: 'who', emoji: '❓', quote: '"누구세요?"', tag: '번호 삭제 · 단호한 거리', color: '#b9aebb',
+      id: 'who', emoji: '❓', quote: '"누구세요?"', tag: '번호 삭제 · 단호한 거리', color: '#837a8e',
       mix: { '경계': 70, '자존심': 20, '미련': 5, '호기심': 5 },
       read: ['번호를 지웠다는 뜻이에요. 이건 꽤 단호한 경계예요.', '다만 이 말이 나오는 순간에도, 상대는 당신이 누군지 알고 있을 가능성이 커요.', '지금은 어떤 말도 통하지 않아요. 시간만이 답이에요.'],
       main: '아, 번호가 바뀐 줄 몰랐어. 실례했어.',
@@ -486,7 +486,7 @@
               <button class="btn ghost" data-copy-main style="margin-top:10px;font-size:12.5px;padding:10px">📋 다음 턴 문장 복사</button>
             </div>
 
-            <div class="warn" style="background:rgba(255,95,147,.07);border-color:rgba(255,95,147,.22);color:#ffd0de"><span>🚫</span><div><b>이건 하지 마세요</b><br>${r.dont}</div></div>
+            <div class="warn" style="background:#fdeaf1;border-color:rgba(194,36,90,.22);color:#8c2a52"><span>🚫</span><div><b>이건 하지 마세요</b><br>${r.dont}</div></div>
 
             <div class="gold-time" style="text-align:left">
               <div class="ico">🌙</div>
@@ -512,7 +512,7 @@
       title: '답장 번역기', chip: r.tag, chipColor: r.color,
       blocks: [
         { type: 'quote', title: '상대가 보낸 말', text: r.quote.replace(/"/g, ''), size: 26, h: 140, bg: 'rgba(183,155,255,.12)', border: 'rgba(183,155,255,.3)' },
-        { type: 'bars', title: '이 답장의 심리', items: Object.entries(r.mix).map(([k, v], i) => ({ label: k, pct: v, c1: i === 1 ? '#b98f5c' : '#6b4fae', c2: i === 1 ? '#e9c69a' : '#b79bff' })) },
+        { type: 'bars', title: '이 답장의 심리', items: Object.entries(r.mix).map(([k, v], i) => ({ label: k, pct: v, c1: i === 1 ? '#b98f5c' : '#6b4fae', c2: i === 1 ? '#a9763f' : '#b79bff' })) },
         { type: 'list', title: '이렇게 읽히고 있어요', items: r.read.slice(0, 2) },
         { type: 'quote', title: '지금 취할 가장 안전한 다음 턴', text: r.main, size: 26, h: 160 },
         { type: 'box', title: '하지 말 것', text: r.dont, h: 160, bg: 'rgba(255,95,147,.08)', border: 'rgba(255,95,147,.24)', maxLines: 3 }
@@ -529,25 +529,25 @@
       id: 'wait', emoji: '🧘', name: '오늘은 연락 참기 부적', sub: '손이 근질거리는 밤에',
       phrase: '하루만\n더디게', line: '보내지 않은 말은 사라지지 않아요. 다만 하루가 지나면, 그 말을 보내고 싶은 마음은 조금 작아져 있어요.',
       effect: ['보내지 않은 말은 사라지지 않아요', '하루만 지나면 마음의 온도가 달라져요', '그 사람보다 당신의 밤이 먼저예요'],
-      color: '#ffd479', c1: '233,198,154', icon: 'moon'
+      color: '#8a5c2c', c1: '233,198,154', icon: 'moon'
     },
     {
       id: 'nopeek', emoji: '📵', name: '새벽 프사 염탐 금지 부적', sub: '손가락이 프로필로 갈 때',
       phrase: '그 프사는\n그대로', line: '그 사람의 프사는 오늘도 그대로일 거예요. 흔들리는 건 당신의 마음뿐이에요. 오늘 하루는 당신의 화면을 들여다봐 주세요.',
       effect: ['프사는 대개 아무 뜻도 없어요', '확인할수록 불안만 커져요', '오늘 하루, 내 화면을 먼저 봐요'],
-      color: '#ff9db2', c1: '255,120,160', icon: 'eye'
+      color: '#c2245a', c1: '255,120,160', icon: 'eye'
     },
     {
       id: 'queen', emoji: '👑', name: '내가 제일 아까워 자존감 부적', sub: '내가 작게 느껴지는 밤에',
       phrase: '나는\n아까운 사람', line: '당신은 누군가의 선택을 기다리는 사람이 아니에요. 사랑받을 자격은 누군가의 결정이 아니라, 당신이 태어난 순간부터 있었어요.',
       effect: ['당신의 값은 누가 정하지 않아요', '기다리는 시간만큼 당신도 아까워요', '오늘은 나를 먼저 편들어 주세요'],
-      color: '#cdbcff', c1: '183,155,255', icon: 'crown'
+      color: '#6b4bb0', c1: '183,155,255', icon: 'crown'
     },
     {
       id: 'ping', emoji: '💌', name: '기적의 선톡 유도 부적', sub: '가볍게 말을 걸고 싶을 때',
       phrase: '가볍게\n한 문장', line: '긴 문장은 마음을 무겁게 해요. 짧고 가벼운 한 문장이 오히려 상대의 하루에 오래 남아요. 답이 없어도, 당신은 괜찮아요.',
       effect: ['짧을수록 상대가 편해요', '용건 하나면 충분해요', '답이 없어도 당신 잘못이 아니에요'],
-      color: '#9df5cf', c1: '127,230,196', icon: 'letter'
+      color: '#0f8f6b', c1: '127,230,196', icon: 'letter'
     }
   ];
 
@@ -557,16 +557,15 @@
     return TALIS[i];
   }
 
-  function talisIcon(x, kind, cx, cy, s, color) {
+  function talisIcon(x, kind, cx, cy, s, color, paper) {
     x.save();
     x.translate(cx, cy);
     x.strokeStyle = color; x.lineWidth = 5; x.lineCap = 'round'; x.lineJoin = 'round';
     x.fillStyle = 'rgba(255,255,255,.04)';
     if (kind === 'moon') {
       x.beginPath(); x.arc(0, 0, s * .55, 0, Math.PI * 2); x.stroke();
-      x.globalCompositeOperation = 'destination-out';
-      x.fillStyle = '#000'; x.beginPath(); x.arc(s * .22, -s * .12, s * .48, 0, Math.PI * 2); x.fill();
-      x.globalCompositeOperation = 'source-over';
+      x.fillStyle = paper || '#fdf9f1';
+      x.beginPath(); x.arc(s * .22, -s * .12, s * .48, 0, Math.PI * 2); x.fill();
       x.strokeStyle = color; x.globalAlpha = .35;
       x.beginPath(); x.arc(0, 0, s * .78, 0, Math.PI * 2); x.stroke();
     } else if (kind === 'eye') {
@@ -587,22 +586,22 @@
   function talisCanvas(t) {
     const W = 1080, H = 1350, c = newCanvas(W, H), x = c.getContext('2d');
     const g = x.createRadialGradient(W / 2, H * .32, 0, W / 2, H * .5, H * .85);
-    g.addColorStop(0, `rgba(${t.c1},.20)`); g.addColorStop(.55, 'rgba(10,7,16,1)'); g.addColorStop(1, 'rgba(6,4,10,1)');
+    g.addColorStop(0, `rgba(${t.c1},.30)`); g.addColorStop(.6, '#fdf9f1'); g.addColorStop(1, '#f5ead8');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.strokeStyle = 'rgba(233,198,154,.5)'; x.lineWidth = 2;
+    x.strokeStyle = 'rgba(169,118,63,.5)'; x.lineWidth = 2;
     roundRect(x, 58, 58, W - 116, H - 116, 26); x.stroke();
-    x.strokeStyle = 'rgba(233,198,154,.22)'; x.lineWidth = 1;
+    x.strokeStyle = 'rgba(169,118,63,.24)'; x.lineWidth = 1;
     roundRect(x, 72, 72, W - 144, H - 144, 20); x.stroke();
 
     x.textAlign = 'center';
-    x.fillStyle = 'rgba(233,198,154,.8)'; x.font = `600 22px ${SANS}`;
+    x.fillStyle = 'rgba(140,95,50,.9)'; x.font = `600 22px ${SANS}`;
     x.fillText('마 음 의  새 벽', W / 2, 142);
-    x.fillStyle = 'rgba(185,174,187,.65)'; x.font = `400 17px ${SANS}`;
+    x.fillStyle = 'rgba(140,120,95,.7)'; x.font = `400 17px ${SANS}`;
     x.fillText('DANBI LAB · 새벽 2시 재회 연구소', W / 2, 172);
 
     x.strokeStyle = `rgba(${t.c1},.55)`; x.lineWidth = 3;
     x.beginPath(); x.arc(W / 2, 300, 78, 0, Math.PI * 2); x.stroke();
-    talisIcon(x, t.icon, W / 2, 300, 96, `rgba(${t.c1},.95)`);
+    talisIcon(x, t.icon, W / 2, 300, 96, 'rgba(110,74,44,.9)', '#fdf9f1');
 
     // 세로 문구 — 글자 수에 맞춰 430~980 사이에 가운데 정렬
     const lines = t.phrase.split('\n');
@@ -611,7 +610,7 @@
     const step = Math.min(70, Math.floor((470 - (lines.length - 1) * gap) / Math.max(1, chars)));
     const blockH = chars * step + (lines.length - 1) * gap;
     let yy = 470 + (470 - blockH) / 2 + step * .8;
-    x.fillStyle = '#fff7ea'; x.font = `700 ${Math.min(58, Math.floor(step * .86))}px ${SERIF}`;
+    x.fillStyle = '#2b2019'; x.font = `700 ${Math.min(58, Math.floor(step * .86))}px ${SERIF}`;
     lines.forEach(line => {
       Array.from(line).forEach(ch => {
         if (ch === ' ') { yy += step * .3; return; }
@@ -628,19 +627,19 @@
     x.fillStyle = '#ffe9e9'; x.font = `700 30px ${SERIF}`;
     x.fillText('단', W - 166, 510); x.fillText('비', W - 166, 542);
 
-    x.fillStyle = `rgba(${t.c1},.9)`; x.font = `700 34px ${SERIF}`;
+    x.fillStyle = '#3a2a20'; x.font = `700 34px ${SERIF}`;
     x.fillText(t.name, W / 2, 1044);
-    x.fillStyle = 'rgba(238,229,239,.75)'; x.font = `400 22px ${SANS}`;
+    x.fillStyle = 'rgba(90,72,55,.78)'; x.font = `400 22px ${SANS}`;
     x.fillText(t.sub, W / 2, 1082);
 
-    x.strokeStyle = 'rgba(233,198,154,.3)'; x.lineWidth = 1;
+    x.strokeStyle = 'rgba(169,118,63,.3)'; x.lineWidth = 1;
     x.beginPath(); x.moveTo(W / 2 - 120, 1116); x.lineTo(W / 2 + 120, 1116); x.stroke();
 
-    x.fillStyle = 'rgba(240,233,246,.85)'; x.font = `400 22px ${SANS}`;
+    x.fillStyle = 'rgba(74,58,44,.92)'; x.font = `400 22px ${SANS}`;
     const effect = t.effect.join('   ·   ');
-    wrapText(x, effect, W / 2, 1168, W - 260, 34, { font: `400 22px ${SANS}`, color: 'rgba(240,233,246,.85)', align: 'center', maxLines: 2 });
+    wrapText(x, effect, W / 2, 1168, W - 260, 34, { font: `400 22px ${SANS}`, color: 'rgba(74,58,44,.92)', align: 'center', maxLines: 2 });
 
-    x.fillStyle = 'rgba(185,174,187,.55)'; x.font = `400 18px ${SANS}`;
+    x.fillStyle = 'rgba(140,120,95,.7)'; x.font = `400 18px ${SANS}`;
     x.fillText(D.fmtDate(new Date()) + '  ·  오늘의 처방', W / 2, 1256);
     return c;
   }
@@ -652,7 +651,7 @@
       const auto = todayTalis();
       slot.innerHTML = `<div class="card">
         <div style="display:flex;align-items:center;gap:7px;margin:0 0 12px">
-          <span class="dw-chip" style="margin:0;color:#e9c69a">오늘의 추천</span>
+          <span class="dw-chip" style="margin:0;color:#a9763f">오늘의 추천</span>
           <span style="font-size:12px;color:var(--txt-mute)">${auto.emoji} ${auto.name}</span>
         </div>
         <div class="talis-grid">

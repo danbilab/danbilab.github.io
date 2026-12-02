@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08060d">
+<meta name="theme-color" content="#faf8fc">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="reunion_apple_touch_icon_180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="reunion_icon_192.png">
@@ -592,7 +592,8 @@ details.how p b{color:var(--txt-dim)}
   *{animation-duration:.001ms !important;transition-duration:.06s !important}
 }
 </style>
-<link rel="stylesheet" href="dawn-tools.css?v=20261202c">
+<link rel="stylesheet" href="dawn-tools.css?v=20261202d">
+<link rel="stylesheet" href="dawn-light.css?v=20261202d">
 </head>
 <body>
 <header class="topbar">
@@ -600,9 +601,9 @@ details.how p b{color:var(--txt-dim)}
     <div class="toprow">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#e9c69a" stroke-width="1.3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b0547e" stroke-width="1.3">
             <path d="M15.2 3.6a8.4 8.4 0 1 0 5.2 12.1 6.6 6.6 0 0 1-5.2-12.1Z"/>
-            <circle cx="18.4" cy="6.1" r="1.05" fill="#e9c69a" stroke="none"/>
+            <circle cx="18.4" cy="6.1" r="1.05" fill="#b0547e" stroke="none"/>
           </svg>
         </span>
         <span class="brand-txt">
@@ -622,22 +623,25 @@ details.how p b{color:var(--txt-dim)}
         </button>
       </div>
     </div>
-    <nav class="roomnav" aria-label="마음의 새벽 메뉴">
-      <button class="rn-home" id="navHome" aria-label="홈으로" hidden>🏠</button>
-      <button class="rn-all" id="navAll">
-        <span class="rn-ic" aria-hidden="true">☰</span>
-        <span class="rn-tx"><b>모든 방</b><small id="navNow">18개의 방 · 천천히 둘러보세요</small></span>
-        <span class="rn-go" aria-hidden="true">›</span>
-      </button>
-      <div class="rn-steps" id="navSteps" hidden>
-        <button id="navPrev" aria-label="이전 방">‹</button>
-        <button id="navNext" aria-label="다음 방">›</button>
-      </div>
+    <nav class="catbar" id="catBar" role="tablist" aria-label="마음의 새벽 메뉴">
+      <button class="cb on" data-cat="all" role="tab" aria-selected="true"><span class="ce" aria-hidden="true">🏠</span><span class="ct">전체</span></button>
+      <button class="cb" data-cat="urgent" role="tab" aria-selected="false"><span class="ce" aria-hidden="true">🆘</span><span class="ct">응급</span></button>
+      <button class="cb" data-cat="heart" role="tab" aria-selected="false"><span class="ce" aria-hidden="true">💬</span><span class="ct">마음</span></button>
+      <button class="cb" data-cat="sort" role="tab" aria-selected="false"><span class="ce" aria-hidden="true">💌</span><span class="ct">정리</span></button>
+      <button class="cb" data-cat="them" role="tab" aria-selected="false"><span class="ce" aria-hidden="true">🔮</span><span class="ct">상대</span></button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="roomback" id="roomBack" hidden>
+    <button class="backbtn" id="rbBack"><span aria-hidden="true">←</span> 전체 목록</button>
+    <span class="backname" id="rbName"></span>
+    <span class="backsteps">
+      <button id="navPrev" aria-label="이전 방">‹</button>
+      <button id="navNext" aria-label="다음 방">›</button>
+    </span>
+  </div>
   <section class="hero">
     <div class="hero-eyebrow">마음의 새벽 · 02:00 AM</div>
     <h1 class="display" id="heroTitle">마음의 새벽,<br>혼자여도 괜찮은 곳</h1>
@@ -737,26 +741,23 @@ details.how p b{color:var(--txt-dim)}
   </div>
 </div>
 
-<div class="rooms-veil" id="roomsVeil" hidden>
-  <div class="rooms-panel" role="dialog" aria-modal="true" aria-label="모든 방">
-    <div class="rooms-head">
-      <b>모든 방</b><span id="roomsCount"></span>
-      <button class="rooms-close" id="roomsClose">닫기 ✕</button>
-    </div>
-    <div class="rooms-body" id="roomsBody"><div id="roomsList"></div></div>
-  </div>
-</div>
-
 <div class="bgm" id="bgmBar" hidden>
   <div class="bgm-bar">
-    <button class="bgm-play" id="bgmPlay" aria-label="음악 재생">▶</button>
-    <button class="bgm-info" id="bgmTrack" aria-label="다음 곡으로">
-      <b id="bgmTitle">이별은 어디서 시작해요?</b>
-      <small id="bgmSub">밤새 듣는 이별 노래 · 한량고고</small>
-    </button>
-    <input type="range" class="bgm-vol" id="bgmVol" min="0" max="100" value="55" aria-label="볼륨">
-    <a class="bgm-link" id="bgmLink" href="https://www.youtube.com/watch?v=tGBq-0M8n_c" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 원곡 듣기">↗</a>
-    <button class="bgm-min" id="bgmMin" aria-label="플레이어 접기">×</button>
+    <div class="bgm-list" id="bgmList" hidden></div>
+    <div class="bgm-top">
+      <div class="bgm-info" id="bgmTrack" role="button" tabindex="0" aria-expanded="false" aria-label="재생 목록 열기">
+        <b id="bgmTitle">1/6 · 이별은 어디서 시작해요?</b>
+        <small id="bgmSub">밤새 듣는 이별 노래 · 한량고고</small>
+      </div>
+      <a class="bgm-link" id="bgmLink" href="https://www.youtube.com/watch?v=tGBq-0M8n_c" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 원곡 듣기">↗</a>
+      <button class="bgm-min" id="bgmMin" aria-label="플레이어 접기">×</button>
+    </div>
+    <div class="bgm-ctl">
+      <button class="bgm-step" id="bgmPrev" aria-label="이전 곡">⏮</button>
+      <button class="bgm-play" id="bgmPlay" aria-label="음악 재생">▶</button>
+      <button class="bgm-step" id="bgmNext" aria-label="다음 곡">⏭</button>
+      <input type="range" class="bgm-vol" id="bgmVol" min="0" max="100" value="55" aria-label="볼륨">
+    </div>
   </div>
 </div>
 <button class="bgm-fab" id="bgmFab" hidden aria-label="음악 열기">🎵</button>
@@ -2313,7 +2314,7 @@ let uidSeq = 0;
 function symbolArt(id, rev){
   const g = 'translate(100,148) scale(1.1)' + (rev ? ' rotate(180)' : '');
   const S = (inner) => `<g transform="${g}" fill="none" stroke="#f0d3ab" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
-  const dots = (arr) => arr.map(([cx,cy,r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e9c69a" stroke="none" opacity=".85"/>`).join('');
+  const dots = (arr) => arr.map(([cx,cy,r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#b0547e" stroke="none" opacity=".85"/>`).join('');
   switch(id){
     case 'moon': return S(`<path d="M12 -32a32 32 0 1 0 0 64 25 25 0 0 1 0-64Z" stroke-opacity=".95"/>
       <circle cx="0" cy="0" r="42" stroke-opacity=".16" stroke-dasharray="2 7"/>` + dots([[30,-26,1.9],[35,-6,1.2],[-32,20,1.4]]));
@@ -2336,7 +2337,7 @@ function symbolArt(id, rev){
       <path d="M0 14v18M-13 32h26"/><path d="M-22 -16c0-6 44-6 44 0" stroke-opacity=".45"/>
       <path d="M0 -34c4 5 4 9 0 11-4-2-4-6 0-11Z" stroke-opacity=".85"/>`);
     case 'temperance': return S(`<path d="M0 -32 24 8 -24 8Z"/><path d="M0 32 24 -8 -24 -8Z" stroke-opacity=".75"/>
-      <circle cx="0" cy="0" r="4" fill="#e9c69a" stroke="none" opacity=".8"/>`);
+      <circle cx="0" cy="0" r="4" fill="#b0547e" stroke="none" opacity=".8"/>`);
     case 'sixcups': {
       const cups = [[-22,-14],[0,-14],[22,-14],[-22,14],[0,14],[22,14]]
         .map(([cx,cy])=>`<path d="M${cx-9} ${cy-6}h18c0 8-4 12-9 12s-9-4-9-12Z" stroke-opacity=".85"/><path d="M${cx} ${cy+6}v5"/>`).join('');
@@ -2398,14 +2399,14 @@ function cardBackSVG(){
     <rect width="200" height="305" fill="url(#${u}g)"/>
     <rect width="200" height="305" fill="url(#${u}r)"/>
     <circle cx="100" cy="150" r="72" fill="#ff6f9f" opacity=".07"/>
-    <rect x="6.5" y="6.5" width="187" height="292" rx="10" fill="none" stroke="#e9c69a" stroke-opacity=".78" stroke-width="1.1"/>
-    <rect x="12" y="12" width="176" height="281" rx="7" fill="none" stroke="#e9c69a" stroke-opacity=".34" stroke-width=".8"/>
+    <rect x="6.5" y="6.5" width="187" height="292" rx="10" fill="none" stroke="#b0547e" stroke-opacity=".78" stroke-width="1.1"/>
+    <rect x="12" y="12" width="176" height="281" rx="7" fill="none" stroke="#b0547e" stroke-opacity=".34" stroke-width=".8"/>
     <path d="M12 32C24 32 30 26 30 13M188 32C176 32 170 26 170 13M12 273C24 273 30 279 30 292M188 273C176 273 170 279 170 292"
-      fill="none" stroke="#e9c69a" stroke-opacity=".6" stroke-width="1"/>
-    <path d="M100 20l4 6-4 6-4-6z" fill="none" stroke="#e9c69a" stroke-opacity=".7" stroke-width=".8"/>
-    <path d="M100 285l4-6-4-6-4 6z" fill="none" stroke="#e9c69a" stroke-opacity=".7" stroke-width=".8"/>
-    <circle cx="100" cy="150" r="64" fill="none" stroke="#e9c69a" stroke-opacity=".3" stroke-width=".9"/>
-    <circle cx="100" cy="150" r="58" fill="none" stroke="#e9c69a" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="1 5"/>
+      fill="none" stroke="#b0547e" stroke-opacity=".6" stroke-width="1"/>
+    <path d="M100 20l4 6-4 6-4-6z" fill="none" stroke="#b0547e" stroke-opacity=".7" stroke-width=".8"/>
+    <path d="M100 285l4-6-4-6-4 6z" fill="none" stroke="#b0547e" stroke-opacity=".7" stroke-width=".8"/>
+    <circle cx="100" cy="150" r="64" fill="none" stroke="#b0547e" stroke-opacity=".3" stroke-width=".9"/>
+    <circle cx="100" cy="150" r="58" fill="none" stroke="#b0547e" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="1 5"/>
     ${stars}
     <g transform="translate(100,150)" fill="none" stroke="#f0d3ab" stroke-linecap="round">
       <path d="M10 -33a33 33 0 1 0 0 66 26 26 0 0 1 0-66Z" stroke-opacity=".95" stroke-width="1.5"/>
@@ -2435,12 +2436,12 @@ function cardFrontSVG(card, rev){
       <circle cx="44" cy="112" r="1"/><circle cx="168" cy="188" r=".9"/><circle cx="32" cy="196" r="1.1"/>
       <circle cx="100" cy="66" r=".7"/><circle cx="60" cy="214" r=".8"/>
     </g>
-    <rect x="6.5" y="6.5" width="187" height="292" rx="10" fill="none" stroke="#e9c69a" stroke-opacity=".8" stroke-width="1.1"/>
-    <rect x="12" y="12" width="176" height="281" rx="7" fill="none" stroke="#e9c69a" stroke-opacity=".32" stroke-width=".8"/>
+    <rect x="6.5" y="6.5" width="187" height="292" rx="10" fill="none" stroke="#b0547e" stroke-opacity=".8" stroke-width="1.1"/>
+    <rect x="12" y="12" width="176" height="281" rx="7" fill="none" stroke="#b0547e" stroke-opacity=".32" stroke-width=".8"/>
     <text x="100" y="35" text-anchor="middle" font-family="Noto Serif CJK KR, serif" font-size="7" letter-spacing="2.2" fill="#f0d3ab" opacity=".95">${esc(card.no)}</text>
     ${symbolArt(card.id, rev)}
-    <path d="M52 230h96" stroke="#e9c69a" stroke-opacity=".4" stroke-width=".9"/>
-    <path d="M96 230l4 4 4-4" fill="none" stroke="#e9c69a" stroke-opacity=".5" stroke-width=".8"/>
+    <path d="M52 230h96" stroke="#b0547e" stroke-opacity=".4" stroke-width=".9"/>
+    <path d="M96 230l4 4 4-4" fill="none" stroke="#b0547e" stroke-opacity=".5" stroke-width=".8"/>
     <text x="100" y="252" text-anchor="middle" font-family="Noto Serif CJK KR, serif" font-size="16.5" fill="#fff">${esc(card.name)}</text>
     <text x="100" y="266" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif" font-size="5.9" letter-spacing="1.3" fill="#cbbcce" opacity=".9">${esc(card.en.toUpperCase())}</text>
     <text x="100" y="283" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif" font-size="6.4" letter-spacing=".4" fill="#f0d3ab" opacity=".95">${esc(card.up.kw)}</text>
@@ -2989,11 +2990,11 @@ function boot(){
 }
 document.addEventListener('DOMContentLoaded', boot);
 </script>
-<script src="dawn-a.js?v=20261202c"></script>
-<script src="dawn-b.js?v=20261202c"></script>
-<script src="dawn-c.js?v=20261202c"></script>
-<script src="dawn-d.js?v=20261202c"></script>
-<script src="dawn-e.js?v=20261202c"></script>
+<script src="dawn-a.js?v=20261202d"></script>
+<script src="dawn-b.js?v=20261202d"></script>
+<script src="dawn-c.js?v=20261202d"></script>
+<script src="dawn-d.js?v=20261202d"></script>
+<script src="dawn-e.js?v=20261202d"></script>
 <script>
 /* 확장 도구 8종 초기화 (코어가 모두 로드된 뒤) */
 function danbiInitTools() {

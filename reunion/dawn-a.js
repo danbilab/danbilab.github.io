@@ -150,7 +150,7 @@
   /* ---------------- 캔버스 카드 엔진 ---------------- */
   const C = {
     title(x, text, y, w) {
-      x.textAlign = 'left'; x.fillStyle = '#e9c69a'; x.font = `700 22px ${SANS}`;
+      x.textAlign = 'left'; x.fillStyle = '#a9763f'; x.font = `700 22px ${SANS}`;
       x.fillText(text, 104, y);
       x.strokeStyle = 'rgba(233,198,154,.2)'; x.lineWidth = 1;
       x.beginPath(); x.moveTo(104, y + 20); x.lineTo(w - 104, y + 20); x.stroke();
@@ -184,7 +184,7 @@
       x.fillStyle = b.bg || 'rgba(233,198,154,.09)';
       roundRect(x, 90, y, 900, h, 26); x.fill();
       x.strokeStyle = b.border || 'rgba(233,198,154,.28)'; x.lineWidth = 1.5; x.stroke();
-      x.textAlign = 'left'; x.fillStyle = b.tc || '#e9c69a'; x.font = `700 21px ${SANS}`;
+      x.textAlign = 'left'; x.fillStyle = b.tc || '#a9763f'; x.font = `700 21px ${SANS}`;
       x.fillText(b.title, 122, y + 44);
       wrapText(x, b.text, 122, y + 86, 820, 38, { font, color: b.color || '#fff', maxLines: maxL });
       return y + h + 20;
@@ -197,7 +197,7 @@
       x.fillStyle = b.bg || 'rgba(255,95,147,.1)';
       roundRect(x, 90, y, 900, h, 24); x.fill();
       x.strokeStyle = b.border || 'rgba(255,157,190,.28)'; x.lineWidth = 1.4; x.stroke();
-      if (b.title) { x.fillStyle = b.tc || '#ff9db2'; x.font = `700 20px ${SANS}`; x.fillText(b.title, 120, y + 42); }
+      if (b.title) { x.fillStyle = b.tc || '#c2245a'; x.font = `700 20px ${SANS}`; x.fillText(b.title, 120, y + 42); }
       wrapText(x, b.text, 120, y + (b.title ? 88 : 56), 830, 44, { font, color: b.color || '#fff', maxLines: maxL });
       return y + h + 20;
     },
@@ -206,11 +206,11 @@
       b.items.forEach(it => {
         x.textAlign = 'left'; x.fillStyle = 'rgba(220,210,222,.92)'; x.font = `500 23px ${SANS}`;
         x.fillText(it.label, 104, y);
-        x.textAlign = 'right'; x.fillStyle = it.color || '#e9c69a'; x.font = `700 24px ${SERIF}`;
+        x.textAlign = 'right'; x.fillStyle = it.color || '#a9763f'; x.font = `700 24px ${SERIF}`;
         x.fillText(it.pct + '%', 976, y);
         x.fillStyle = 'rgba(255,255,255,.1)'; roundRect(x, 104, y + 12, 872, 10, 5); x.fill();
         const g = x.createLinearGradient(104, 0, 976, 0);
-        g.addColorStop(0, it.c1 || '#c2245a'); g.addColorStop(1, it.c2 || '#e9c69a');
+        g.addColorStop(0, it.c1 || '#c2245a'); g.addColorStop(1, it.c2 || '#a9763f');
         x.fillStyle = g; roundRect(x, 104, y + 12, Math.max(6, 872 * (it.pct / 100)), 10, 5); x.fill();
         x.textAlign = 'left'; y += 58;
       });
@@ -248,15 +248,15 @@
     if (cfg.chip) {
       x.font = `700 22px ${SANS}`;
       const tw = x.measureText(cfg.chip).width + 56;
-      x.strokeStyle = cfg.chipColor || '#e9c69a'; x.lineWidth = 2;
+      x.strokeStyle = cfg.chipColor || '#a9763f'; x.lineWidth = 2;
       roundRect(x, (W - tw) / 2, y, tw, 46, 23); x.stroke();
-      x.fillStyle = cfg.chipColor || '#e9c69a';
+      x.fillStyle = cfg.chipColor || '#a9763f';
       x.fillText(cfg.chip, W / 2, y + 31);
       y += 76;
     }
     if (cfg.big) {
       const g = x.createLinearGradient(W / 2 - 260, y, W / 2 + 260, y + 130);
-      g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#ffd0de'); g.addColorStop(1, '#e9c69a');
+      g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#ffd0de'); g.addColorStop(1, '#a9763f');
       x.fillStyle = g; x.font = `700 ${cfg.big.size || 118}px ${SERIF}`;
       x.fillText(String(cfg.big.value), W / 2 - (cfg.big.unit ? 22 : 0), y + (cfg.big.size || 118) * 0.8);
       if (cfg.big.unit) {
@@ -349,6 +349,43 @@
   D.HOME = HOME;
   D.ROOMS = [{ tab: 0, emoji: '🏠', name: '홈', desc: '오늘의 마음 입구 · 감정 선택' }].concat(HOME.flatMap(g => g.items));
 
+  /* 상단 5탭 — 가로 스크롤 없는 한 줄 고정 탭 */
+  D.CATS = [
+    { key: 'all', emoji: '🏠', label: '전체', groups: null,
+      hero: ['마음의 새벽,<br>혼자여도 괜찮은 곳', '오늘도 그 사람이 생각났나요?<br><b>괜찮은 척하지 않아도 돼요.</b><br>오늘만큼은 마음을 꺼내놓아도 괜찮아요.'] },
+    { key: 'urgent', emoji: '🆘', label: '응급', groups: [0],
+      hero: ['지금 당장<br>힘들 때', '혼자 견디지 않아도 돼요.<br><b>3분</b>이면 마음이 조금 가벼워져요.'] },
+    { key: 'heart', emoji: '💬', label: '마음', groups: [1],
+      hero: ['오늘의 마음,<br>어떤가요', '괜찮은 척하지 않아도 돼요.<br>마음을 <b>다정하게</b> 읽어볼게요.'] },
+    { key: 'sort', emoji: '💌', label: '정리', groups: [2],
+      hero: ['마음 정리,<br>고이 보내는 시간', '지우는 게 아니라,<br><b>간직하거나 떠나보내는</b> 일이에요.'] },
+    { key: 'them', emoji: '🔮', label: '상대', groups: [3, 4],
+      hero: ['그 사람이<br>궁금할 때', '확률보다 먼저, <b>마음의 온도</b>를.<br>천천히 들여다봐요.'] }
+  ];
+  D.activeCat = 'all';
+
+  function featBadges(it, badges, pick) {
+    let s = '';
+    if (it.nw) s += '<span class="nw">NEW</span>';
+    else if (badges[it.tab]) s += `<span class="nw">${badges[it.tab]}</span>`;
+    if (it.tab === pick) s += '<span class="now-badge">지금</span>';
+    return s ? `<span class="fbadges">${s}</span>` : '';
+  }
+
+  function featCard(it, badges, pick) {
+    return `<button class="feat" type="button" data-tab="${it.tab}">
+      <span class="fi" aria-hidden="true">${it.emoji}</span>
+      ${featBadges(it, badges, pick)}
+      <span class="ftxt"><b>${it.name}</b><small>${it.desc}</small></span>
+    </button>`;
+  }
+
+  function groupBlock(g, badges, pick, showHead) {
+    return `${showHead ? `<div class="cat-head">${g.cat}</div>
+      <p class="cat-note">${g.note}</p>` : ''}
+      <div class="feat-list">${g.items.map(it => featCard(it, badges, pick)).join('')}</div>`;
+  }
+
   function buildHome() {
     const p = document.getElementById('p0');
     if (!p) return;
@@ -364,7 +401,9 @@
     }
     if (mems.length) badges[17] = mems.length + '개';
 
-    p.innerHTML = `<p class="dw-home-lead">지금의 마음에 가장 가까운 방부터, <b>천천히</b> 둘러보세요.</p>
+    const cat = (D.CATS || []).find(c => c.key === (D.activeCat || 'all')) || null;
+    const isAll = !cat || cat.key === 'all' || !cat.groups;
+    const homeTop = `<p class="dw-home-lead">지금의 마음에 가장 가까운 방부터, <b>천천히</b> 둘러보세요.</p>
       <div class="dw-now">🕯️ 지금 <b>${D.korTime()} ${new Date().getHours()}시 ${String(new Date().getMinutes()).padStart(2, '0')}분</b></div>
       <p class="dw-now-note">${D.hourNote()}</p>
 
@@ -373,21 +412,13 @@
         <button class="quick" data-quick="impulse"><em>🛑</em><span><b>연락하고 싶은데 참는 중이에요</b><small>3분 호흡으로 충동 멈추기</small></span><i>›</i></button>
         <button class="quick" data-quick="linger"><em>🍂</em><span><b>아직 미련이 남아 있어요</b><small>기억의 서랍에 고이 담기</small></span><i>›</i></button>
         <button class="quick" data-quick="heal"><em>🌱</em><span><b>상처를 추억으로 남기고 싶어요</b><small>14일의 여정 시작하기</small></span><i>›</i></button>
-      </div>
+      </div>`;
 
-      ${HOME.map(g => `
-        <div class="cat-head">${g.cat}</div>
-        <p class="cat-note">${g.note}</p>
-        <div class="feat-list">
-          ${g.items.map(it => `<button class="feat" data-tab="${it.tab}">
-            <span class="fi">${it.emoji}</span>
-            <span class="ftxt"><b>${it.name}</b><small>${it.desc}</small></span>
-            ${it.nw ? '<span class="nw">NEW</span>' : (badges[it.tab] ? `<span class="nw">${badges[it.tab]}</span>` : '')}
-            ${it.tab === pick ? '<span class="now-badge">지금</span>' : ''}
-            <span class="go">›</span>
-          </button>`).join('')}
-        </div>`).join('')}
-      <div class="books">
+    const sections = isAll
+      ? HOME.map(g => groupBlock(g, badges, pick, true)).join('')
+      : cat.groups.map(gi => groupBlock(HOME[gi], badges, pick, cat.groups.length > 1)).join('');
+
+    const books = `<div class="books">
         <h3>새벽에 곁에 두는 책</h3>
         <p>단비랩이 쓴, 이별의 계절을 지나는 마음을 위한 문장들</p>
         <div class="book-list">
@@ -410,6 +441,8 @@
         <p style="margin:12px 0 0;font-size:12.5px;color:var(--txt-mute);line-height:1.7">스마트스토어에서 만나요 · 구매는 작가에게 큰 힘이 됩니다 🌙</p>
       </div>`;
 
+    p.innerHTML = (isAll ? homeTop : '') + sections + (isAll ? books : '');
+
     $$('.quick', p).forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.quick;
       if (k === 'want') { switchTab(12); setTimeout(() => { if (D.presetFeel) D.presetFeel('want'); }, 320); }
@@ -420,6 +453,7 @@
     }));
     $$('.feat', p).forEach(b => b.addEventListener('click', () => switchTab(Number(b.dataset.tab))));
   }
+  D.buildHome = buildHome;
 
   /* ============================================================
      F1 · p4 새벽 생각 점유율
@@ -522,7 +556,7 @@
           const r = occCompute(state);
           const out = D.show(p, `
             <div class="card result-card dw-res">
-              <div class="dw-chip" style="color:#e9c69a">🌙 새벽 생각 점유율</div>
+              <div class="dw-chip" style="color:#a9763f">🌙 새벽 생각 점유율</div>
               <div class="occ-wrap">
                 <div class="occ-dots">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= Math.min(5, Math.ceil(r.pct / 20)) ? 'on' : ''}"></i>`).join('')}</div>
                 <div class="dw-big" style="font-size:70px">${r.pct}<small>%</small></div>
@@ -530,7 +564,7 @@
               </div>
               <div class="meter gold"><i data-fill="${r.pct}"></i></div>
               <div class="meter-scale"><span>스쳐 지나감</span><span>하루 종일</span></div>
-              <p class="dw-under">지금은 <b style="color:#fff">${D.korTime()} ${new Date().getHours()}시</b>. ${D.hourNote()}.</p>
+              <p class="dw-under">지금은 <b style="color:#1e1b26">${D.korTime()} ${new Date().getHours()}시</b>. ${D.hourNote()}.</p>
 
               <div class="gold-time" style="text-align:left">
                 <div class="ico">🌙</div>
@@ -710,7 +744,7 @@
         const one = r.list[0];
         const out = D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:${r.dom === 'u' ? '#cdbcff' : r.dom === 'm' ? '#ffb3c9' : '#e9c69a'}">📱 신호 해독 결과 · ${r.domName}</div>
+            <div class="dw-chip" style="color:${r.dom === 'u' ? '#6b4bb0' : r.dom === 'm' ? '#c2245a' : '#a9763f'}">📱 신호 해독 결과 · ${r.domName}</div>
             <p class="block-quote" style="text-align:left;margin:0 0 4px">${r.summary}</p>
             <div class="dw-tagrow">
               ${r.list.map(s => `<span class="dw-tag">${s.emoji} ${s.label}</span>`).join('')}
@@ -759,7 +793,7 @@
       title: '신호 해독', sub: r.list.map(s => s.label).join(' + '), chip: '진짜 속뜻 · ' + r.domName,
       blocks: [
         { type: 'box', title: '이 조합의 속뜻', text: r.summary.replace(/<[^>]+>/g, ''), h: 250, maxLines: 5 },
-        { type: 'bars', title: '심리 구성', items: [{ label: '무의식', pct: r.mix.u, c1: '#7a5fd0', c2: '#b79bff' }, { label: '미련', pct: r.mix.m }, { label: '자존심', pct: r.mix.p, c1: '#b98f5c', c2: '#e9c69a' }] },
+        { type: 'bars', title: '심리 구성', items: [{ label: '무의식', pct: r.mix.u, c1: '#7a5fd0', c2: '#b79bff' }, { label: '미련', pct: r.mix.m }, { label: '자존심', pct: r.mix.p, c1: '#b98f5c', c2: '#a9763f' }] },
         { type: 'list', title: '이 신호가 말하는 것', items: r.list[0].points.slice(0, 2) },
         { type: 'box', title: '지금 당신이 할 일', text: (r.list.length > 1 ? SIGNAL_DOS[r.dom] : r.list[0].dos).slice(0, 2).join(' '), h: 200, bg: 'rgba(183,155,255,.1)', border: 'rgba(183,155,255,.28)', maxLines: 4 }
       ],
@@ -942,7 +976,7 @@
         const r = analyzeText(ta.value);
         const out = D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#ffb3c9">🛑 선톡 위험도</div>
+            <div class="dw-chip" style="color:#c2245a">🛑 선톡 위험도</div>
             <div class="occ-wrap">
               <div class="dw-big" style="font-size:66px">${r.risk}<small>%</small></div>
               <div class="occ-cap">지금 보내면 을이 될 확률</div>
@@ -1004,13 +1038,13 @@
 
   function censorCanvas(r) {
     return Promise.resolve(D.card({
-      title: '선톡 검열 결과', chip: r.verdict.label, chipColor: r.tier === 'low' ? '#9df5cf' : r.tier === 'high' ? '#ff9db2' : '#ffdf9e',
+      title: '선톡 검열 결과', chip: r.verdict.label, chipColor: r.tier === 'low' ? '#0f8f6b' : r.tier === 'high' ? '#c2245a' : '#ffdf9e',
       big: { value: r.risk, unit: '%', label: '지금 보내면 을이 될 확률', size: 126 },
       blocks: [
-        { type: 'bars', title: '상대가 느낄 감정', items: r.emo.map((e, i) => ({ label: e.label, pct: e.pct, c1: i === 1 ? '#b98f5c' : '#7a5fd0', c2: i === 1 ? '#e9c69a' : '#b79bff' })) },
+        { type: 'bars', title: '상대가 느낄 감정', items: r.emo.map((e, i) => ({ label: e.label, pct: e.pct, c1: i === 1 ? '#b98f5c' : '#7a5fd0', c2: i === 1 ? '#a9763f' : '#b79bff' })) },
         { type: 'list', title: '왜 이런 판정인가요', items: r.why.slice(0, 3) },
         { type: 'quote', title: '답장 확률을 올리는 한 문장', text: r.msgs[0][1], size: 26, h: 150 },
-        { type: 'box', title: '이 문장은 잠시 보류', text: r.text.length > 60 ? r.text.slice(0, 60) + '…' : r.text, h: 140, bg: 'rgba(255,255,255,.05)', border: 'rgba(255,255,255,.12)', tc: '#b9aebb' }
+        { type: 'box', title: '이 문장은 잠시 보류', text: r.text.length > 60 ? r.text.slice(0, 60) + '…' : r.text, h: 140, bg: 'rgba(255,255,255,.05)', border: 'rgba(255,255,255,.12)', tc: '#837a8e' }
       ],
       footer: '위험도는 재미용 지표예요 · 단비랩'
     }));
@@ -1021,22 +1055,22 @@
      ============================================================ */
   const STAGES = [
     {
-      n: 1, name: '해방감 · 분노', short: '1단계', range: '0–14일', color: '#ff9db2',
+      n: 1, name: '해방감 · 분노', short: '1단계', range: '0–14일', color: '#c2245a',
       desc: '지금 그 사람은 "이제 끝났다"는 안도와, 갑자기 비어버린 시간을 동시에 느끼는 중이에요. 이 시기의 연락은 대개 "아직 못 잊었네"로 읽혀요.',
       action: '기다리세요', why: '연락하면 오히려 "역시 나 없인 못 사는구나"가 됩니다. 이 시기엔 상대의 자존심이 가장 단단해요.'
     },
     {
-      n: 2, name: '결핍 · 후회', short: '2단계', range: '15–45일', color: '#cdbcff',
+      n: 2, name: '결핍 · 후회', short: '2단계', range: '15–45일', color: '#6b4bb0',
       desc: '주변의 익숙함이 사라진 자리가 천천히 느껴지기 시작해요. 보고 싶다는 마음이 올라오지만, 먼저 말을 걸면 지는 것 같아 참는 중이에요.',
       action: '준비하세요', why: '연락할 준비는 하되, 먼저 달려가지 마세요. 상대가 당신의 빈자리를 스스로 느끼게 하는 시간이에요.'
     },
     {
-      n: 3, name: '골든타임', short: '3단계', range: '46–90일', color: '#e9c69a',
+      n: 3, name: '골든타임', short: '3단계', range: '46–90일', color: '#a9763f',
       desc: '그리움이 정점에 오르고, 자존심이 조금씩 풀리는 시기예요. 상대도 "그때 내가 너무했나"를 스스로 떠올리기 시작해요.',
       action: '가볍게 인사하세요', why: '이 시기의 연락은 "미련"보다 "반가움"으로 닿아요. 짧고 가벼운 한 문장이 가장 좋아요.'
     },
     {
-      n: 4, name: '기억 미화 · 정리', short: '4단계', range: '91일+', color: '#9df5cf',
+      n: 4, name: '기억 미화 · 정리', short: '4단계', range: '91일+', color: '#0f8f6b',
       desc: '좋았던 기억만 남고 아픈 기억은 흐려지는 시기예요. 그리움은 남아도, "그때로 돌아가고 싶다"는 마음은 조금씩 줄어요.',
       action: '정리하세요', why: '그리움과 재회는 다른 마음이에요. 지금은 그 사람을 추억으로 안고, 당신의 계절을 다시 시작할 때예요.'
     }
@@ -1075,7 +1109,7 @@
       slot.innerHTML = `<div class="card">
         <div class="q">
           <div class="q-title"><div class="q-num">💔</div><p>헤어진 날<small>정확하지 않아도 괜찮아요</small></p></div>
-          <input type="date" id="goldDate" max="${todayKey}" style="width:100%;padding:13px 14px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:var(--sans);font-size:14px;color-scheme:dark">
+          <input type="date" id="goldDate" max="${todayKey}" style="width:100%;padding:13px 14px;border-radius:13px;background:#fffdf8;border:1px solid rgba(169,118,63,.28);color:#1e1b26;font-family:var(--sans);font-size:14px;color-scheme:light">
           <div class="sig-grid" style="margin-top:8px">
             ${[['1주 전', 7], ['2주 전', 14], ['1개월 전', 30], ['2개월 전', 60], ['3개월 전', 90], ['6개월 전', 180]].map(([l, n]) => `<button class="sig" type="button" data-days="${n}"><em>🗓️</em><span>${l}</span></button>`).join('')}
           </div>
@@ -1102,7 +1136,7 @@
           <div class="card result-card dw-res">
             <div class="dw-chip" style="color:${r.stage.color}">⏳ 이별 타임라인</div>
             <div class="dw-big">D+${r.days}</div>
-            <p class="dw-under">${D.fmtDate(r.date)}에 헤어졌다면, 오늘은 <b style="color:#fff">${r.stage.n}단계 · ${r.stage.name}</b>이에요.</p>
+            <p class="dw-under">${D.fmtDate(r.date)}에 헤어졌다면, 오늘은 <b style="color:#1e1b26">${r.stage.n}단계 · ${r.stage.name}</b>이에요.</p>
 
             <div class="tl">
               <div class="tl-bar">
@@ -1154,7 +1188,7 @@
       blocks: [
         { type: 'box', title: '지금 이 단계는', text: r.stage.desc, h: 216, maxLines: 4 },
         { type: 'box', title: '지금 해야 할 일', text: r.stage.action + ' — ' + r.stage.why, h: 220, bg: 'rgba(183,155,255,.1)', border: 'rgba(183,155,255,.28)', maxLines: 4 },
-        { type: 'bars', title: '이별 타임라인', items: STAGES.map(s => ({ label: s.short + ' ' + s.name, pct: s.n === r.stage.n ? 100 : 30, c1: '#3a2a4a', c2: s.n === r.stage.n ? '#e9c69a' : '#4a3a58', color: s.n === r.stage.n ? '#fff' : '#9b8fa6' })) },
+        { type: 'bars', title: '이별 타임라인', items: STAGES.map(s => ({ label: s.short + ' ' + s.name, pct: s.n === r.stage.n ? 100 : 30, c1: '#3a2a4a', c2: s.n === r.stage.n ? '#a9763f' : '#4a3a58', color: s.n === r.stage.n ? '#fff' : '#9b8fa6' })) },
         { type: 'box', title: '골든타임 창', text: D.fmtDate(r.winStart) + ' ~ ' + D.fmtDate(r.winEnd), h: 130 }
       ],
       footer: '시간표는 참고만 · 마음은 시간표대로 오지 않아요 · 단비랩'

@@ -140,14 +140,14 @@
         const c = feelCombine(list);
         const out = D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#cdbcff">💬 내 마음 번역기</div>
+            <div class="dw-chip" style="color:#6b4bb0">💬 내 마음 번역기</div>
             <p class="block-quote" style="text-align:left;margin:0 0 12px">${c.summary}</p>
             <div class="dw-tagrow">${list.map(f => `<span class="dw-tag lilac">${f.emoji} ${f.tag}</span>`).join('')}</div>
 
             ${list.map(f => `
               <div class="read-block" style="text-align:left">
                 <h3><i>${f.emoji}</i>${f.label}</h3>
-                ${f.read.map(t => `<p style="margin:0 0 9px;font-size:12px;line-height:1.8;color:#eee5ef;letter-spacing:-.02em">${t}</p>`).join('')}
+                ${f.read.map(t => `<p style="margin:0 0 9px;font-size:12px;line-height:1.8;color:#3f3648;letter-spacing:-.02em">${t}</p>`).join('')}
                 <p class="block-quote" style="margin:10px 0 0;font-size:12.5px">${f.action}</p>
               </div>`).join('')}
 
@@ -255,12 +255,12 @@
         b.classList.add('sel'); Sound.tap();
         const out = D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#e9c69a">💭 묻지 못한 질문</div>
-            <h3 style="font-family:var(--serif);font-size:22px;line-height:1.4;margin:6px 0 16px;color:#fff">${q.q}</h3>
+            <div class="dw-chip" style="color:#a9763f">💭 묻지 못한 질문</div>
+            <h3 style="font-family:var(--serif);font-size:22px;line-height:1.4;margin:6px 0 16px;color:#1e1b26">${q.q}</h3>
 
             <div class="read-block" style="text-align:left">
               <h3><i>🔎</i>현실적인 관점</h3>
-              <p style="margin:0 0 9px;font-size:12px;line-height:1.8;color:#eee5ef">${q.honest}</p>
+              <p style="margin:0 0 9px;font-size:12px;line-height:1.8;color:#3f3648">${q.honest}</p>
               <p style="margin:0;font-size:12px;line-height:1.8;color:var(--txt-dim)">${q.untangle}</p>
             </div>
 
@@ -384,7 +384,7 @@
         const pct = clamp(Math.round((1 - s.left / s.total) * 100), 0, 100);
         D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#9df5cf">⏳ 멈추는 중</div>
+            <div class="dw-chip" style="color:#0f8f6b">⏳ 멈추는 중</div>
             <div class="occ-wrap"><div class="dw-big" id="tmrClock" style="font-size:60px;font-variant-numeric:tabular-nums">${fmtLeft(s.left)}</div><div class="occ-cap">남은 시간</div></div>
             <div class="meter gold"><i data-fill="${pct}"></i></div>
             <div class="meter-scale"><span>시작</span><span>${pct}% 지남</span><span>24시간</span></div>
@@ -519,7 +519,7 @@
         const praise = J_PRAISE[done % J_PRAISE.length];
         D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#9df5cf">🌱 14일의 여정 · ${done}일째</div>
+            <div class="dw-chip" style="color:#0f8f6b">🌱 14일의 여정 · ${done}일째</div>
             <div class="jr-dots">
               ${JOURNEY.map(j => `<div class="jr-dot ${s.days[j.d] ? 'done' : ''} ${j.d === next ? 'today' : ''}">${j.d}</div>`).join('')}
             </div>
@@ -570,9 +570,9 @@
       function renderIntro() {
         D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#e9c69a">🌱 14일의 여정</div>
-            <h3 style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:4px 0 10px;color:#fff">상처 대신 추억으로<br>고이 보내주는 14일</h3>
-            <p class="dw-under">하루 하나씩, 마음의 자리를 비워요.<br>14일 뒤에는 그 사람이 <b style="color:#fff">추억</b>으로 남아 있어요.</p>
+            <div class="dw-chip" style="color:#a9763f">🌱 14일의 여정</div>
+            <h3 style="font-family:var(--serif);font-size:19px;line-height:1.5;margin:4px 0 10px;color:#1e1b26">상처 대신 추억으로<br>고이 보내주는 14일</h3>
+            <p class="dw-under">하루 하나씩, 마음의 자리를 비워요.<br>14일 뒤에는 그 사람이 <b style="color:#1e1b26">추억</b>으로 남아 있어요.</p>
             <div class="read-block" style="text-align:left;margin-top:16px">
               <h3><i>🌙</i>이 여정은 이렇게 흘러가요</h3>
               <ul>

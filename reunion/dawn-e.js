@@ -8,16 +8,69 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  /* ---------------- 모든 방 목록 ---------------- */
+  /* ---------------- 상단 5탭 · 카테고리 · 방 이동 ---------------- */
+  function bar() { return document.getElementById('catBar'); }
+
+  function setTabOn(key) {
+    const b = bar();
+    if (!b) return;
+    $$('.cb', b).forEach(x => {
+      const on = x.dataset.cat === key;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', String(on));
+    });
+  }
+
+  D.catOfRoom = function (n) {
+    const room = (D.ROOMS || []).find(r => String(r.tab) === String(n));
+    if (!room || !D.CATS) return 'all';
+    for (const c of D.CATS) {
+      if (!c.groups) continue;
+      for (const gi of c.groups) {
+        if (((D.HOME[gi] || {}).items || []).some(it => it.tab === room.tab)) return c.key;
+      }
+    }
+    return 'all';
+  };
+
+  D.applyHero = function () {
+    const t = document.getElementById('heroTitle'), s = document.getElementById('heroSub');
+    const c = (D.CATS || []).find(x => x.key === (D.activeCat || 'all'));
+    if (!t || !s || !c) return;
+    t.innerHTML = c.hero[0];
+    s.innerHTML = c.hero[1];
+  };
+
+  D.goAll = function () {
+    D.activeCat = 'all';
+    if (D.buildHome) D.buildHome();
+    switchTab(0);
+    D.applyHero();
+  };
+
+  D.showCat = function (key) {
+    D.activeCat = key;
+    if (D.buildHome) D.buildHome();
+    switchTab(0);
+    D.applyHero();
+  };
+
   D.initNav = function () {
-    const all = $('#navAll'), home = $('#navHome'), prev = $('#navPrev'), next = $('#navNext');
-    if (all) all.addEventListener('click', () => D.openRooms());
-    if (home) home.addEventListener('click', () => { switchTab(0); });
+    const b = bar();
+    if (b) {
+      $$('.cb', b).forEach(x => x.addEventListener('click', () => {
+        const key = x.dataset.cat;
+        if (key === 'all') D.goAll(); else D.showCat(key);
+        Sound.tap();
+      }));
+    }
+    const rb = document.getElementById('rbBack');
+    if (rb) rb.addEventListener('click', () => { Sound.tap(); D.goAll(); });
+    const prev = document.getElementById('navPrev'), next = document.getElementById('navNext');
     if (prev) prev.addEventListener('click', () => D.stepRoom(-1));
     if (next) next.addEventListener('click', () => D.stepRoom(1));
     const cur = document.querySelector('.panel.on');
     D.updateNav(cur ? cur.id.replace('p', '') : '0');
-    bindRooms();
     initBgm();
   };
 
@@ -26,84 +79,36 @@
     const cur = document.querySelector('.panel.on');
     const i = order.indexOf(cur ? cur.id.replace('p', '') : '0');
     const n = order[(i + dir + order.length) % order.length];
+    if (n === '0') { D.goAll(); return; }
     switchTab(n);
   };
 
   D.updateNav = function (n) {
     n = String(n);
-    const room = (D.ROOMS || []).find(r => String(r.tab) === n);
-    const nowEl = $('#navNow');
-    if (nowEl) nowEl.textContent = n === '0' ? (D.ROOMS ? D.ROOMS.length - 1 : 17) + '개의 방 · 천천히 둘러보세요' : (room ? room.name : '마음의 새벽');
-    const home = $('#navHome'), steps = $('#navSteps');
-    if (home) home.hidden = n === '0';
-    if (steps) steps.hidden = n === '0';
-    const rows = $$('#roomsList .room-row');
-    rows.forEach(r => r.classList.toggle('on', r.dataset.tab === n));
-  };
-
-  function roomsHtml() {
-    const groups = D.HOME || [];
-    const cur = document.querySelector('.panel.on');
-    const curTab = cur ? cur.id.replace('p', '') : '0';
-    const row = (it) => `<button class="room-row ${String(it.tab) === curTab ? 'on' : ''}" data-tab="${it.tab}">
-      <span class="fi">${it.emoji}</span>
-      <span class="rr-tx"><b>${it.name}</b><small>${it.desc}</small></span>
-      ${it.nw ? '<span class="room-new">NEW</span>' : ''}
-      ${String(it.tab) === curTab ? '<span class="room-here">지금 여기</span>' : '<span class="rr-go">›</span>'}
-    </button>`;
-    return `<button class="room-row home ${curTab === '0' ? 'on' : ''}" data-tab="0">
-        <span class="fi">🏠</span>
-        <span class="rr-tx"><b>홈</b><small>오늘의 마음 입구 · 감정 선택</small></span>
-        ${curTab === '0' ? '<span class="room-here">지금 여기</span>' : '<span class="rr-go">›</span>'}
-      </button>` +
-      groups.map(g => `<div class="cat-head">${g.cat}</div>${g.items.map(row).join('')}`).join('');
-  }
-
-  D.openRooms = function () {
-    const veil = $('#roomsVeil');
-    if (!veil) return;
-    veil.hidden = false;
-    $('#roomsList').innerHTML = roomsHtml();
-    const cnt = $('#roomsCount');
-    if (cnt) cnt.textContent = ((D.ROOMS ? D.ROOMS.length - 1 : 17)) + '개의 방';
-    const body = $('#roomsBody');
-    if (body) body.scrollTop = 0;
-    bindRooms();
-    requestAnimationFrame(() => veil.classList.add('on'));
-  };
-
-  D.closeRooms = function () {
-    const veil = $('#roomsVeil');
-    if (!veil) return;
-    veil.classList.remove('on');
-    setTimeout(() => { veil.hidden = true; }, 220);
-  };
-
-  function bindRooms() {
-    const veil = $('#roomsVeil');
-    if (!veil) return;
-    $$('#roomsList .room-row').forEach(b => {
-      if (b.dataset.bound) return;
-      b.dataset.bound = '1';
-      b.addEventListener('click', () => {
-        switchTab(Number(b.dataset.tab));
-        D.closeRooms();
-      });
-    });
-    const close = $('#roomsClose');
-    if (close && !close.dataset.bound) {
-      close.dataset.bound = '1';
-      close.addEventListener('click', D.closeRooms);
-      veil.addEventListener('click', (e) => { if (e.target === veil) D.closeRooms(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !veil.hidden) D.closeRooms(); });
+    const back = document.getElementById('roomBack');
+    if (n === '0') {
+      setTabOn(D.activeCat || 'all');
+      if (back) back.hidden = true;
+      return;
     }
-  }
+    const room = (D.ROOMS || []).find(r => String(r.tab) === n);
+    setTabOn(D.catOfRoom(n));
+    if (back) {
+      back.hidden = false;
+      const nm = document.getElementById('rbName');
+      if (nm) nm.textContent = room ? room.name : '';
+    }
+  };
 
   /* ---------------- BGM 미니 플레이어 ---------------- */
   const BGM_KEY = 'danbi.reunion.bgm.v1';
   const TRACKS = [
     { id: 'tGBq-0M8n_c', title: '이별은 어디서 시작해요?', who: '한량고고' },
-    { id: 'qKg6S7Q7jpA', title: '가장 가까웠던 타인', who: '한량고고' }
+    { id: 'qKg6S7Q7jpA', title: '가장 가까웠던 타인', who: '한량고고' },
+    { id: 'SrCClvYdWC0', title: '폰만 바라봐', who: '한량고고' },
+    { id: 'ErZlJQZI2f0', title: '우리 서로가 아니면', who: '한량고고' },
+    { id: '5dptTPG_Ftg', title: '마음에 묻어두고', who: '한량고고' },
+    { id: 'pnOITHnVjbA', title: '사랑은 어떻게 하나요?', who: '한량고고' }
   ];
   let player = null, apiLoading = false, apiFailed = false, playing = false, ready = false, wantPlay = false;
   let st = { track: 0, vol: 55, min: false };
@@ -115,16 +120,46 @@
     const bar = $('#bgmBar'), fab = $('#bgmFab');
     if (!bar) return;
     const t = curTrack();
-    $('#bgmTitle').textContent = t.title;
+    $('#bgmTitle').textContent = (st.track + 1) + '/' + TRACKS.length + ' · ' + t.title;
     $('#bgmSub').textContent = '밤새 듣는 이별 노래 · ' + t.who;
     $('#bgmPlay').textContent = playing ? '❚❚' : '▶';
     $('#bgmPlay').setAttribute('aria-label', playing ? '음악 멈추기' : '음악 재생');
     $('#bgmLink').href = 'https://www.youtube.com/watch?v=' + t.id;
     const vol = $('#bgmVol');
     if (vol) vol.value = String(st.vol);
+    paintList();
     fab.hidden = !st.min;
     bar.hidden = st.min;
     document.body.classList.toggle('bgm-open', !st.min);
+  }
+
+  function paintList() {
+    const list = $('#bgmList');
+    if (!list) return;
+    list.innerHTML = TRACKS.map((t, i) => `<button class="bgm-item ${i === st.track ? 'on' : ''}" type="button" data-i="${i}">
+      <span class="bi-n">${i + 1}</span>
+      <span class="bi-t">${t.title}</span>
+      ${i === st.track ? '<span class="bi-on">재생 중</span>' : ''}
+    </button>`).join('');
+  }
+
+  function pickTrack(i) {
+    if (i < 0 || i >= TRACKS.length) return;
+    st.track = i;
+    saveBgm(); paintBgm();
+    wantPlay = true;
+    if (player && ready) {
+      try {
+        player.loadVideoById(curTrack().id);
+        player.setVolume(st.vol);
+        player.playVideo();
+        playing = true;
+        paintBgm();
+      } catch (e) { play(); }
+    } else {
+      play();
+    }
+    toast('재생 · ' + curTrack().title);
   }
 
   function loadApi(cb) {
@@ -156,7 +191,7 @@
       player = new window.YT.Player('ytHost', {
         height: '2', width: '2',
         videoId: curTrack().id,
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, loop: 1, playlist: curTrack().id, playsinline: 1, rel: 0 },
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
         events: {
           onReady: function () {
             ready = true;
@@ -168,7 +203,8 @@
             const YT = window.YT;
             if (!YT) return;
             if (e.data === YT.PlayerState.PLAYING) { playing = true; paintBgm(); }
-            else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) { playing = false; paintBgm(); }
+            else if (e.data === YT.PlayerState.PAUSED) { playing = false; paintBgm(); }
+            else if (e.data === YT.PlayerState.ENDED) { playing = false; paintBgm(); stepTrack(1, true); }
           },
           onError: function (e) {
             apiFailed = true;
@@ -210,6 +246,20 @@
     catch (e) { return null; }
   };
 
+  function stepTrack(dir, auto) {
+    st.track = (st.track + dir + TRACKS.length) % TRACKS.length;
+    saveBgm(); paintBgm();
+    if (player && ready) {
+      try {
+        player.loadVideoById(curTrack().id);
+        player.setVolume(st.vol);
+        if (auto || playing || wantPlay) player.playVideo();
+      } catch (e) {}
+    }
+    if (auto) { wantPlay = true; return; }
+    toast((dir > 0 ? '다음 곡 · ' : '이전 곡 · ') + curTrack().title);
+  }
+
   function initBgm() {
     const saved = D.store.get(BGM_KEY, null);
     if (saved && typeof saved.track === 'number') st = { track: saved.track % TRACKS.length, vol: saved.vol ?? 55, min: !!saved.min };
@@ -219,14 +269,29 @@
       Sound.tap();
       if (playing) pause(); else play();
     });
-    $('#bgmTrack').addEventListener('click', () => {
-      st.track = (st.track + 1) % TRACKS.length;
-      saveBgm(); paintBgm();
-      if (player && ready) {
-        try { player.loadVideoById(curTrack().id); player.setVolume(st.vol); if (playing) player.playVideo(); } catch (e) {}
-      }
-      toast('다음 곡 · ' + curTrack().title);
-    });
+    $('#bgmPrev').addEventListener('click', () => { Sound.tap(); stepTrack(-1, false); });
+    $('#bgmNext').addEventListener('click', () => { Sound.tap(); stepTrack(1, false); });
+    const list = $('#bgmList'), track = $('#bgmTrack');
+    if (track && list) {
+      track.addEventListener('click', () => {
+        list.hidden = !list.hidden;
+        track.setAttribute('aria-expanded', String(!list.hidden));
+        Sound.tap();
+      });
+      list.addEventListener('click', (e) => {
+        const it = e.target.closest('.bgm-item');
+        if (!it) return;
+        pickTrack(Number(it.dataset.i));
+        list.hidden = true;
+        track.setAttribute('aria-expanded', 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (list.hidden) return;
+        if (list.contains(e.target) || track.contains(e.target)) return;
+        list.hidden = true;
+        track.setAttribute('aria-expanded', 'false');
+      });
+    }
     $('#bgmVol').addEventListener('input', (e) => {
       st.vol = Number(e.target.value); saveBgm();
       if (player && ready) { try { player.setVolume(st.vol); } catch (e) {} }

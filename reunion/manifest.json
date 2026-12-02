@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#07050b",
-  "theme_color": "#08060d",
+  "background_color": "#faf8fc",
+  "theme_color": "#faf8fc",
   "lang": "ko",
   "dir": "ltr",
   "categories": [

@@ -184,12 +184,12 @@
 
   function openMemDrawer() {
     openSheet(`
-      <h3 style="font-family:var(--serif);margin:0 0 4px;font-size:16px;color:#fff">기억의 서랍</h3>
+      <h3 style="font-family:var(--serif);margin:0 0 4px;font-size:16px;color:#1e1b26">기억의 서랍</h3>
       <p style="margin:0 0 12px;font-size:12px;color:var(--txt-mute);line-height:1.7">💎 예쁜 추억으로 간직한 기억들이에요. 이 기기 안에만 머물러요.</p>
       <div id="memSheetList" class="mem-list" style="max-height:50vh;overflow:auto">${memListHtml(getMems())}</div>
       <div style="display:grid;gap:8px;margin-top:12px">
         <button class="btn ghost" id="memSheetClose">서랍 닫기</button>
-        <button class="btn ghost" id="memSheetClear" style="font-size:12.5px;color:#ffb3c9">모두 비우기</button>
+        <button class="btn ghost" id="memSheetClear" style="font-size:12.5px;color:#c2245a">모두 비우기</button>
       </div>`);
     const bind = () => {
       $$('#memSheetList [data-mdel]').forEach(b => b.addEventListener('click', () => {
@@ -220,7 +220,7 @@
         </div>
         <div class="let-actions">
           <button class="btn ghost" id="memKeep">💎 예쁜 추억으로 간직</button>
-          <button class="btn" id="memLetgo" style="background:linear-gradient(140deg,#f6e4c8,#e9c69a 45%,#c99b63);color:#241407">🍂 고맙게 떠나보내기</button>
+          <button class="btn" id="memLetgo" style="background:linear-gradient(140deg,#f6e4c8,#a9763f 45%,#c99b63);color:#241407">🍂 고맙게 떠나보내기</button>
         </div>
         <p class="let-priv"><b>간직</b>은 이 기기 안에만 저장되고, <b>떠나보내기</b>는 어디에도 저장되지 않아요.</p>
         <button class="btn ghost" id="memOpen" style="margin-top:10px;font-size:12.5px;padding:10px">🗂️ 서랍 열어보기 (<span id="memN">0</span>)</button>
@@ -242,7 +242,7 @@
         Sound.tap();
         const out = D.show(p, `
           <div class="card result-card dw-res">
-            <div class="dw-chip" style="color:#e9c69a">💎 기억의 서랍</div>
+            <div class="dw-chip" style="color:#a9763f">💎 기억의 서랍</div>
             <div class="occ-wrap"><div class="occ-moon">🗄️</div><div class="dw-big" style="font-size:40px">${getMems().length}개</div><div class="occ-cap">이 기기에 간직된 기억</div></div>
             <p class="block-quote" style="text-align:left">좋았던 기억은 지우지 않아도 돼요.<br>서랍 한 칸에 고이 넣어두고, 필요할 때 꺼내 보세요.</p>
             <p class="dw-under">이 기억은 오직 이 기기 안에만 있어요. 다른 곳으로 전송되지 않아요.</p>
