@@ -588,7 +588,7 @@ html[lang="ja"] body,html[lang="zh-CN"] body{word-break:normal;overflow-wrap:any
 /* ── quick answers (AI 검색·요약 인용용) ─────────────────────────────────── */
 .answer{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .answer__grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:1px;background:var(--line);border:1px solid var(--line);
   margin-top:clamp(26px,4vw,44px);
 }
@@ -597,7 +597,11 @@ html[lang="ja"] body,html[lang="zh-CN"] body{word-break:normal;overflow-wrap:any
 .answer__card p{margin:10px 0 0;font-size:14px;line-height:1.9;color:#5e5245}
 .answer__card b{font-weight:600;color:var(--ink-2)}
 .answer__card a{color:var(--brown);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1000px){
+  .answer__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:640px){
+  .answer__grid{grid-template-columns:1fr}
   .answer__card h3{font-size:15.5px}
   .answer__card p{font-size:13.8px}
 }
