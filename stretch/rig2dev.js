@@ -484,7 +484,18 @@
     let n = perp(u);
     const mx0 = (sa.x + sb.x) / 2, my0 = (sa.y + sb.y) / 2;
     if (dot(n, { x: mx0 - center.x, y: my0 - center.y }) < 0) n = { x: -n.x, y: -n.y };
-    const off = Math.max(26, Math.min(58, 22 + len * .22));
+    const pts = [];
+    for (const k in A) if (A[k] && typeof A[k].x === 'number') { pts.push(A[k]); if (B[k]) pts.push(B[k]); }
+    const clearance = (nn, off) => {
+      const mx = mx0 + nn.x * off, my = my0 + nn.y * off;
+      let dmin = 1e9;
+      pts.forEach(pt => { dmin = Math.min(dmin, Math.hypot(pt.x - mx, pt.y - my)); });
+      return dmin;
+    };
+    const other = { x: -n.x, y: -n.y };
+    if (clearance(other, 40) > clearance(n, 40) + 6) n = other;
+    let off = Math.max(26, Math.min(58, 22 + len * .22));
+    [off, off + 14, off + 28].some(o => { if (clearance(n, o) > 30) { off = o; return true; } off = o; return false; });
     const a = { x: sa.x - u.x * 6 + n.x * 12, y: sa.y - u.y * 6 + n.y * 12 };
     const b = { x: sb.x + u.x * 10 + n.x * 12, y: sb.y + u.y * 10 + n.y * 12 };
     const ctrl = { x: (sa.x + sb.x) / 2 + n.x * off + u.x * 4, y: (sa.y + sb.y) / 2 + n.y * off + u.y * 4 };
