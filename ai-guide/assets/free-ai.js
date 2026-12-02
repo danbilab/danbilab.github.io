@@ -13,7 +13,7 @@
   var TX = {
     ko: {
       kick: '2026년 12월 2일부터 · 무료 시범',
-      title: '🆓 오늘 바로 쓰는 무료 AI',
+      title: '오늘 바로 쓰는 무료 AI',
       lead: '정부가 12월 2일부터 시범 운영을 시작한 ‘소상공인 AI 도우미’와, 매장 홍보를 도와주는 KT ‘사장이지 · 소마AI’. 가입부터 결제까지 헤매지 않고 오늘 세 단계로 써 보는 순서입니다.',
       chip1: '무료', chip2: '3단계', chip3: 'KR · EN · JP · CN',
       step: '단계',
@@ -40,7 +40,7 @@
     },
     en: {
       kick: 'From 2 December 2026 · free pilot',
-      title: '🆓 Free AI you can use today',
+      title: 'Free AI you can use today',
       lead: 'Korea’s small-business ministry opened a free AI assistant on 2 December, and KT’s Sajangiji app now has one for shop promotion. Here is the three-step order to try both today — no new app to learn first.',
       chip1: 'Free', chip2: '3 steps', chip3: 'KR · EN · JP · CN',
       step: 'Step',
@@ -67,7 +67,7 @@
     },
     jp: {
       kick: '2026年12月2日から · 無料パイロット',
-      title: '🆓 今日から使える無料AI',
+      title: '今日から使える無料AI',
       lead: '韓国の中小ベンチャー企業部が12月2日から試験運用を始めた「소상공인 AI 도우미」と、店の宣伝を助けるKT「사장이지 · 소마AI」。登録から決済まで迷わず、今日三つの段階で試す順番です。',
       chip1: '無料', chip2: '3ステップ', chip3: 'KR · EN · JP · CN',
       step: 'ステップ',
@@ -94,7 +94,7 @@
     },
     cn: {
       kick: '2026年12月2日起 · 免费试运行',
-      title: '🆓 今天就能用的免费 AI',
+      title: '今天就能用的免费 AI',
       lead: '韩国中小风险企业部从12月2日起试运行的“소상공인 AI 도우미”，以及帮忙做店铺宣传的 KT“사장이지 · 소마AI”。不用在注册和付款上打转，今天照三个步骤试一遍就好。',
       chip1: '免费', chip2: '3 个步骤', chip3: 'KR · EN · JP · CN',
       step: '步骤',

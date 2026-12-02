@@ -83,8 +83,8 @@
   const HOME_TITLE = () => ({
     ko: '당장 가볼까? · 한국 여행 코스 — 열 곳의 도시, 스물네 가지 테마',
     en: 'Go Now? · Korea Day-Trip Courses — ten cities, twenty-four themes',
-    ja: '今すぐ行ってみる？ · 韓国日帰りコース — 10の都市、23のテーマ',
-    zh: '现在就去？ · 韩国一日游路线 — 十座城市，二十三个主题'
+    ja: '今すぐ行ってみる？ · 韓国日帰りコース — 10の都市、24のテーマ',
+    zh: '现在就去？ · 韩国一日游路线 — 十座城市，二十四个主题'
   })[state.lang];
 
   /* ---------------------------------------------------------- static copy */
@@ -382,6 +382,11 @@
     return on ? '<span class="wbadge" aria-hidden="true" title="Winter">❄️</span>' : '';
   }
 
+  function foodShort(c) {
+    if (!c.foodFlow || !c.foodFlow.steps) return '';
+    return c.foodFlow.steps.map((s) => String(s.eat[state.lang] || '').split(/[·,]/)[0].trim()).filter(Boolean).join(' → ');
+  }
+
   function cityCard(c) {
     const t = T();
     const first = c.courses[0];
@@ -395,6 +400,7 @@
       <span class="body">
         <span class="cname">${esc(c.name[state.lang])}<span class="cen">${esc(alt(c.name))}</span></span>
         <span class="tagline">${esc(c.tag[state.lang])}</span>
+        ${c.foodFlow ? `<span class="card-food" title="${esc(t.foodFlowTitle)}"><span aria-hidden="true">🍚</span><span>${esc(foodShort(c))}</span></span>` : ''}
         <span class="foot">
           <span class="meta">${esc(t.courseMeta(stops, c.duration[state.lang]))}</span>
           <span class="go">${esc(t.viewCourse)} <span class="ar">&rarr;</span></span>
