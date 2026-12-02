@@ -111,6 +111,7 @@
 
   /* ====================== 카드별 가벼운 풀이 ====================== */
 
+  var GOD_TAG = { '재성': '돈의 달', '식상': '표현의 달', '관성': '책임의 달', '인성': '배움의 달', '비겁': '사람의 달' };
   var MONEY = {
     '재성': { h: '이번 달, 돈이 직접 들어오는 문이 열려요', base: 88,
       b: '정산·판매·계약처럼 돈이 도는 일에 손대면 실제 수익으로 이어져요. 미뤄 둔 견적이나 청구가 있다면 이번 주에 보내 보세요.' },
@@ -136,7 +137,7 @@
     var s = mScore(g.base, m);
     return {
       kicker: monthKicker(), h1: g.h, score: s, scoreLabel: '이번 달 재물 지수', stars: starsOf(s),
-      chips: ['#재물운', '#' + ELW[m.el] + ' 기운', '#' + (r.topGroup === '재성' ? '모으는 사람' : r.topGroup === '식상' ? '만들어내는 사람' : r.topGroup === '관성' ? '책임지는 사람' : r.topGroup === '인성' ? '배우는 사람' : '사람 모으는 힘')],
+      chips: ['#재물운', '#' + (GOD_TAG[m.god] || '이번 달'), '#' + (r.topGroup === '재성' ? '모으는 사람' : r.topGroup === '식상' ? '만들어내는 사람' : r.topGroup === '관성' ? '책임지는 사람' : r.topGroup === '인성' ? '배우는 사람' : '사람 모으는 힘')],
       blocks: [
         { i: '💰', t: '돈이 들어오는 길', p: g.b },
         { i: '🚧', t: '이번 달 새는 곳', p: (REL_CARE[m.rel.type] || REL_CARE.plain) + ' ' + (m.god === '비겁' ? '특히 빌려주는 돈은 잊고 보내는 마음으로만 하세요.' : '커피·배달처럼 작은 지출을 한 번만 줄여도 남아요.') },
@@ -232,7 +233,7 @@
     var w = IX.wealth(r);
     return {
       kicker: monthKicker(), h1: g.h, score: s, scoreLabel: '이번 달 일 지수', stars: starsOf(s),
-      chips: ['#직업운', '#' + (r.ilju ? r.ilju.k.replace(/\s/g, '') : '내 일'), '#' + ELW[m.el] + ' 기운'],
+      chips: ['#직업운', '#' + (GOD_TAG[m.god] || '이번 달'), '#' + (r.ilju ? r.ilju.k.replace(/\s/g, '') : '내 일')],
       blocks: [
         { i: '💼', t: '이번 달 일의 흐름', p: g.b },
         { i: '🧭', t: '잘 맞는 일', p: (w.jobs || []).slice(0, 4).join(' · ') + ' 같은 결이 잘 맞아요. ' + clip(w.jobLines[1], 70) },
