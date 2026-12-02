@@ -53,7 +53,8 @@ window.addEventListener('load', () => {
     });
     document.title = 'rig dev · ' + list.length;
   };
-
+  fr.addEventListener('load', go);
+  fr.src = 'index.html?t=' + Date.now();
 });
 </script>
 </body></html>
