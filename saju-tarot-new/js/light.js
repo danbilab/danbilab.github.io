@@ -377,10 +377,10 @@
     tarot: '<rect x="40" y="28" width="42" height="58" rx="8" fill="#fff"' + sw() + ' transform="rotate(-7 61 57)"/><path d="M61 42l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>',
     moon: '<path d="M76 33a28 28 0 1 0 0 54 23 23 0 1 1 0-54z" fill="#fff"' + sw() + '/><path d="M86 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="' + INK + '" opacity=".5"/>',
     zodiac: '<circle cx="60" cy="58" r="24" fill="#fff"' + sw() + '/><circle cx="60" cy="34" r="3" fill="' + INK + '"/><circle cx="84" cy="58" r="3" fill="' + INK + '"/><circle cx="60" cy="82" r="3" fill="' + INK + '"/><circle cx="36" cy="58" r="3" fill="' + INK + '"/><circle cx="77" cy="41" r="2.4" fill="' + INK + '" opacity=".6"/><circle cx="77" cy="75" r="2.4" fill="' + INK + '" opacity=".6"/><circle cx="43" cy="75" r="2.4" fill="' + INK + '" opacity=".6"/><circle cx="43" cy="41" r="2.4" fill="' + INK + '" opacity=".6"/>',
-    hand: '<path d="M46 88c-6-8-9-19-7-30 1-6 8-6 9 0l2 4V40c0-6 8-6 8 0v16-6c0-6 8-6 8 0v8-4c0-6 8-6 8 0v10c0 12-6 24-16 24z" fill="#fff"' + sw() + '/><path d="M49 66c8 4 15 4 23 0"' + sw() + '/>',
-    handHeart: '<path d="M44 90c-6-9-8-20-6-31 1-6 8-6 9 0l2 4V42c0-6 8-6 8 0v18-8c0-6 8-6 8 0v10c0 14-6 28-19 28z" fill="#fff"' + sw() + '/><path d="M72 44c-5-4-8-7-8-11a4.4 4.4 0 0 1 8-1.8A4.4 4.4 0 0 1 80 33c0 4-3 7-8 11z" fill="' + INK + '" opacity=".55"/>',
+    hand: '<g fill="#fff"' + sw() + '><rect x="36" y="58" width="50" height="36" rx="15"/><rect x="41" y="32" width="9.5" height="34" rx="4.8"/><rect x="52" y="27" width="9.5" height="39" rx="4.8"/><rect x="63" y="29" width="9.5" height="37" rx="4.8"/><rect x="74" y="36" width="9.5" height="30" rx="4.8"/><rect x="25" y="58" width="10" height="25" rx="5" transform="rotate(-26 30 70)"/></g><path d="M48 76c7 4 14 4 21 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M52 85h14" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+    handHeart: '<g fill="#fff"' + sw() + '><rect x="34" y="62" width="50" height="36" rx="15"/><rect x="39" y="36" width="9.5" height="34" rx="4.8"/><rect x="50" y="31" width="9.5" height="39" rx="4.8"/><rect x="61" y="33" width="9.5" height="37" rx="4.8"/><rect x="72" y="40" width="9.5" height="30" rx="4.8"/><rect x="23" y="62" width="10" height="25" rx="5" transform="rotate(-26 28 74)"/></g><path d="M46 80c7 4 14 4 21 0" stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M88 34c-6-4-9-8-9-12a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 4-3 8-9 12z" fill="#E4675C" opacity=".8"/>',
     camera: '<rect x="26" y="42" width="68" height="46" rx="10" fill="#fff"' + sw() + '/><path d="M46 42l5-8h18l5 8"' + sw() + '/><circle cx="60" cy="65" r="13" fill="none" stroke="' + INK + '" stroke-width="3"/><circle cx="60" cy="65" r="5" fill="' + INK + '" opacity=".35"/>',
-    face: '<path d="M60 28c14 0 23 11 23 26 0 17-10 30-23 30S37 71 37 54c0-15 9-26 23-26z" fill="#fff"' + sw() + '/><path d="M48 52h8M64 52h8"' + sw() + '/><path d="M60 58v9h-4"' + sw() + '/><path d="M52 76c5 3 11 3 16 0"' + sw() + '/>',
+    face: '<path d="M60 28c14 0 23 11 23 26 0 17-10 30-23 30S37 71 37 54c0-15 9-26 23-26z" fill="#fff"' + sw() + '/><path d="M48 52h8M64 52h8"' + sw() + '/><path d="M60 56v10c0 2 1.6 3 4 3"' + sw() + '/><path d="M52 76c5 3 11 3 16 0"' + sw() + '/>',
     ball: '<circle cx="60" cy="56" r="23" fill="#fff"' + sw() + '/><path d="M44 76h32l-6 10H50z" fill="#fff"' + sw() + '/><circle cx="52" cy="48" r="4" fill="#fff" opacity=".9" stroke="' + INK + '" stroke-width="2"/>',
     rune: '<path d="M60 28l21 13v38L60 92 39 79V41z" fill="#fff"' + sw() + '/><path d="M55 43v34M55 43l12 8M55 65l12 8"' + sw() + '/>',
     coin3: '<circle cx="48" cy="62" r="17" fill="#fff"' + sw() + '/><circle cx="72" cy="62" r="17" fill="#fff"' + sw() + '/><circle cx="60" cy="46" r="17" fill="#fff"' + sw() + '/><circle cx="60" cy="46" r="4" fill="' + INK + '" opacity=".5"/>',
@@ -528,7 +528,7 @@
   function paintBirthLine() {
     var b = state.birth, el = $('#birthLine');
     if (!b) { el.hidden = true; return; }
-    el.hidden = false;
+    el.hidden = ['saju', 'daily', 'compat'].indexOf(state.cat) < 0;
     $('#birthLineText').innerHTML = '내 생년월일 <b>' + b.y + '.' + b.m + '.' + b.d + '</b> · ' + (b.gender === 'm' ? '남성' : '여성');
   }
 
