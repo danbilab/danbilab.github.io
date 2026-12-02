@@ -1107,7 +1107,7 @@ h1.hero-t{max-width:88%}
     const seq = ex._seq || ex.poses;
     const A = fk(seq[0]), B = fk(seq[1] || seq[0]);
     let best = null, bestD = 0;
-    [['headC', .95], ['chest', .85], ['handR', 1], ['wristR', .9], ['kneeR', 1], ['ankleR', .8], ['pelvis', 1.05], ['elbowR', .85]].forEach(([k, w]) => {
+    [['headC', .92], ['chest', 1.05], ['handR', .78], ['wristR', .78], ['kneeR', 1], ['ankleR', .8], ['pelvis', 1.05], ['elbowR', .8]].forEach(([k, w]) => {
       const d = Math.hypot(B[k].x - A[k].x, B[k].y - A[k].y) * w;
       if (d > bestD) { bestD = d; best = k; }
     });
