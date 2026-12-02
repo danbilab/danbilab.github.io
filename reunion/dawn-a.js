@@ -303,38 +303,45 @@
   /* ---------------- 탭 / 홈 ---------------- */
   const HOME = [
     {
-      cat: '🌙 오늘의 마음', note: '혼자여도 괜찮은, 마음을 내려놓는 공간',
+      cat: '🆘 지금 당장 힘들 때', note: '혼자 견디지 않아도 돼요',
       items: [
-        { tab: 12, emoji: '💬', name: '내 마음 번역기', desc: '모순된 감정을 다정하게 읽어요', nw: 1 },
-        { tab: 13, emoji: '💭', name: '묻지 못한 질문', desc: '왜 변했을까, 정말 사랑했을까' },
-        { tab: 9, emoji: '💌', name: '보내지 못할 편지', desc: '간직하거나, 밤하늘에 태워' },
-        { tab: 24, emoji: '⏰', name: '24시간 멈춤 타이머', desc: '딱 하루만, 연락 버튼 앞에서' },
-        { tab: 15, emoji: '🌱', name: '14일의 여정', desc: '상처 대신 추억으로 고이 보내기', wide: true },
-        { tab: 11, emoji: '🧧', name: '새벽 처방전·부적', desc: '오늘 내 마음에 맞는 부적 한 장' },
+        { tab: 16, emoji: '🆘', name: '새벽 마음 응급실', desc: '3분 호흡으로 마음 진정', nw: 1 },
+        { tab: 14, emoji: '⏰', name: '24시간 멈춤 타이머', desc: '딱 하루만, 연락 버튼 앞에서' },
+        { tab: 6, emoji: '🛑', name: '선톡 검열기', desc: '보내기 전 10초 위험도' }
       ]
     },
     {
-      cat: '🔮 그 사람이 궁금할 때', note: '확률보다 먼저, 마음의 온도를 읽어요',
+      cat: '💗 오늘의 마음', note: '괜찮은 척하지 않아도 돼요',
+      items: [
+        { tab: 12, emoji: '💬', name: '내 마음 번역기', desc: '모순된 감정을 다정하게', nw: 1 },
+        { tab: 13, emoji: '💭', name: '묻지 못한 질문', desc: '왜 변했을까, 정말 사랑했을까' },
+        { tab: 11, emoji: '🧧', name: '새벽 처방전·부적', desc: '오늘 내 마음에 맞는 부적 한 장' }
+      ]
+    },
+    {
+      cat: '💌 마음 정리', note: '지우는 게 아니라, 고이 보내는 것',
+      items: [
+        { tab: 9, emoji: '💌', name: '보내지 못할 편지', desc: '간직하거나, 밤하늘에 태워' },
+        { tab: 17, emoji: '🗂️', name: '기억의 서랍', desc: '추억을 간직하거나 떠나보내기', nw: 1 },
+        { tab: 15, emoji: '🌱', name: '14일의 여정', desc: '상처 대신 추억으로 고이' }
+      ]
+    },
+    {
+      cat: '🔮 그 사람이 궁금할 때', note: '확률보다 먼저, 마음의 온도를',
       items: [
         { tab: 4, emoji: '👀', name: '새벽 생각 점유율', desc: '머릿속에 내가 몇 %쯤 있을까' },
         { tab: 5, emoji: '📱', name: '신호 해독기', desc: '프사·차단, 행동의 진짜 속뜻' },
         { tab: 7, emoji: '⏳', name: '골든타임 D-Day', desc: '지금 연락? 기다릴 때?' },
-        { tab: 10, emoji: '💬', name: '답장 번역기', desc: '"갑자기 왜? ㅋㅋ"의 진짜 의미' },
+        { tab: 10, emoji: '💬', name: '답장 번역기', desc: '“갑자기 왜? ㅋㅋ”의 진짜 의미' }
       ]
     },
     {
-      cat: '📩 보낼까 말까', note: '후회는 여기서 막고 가요',
+      cat: '📩 보낼까 말까 · 다시 만난다면', note: '후회는 여기서 막고 가요',
       items: [
-        { tab: 6, emoji: '🛑', name: '선톡 검열기', desc: '보내기 전 10초 위험도', nw: 1 },
         { tab: 3, emoji: '📩', name: '선톡 판독', desc: '판정 + 예상 답장 + 멘트' },
         { tab: 2, emoji: '🕯️', name: '속마음 3장 타로', desc: '속마음 · 방해물 · 행동' },
-      ]
-    },
-    {
-      cat: '⚖️ 다시 만난다면', note: '두근거림보다 오래가는 쪽으로',
-      items: [
-        { tab: 8, emoji: '⚖️', name: '재회 시뮬레이터', desc: '3개월 뒤, 또 깨질까 안정될까', wide: true },
-        { tab: 1, emoji: '📊', name: '재회 확률', desc: '5개 질문, 3분 진단' },
+        { tab: 8, emoji: '⚖️', name: '재회 시뮬레이터', desc: '3개월 뒤, 또 깨질까 안정될까' },
+        { tab: 1, emoji: '📊', name: '재회 확률', desc: '5개 질문, 3분 진단' }
       ]
     }
   ];
@@ -345,24 +352,36 @@
     const h = new Date().getHours();
     const pick = h < 6 ? 9 : h < 12 ? 15 : h < 18 ? 12 : 24;
     const ch = D.store.get('danbi.reunion.challenge.v1', null);
-    let chBadge = '';
+    const mems = D.store.get('danbi.reunion.memories.v1', []) || [];
+    const badges = {};
     if (ch && ch.days) {
       const n = Object.keys(ch.days).length;
-      if (n > 0 && n < 14) chBadge = `<span class="nw" style="background:linear-gradient(140deg,#9df5cf,#7fe6c4)">${n}일째</span>`;
-      if (n >= 14) chBadge = `<span class="nw" style="background:linear-gradient(140deg,#ffd9c6,#ff9dbb)">완주</span>`;
+      if (n > 0 && n < 14) badges[15] = n + '일째';
+      if (n >= 14) badges[15] = '완주';
     }
+    if (mems.length) badges[17] = mems.length + '개';
 
     p.innerHTML = `<p class="dw-home-lead">지금의 마음에 가장 가까운 방부터, <b>천천히</b> 둘러보세요.</p>
-      <div class="dw-now">🕯️ 지금 <b>${D.korTime()} ${new Date().getHours()}시 ${String(new Date().getMinutes()).padStart(2, '0')}분</b><span>· ${D.hourNote()}</span></div>
+      <div class="dw-now">🕯️ 지금 <b>${D.korTime()} ${new Date().getHours()}시 ${String(new Date().getMinutes()).padStart(2, '0')}분</b></div>
+      <p class="dw-now-note">${D.hourNote()}</p>
+
+      <div class="quick-grid">
+        <button class="quick" data-quick="want"><em>💗</em><span><b>오늘 너무 보고 싶어요</b><small>그리움을 마음 번역기로</small></span><i>›</i></button>
+        <button class="quick" data-quick="impulse"><em>🛑</em><span><b>연락하고 싶은데 참는 중이에요</b><small>3분 호흡으로 충동 멈추기</small></span><i>›</i></button>
+        <button class="quick" data-quick="linger"><em>🍂</em><span><b>아직 미련이 남아 있어요</b><small>기억의 서랍에 고이 담기</small></span><i>›</i></button>
+        <button class="quick" data-quick="heal"><em>🌱</em><span><b>상처를 추억으로 남기고 싶어요</b><small>14일의 여정 시작하기</small></span><i>›</i></button>
+      </div>
+
       ${HOME.map(g => `
         <div class="cat-head">${g.cat}</div>
-        <div class="feat-grid">
-          ${g.items.map(it => `<button class="feat ${it.wide ? 'wide' : ''}" data-tab="${it.tab}">
-            ${it.nw ? '<span class="nw">NEW</span>' : (it.tab === 15 ? chBadge : '')}
+        <p class="cat-note">${g.note}</p>
+        <div class="feat-list">
+          ${g.items.map(it => `<button class="feat" data-tab="${it.tab}">
             <span class="fi">${it.emoji}</span>
-            <b>${it.name}</b>
-            <small>${it.desc}</small>
-            ${it.tab === pick ? '<span class="go" style="opacity:.85">지금 이 시간 ↗</span>' : '<span class="go">↗</span>'}
+            <span class="ftxt"><b>${it.name}</b><small>${it.desc}</small></span>
+            ${it.nw ? '<span class="nw">NEW</span>' : (badges[it.tab] ? `<span class="nw">${badges[it.tab]}</span>` : '')}
+            ${it.tab === pick ? '<span class="now-badge">지금</span>' : ''}
+            <span class="go">›</span>
           </button>`).join('')}
         </div>`).join('')}
       <div class="books">
@@ -385,9 +404,17 @@
             <span class="pr">12,900원</span>
           </a>
         </div>
-        <p style="margin:10px 0 0;font-size:9px;color:var(--txt-mute);line-height:1.7">스마트스토어에서 만나요 · 구매는 작가에게 큰 힘이 됩니다 🌙</p>
+        <p style="margin:12px 0 0;font-size:12.5px;color:var(--txt-mute);line-height:1.7">스마트스토어에서 만나요 · 구매는 작가에게 큰 힘이 됩니다 🌙</p>
       </div>`;
 
+    $$('.quick', p).forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.quick;
+      if (k === 'want') { switchTab(12); setTimeout(() => { if (D.presetFeel) D.presetFeel('want'); }, 320); }
+      else if (k === 'impulse') switchTab(16);
+      else if (k === 'linger') switchTab(17);
+      else switchTab(15);
+      Sound.tap();
+    }));
     $$('.feat', p).forEach(b => b.addEventListener('click', () => switchTab(Number(b.dataset.tab))));
   }
 
@@ -693,7 +720,7 @@
                 <div class="row"><span>미련</span><span class="t"><i data-fill="${r.mix.m}"></i></span><span class="v">${r.mix.m}%</span></div>
                 <div class="row gold"><span>자존심</span><span class="t"><i data-fill="${r.mix.p}"></i></span><span class="v">${r.mix.p}%</span></div>
               </div>
-              <p style="margin:11px 0 0;font-size:10px;color:var(--txt-mute);line-height:1.7">세 가지는 동시에 존재할 수 있어요. 어느 쪽이 크든, 그 사람의 마음은 아직 정리 중이라는 뜻이에요.</p>
+              <p style="margin:11px 0 0;font-size:12px;color:var(--txt-mute);line-height:1.7">세 가지는 동시에 존재할 수 있어요. 어느 쪽이 크든, 그 사람의 마음은 아직 정리 중이라는 뜻이에요.</p>
             </div>
 
             ${r.list.map(s => `
@@ -932,7 +959,7 @@
               <div class="ems">
                 ${r.emo.map((e, i) => `<div class="row ${i === 1 ? 'gold' : i === 2 ? 'lilac' : ''}"><span>${e.label}</span><span class="t"><i data-fill="${e.pct}"></i></span><span class="v">${e.pct}%</span></div>`).join('')}
               </div>
-              <p style="margin:10px 0 0;font-size:11.5px;color:var(--txt-dim);line-height:1.75">${CAT[r.cat].read}</p>
+              <p style="margin:10px 0 0;font-size:12.5px;color:var(--txt-dim);line-height:1.75">${CAT[r.cat].read}</p>
             </div>
 
             <div class="read-block">
@@ -949,7 +976,7 @@
                   <button class="copy" data-copy="${i}">복사</button>
                 </div>`).join('')}
               </div>
-              <p style="margin:10px 0 0;font-size:10px;color:var(--txt-mute);line-height:1.7">문장은 뼈대만 참고하세요. 당신의 말투로 한 번만 고쳐 쓰면 훨씬 자연스러워요.</p>
+              <p style="margin:10px 0 0;font-size:12px;color:var(--txt-mute);line-height:1.7">문장은 뼈대만 참고하세요. 당신의 말투로 한 번만 고쳐 쓰면 훨씬 자연스러워요.</p>
             </div>
 
             <div class="warn"><span>🌙</span><div><b>보내지 않아도 괜찮아요</b><br>오늘 참은 말은 사라지지 않아요. '보내지 못할 편지'에 남겨두면 마음이 조금 가벼워져요.</div></div>
@@ -1135,5 +1162,14 @@
   D.init = function () {
     buildHome();
     Object.keys(D.F).forEach(k => { try { D.F[k].build(); } catch (e) { console.warn('build fail', k, e); } });
+
+    /* 탭 가로 스크롤: 끝에 닿으면 오른쪽 화살표 숨김 */
+    const tabsEl = $('.tabs'), wrapEl = $('.tabs-wrap');
+    if (tabsEl && wrapEl) {
+      const upd = () => wrapEl.classList.toggle('at-end', tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 8);
+      tabsEl.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+      upd();
+    }
   };
 })();

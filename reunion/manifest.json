@@ -2,27 +2,70 @@
   "id": "./",
   "name": "마음의 새벽 · 새벽 2시 재회 연구소",
   "short_name": "마음의 새벽",
-  "description": "혼자여도 괜찮은, 마음을 내려놓는 공간. 내 마음 번역기 · 묻지 못한 질문 · 보내지 못할 편지 · 24시간 타이머 · 14일 마음 회복 여정 · 재회 확률 · 타로 · 선톡 판독까지. 단비랩 무료 웹앱.",
+  "description": "혼자여도 괜찮은, 마음을 내려놓는 공간. 새벽 마음 응급실 · 내 마음 번역기 · 묻지 못한 질문 · 기억의 서랍 · 14일 마음 회복 여정부터 재회 확률 · 타로 · 선톡 판독까지. 단비랩 무료 웹앱.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#07050b",
   "theme_color": "#08060d",
   "lang": "ko",
   "dir": "ltr",
-  "categories": ["lifestyle", "health", "entertainment"],
+  "categories": [
+    "lifestyle",
+    "health",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "reunion_icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "reunion_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "reunion_icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "reunion_apple_touch_icon_180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    {
+      "src": "reunion_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "reunion_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "reunion_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "reunion_apple_touch_icon_180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ],
   "shortcuts": [
-    { "name": "내 마음 번역기", "short_name": "마음", "url": "./#tab12" },
-    { "name": "14일의 여정", "short_name": "14일", "url": "./#tab15" },
-    { "name": "보내지 못할 편지", "short_name": "편지", "url": "./#tab9" },
-    { "name": "재회 확률", "short_name": "확률", "url": "./#tab1" }
+    {
+      "name": "새벽 마음 응급실",
+      "short_name": "응급실",
+      "url": "./#tab16"
+    },
+    {
+      "name": "내 마음 번역기",
+      "short_name": "마음",
+      "url": "./#tab12"
+    },
+    {
+      "name": "14일의 여정",
+      "short_name": "14일",
+      "url": "./#tab15"
+    },
+    {
+      "name": "재회 확률",
+      "short_name": "확률",
+      "url": "./#tab1"
+    }
   ]
 }

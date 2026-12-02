@@ -114,9 +114,9 @@
 
               <div class="read-block" style="text-align:left">
                 <h3><i>🎬</i>3개월 뒤의 두 장면</h3>
-                <p style="margin:0 0 6px;font-size:10px;letter-spacing:.1em;color:#ff9db2;font-weight:700">약속을 지키지 않으면</p>
+                <p style="margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:#ff9db2;font-weight:700">약속을 지키지 않으면</p>
                 <ul>${r.s.breakPath.map(t => `<li>${t}</li>`).join('')}</ul>
-                <p style="margin:14px 0 6px;font-size:10px;letter-spacing:.1em;color:#9df5cf;font-weight:700">약속을 지킨다면</p>
+                <p style="margin:14px 0 6px;font-size:12px;letter-spacing:.1em;color:#9df5cf;font-weight:700">약속을 지킨다면</p>
                 <ul>${r.s.stablePath.map(t => `<li>${t}</li>`).join('')}</ul>
               </div>
 
@@ -174,8 +174,8 @@
     if (!list.length) return `<p style="margin:0;font-size:12px;color:var(--txt-dim);line-height:1.8">아직 간직한 편지가 없어요.<br>마음에 남은 문장이 있다면, 조용히 담아두어도 괜찮아요.</p>`;
     return list.map((l, i) => `<div style="padding:12px 13px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-        <span style="font-size:9.5px;color:var(--gold);letter-spacing:.08em">${l.at}</span>
-        <button data-del="${i}" style="background:none;border:0;color:var(--txt-mute);font-size:10px;cursor:pointer;font-family:var(--sans)">비우기</button>
+        <span style="font-size:12px;color:var(--gold);letter-spacing:.08em">${l.at}</span>
+        <button data-del="${i}" style="background:none;border:0;color:var(--txt-mute);font-size:12px;cursor:pointer;font-family:var(--sans)">비우기</button>
       </div>
       <p style="margin:0;font-family:var(--serif);font-size:12px;line-height:1.85;color:#eee5ef;white-space:pre-wrap">${esc(l.text.length > 220 ? l.text.slice(0, 220) + '…' : l.text)}</p>
     </div>`).join('');
@@ -184,11 +184,11 @@
   function openDrawer(panel) {
     openSheet(`
       <h3 style="font-family:var(--serif);margin:0 0 4px;font-size:16px;color:#fff">마음 서랍</h3>
-      <p style="margin:0 0 14px;font-size:10.5px;color:var(--txt-mute);line-height:1.7">이 기기 안에만 간직한 편지예요. 언제든 비울 수 있어요.</p>
+      <p style="margin:0 0 14px;font-size:12px;color:var(--txt-mute);line-height:1.7">이 기기 안에만 간직한 편지예요. 언제든 비울 수 있어요.</p>
       <div id="drawerList" style="max-height:52vh;overflow:auto">${drawerHtml()}</div>
       <div style="display:grid;gap:8px;margin-top:12px">
         <button class="btn ghost" id="drawerClose">닫기</button>
-        <button class="btn ghost" id="drawerClear" style="font-size:11px;color:#ffb3c9">모두 비우기</button>
+        <button class="btn ghost" id="drawerClear" style="font-size:12.5px;color:#ffb3c9">모두 비우기</button>
       </div>`);
     const bind = () => {
       $$('#drawerList [data-del]').forEach(b => b.addEventListener('click', () => {
@@ -318,7 +318,7 @@
           <button class="btn" id="letterBurn" style="background:linear-gradient(140deg,#ffd0a8,#ff8f6b 45%,#e0417a)">🔥 밤하늘에 태워 보내기</button>
         </div>
         <p class="let-priv"><b>태워 보내면 즉시 사라져요.</b> 서버로 전송되지 않고, 이 브라우저의 메모리에서만 사라집니다.<br>간직하기를 고르면 이 기기 안에만 저장돼요.</p>
-        <button class="btn ghost" id="letterDrawer" style="margin-top:10px;font-size:11.5px;padding:10px">🗂️ 간직한 편지 보기 (<span id="letterN">0</span>)</button>
+        <button class="btn ghost" id="letterDrawer" style="margin-top:10px;font-size:12.5px;padding:10px">🗂️ 간직한 편지 보기 (<span id="letterN">0</span>)</button>
       </div>`;
 
       const ta = $('#letterText', slot);
@@ -481,9 +481,9 @@
             <div class="read-block">
               <h3><i>🎯</i>지금 취해야 할 가장 안전한 다음 턴</h3>
               <p class="block-quote" style="margin:0">“${r.main}”</p>
-              <p style="margin:10px 0 6px;font-size:9.5px;letter-spacing:.12em;color:var(--txt-mute);font-weight:700">다른 선택지</p>
+              <p style="margin:10px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--txt-mute);font-weight:700">다른 선택지</p>
               <ul>${r.alts.map(t => `<li>${t}</li>`).join('')}</ul>
-              <button class="btn ghost" data-copy-main style="margin-top:10px;font-size:11.5px;padding:10px">📋 다음 턴 문장 복사</button>
+              <button class="btn ghost" data-copy-main style="margin-top:10px;font-size:12.5px;padding:10px">📋 다음 턴 문장 복사</button>
             </div>
 
             <div class="warn" style="background:rgba(255,95,147,.07);border-color:rgba(255,95,147,.22);color:#ffd0de"><span>🚫</span><div><b>이건 하지 마세요</b><br>${r.dont}</div></div>
@@ -589,9 +589,6 @@
     const g = x.createRadialGradient(W / 2, H * .32, 0, W / 2, H * .5, H * .85);
     g.addColorStop(0, `rgba(${t.c1},.20)`); g.addColorStop(.55, 'rgba(10,7,16,1)'); g.addColorStop(1, 'rgba(6,4,10,1)');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.save(); x.globalAlpha = .05;
-    for (let i = 0; i < 900; i++) { x.fillStyle = Math.random() > .5 ? '#fff' : '#000'; x.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); }
-    x.restore();
     x.strokeStyle = 'rgba(233,198,154,.5)'; x.lineWidth = 2;
     roundRect(x, 58, 58, W - 116, H - 116, 26); x.stroke();
     x.strokeStyle = 'rgba(233,198,154,.22)'; x.lineWidth = 1;
@@ -656,7 +653,7 @@
       slot.innerHTML = `<div class="card">
         <div style="display:flex;align-items:center;gap:7px;margin:0 0 12px">
           <span class="dw-chip" style="margin:0;color:#e9c69a">오늘의 추천</span>
-          <span style="font-size:10px;color:var(--txt-mute)">${auto.emoji} ${auto.name}</span>
+          <span style="font-size:12px;color:var(--txt-mute)">${auto.emoji} ${auto.name}</span>
         </div>
         <div class="talis-grid">
           ${TALIS.map(t => `<button class="talis ${t.id === auto.id ? 'sel' : ''}" type="button" data-talis="${t.id}">
@@ -676,7 +673,7 @@
               <div class="talis sel plain" style="cursor:default">
                 <span class="te">${t.emoji}</span>
                 <b style="font-size:13px">${t.name}</b>
-                <small style="font-size:9.5px">${t.sub}</small>
+                <small style="font-size:12px">${t.sub}</small>
               </div>
             </div>
             <p class="block-quote" style="text-align:left;margin:14px 0 0">${t.line}</p>

@@ -382,3 +382,235 @@
 }
 .tl{margin-top:30px}
 .promise p.quote{font-family:var(--serif);font-size:12px;line-height:1.9;color:#f7eef3;margin:0 auto 12px;max-width:320px}
+
+/* ============================================================
+   가독성 업그레이드 — 큰 글씨 · 넉넉한 여백 (2026-12-02)
+   ============================================================ */
+.hero{padding:24px 0 8px}
+.hero-eyebrow{font-size:10.5px;margin-bottom:14px}
+h1.display{font-size:29px;line-height:1.36;letter-spacing:-.025em;margin-bottom:12px}
+.hero p{font-size:15px;line-height:1.78;max-width:355px}
+.tabs .tab{font-size:11px;padding:9px 9px 8px;min-width:64px}
+.tabs .tab em{font-size:15px}
+.brand-txt b{font-size:14px}
+.brand-txt span{font-size:9px}
+
+.btn{font-size:16px;padding:17px 20px;border-radius:18px}
+.btn-hint{font-size:12.5px;margin-top:11px}
+.card{padding:24px 20px;border-radius:26px}
+.card.tight{padding:19px 17px}
+
+.q{margin-bottom:26px}
+.q-title{gap:11px;margin-bottom:12px}
+.q-num{width:30px;height:30px;border-radius:10px;font-size:13px}
+.q-title p{font-size:16.5px;line-height:1.45;padding-top:2px}
+.q-title p small{font-size:13px;margin-top:4px;line-height:1.5}
+.opts{gap:9px}
+.opt{font-size:15px;padding:14px 14px;border-radius:15px;gap:10px;line-height:1.45}
+.opt .ol small{font-size:12px;margin-top:2px}
+.opt .tick{font-size:13px}
+.opt .dot{width:6px;height:6px}
+
+.sec-head{margin:27px 2px 14px}
+.sec-head h2{font-size:18px}
+.sec-head span{font-size:10.5px}
+
+.result-card{padding:28px 20px 24px}
+.tier-chip{font-size:11px;padding:6px 13px}
+.tier-desc{font-size:14.5px;line-height:1.78;max-width:330px}
+.gauge-num{font-size:60px}
+.gauge-label{font-size:10.5px}
+.mini-metrics{gap:10px;margin:18px 0 6px}
+.mini-metric{padding:13px 9px;border-radius:15px}
+.mini-metric b{font-size:21px}
+.mini-metric span{font-size:11.5px}
+
+.read-block{padding:19px 18px;border-radius:20px;margin-top:16px}
+.read-block > h3{font-size:12.5px;letter-spacing:.1em;gap:8px;margin-bottom:12px}
+.read-block > h3 i{font-size:15px}
+.read-block ul{gap:12px}
+.read-block li{font-size:15.5px;line-height:1.8;padding-left:17px}
+.read-block li::before{top:10px;width:6px;height:6px}
+.block-quote{font-size:16.5px;line-height:1.85;padding:16px 17px;border-radius:16px}
+.block-quote small{font-size:11.5px;margin-top:9px}
+.gold-time{padding:18px 17px;border-radius:20px;margin-top:16px;gap:13px}
+.gold-time .ico{width:40px;height:40px;border-radius:13px;font-size:18px}
+.gold-time h4{font-size:12.5px;margin-bottom:5px}
+.gold-time p{font-size:15px;line-height:1.75}
+.gold-time .when{font-size:13.5px}
+.warn{padding:15px 16px;border-radius:16px;font-size:14px;line-height:1.75;gap:10px}
+.disclaimer{font-size:11.5px;line-height:1.85;margin-top:24px}
+.bars{gap:11px}
+.bar-row{grid-template-columns:76px 1fr 44px}
+.bar-row .lab{font-size:12px}
+.bar-row .val{font-size:12px}
+
+/* 탭2·3 기존 컴포넌트 */
+.stamp{font-size:21px;padding:15px 22px}
+.stamp-sub{font-size:14px;line-height:1.75;max-width:330px}
+.combo-strip{font-size:13.5px;padding:14px 16px;border-radius:15px}
+.score-line .lab{font-size:11px}
+.score-line .num{font-size:14px}
+.step p{font-size:14.5px;line-height:1.8}
+.step h5{font-size:12px}
+.step .mark{width:28px;height:28px;font-size:11px}
+.reply-bubble{font-size:15.5px;line-height:1.8;padding:15px 17px}
+.reply-bubble small{font-size:11px}
+.msgs{gap:12px}
+.msg{padding:16px 16px;border-radius:17px}
+.msg .mtext{font-size:15.5px;line-height:1.8}
+.msg .mtype{font-size:10px;padding:4px 9px}
+.msg .mdesc{font-size:11.5px}
+.msg .copy{font-size:12px;padding:8px 13px}
+.reading{padding:15px 15px}
+.reading h4{font-size:15.5px}
+.reading p{font-size:14.5px;line-height:1.8}
+.reading .rc-pos{font-size:9.5px}
+.shuffle-bar .tip{font-size:12.5px}
+.deck-note{font-size:14px}
+.slot .sl{font-size:9.5px}
+.slot .sn{font-size:12.5px}
+.foot{margin-top:32px;padding-top:22px}
+.foot p{font-size:11.5px;max-width:335px;line-height:1.9}
+.foot .fbrand{font-size:12.5px}
+.foot .ck{font-size:12.5px}
+.toast{font-size:14px;padding:12px 20px}
+
+/* 확장 도구 */
+.dw-intro{font-size:14.5px;line-height:1.75;margin:0 4px 16px}
+.dw-sub{font-size:12px}
+.dw-chip{font-size:11px;padding:6px 13px;letter-spacing:.1em}
+.dw-big{font-size:52px}
+.dw-under{font-size:15px;line-height:1.8;max-width:335px}
+.dw-tag{font-size:11.5px;padding:5px 11px}
+.occ-num{font-size:76px}
+.occ-cap{font-size:11px}
+.occ-dots i{width:7px;height:7px}
+.meter{height:10px;margin-top:11px}
+.meter-scale{font-size:10px;margin-top:6px}
+.ems{gap:11px}
+.ems .row{grid-template-columns:66px 1fr 42px;font-size:13px;gap:9px}
+.ems .t{height:7px}
+.sig-grid{gap:9px}
+.sig{font-size:14px;padding:14px 12px;border-radius:15px;gap:8px}
+.sig em{font-size:17px}
+.sig-note{font-size:11.5px;margin-top:12px}
+.rb{font-size:15px;padding:14px 15px;gap:10px}
+.rb em{font-size:16px}
+.tl-seg{font-size:9px}
+.tl-notes{font-size:10px;margin-top:11px}
+.tl-mark b{font-size:8.5px;padding:2px 6px}
+.split{height:66px;border-radius:16px}
+.split b{font-size:22px}
+.split span{font-size:10px}
+.jr-dots{gap:7px;margin:16px 0 18px}
+.jr-dot{font-size:11px}
+.jr-mission{padding:20px 18px;border-radius:20px}
+.jr-mission .d{font-size:10.5px}
+.jr-mission h3{font-size:19px;line-height:1.42}
+.jr-mission p{font-size:14px;line-height:1.8}
+.jr-stamp{width:112px;height:112px;font-size:13px}
+.books{padding:20px 17px 18px;border-radius:22px}
+.books h3{font-size:16px}
+.books > p{font-size:11.5px}
+.book{padding:12px;gap:13px;grid-template-columns:48px 1fr auto;border-radius:14px}
+.book .cv{width:48px;height:66px;font-size:9.5px}
+.book b{font-size:14.5px}
+.book small{font-size:11.5px}
+.book .pr{font-size:12.5px}
+.promise{padding:24px 20px;border-radius:22px}
+.promise h4{font-size:14px}
+.promise p{font-size:12.5px;line-height:1.9}
+.promise p.quote{font-size:14px;line-height:1.9}
+.let-box{font-size:16px;line-height:1.95;padding:16px 17px;min-height:170px}
+.let-box::placeholder{font-size:14px}
+.let-count{font-size:10.5px}
+.let-priv{font-size:11.5px}
+.let-actions .btn{padding:16px 10px;font-size:15px}
+.talis{padding:18px 12px 16px}
+.talis .te{font-size:30px;margin-bottom:9px}
+.talis b{font-size:13px}
+.talis small{font-size:10.5px}
+.mem{padding:14px 15px;border-radius:15px}
+.mem p{font-size:13.5px;line-height:1.9}
+.mem .d{font-size:10px}
+
+/* 홈 — 큼직한 한 줄 카드 */
+.dw-home-lead{font-size:14px;line-height:1.8}
+.dw-now{font-size:12px;padding:8px 15px;gap:8px}
+.cat-head{font-size:12px;letter-spacing:.12em;margin:28px 2px 5px}
+.cat-note{display:block;font-size:12px;color:var(--txt-mute);margin:0 2px 12px;letter-spacing:-.01em}
+.quick-grid{display:grid;gap:9px;margin:16px 0 2px}
+.quick{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  padding:15px 16px;border-radius:18px;font-family:var(--sans);
+  background:linear-gradient(150deg,rgba(255,95,147,.13),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.1);transition:transform .16s,border-color .2s,background .2s;
+}
+.quick:hover{border-color:rgba(233,198,154,.35);background:linear-gradient(150deg,rgba(255,95,147,.18),rgba(255,255,255,.04))}
+.quick:active{transform:scale(.985)}
+.quick em{font-size:24px;flex:0 0 auto;line-height:1;filter:drop-shadow(0 4px 10px rgba(255,95,147,.35))}
+.quick span{flex:1;min-width:0}
+.quick b{display:block;font-size:15.5px;color:#fff;line-height:1.35;letter-spacing:-.02em;font-weight:700}
+.quick small{display:block;font-size:12px;color:var(--txt-mute);margin-top:4px;letter-spacing:-.01em}
+.quick i{font-style:normal;font-size:22px;color:var(--gold);opacity:.55;flex:0 0 auto}
+
+.feat-list{display:grid;gap:9px}
+.feat{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:16px 16px;min-height:0;border-radius:20px;
+}
+.feat .fi{
+  width:47px;height:47px;border-radius:15px;display:grid;place-items:center;
+  font-size:23px;line-height:1;flex:0 0 auto;filter:none;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);
+}
+.feat .ftxt{flex:1;min-width:0}
+.feat b{display:block;font-size:17px;line-height:1.35;padding:0;letter-spacing:-.02em}
+.feat small{display:block;font-size:12.5px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat .nw{
+  position:static;flex:0 0 auto;margin:0;font-size:8.5px;letter-spacing:.1em;
+  padding:4px 8px;border-radius:999px;
+}
+.feat .now-badge{
+  flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.04em;color:#9df5cf;
+  border:1px solid rgba(127,230,196,.4);background:rgba(127,230,196,.1);
+  padding:4px 8px;border-radius:999px;white-space:nowrap;
+}
+.feat .go{position:static;margin-left:2px;font-size:22px;line-height:1;color:var(--gold);opacity:.5;flex:0 0 auto}
+.feat::after{display:none}
+
+/* 호흡 */
+.br-ring{
+  position:relative;width:250px;height:250px;border-radius:50%;display:grid;place-items:center;margin:8px auto 0;
+  border:1px solid rgba(233,198,154,.2);
+  background:radial-gradient(circle,rgba(255,95,147,.1),transparent 70%);
+}
+.br-ring::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px dashed rgba(233,198,154,.16)}
+.br-core{
+  width:168px;height:168px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:radial-gradient(circle at 35% 28%,rgba(255,180,205,.4),rgba(255,95,147,.2) 55%,rgba(120,80,160,.22));
+  box-shadow:0 0 60px -8px rgba(255,95,147,.55),inset 0 0 34px rgba(255,255,255,.12);
+}
+.br-core span{font-family:var(--serif);font-size:40px;color:#fff;line-height:1}
+.br-core small{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.9);font-weight:700}
+.br-meta{text-align:center;font-size:12.5px;color:var(--txt-mute);margin-top:16px}
+.br-total{font-family:var(--serif);font-size:17px;color:var(--gold);letter-spacing:.06em}
+
+/* 오늘 시각 안내 */
+.dw-now{white-space:nowrap;justify-content:center}
+.dw-now b{white-space:nowrap}
+.dw-now-note{text-align:center;font-size:12px;color:var(--txt-mute);margin:9px 0 0;letter-spacing:-.01em}
+.occ-moon{font-size:30px;letter-spacing:.02em;margin:2px 0 6px}
+.occ-wrap{padding:4px 0 2px}
+.feat{flex-direction:row;align-items:center;text-align:left}
+.feat .ftxt{display:block}
+.tabs{padding:4px 30px 4px 4px}
+.tabs-wrap::before{transition:opacity .25s ease}
+.tabs-wrap.at-end::before{opacity:0}
+
+/* 한글 줄바꿈: 단어 중간에서 끊기지 않게 */
+body{word-break:keep-all;overflow-wrap:break-word}
+.quick b,.feat b,.read-block li,.dw-under,.hero p,.cat-note,.dw-home-lead{word-break:keep-all}
+/* 탭 끝 화살표 글리프 제거 — 잘린 칩과 페이드로 스크롤을 안내 */
+.tabs-wrap::before{display:none}

@@ -168,6 +168,13 @@
           again: () => { picked.length = 0; $$('[data-feel]', slot).forEach(b => b.classList.remove('sel')); go.disabled = true; $('#feelHint', slot).textContent = '지금 가장 가까운 마음을 골라 주세요'; D.resetPanel(p); }
         });
       });
+
+      D.presetFeel = function (id) {
+        const form = $('.dw-form', p);
+        if (form.hidden) D.resetPanel(p);
+        const el = $(`[data-feel="${id}"]`, p);
+        if (el) { el.click(); try { el.scrollIntoView({ block: 'center' }); } catch (e) {} }
+      };
     }
   };
 
@@ -238,7 +245,7 @@
       const slot = $('.dw-form-card', p);
       slot.innerHTML = `<div class="card">
         <div class="sig-grid">
-          ${QUESTIONS.map(q => `<button class="sig" type="button" data-q="${q.id}" style="min-height:64px"><em>❔</em><span>${q.q}<small style="display:block;font-size:9px;color:var(--txt-mute);margin-top:2px">${q.sub}</small></span></button>`).join('')}
+          ${QUESTIONS.map(q => `<button class="sig" type="button" data-q="${q.id}" style="min-height:64px"><em>❔</em><span>${q.q}<small style="display:block;font-size:12px;color:var(--txt-mute);margin-top:2px">${q.sub}</small></span></button>`).join('')}
         </div>
         <p class="sig-note">답은 그 사람도 모를 수 있어요. 그래도 물어보는 것만으로 마음이 놓일 때가 있어요.</p>
       </div>`;
@@ -365,7 +372,7 @@
                 <button class="btn" id="tmrAgain">🌙 하루 더 멈추기</button>
                 <button class="btn ghost" id="tmrCensor">🛑 선톡 검열</button>
               </div>
-              <button class="btn ghost" id="tmrReset" style="margin-top:9px;font-size:11px">타이머 끝내기</button>
+              <button class="btn ghost" id="tmrReset" style="margin-top:9px;font-size:12.5px">타이머 끝내기</button>
               <p class="disclaimer">조금 나아졌다면, 그걸로 충분해요.</p>
             </div>`);
           $('#tmrAgain', p).onclick = () => { const now = Date.now(); D.store.set(PAUSE_KEY, { start: now, end: now + 86400000 }); Sound.reveal(); render(); };
@@ -518,21 +525,21 @@
             </div>
             ${justDone ? `
               <div class="jr-stamp-wrap"><div class="jr-stamp">🌙<br>Day ${justDone}<br>완료</div></div>
-              <p class="block-quote" style="font-size:13px">${praise}<br><span style="font-size:11px;color:var(--txt-dim)">${streak > 1 ? `연속 ${streak}일째 — 스스로를 챙기는 습관이 되고 있어요.` : '오늘의 한 걸음이 마음의 자리를 조금 비워 주었어요.'}</span></p>
+              <p class="block-quote" style="font-size:13px">${praise}<br><span style="font-size:12.5px;color:var(--txt-dim)">${streak > 1 ? `연속 ${streak}일째 — 스스로를 챙기는 습관이 되고 있어요.` : '오늘의 한 걸음이 마음의 자리를 조금 비워 주었어요.'}</span></p>
             ` : ''}
             <div class="jr-mission">
               <div class="d">DAY ${job.d} · ${job.tag}</div>
               <h3>${job.title}</h3>
               <p>${job.why}</p>
-              <p style="font-size:11px;color:var(--txt-mute)">${job.how}</p>
-              ${job.d === 3 || job.d === 13 ? `<button class="btn ghost" style="margin-top:10px;font-size:11.5px;padding:9px" data-act="letter">💌 편지 쓰러 가기</button>` : ''}
+              <p style="font-size:12.5px;color:var(--txt-mute)">${job.how}</p>
+              ${job.d === 3 || job.d === 13 ? `<button class="btn ghost" style="margin-top:10px;font-size:12.5px;padding:9px" data-act="letter">💌 편지 쓰러 가기</button>` : ''}
             </div>
             ${doneToday && !justDone ? `<p class="dw-under" style="margin-top:12px">오늘의 미션은 이미 완료했어요. 내일 또 한 걸음 걸어요 🌙</p>` : `
               <button class="btn" data-act="finish" style="margin-top:14px">오늘의 미션 완료!</button>
               <p class="btn-hint">완료하면 이 기기에만 기록돼요 · 로그인 없음</p>`}
             <div class="read-block" style="text-align:left">
               <h3><i>🌿</i>이 여정에 대해</h3>
-              <p style="margin:0;font-size:11px;line-height:1.8;color:var(--txt-mute)">잊기 위한 챌린지가 아니에요. 좋았던 기억을 고맙게 떠나보내는 연습이에요. 하루 쉬어도 괜찮아요. 다시 오면 이어서 걸을 수 있어요.</p>
+              <p style="margin:0;font-size:12.5px;line-height:1.8;color:var(--txt-mute)">잊기 위한 챌린지가 아니에요. 좋았던 기억을 고맙게 떠나보내는 연습이에요. 하루 쉬어도 괜찮아요. 다시 오면 이어서 걸을 수 있어요.</p>
             </div>
             <div class="btn-row" style="margin-top:12px">
               <button class="btn ghost" data-act="share2">📤 여정 나누기</button>

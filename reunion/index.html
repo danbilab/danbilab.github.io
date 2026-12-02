@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="reunion_apple_touch_icon_180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="reunion_icon_192.png">
 <title>마음의 새벽 · 새벽 2시 재회 연구소 | 단비랩</title>
-<meta name="description" content="마음의 새벽 — 혼자여도 괜찮은, 마음을 내려놓는 공간. 내 마음 번역기·묻지 못한 질문·보내지 못할 편지·24시간 타이머·14일 마음 회복 여정부터 재회 확률·타로·선톡 판독까지. 단비랩(DANBI LAB) 무료 웹앱, 로그인 없음.">
+<meta name="description" content="마음의 새벽 — 혼자여도 괜찮은, 마음을 내려놓는 공간. 새벽 마음 응급실·내 마음 번역기·묻지 못한 질문·보내지 못할 편지·기억의 서랍·14일 마음 회복 여정부터 재회 확률·타로·선톡 판독까지. 단비랩(DANBI LAB) 무료 웹앱, 로그인 없음.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="단비랩 (DANBI LAB)">
 <meta property="og:locale" content="ko_KR">
@@ -78,21 +78,6 @@ body::before{
     linear-gradient(180deg,#0a0711 0%,#07050b 46%,#0a0610 100%);
   filter:saturate(1.05);
 }
-body::after{
-  content:"";
-  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.33'/%3E%3C/svg%3E");
-  mix-blend-mode:overlay;
-}
-.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.stars i{
-  position:absolute;display:block;width:2px;height:2px;border-radius:50%;
-  background:#fff8ee;opacity:.0;
-  box-shadow:0 0 6px 1px rgba(255,214,222,.55);
-  animation:twinkle var(--dur,7s) ease-in-out infinite;
-  animation-delay:var(--delay,0s);
-}
-@keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:.85;transform:scale(1)}}
 @keyframes floatSlow{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
 
 /* ============ LAYOUT ============ */
@@ -610,8 +595,6 @@ details.how p b{color:var(--txt-dim)}
 <link rel="stylesheet" href="dawn-tools.css?v=20261202">
 </head>
 <body>
-<div class="stars" id="stars" aria-hidden="true"></div>
-
 <header class="topbar">
   <div class="wrap">
     <div class="toprow">
@@ -642,9 +625,11 @@ details.how p b{color:var(--txt-dim)}
     <nav class="tabs-wrap" aria-label="마음의 새벽 메뉴">
       <div class="tabs" role="tablist" aria-label="마음의 새벽 탭">
         <button class="tab on" role="tab" aria-selected="true" data-tab="0" id="tabBtn0"><em>🏠</em><span>홈</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="16" id="tabBtn16"><em>🆘</em><span>응급</span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="12" id="tabBtn12"><em>💬</em><span>마음</span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="13" id="tabBtn13"><em>💭</em><span>질문</span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="9" id="tabBtn9"><em>💌</em><span>편지</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="17" id="tabBtn17"><em>🗂️</em><span>서랍</span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="14" id="tabBtn14"><em>⏰</em><span>24시간</span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="15" id="tabBtn15"><em>🌱</em><span>14일</span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="11" id="tabBtn11"><em>🧧</em><span>부적</span></button>
@@ -730,6 +715,8 @@ details.how p b{color:var(--txt-dim)}
     <section class="panel" id="p13" role="tabpanel" aria-labelledby="tabBtn13"></section>
     <section class="panel" id="p14" role="tabpanel" aria-labelledby="tabBtn14"></section>
     <section class="panel" id="p15" role="tabpanel" aria-labelledby="tabBtn15"></section>
+    <section class="panel" id="p16" role="tabpanel" aria-labelledby="tabBtn16"></section>
+    <section class="panel" id="p17" role="tabpanel" aria-labelledby="tabBtn17"></section>
   </div>
 
   <section class="promise">
@@ -1560,22 +1547,6 @@ const dayAt = (offset) => {
 const esc = (s='') => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- 별 배경 ---------- */
-(function starsInit(){
-  const box = $('#stars'); if(!box) return;
-  const frag = document.createDocumentFragment();
-  for (let i=0;i<46;i++){
-    const s = document.createElement('i');
-    s.style.left = (Math.random()*100).toFixed(2)+'%';
-    s.style.top = (Math.random()*92).toFixed(2)+'%';
-    s.style.setProperty('--dur', (5+Math.random()*8).toFixed(1)+'s');
-    s.style.setProperty('--delay', (-Math.random()*9).toFixed(1)+'s');
-    const sc = 0.6 + Math.random()*1.5; s.style.transform = `scale(${sc.toFixed(2)})`;
-    frag.appendChild(s);
-  }
-  box.appendChild(frag);
-})();
-
 /* ---------- 사운드 ---------- */
 const Sound = (() => {
   let ctx = null, muted = localStorage.getItem('danbi_mute') === '1', armed = false;
@@ -1843,7 +1814,9 @@ const HERO = {
   12: ['내 마음은<br>어떤 말을 하고 있을까', '모순되고 복잡한 감정을 골라 보세요.<br>정답이 아니라, <b>나를 이해하기 위한 거울</b>이에요.'],
   13: ['그 사람에게<br>묻지 못한 질문', '왜 변했을까, 정말 사랑했을까, 내 탓이었을까.<br>대신 <b>마음의 관점</b>에서 같이 들여다볼게요.'],
   14: ['딱 24시간만,<br>연락 버튼 앞에서', '새벽의 충동은 몇 시간이면 지나가요.<br><b>나를 위한 숨 고르기</b>를 시작해 보세요.'],
-  15: ['14일 동안,<br>마음을 안아주는 시간', '억지로 잊지 않아도 괜찮아요.<br>좋았던 기억을 하나씩 <b>고맙게 떠나보내는</b> 시간이에요.']
+  15: ['14일 동안,<br>마음을 안아주는 시간', '억지로 잊지 않아도 괜찮아요.<br>좋았던 기억을 하나씩 <b>고맙게 떠나보내는</b> 시간이에요.'],
+  16: ['지금 많이 힘들다면,<br>3분만 숨을 골라요', '연락하고 싶거나 눈물이 날 때.<br><b>4초 들이마시고, 4초 멈추고, 6초 내쉬어요.</b>'],
+  17: ['기억은 지우는 게 아니라,<br>분류하는 거예요', '떠오르는 기억 하나를 적고<br><b>간직</b>하거나 <b>고맙게 떠나보내</b> 보세요.']
 };
 
 function switchTab(n, scroll=true){
@@ -1895,22 +1868,6 @@ function paintBG(ctx, w, h, hue='rose'){
     rg.addColorStop(0,col); rg.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle = rg; ctx.fillRect(0,0,w,h);
   });
-  // grain
-  ctx.save(); ctx.globalAlpha = .05;
-  for (let i=0;i<1400;i++){
-    ctx.fillStyle = Math.random()>.5 ? '#fff' : '#000';
-    ctx.fillRect(Math.random()*w, Math.random()*h, 1.6, 1.6);
-  }
-  ctx.restore();
-  // stars
-  ctx.save();
-  for (let i=0;i<70;i++){
-    const x = Math.random()*w, y = Math.random()*h*0.9, r = Math.random()*1.9+0.5;
-    ctx.globalAlpha = Math.random()*0.65+0.15;
-    ctx.fillStyle = '#fff3ee';
-    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-  }
-  ctx.restore();
 }
 
 function goldFrame(ctx, w, h, pad=44){
@@ -3020,6 +2977,7 @@ document.addEventListener('DOMContentLoaded', boot);
 <script src="dawn-a.js?v=20261202"></script>
 <script src="dawn-b.js?v=20261202"></script>
 <script src="dawn-c.js?v=20261202"></script>
+<script src="dawn-d.js?v=20261202"></script>
 <script>
 /* 확장 도구 8종 초기화 (코어가 모두 로드된 뒤) */
 function danbiInitTools() {
