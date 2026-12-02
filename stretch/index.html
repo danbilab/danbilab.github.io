@@ -1559,6 +1559,8 @@ h1.hero-t{max-width:88%}
 
   /* ---------------- 동작 시범 (3D 일러스트 2컷 크로스페이드) ---------------- */
   const poseViews = [];
+  const POSE_V = '4';   // poses/*.webp 캐시 버전 (이미지 교체 시 함께 올림)
+  const poseURL = (id, n) => 'poses/' + id + '_' + n + '.webp?v=' + POSE_V;
   const FADE_MS = 2100;    // 시작↔끝 포즈 전환 주기 (약 2.1초)
   const FADE = 340;        // 한 번 바뀔 때 부드럽게 겹치는 시간
   function dropPoseViewsFor(host) {
@@ -1573,8 +1575,8 @@ h1.hero-t{max-width:88%}
     img1.className = 'pose on'; img2.className = 'pose';
     img1.alt = ex.name + ' 시작 자세'; img2.alt = ex.name + ' 끝 자세';
     img1.decoding = 'async'; img2.decoding = 'async';
-    img1.src = 'poses/' + ex.id + '_1.webp';
-    img2.src = 'poses/' + ex.id + '_2.webp';
+    img1.src = poseURL(ex.id, 1);
+    img2.src = poseURL(ex.id, 2);
     host.appendChild(img1); host.appendChild(img2);
     const v = { host, b: img2, t: 0, animate: animate !== false };
     poseViews.push(v);
@@ -1796,7 +1798,7 @@ h1.hero-t{max-width:88%}
     $('#heroStart').dataset.routine = rtId;
     // 히어로 캐릭터
     if (!$('#heroArt').firstChild) {
-      $('#heroArt').innerHTML = '<img src="poses/reach_2.webp" alt="" width="98" height="98">';
+      $('#heroArt').innerHTML = '<img src="' + poseURL('reach', 2) + '" alt="" width="98" height="98">';
     }
     refreshToday();
   }
@@ -1839,7 +1841,7 @@ h1.hero-t{max-width:88%}
     const list = EX.filter(e => e.cat === state.cat);
     $('#moveList').innerHTML = list.map((e, i) => `
       <button class="mrow" data-ex="${e.id}">
-        <span class="thumb"><img src="poses/${e.id}_1.webp" alt="" width="62" height="62" loading="lazy" decoding="async"></span>
+        <span class="thumb"><img src="${poseURL(e.id, 1)}" alt="" width="62" height="62" loading="lazy" decoding="async"></span>
         <span class="txt"><b>${i + 1}. ${e.name}</b><span>${e.target}</span><em>${e.dose}</em>${e.propShort ? `<em class="pp">🧺 ${e.propShort}</em>` : ''}</span>
         <span class="state ${isDone('move:' + e.id) ? 'done' : ''}">${isDone('move:' + e.id) ? '✅' : '›'}</span>
       </button>`).join('');
@@ -2153,7 +2155,7 @@ h1.hero-t{max-width:88%}
       cb && cb();
     };
     img.onerror = () => { cb && cb(); };
-    img.src = 'poses/' + ex.id + '_1.webp';
+    img.src = poseURL(ex.id, 1);
   }
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
