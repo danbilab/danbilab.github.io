@@ -1165,7 +1165,7 @@ h1.hero-t{max-width:88%}
   function propGeom(J, kind) {
     const floor = Math.max(J.toeL.y, J.toeR.y, J.ankleL.y, J.ankleR.y) + 3;
     if (kind === 'towel') {
-      return { A: J.handL, B: J.handR, sag: Math.min(12, Math.hypot(J.handR.x - J.handL.x, J.handR.y - J.handL.y) * .14), floor };
+      return { A: J.handL, B: J.handR, sag: Math.min(16, Math.hypot(J.handR.x - J.handL.x, J.handR.y - J.handL.y) * .2), floor };
     }
     if (kind === 'towelFoot') {
       const h = pMid(J.handL, J.handR);
@@ -1218,8 +1218,8 @@ h1.hero-t{max-width:88%}
   function buildProp(kind, gb, gf) {
     const mk = (g, tag, attrs) => { const n = el(tag, attrs); g.appendChild(n); return n; };
     if (kind === 'towel' || kind === 'towelFoot') {
-      const edge = mk(gf, 'path', { fill: 'none', stroke: C.outline, 'stroke-width': 13.6, 'stroke-linecap': 'round', opacity: .9 });
-      const outer = mk(gf, 'path', { fill: 'none', stroke: PC.towel, 'stroke-width': 11, 'stroke-linecap': 'round' });
+      const edge = mk(gf, 'path', { fill: 'none', stroke: C.outline, 'stroke-width': 12.2, 'stroke-linecap': 'round', opacity: .9 });
+      const outer = mk(gf, 'path', { fill: 'none', stroke: PC.towel, 'stroke-width': 9.6, 'stroke-linecap': 'round' });
       const inner = mk(gf, 'path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .9 });
       return {
         update(J) {
@@ -1939,8 +1939,8 @@ h1.hero-t{max-width:88%}
       poses: [
         P({ px: 190, py: 256, rot: 270, view: 'side', face: 1, neck: 2, s1: 2, s2: 2,
             armL: [70, 30], armR: [66, 34], legL: [62, 102], legR: [58, 106], belly: 0 }),
-        P({ px: 190, py: 256, rot: 270, view: 'side', face: 1, neck: 2, s1: -1, s2: -1,
-            armL: [70, 30], armR: [66, 34], legL: [62, 102], legR: [58, 106], belly: 4 })
+        P({ px: 190, py: 256, rot: 270, view: 'side', face: 1, neck: 4, s1: -3, s2: -3,
+            armL: [72, 28], armR: [68, 32], legL: [62, 102], legR: [58, 106], belly: 11 })
       ], cycle: 9000
     },
 
