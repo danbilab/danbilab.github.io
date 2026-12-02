@@ -151,7 +151,7 @@
   const HEAD_SIDE =
     '<circle cx="-15" cy="-10.6" r="6.4" fill="' + C.hair2 + '" stroke="' + C.outline + '" stroke-width="1.9"/>' +
     '<circle r="20" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="2.1"/>' +
-    '<path d="M18.6 -5.4 C19.6 -14 12 -21.2 1.6 -21 C-8 -20.8 -16.6 -15.6 -18.6 -6.6 C-13.4 -13.4 -4.6 -15.6 4.4 -14 C11 -12.8 16.2 -9.8 18.6 -5.4 Z" fill="' + C.hair + '" stroke="' + C.outline + '" stroke-width="1.9" stroke-linejoin="round"/>' +
+    '<path d="M18.6 -5.4 C19.6 -14 12 -21.2 1.6 -21 C-8.6 -20.8 -17.4 -15.6 -18.2 -7 C-18.4 -2.6 -16.8 .6 -14.9 2.4 C-13.8 -2.2 -12.2 -6.4 -9.8 -9 C-4.4 -13.6 -1.6 -14.4 4.4 -14 C11 -12.8 16.2 -9.8 18.6 -5.4 Z" fill="' + C.hair + '" stroke="' + C.outline + '" stroke-width="1.9" stroke-linejoin="round"/>' +
     '<path d="M13 -15.4 C8 -18 -2 -17.6 -8 -14.4" fill="none" stroke="' + C.hair2 + '" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>' +
     '<path d="M-3.6 .6 C-1.2 1 -0.6 3.2 -2.1 4.3" fill="none" stroke="' + C.skinLine + '" stroke-width="1.5" stroke-linecap="round"/>' +
     '<path d="M16.9 -3.2 C18.9 -2.2 20.6 .2 20.4 2 C20.2 3.6 18.2 3.8 16.9 3.1" fill="' + C.skin + '" stroke="' + C.outline + '" stroke-width="1.7" stroke-linejoin="round"/>' +
