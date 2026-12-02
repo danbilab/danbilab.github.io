@@ -48,8 +48,8 @@
     o.headC = add(o.neckTop, V(a3), HEADR + 1);
     o.headA = a3;
     const upA = V(a2);
-    o.shL = add(add(o.chest, V(a2), 3.5), side, -12);
-    o.shR = add(add(o.chest, V(a2), 3.5), side, 12);
+    o.shL = add(add(o.chest, V(a2), -1.5), side, -11);
+    o.shR = add(add(o.chest, V(a2), -1.5), side, 11);
     o.shL = add(o.shL, upA, shrug * 0.9);
     o.shR = add(o.shR, upA, shrug * 0.9);
     o.spineA = a2;
