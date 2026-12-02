@@ -37,7 +37,7 @@
     for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? '' : 'off') + '">★</span>';
     return '<span class="stars" aria-label="별점 ' + n + '점">' + s + '</span>';
   }
-  function starsOf(v) { return v >= 90 ? 5 : v >= 78 ? 4 : v >= 64 ? 3 : v >= 52 ? 2 : 1; }
+  function starsOf(v) { return v >= 90 ? 5 : v >= 80 ? 4 : v >= 70 ? 3 : v >= 60 ? 2 : 1; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   var toastTimer;
@@ -94,7 +94,7 @@
     var score = Math.round((RELS[rel.type] + eS[diff]) * 10) / 10;
     return { m: now.getMonth() + 1, gz: gz, rel: rel, god: god, el: el, score: score, level: score >= 3 ? 'good' : score >= 0.6 ? 'ok' : 'care' };
   }
-  function mScore(base, m) { return clamp(Math.round(base + m.score * 2.4), 46, 96); }
+  function mScore(base, m) { return clamp(Math.round(base + m.score * 2.1), 68, 96); }
 
   var REL_CARE = {
     chung: '부딪히는 달이에요. 큰 결정과 큰 지출은 하루만 미뤄 보세요.',
@@ -190,8 +190,8 @@
 
   function qHealth(r) {
     var m = monthInfo(r), h = IX.health(r);
-    var base = m.level === 'good' ? 84 : m.level === 'ok' ? 74 : 62;
-    var s = clamp(base + (r.strength.label === '신강' ? 4 : 0), 50, 95);
+    var base = m.level === 'good' ? 88 : m.level === 'ok' ? 80 : 72;
+    var s = clamp(base + (r.strength.label === '신강' ? 4 : 0), 68, 95);
     var relTip = {
       chung: '일정이 몰리기 쉬운 달이에요. 잠을 줄이는 일부터 줄이세요.',
       hyung: '긴장이 오래가는 달이에요. 하루 한 번은 온전히 쉬어 주세요.',
@@ -245,7 +245,7 @@
     var il = r.ilju, dm = r.dayMaster;
     var el = r.elements;
     var spread = Math.max.apply(null, el.map(function (e) { return e.pct; })) - Math.min.apply(null, el.map(function (e) { return e.pct; }));
-    var balance = clamp(Math.round(100 - spread * 1.15), 52, 97);
+    var balance = clamp(Math.round(100 - spread * 0.95), 70, 97);
     return {
       kicker: '내 사주 총평 · ' + r.yearAnimal + '띠 · ' + r.dayGanKo + '일생',
       h1: il ? il.k : dm.kw[0] + ' 사람',
@@ -265,7 +265,7 @@
     var best = mon.best.map(function (x) { return x.m; });
     var care = mon.care.map(function (x) { return x.m; });
     var good = best.length;
-    var s = clamp(58 + good * 8, 52, 94);
+    var s = clamp(70 + good * 6, 68, 94);
     return {
       kicker: '2027년 흐름', h1: good >= 3 ? '새 일을 펼치기 좋은 해예요' : good === 2 ? '한 해를 정리하며 가는 해예요' : '쉬엄쉬엄 채워 가는 해예요',
       score: s, scoreLabel: '2027년 흐름 지수', stars: starsOf(s),
@@ -402,7 +402,7 @@
     if (!ART[artKey]) artKey = 'star';
     var p = PAL[pal];
     var id = 'dbg-' + pal;
-    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+    return '<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/></linearGradient></defs>' +
       '<rect width="120" height="120" fill="url(#' + id + ')"/>' +
@@ -495,6 +495,8 @@
     });
     $('#homeTitle').textContent = tab.title;
     $('#homeSub').textContent = tab.sub;
+    var bl = $('#birthLine');
+    if (bl) bl.hidden = !state.birth || ['saju', 'daily', 'compat'].indexOf(state.cat) < 0;
   }
 
   function renderChips() {
@@ -672,17 +674,23 @@
     var deep = $('#deepSlot');
     if (deep) deep.innerHTML = deepHtml(card, r);
     var fb = $('#fullReportBtn');
-    if (fb) fb.addEventListener('click', function () { showFullReport(main); });
+    if (fb) {
+      var opened = false;
+      fb.addEventListener('click', function () {
+        if (opened) { hideFullReport(); opened = false; fb.textContent = '사주 전체 리포트 펼치기'; }
+        else { showFullReport(main); opened = true; fb.textContent = '사주 전체 리포트 접기'; }
+      });
+    }
     var nm = $('#nameMountLive');
     if (nm) { try { IX.mountNaming(nm, r); } catch (e) { } }
   }
 
   function elBarHtml(r) {
     var bar = r.elements.map(function (e) {
-      return '<i style="width:' + e.pct + '%;background:' + (ELC[e.key] || '#ccc') + '"></i>';
+      return '<i style="width:' + Math.round(e.pct) + '%;background:' + (ELC[e.key] || '#ccc') + '"></i>';
     }).join('');
     var leg = r.elements.map(function (e) {
-      return '<span><i style="background:' + (ELC[e.key] || '#ccc') + '"></i>' + ELW[e.key] + ' <b>' + e.pct + '%</b></span>';
+      return '<span><i style="background:' + (ELC[e.key] || '#ccc') + '"></i>' + ELW[e.key] + ' <b>' + Math.round(e.pct) + '%</b></span>';
     }).join('');
     return '<div class="el-bar" role="img" aria-label="오행 비율">' + bar + '</div><div class="el-legend">' + leg + '</div>';
   }
@@ -773,6 +781,16 @@
     slot.appendChild(res);
     res.hidden = false;
     if (res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function hideFullReport() {
+    var res = $('#sajuResult');
+    var slot = $('#fullReportSlot');
+    if (res && res.parentNode === slot) {
+      $('#panel-saju').appendChild(res);
+      res.hidden = true;
+    }
+    if (slot) slot.parentNode.removeChild(slot);
   }
 
   /* ---------- 정보형 카드 (손금 특징) ---------- */

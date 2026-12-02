@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/app.css?v=20261202LIGHT2">
+<link rel="stylesheet" href="./css/app.css?v=20261202LIGHT3">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"단비 운세","url":"https://danbilab.github.io/saju-tarot/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"단비랩 DanbiLab","url":"https://smartstore.naver.com/danbilab"},"description":"오늘의 운세·이번 달 운세·사주·타로·궁합·손금·관상을 무료로 보는 웹앱. 회원가입 없이 브라우저에서만 계산합니다."}
@@ -206,12 +206,14 @@
         </div>
       </div>
     </div>
-    <div class="mt14">
-      <span class="label">자주 묻는 질문 <em>고르면 그 질문에 맞춰 읽어 드려요</em></span>
-      <div class="chip-grid mt8" id="tarotQuestion"></div>
-      <input type="text" id="tarotCustom" maxlength="60" placeholder="직접 질문을 적어 보세요 — 예: 그 사람과 이번 달에 만날 수 있을까?" hidden>
-    </div>
-    <div class="divider"></div>
+    <details class="acc" style="margin-top:14px">
+      <summary>질문까지 정할까요? (선택)</summary>
+      <div class="acc-body">
+        <p class="acc-lead">질문을 고르면 그 질문에 맞춰 읽어 드려요. 그냥 뽑아도 괜찮아요.</p>
+        <div class="chip-grid" id="tarotQuestion"></div>
+        <input type="text" id="tarotCustom" maxlength="60" placeholder="직접 질문을 적어 보세요 — 예: 그 사람과 이번 달에 만날 수 있을까?" hidden>
+      </div>
+    </details>
     <div class="row-between">
       <p class="note" id="tarotHint">아래 카드 더미에서 마음을 정하고 한 장을 눌러 주세요.</p>
       <button class="btn btn-ghost btn-sm" id="tarotReset" type="button">↻ 카드 다시 섞기</button>
@@ -403,7 +405,7 @@
 <script src="./js/insight.js?v=20261202I18N8"></script>
 <script src="./js/six.js?v=20261202I18N8"></script>
 <script src="./js/aime.js?v=20261202I18N8"></script>
-<script src="./js/app.js?v=20261202LIGHT2"></script>
-<script src="./js/light.js?v=20261202LIGHT2"></script>
+<script src="./js/app.js?v=20261202LIGHT3"></script>
+<script src="./js/light.js?v=20261202LIGHT3"></script>
 </body>
 </html>

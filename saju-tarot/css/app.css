@@ -28,9 +28,9 @@
   --shadow:0 1px 2px rgba(17,24,39,.04), 0 10px 30px rgba(17,24,39,.06);
   --r-lg:20px; --r-md:14px; --r-sm:10px;
 
-  --sans:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
-  --serif:'Noto Sans KR',system-ui,-apple-system,sans-serif;
-  --latin:'Noto Sans KR',system-ui,sans-serif;
+  --sans:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',Roboto,sans-serif;
+  --serif:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',-apple-system,system-ui,sans-serif;
+  --latin:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
 }
 
 *{box-sizing:border-box}
