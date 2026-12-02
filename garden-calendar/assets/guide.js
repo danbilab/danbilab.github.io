@@ -321,7 +321,7 @@
     crop: '체리 · 쌍둥이 체리',
     tip: '서늘한 곳에 두고 드시기 전에 씻어 주세요.',
     link: 'https://smartstore.naver.com/danbilab',
-    phone: '031-000-0000'
+    phone: ''
   };
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }

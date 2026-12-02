@@ -440,6 +440,9 @@ section[id]{scroll-margin-top:118px}
   transition:border-color .2s,box-shadow .2s;
 }
 .search-input::placeholder{color:#9aa79b;font-size:16px}
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+
 .search-input:focus{outline:none;border-color:var(--green-600);box-shadow:0 0 0 4px rgba(58,107,72,.12)}
 .search-clear{position:absolute;right:10px;width:34px;height:34px;border-radius:50%;background:var(--cream-2);color:var(--ink-2);font-size:19px;line-height:1;display:grid;place-items:center}
 .search-clear:hover{background:var(--green-100)}
