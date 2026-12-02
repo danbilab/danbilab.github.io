@@ -2247,7 +2247,7 @@ h1.hero-t{max-width:88%}
       return;
     }
     if (el.dataset.cat) { state.cat = el.dataset.cat; show('cat'); beep(620, .07, .03); return; }
-    if (el.dataset.ex) { openMove(el.dataset.ex); return; }
+    if (el.dataset.ex) { if (el.id === 'moveNext') return; openMove(el.dataset.ex); return; }
     if (el.dataset.routine !== undefined && el.dataset.routine !== '') {
       if (el.id === 'rtStart' || el.id === 'heroStart') return;
       openRoutine(el.dataset.routine); return;
