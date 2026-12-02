@@ -16,7 +16,7 @@ html,body{margin:0;background:#FFF8F1;font-family:"Pretendard","Noto Sans KR",sa
 </style></head>
 <body>
 <div id="grid"></div>
-<iframe id="i" src="index.html"></iframe>
+<iframe id="i"></iframe>
 <script>
 window.addEventListener('load', () => {
   const q = new URLSearchParams(location.search);
@@ -53,8 +53,7 @@ window.addEventListener('load', () => {
     });
     document.title = 'rig dev · ' + list.length;
   };
-  fr.addEventListener('load', go);
-  if (fr.contentDocument && fr.contentDocument.readyState === 'complete') go();
+
 });
 </script>
 </body></html>
