@@ -108,7 +108,7 @@
     var url = shareURL();
     var payload = {
       title: '단비 농촌·텃밭 만능 도우미',
-      text: TAB_NAME[key] + '부터 제철 채소 보관법·병해충 진단·농업 지원금·생산자 QR까지 한 화면에서. 무료, 회원가입 없음.',
+      text: '파종 시기와 물주기, 제철 채소 보관법 20가지, 병해충 진단, 농업 지원금, 생산자 QR까지 한 화면에서. 무료, 회원가입 없음.',
       url: url
     };
     if (navigator.share) {
