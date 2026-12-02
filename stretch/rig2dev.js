@@ -294,12 +294,15 @@
       gg.append(shoe, sole, cuff);
       g.append(gg);
       return {
-        set(at, ang) { gg.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')'); },
+        set(at, ang, sq) {
+          gg.setAttribute('transform', 'translate(' + at.x.toFixed(1) + ' ' + at.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')' + (sq ? ' scale(' + sq[0] + ' ' + sq[1] + ')' : ''));
+        },
         fill(c) { shoe.setAttribute('fill', c); }
       };
     }
 
     /* --- 몸통 --- */
+    const neck = chain(gBody, 10.5, C.skin);
     const torso = el('path', { fill: C.shirt, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round' });
     const shorts = el('path', { fill: C.pants, stroke: C.outline, 'stroke-width': LW, 'stroke-linejoin': 'round' });
     gBody.append(torso);
@@ -308,7 +311,6 @@
     gBody.append(shortsHi);
 
     /* --- 머리 --- */
-    const neck = chain(gBody, 10.5, C.skin);
     const headF = el('g', { class: 'head-front' });
     const headS = el('g', { class: 'head-side' });
     headF.innerHTML = HEAD_FRONT;
@@ -351,7 +353,7 @@
       fHand.set(J.wristL, J.foreAL);
       fThigh.set(J.hipL, J.kneeL);
       fShin.set(J.kneeL, J.ankleL);
-      fFoot.set(J.ankleL, J.footAL);
+      fFoot.set(J.ankleL, J.footAL, side ? null : [1.14, .92]);
 
       // 몸통
       torso.setAttribute('d', roundedPoly(torsoGeom(J, p), 8));
@@ -366,7 +368,7 @@
       // 앞쪽 다리·팔
       nThigh.set(J.hipR, J.kneeR);
       nShin.set(J.kneeR, J.ankleR);
-      nFoot.set(J.ankleR, J.footAR);
+      nFoot.set(J.ankleR, J.footAR, side ? null : [1.14, .92]);
       nuArm.set(J.shR, J.elbowR);
       nfArm.set(J.elbowR, J.wristR);
       nHand.set(J.wristR, J.foreAR);
