@@ -19,7 +19,7 @@
     shoe: '#5B4238', shoeFar: '#3D2C26', sole: '#E9D3C0',
     hair: '#3A2C29', hair2: '#4A3833',
     ink: '#2A2330', blush: '#FF9E9E',
-    matTop: '#E1EDE5', matBody: '#C5D9CB', matEdge: '#A6C1B2',
+    matTop: '#DCEAE0', matBody: '#BDD5C5', matEdge: '#9DBBAA',
     shadow: '#2A2330'
   };
 
@@ -122,7 +122,7 @@
   function shortsGeom(J) {
     const sp1 = norm({ x: J.mid.x - J.pelvis.x, y: J.mid.y - J.pelvis.y });
     const q1 = perp(sp1);
-    const waist = add(J.pelvis, sp1, 13.5);
+    const waist = add(J.pelvis, sp1, 11.5);
     return [
       add(add(J.pelvis, q1, -14.4), sp1, -3),
       add(waist, q1, -14.2),
@@ -176,7 +176,7 @@
 
     const matBody = el('rect', { fill: C.matBody });
     const matTop = el('rect', { fill: C.matTop });
-    const matEdge = el('line', { stroke: C.matEdge, 'stroke-width': 1.6 });
+    const matEdge = el('line', { stroke: C.matEdge, 'stroke-width': 1.8 });
     const shade = el('ellipse', { fill: C.shadow, opacity: .10 });
     gBg.append(matBody, matTop, matEdge, shade);
 
@@ -314,8 +314,8 @@
       const vb = cam.vb;
       const x0 = vb ? vb.x - 40 : -120, x1 = vb ? vb.x + vb.w + 40 : 440;
       const matW = x1 - x0;
-      set(matTop, { x: x0, y: floor, width: matW, height: 5.5 });
-      set(matBody, { x: x0, y: floor + 5.5, width: matW, height: 8.5 });
+      set(matTop, { x: x0, y: floor, width: matW, height: 6 });
+      set(matBody, { x: x0, y: floor + 6, width: matW, height: 12 });
       set(matEdge, { x1: x0, y1: floor, x2: x1, y2: floor });
       // 접지 그림자
       let minX = 1e9, maxX = -1e9, hit = false;
@@ -325,7 +325,7 @@
       if (!hit) { minX = J.pelvis.x - 26; maxX = J.pelvis.x + 26; }
       set(shade, {
         cx: ((minX + maxX) / 2).toFixed(1), cy: (floor + 2).toFixed(1),
-        rx: Math.max(16, Math.min(110, (maxX - minX) / 2 + 9)).toFixed(1), ry: 4.4
+        rx: Math.max(16, Math.min(110, (maxX - minX) / 2 + 9)).toFixed(1), ry: 5
       });
       shade.style.display = baseNoGround ? 'none' : '';
 
