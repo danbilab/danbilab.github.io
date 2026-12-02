@@ -575,13 +575,15 @@
     track('card_open', { id: card.id, cat: state.cat });
     var main = openSheetShell(TABS[state.cat].label);
     main.insertAdjacentHTML('beforeend',
-      '<div class="detail-head"><span class="detail-thumb">' + thumb(card.thumb) + '</span>' +
+      '<div class="detail-head" data-no-i18n><span class="detail-thumb">' + thumb(card.thumb) + '</span>' +
       '<div><h2 class="detail-title">' + esc(titleOf(card)) + '</h2>' +
       '<div class="detail-tags">' + (card.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>');
 
-    if (card.kind === 'info') { renderInfo(card, main); return; }
     if (card.engine) { mountEngine(card, main); return; }
-    renderQuick(card, main);
+    var box = document.createElement('div');
+    box.setAttribute('data-no-i18n', '');
+    main.appendChild(box);
+    if (card.kind === 'info') renderInfo(card, box); else renderQuick(card, box);
   }
 
   /* ---------- 생년월일 입력 ---------- */
@@ -642,7 +644,7 @@
 
   /* ---------- 사주 카드 결과 ---------- */
   function clearDetail(main) {
-    while (main.children.length > 1) main.removeChild(main.lastChild);
+    while (main.firstChild) main.removeChild(main.firstChild);
   }
 
   function renderQuick(card, main) {
@@ -778,7 +780,7 @@
     var slot = document.createElement('div');
     slot.id = 'fullReportSlot';
     slot.style.marginTop = '16px';
-    main.appendChild(slot);
+    (main.parentNode || main).appendChild(slot);
     slot.appendChild(res);
     res.hidden = false;
     if (res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });

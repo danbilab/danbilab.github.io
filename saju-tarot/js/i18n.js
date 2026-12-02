@@ -444,6 +444,7 @@
     if (node.nodeType !== 1 && node.nodeType !== 9 && node.nodeType !== 11) return;
     if (node.nodeType === 1) {
       if (SKIP_TAG[node.tagName]) return;
+      if (node.hasAttribute && node.hasAttribute('data-no-i18n')) return;
       transAttrs(node);
       if (lang !== 'ko' && hasHangul(node.textContent || '') && shellize(node)) {
         node.setAttribute('data-i18n-el', '1');
