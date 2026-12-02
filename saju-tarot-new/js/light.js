@@ -182,7 +182,7 @@
       blocks: [
         { i: '💗', t: '이번 달 마음의 흐름', p: g.b },
         { i: '🌬️', t: '조심할 한 가지', p: LOVE_BY_REL[m.rel.type] || LOVE_BY_REL.plain },
-        { i: '🤝', t: '나와 잘 맞는 사람', p: clip(w.partner, 78) + ' — ' + clip(w.partnerNote, 60) }
+        { i: '🤝', t: '나와 잘 맞는 사람', p: '이런 사람에게 마음이 편해요 — ' + clip(w.partner, 60) + '. 서두르지 않아도 오래 곁에 두게 되는 쪽이에요.' }
       ],
       warm: s >= 80 ? '마음이 통하는 달이에요. <b>먼저 다가가는 한 걸음</b>이 관계를 바꿔요.'
         : '서두르지 않아도 괜찮아요. 좋은 인연은 조금 천천히 오는 편이에요.'
@@ -205,7 +205,7 @@
       plain: '무난한 달이에요. 규칙적인 식사와 수면이 최고의 보약이에요.'
     };
     return {
-      kicker: monthKicker(), h1: '이번 달은 ' + h.part.split('·')[0] + ' 쪽을 먼저 챙기면 좋아요',
+      kicker: monthKicker(), h1: '이번 달은 ' + h.part.split('·').slice(0, 2).join('·') + ' 쪽을 먼저 챙기면 좋아요',
       score: s, scoreLabel: '이번 달 컨디션 지수', stars: starsOf(s),
       chips: ['#건강운', '#' + h.food.split('·')[0], '#' + ELW[r.minEl.key] + ' 보충'],
       blocks: [
@@ -247,9 +247,11 @@
     var el = r.elements;
     var spread = Math.max.apply(null, el.map(function (e) { return e.pct; })) - Math.min.apply(null, el.map(function (e) { return e.pct; }));
     var balance = clamp(Math.round(100 - spread * 0.95), 72, 97);
+    var head = il && il.img ? il.img + ' 같은 사람' : (dm.image ? dm.image + ' 같은 사람' : (il ? il.k : dm.kw[0] + ' 사람'));
+    var tail = r.strength.label === '신강' ? '한 번씩 힘을 덜어내는 연습' : r.strength.label === '신약' ? '내 편을 먼저 챙기는 습관' : '지금의 균형';
     return {
-      kicker: '내 사주 총평 · ' + r.yearAnimal + '띠 · ' + r.dayGanKo + '일생',
-      h1: il ? il.k : dm.kw[0] + ' 사람',
+      kicker: '내 사주 총평 · ' + r.yearAnimal + '띠 · ' + r.iljuKey + '(' + r.dayGanKo + ')',
+      h1: head,
       score: balance, scoreLabel: '기운 균형', stars: starsOf(balance),
       chips: r.tags.map(function (t) { return String(t).replace(/^#/, '#'); }).slice(0, 4),
       blocks: [
@@ -257,7 +259,7 @@
         { i: '💼', t: '일할 때', p: clip(il ? il.work : dm.work || dm.strength, 105) },
         { i: '💬', t: '사람 사이에서', p: clip(il ? il.love : dm.love || dm.weak, 105) }
       ],
-      warm: '좋은 점도 아쉬운 점도 다 내 결이에요. <b>' + (r.strength.label === '신강' ? '한 번씩 힘을 덜어내는 연습' : r.strength.label === '신약' ? '내 편을 먼저 챙기는 연습' : '지금의 균형을 지키는 것') + '</b>이면 충분해요.'
+      warm: '좋은 점도 아쉬운 점도 다 내 결이에요. <b>' + tail + '</b>이 가장 큰 무기예요.'
     };
   }
 
@@ -902,6 +904,10 @@
     });
     var h = (location.hash || '').replace('#', '');
     if (h && CARDS[h]) selectTab(h, true); else selectTab('saju', true);
+    window.addEventListener('hashchange', function () {
+      var k = (location.hash || '').replace('#', '');
+      if (k && CARDS[k] && k !== state.cat) selectTab(k, true);
+    });
     paintBirthLine();
 
     var edit = $('#birthEdit');
