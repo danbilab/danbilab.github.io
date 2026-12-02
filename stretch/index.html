@@ -1259,19 +1259,44 @@ h1.hero-t{max-width:88%}
     if (kind === 'towel' || kind === 'towelFoot') {
       const wrap = el('g', {});
       gf.appendChild(wrap);
-      const edge = el('path', { fill: 'none', stroke: C.outline, 'stroke-width': 12.2, 'stroke-linecap': 'round', opacity: .9 });
-      const outer = el('path', { fill: 'none', stroke: PC.towel, 'stroke-width': 9.6, 'stroke-linecap': 'round' });
-      const inner = el('path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: .9 });
-      wrap.append(edge, outer, inner);
+      const band = el('path', { fill: PC.towel, stroke: C.outline, 'stroke-width': 1.9, 'stroke-linejoin': 'round' });
+      const fold1 = el('path', { fill: 'none', stroke: PC.towel2, 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: .95 });
+      const fold2 = el('path', { fill: 'none', stroke: '#FFFFFF', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: .45 });
+      wrap.append(band, fold1, fold2);
+      const ribbon = (A, B, sag, w) => {
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + sag;
+        const top = [], bot = [], mid = [];
+        const N = 12;
+        for (let i = 0; i <= N; i++) {
+          const t = i / N, it = 1 - t;
+          const x = it * it * A.x + 2 * it * t * mx + t * t * B.x;
+          const y = it * it * A.y + 2 * it * t * my + t * t * B.y;
+          const dx = 2 * it * (mx - A.x) + 2 * t * (B.x - mx);
+          const dy = 2 * it * (my - A.y) + 2 * t * (B.y - my);
+          const l = Math.hypot(dx, dy) || 1;
+          const nx = -dy / l * w / 2, ny = dx / l * w / 2;
+          top.push({ x: x + nx, y: y + ny });
+          bot.push({ x: x - nx, y: y - ny });
+          mid.push({ x, y });
+        }
+        const f = pt => pt.x.toFixed(1) + ' ' + pt.y.toFixed(1);
+        return {
+          d: 'M' + top.map(f).join('L') + 'L' + bot.reverse().map(f).join('L') + 'Z',
+          mid: 'M' + mid.map(f).join('L'),
+          top: 'M' + top.map(f).join('L')
+        };
+      };
       return {
         update(J) {
           const G = propGeom(J, kind), A = G.A, B = G.B;
-          const mx = (A.x + B.x) / 2;
-          let my = (A.y + B.y) / 2 + G.sag;
+          let sag = G.sag;
           const hd = J.headC;
-          if (Math.hypot(mx - hd.x, my - hd.y) < HEADR + 14) my = Math.min(my, hd.y - HEADR - 14);
-          const d = 'M' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + B.x.toFixed(1) + ' ' + B.y.toFixed(1);
-          edge.setAttribute('d', d); outer.setAttribute('d', d); inner.setAttribute('d', d);
+          const cym = (A.y + B.y) / 2 + sag;
+          if (Math.hypot((A.x + B.x) / 2 - hd.x, cym - hd.y) < HEADR + 12) sag = Math.min(sag, Math.max(0, hd.y - HEADR - 12 - (A.y + B.y) / 2));
+          const R = ribbon(A, B, sag, 8.6);
+          band.setAttribute('d', R.d);
+          fold1.setAttribute('d', R.mid);
+          fold2.setAttribute('d', R.top);
           const behind = ((A.y + B.y) / 2) < J.chest.y + 6;
           const target = behind ? gb : gf;
           if (wrap.parentNode !== target) target.appendChild(wrap);

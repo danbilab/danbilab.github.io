@@ -604,6 +604,18 @@
     if (!kind) return [];
     const G = propGeom(J, kind);
     if (kind === 'towel' || kind === 'towelFoot') {
+      return [G.A, G.B, { x: (G.A.x + G.B.x) / 2, y: (G.A.y + G.B.y) / 2 + G.sag + 6 }];
+    }
+    if (kind === 'bottle') return [G.A, G.B].reduce((o, p) => o.concat([{ x: p.x - 10, y: p.y - 25 }, { x: p.x + 10, y: p.y + 18 }]), []);
+    if (kind === 'wall') return [{ x: G.x - 3, y: G.top }, { x: G.x + G.w + 3, y: G.bottom }];
+    if (kind === 'chair') return [{ x: G.minX - 4, y: G.hy - 10 }, { x: G.maxX + 4, y: G.floor + 2 }];
+    if (kind === 'cushion') return G.corners;
+    return [];
+  }
+
+  function buildProp(kind, gb, gf) {
+    const mk = (g, tag, attrs) => { const n = el(tag, attrs); g.appendChild(n); return n; };
+    if (kind === 'towel' || kind === 'towelFoot') {
       const wrap = el('g', {});
       gf.appendChild(wrap);
       const band = el('path', { fill: PC.towel, stroke: C.outline, 'stroke-width': 1.9, 'stroke-linejoin': 'round' });
@@ -612,7 +624,7 @@
       wrap.append(band, fold1, fold2);
       const ribbon = (A, B, sag, w) => {
         const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 + sag;
-        const top = [], bot = [];
+        const top = [], bot = [], mid = [];
         const N = 12;
         for (let i = 0; i <= N; i++) {
           const t = i / N, it = 1 - t;
@@ -624,16 +636,12 @@
           const nx = -dy / l * w / 2, ny = dx / l * w / 2;
           top.push({ x: x + nx, y: y + ny });
           bot.push({ x: x - nx, y: y - ny });
+          mid.push({ x, y });
         }
-        const f = p => p.x.toFixed(1) + ' ' + p.y.toFixed(1);
-        const r = [];
-        for (let i = 0; i < N; i++) {
-          const t = i / N, it = 1 - t;
-          r.push({ x: it * it * A.x + 2 * it * t * mx + t * t * B.x, y: it * it * A.y + 2 * it * t * my + t * t * B.y });
-        }
+        const f = pt => pt.x.toFixed(1) + ' ' + pt.y.toFixed(1);
         return {
           d: 'M' + top.map(f).join('L') + 'L' + bot.reverse().map(f).join('L') + 'Z',
-          mid: 'M' + r.map(f).join('L'),
+          mid: 'M' + mid.map(f).join('L'),
           top: 'M' + top.map(f).join('L')
         };
       };
@@ -642,8 +650,8 @@
           const G = propGeom(J, kind), A = G.A, B = G.B;
           let sag = G.sag;
           const hd = J.headC;
-          const cxm = (A.x + B.x) / 2, cym = (A.y + B.y) / 2 + sag;
-          if (Math.hypot(cxm - hd.x, cym - hd.y) < HEADR + 12) sag = Math.min(sag, Math.max(0, hd.y - HEADR - 12 - (A.y + B.y) / 2));
+          const cym = (A.y + B.y) / 2 + sag;
+          if (Math.hypot((A.x + B.x) / 2 - hd.x, cym - hd.y) < HEADR + 12) sag = Math.min(sag, Math.max(0, hd.y - HEADR - 12 - (A.y + B.y) / 2));
           const R = ribbon(A, B, sag, 8.6);
           band.setAttribute('d', R.d);
           fold1.setAttribute('d', R.mid);
