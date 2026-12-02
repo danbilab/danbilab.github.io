@@ -1140,6 +1140,16 @@ h1.hero-t{max-width:88%}
     const a = { x: sa.x - u.x * 6 + n.x * 12, y: sa.y - u.y * 6 + n.y * 12 };
     const b = { x: sb.x + u.x * 10 + n.x * 12, y: sb.y + u.y * 10 + n.y * 12 };
     const ctrl = { x: (sa.x + sb.x) / 2 + n.x * off + u.x * 4, y: (sa.y + sb.y) / 2 + n.y * off + u.y * 4 };
+    // 너무 길면 줄이고, 매트 아래로 내려가지 않게 보정
+    const alen = Math.hypot(b.x - a.x, b.y - a.y);
+    if (alen > 84) {
+      const k = 84 / alen, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      a.x = mx + (a.x - mx) * k; a.y = my + (a.y - my) * k;
+      b.x = mx + (b.x - mx) * k; b.y = my + (b.y - my) * k;
+      ctrl.x = mx + (ctrl.x - mx) * k; ctrl.y = my + (ctrl.y - my) * k;
+    }
+    const limY = groundOf(seq[0]) - 7;
+    [a, b, ctrl].forEach(pt => { if (pt.y > limY) pt.y = limY; });
     const headAng = Math.atan2(b.y - ctrl.y, b.x - ctrl.x) * 180 / Math.PI;
     return { a, b, ctrl, headAng, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, pts: [a, b, ctrl] };
   }
