@@ -165,10 +165,17 @@ def write_pattern_pack(lang):
 HAN_PAREN = re.compile(r'\s*\(\s*[\uac00-\ud7a3]+\s*\)')
 
 
+MARK_LEFT = re.compile(r'[\u27e6\u29e7]\s*T?\d*\s*[\u27e7\u29e7]?')
+MARK_CHARS = re.compile(r'[\u27e6\u27e7\u29e7]')
+
+
 def clean_target(t):
-    '''번역문에 남은 한글 괄호 읽기(예: "Zi hour (자)")를 지운다.'''
+    '''번역문에 남은 한글 괄호 읽기(예: "Zi hour (자)")와
+    기계번역이 옮겨 버린 용어 표식(⟦T0⟧ → ⟦January⟧)을 지운다.'''
     if not isinstance(t, str):
         return t
+    t = MARK_LEFT.sub('', t)
+    t = MARK_CHARS.sub('', t)
     return HAN_PAREN.sub('', t)
 
 
