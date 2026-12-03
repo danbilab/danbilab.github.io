@@ -18,6 +18,9 @@ Disallow: /kfood-pdf/
 # 공개 도구 — 검색·AI 봇 노출 허용 (2026-12-02)
 Allow: /garden-calendar/
 
+# 공개 가이드 — 홈 스트레칭 검색 공개 (2026-12-03)
+Allow: /stretch/
+
 # 매장 공식 페이지 — AI 검색·지역 검색 노출 허용
 # /studycafe-og/ · /cafe-og-help/ · /og-help/
 

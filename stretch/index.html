@@ -3,21 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FFF8F1">
+<link rel="canonical" href="https://danbilab.github.io/stretch/">
+<link rel="alternate" hreflang="ko" href="https://danbilab.github.io/stretch/">
+<link rel="alternate" hreflang="en" href="https://danbilab.github.io/stretch/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://danbilab.github.io/stretch/?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://danbilab.github.io/stretch/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://danbilab.github.io/stretch/">
 <link rel="icon" href="home_stretch_icon_192.png">
 <link rel="apple-touch-icon" href="home_stretch_apple_touch_icon_180.png">
 <meta name="description" content="집에서 하는 부위별·시간대별 스트레칭. 3D 캐릭터 동작 시범과 호흡 가이드, 음성 코칭, 하루 10분 코스, 상황별 맞춤 코스, 주간 리포트까지. 단비랩.">
+<meta name="keywords" content="스트레칭,홈스트레칭,부위별스트레칭,허리스트레칭,목스트레칭,어깨스트레칭,10분스트레칭,아침스트레칭,직장인스트레칭,잠들기전스트레칭,단비랩">
+<meta name="author" content="단비랩 DanbiLab">
 <meta property="og:title" content="🤸 집에서 하는 부위별 스트레칭 · 단비랩">
 <meta property="og:description" content="허리·목·어깨·다리·전신 36가지. 캐릭터를 보고, 호흡에 맞춰 천천히. 하루 10분 코스와 상황별 맞춤 코스, 주간 리포트.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="og-stretch.png">
+<meta property="og:site_name" content="단비랩 스트레칭">
+<meta property="og:url" content="https://danbilab.github.io/stretch/">
+<meta property="og:image" content="https://danbilab.github.io/stretch/og-stretch.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="단비랩 스트레칭 — 집에서 하는 부위별 10분 스트레칭">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🤸 집에서 하는 부위별 스트레칭 · 단비랩">
+<meta name="twitter:description" content="허리·목·어깨·다리·전신 36가지. 하루 10분 코스와 상황별 맞춤 코스, 주간 리포트.">
+<meta name="twitter:image" content="https://danbilab.github.io/stretch/og-stretch.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="단비랩 스트레칭">
 <title>집에서 하는 부위별 스트레칭 · 단비랩</title>
-<link rel="stylesheet" href="css/app.css?v=11">
+<link rel="stylesheet" href="css/app.css?v=12">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"단비랩 스트레칭","alternateName":"집에서 하는 부위별 스트레칭","url":"https://danbilab.github.io/stretch/","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["ko","en","ja","zh-Hans"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"단비랩 DanbiLab"},"description":"허리·목·어깨·다리·전신과 수건·생수병·의자 소품까지 36가지 스트레칭을 3D 캐릭터 시범과 호흡 가이드로 안내하는 무료 웹앱. 하루 10분 코스, 상황별 맞춤 코스, 주간 기록."}
+</script>
 </head>
 <body data-locale="ko" data-motion="on">
 <div class="app">
@@ -41,7 +65,7 @@
       </div>
 
       <div class="hero" id="heroCard">
-        <img class="hero-art" id="heroArt" src="poses/reach_2.webp?v=6" alt="">
+        <img class="hero-art" id="heroArt" src="poses/reach_2.webp?v=6" alt="오늘의 코스 대표 동작 — 하늘로 쭉 뻗기">
         <div class="shade"></div>
         <div class="hero-body">
           <span class="pill" data-i18n="todayCourse">오늘의 코스</span>
@@ -94,7 +118,7 @@
         <div class="ttl" id="catNavTitle">허리</div>
       </div>
       <div class="cat-hero">
-        <img id="catCover" src="poses/catcow_1.webp?v=6" alt="">
+        <img id="catCover" src="poses/catcow_1.webp?v=6" alt="허리 스트레칭 대표 동작 — 고양이–소 자세">
         <div class="shade"></div>
         <div class="tx"><span class="chip" id="catChip">🦴 허리 통증 완화</span><h2 id="catName">허리 5가지</h2><p id="catDesc"></p></div>
       </div>
@@ -286,11 +310,11 @@
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="grab"></div><div id="sheetBody"></div></div>
 
-<script src="js/data.js?v=11"></script>
-<script src="js/i18n.js?v=11"></script>
-<script src="js/i18n-en.js?v=11"></script>
-<script src="js/i18n-ja.js?v=11"></script>
-<script src="js/i18n-zh.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/i18n.js?v=12"></script>
+<script src="js/i18n-en.js?v=12"></script>
+<script src="js/i18n-ja.js?v=12"></script>
+<script src="js/i18n-zh.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>

@@ -273,6 +273,9 @@
       if (id) this.setEx(id);
     }
     setEx(id) {
+      const ex = EX_BY_ID[id];
+      const alt = ex ? (tx(ex).name + ' — ' + tx(ex).target) : '';
+      this.a.alt = alt; this.b.alt = alt;
       if (this.exId === id) return;
       this.exId = id;
       this.a.src = poseURL(id, 1);
@@ -444,6 +447,7 @@
     const rt = RT_BY_ID[timeRoutineId()];
     const r = rx(rt);
     $('#heroArt').src = poseURL(rt.plan[0][0], 2);
+    $('#heroArt').alt = r.name + ' — ' + tx(EX_BY_ID[rt.plan[0][0]]).name;
     $('#heroName').textContent = r.name;
     $('#heroDesc').textContent = r.desc;
     $('#heroMeta1').textContent = movesN(rt.plan.length);
@@ -477,7 +481,7 @@
       const c = cx(cat);
       const n = EX.filter(e => e.cat === cat.id).length;
       const wide = CATS.length % 2 === 1 && i === CATS.length - 1;
-      const img = `<div class="cover"><img src="${poseURL(coverOf(cat.id), 1)}" alt="" loading="lazy" decoding="async"><span class="em">${cat.emoji}</span></div>`;
+      const img = `<div class="cover"><img src="${poseURL(coverOf(cat.id), 1)}" alt="${c.name} — ${tx(EX_BY_ID[coverOf(cat.id)]).name}" loading="lazy" decoding="async"><span class="em">${cat.emoji}</span></div>`;
       return `<button class="cat ${wide ? 'wide' : ''}" data-cat="${cat.id}">
         ${img}<div class="ci"><b>${c.name}</b><span>${c.desc}</span></div><i>${movesN(n)}</i></button>`;
     }).join('');
@@ -507,6 +511,7 @@
     const list = EX.filter(e => e.cat === cat.id);
     $('#catNavTitle').textContent = c.name;
     $('#catCover').src = poseURL(coverOf(cat.id), 1);
+    $('#catCover').alt = c.name + ' — ' + tx(EX_BY_ID[coverOf(cat.id)]).name;
     $('#catChip').textContent = cat.emoji + ' ' + c.desc;
     $('#catName').textContent = c.name + ' ' + t('countN', { n: list.length });
     $('#catDesc').textContent = cat.id === 'props' ? t('catPropsDesc') : t('catDesc');
@@ -519,7 +524,7 @@
     $('#catGrid2').innerHTML = CATS.filter(x => x.id !== cat.id).map(x => {
       const cc = cx(x);
       return `<button class="cat" data-cat="${x.id}">
-        <div class="cover"><img src="${poseURL(coverOf(x.id), 1)}" alt="" loading="lazy"><span class="em">${x.emoji}</span></div>
+        <div class="cover"><img src="${poseURL(coverOf(x.id), 1)}" alt="${cc.name} — ${tx(EX_BY_ID[coverOf(x.id)]).name}" loading="lazy"><span class="em">${x.emoji}</span></div>
         <div class="ci"><b>${cc.name}</b><span>${cc.desc}</span></div></button>`;
     }).join('');
   }
@@ -530,7 +535,7 @@
       const e = tx(e0);
       const done = isDone('move:' + e0.id);
       return `<button class="mrow" data-ex="${e0.id}">
-        <span class="thumb"><img src="${poseURL(e0.id, 1)}" alt="" width="62" height="62" loading="lazy" decoding="async"></span>
+        <span class="thumb"><img src="${poseURL(e0.id, 1)}" alt="${i + 1}. ${e.name}" width="62" height="62" loading="lazy" decoding="async"></span>
         <span class="txt"><b>${i + 1}. ${e.name}</b><span>${e.target}</span><em>${e.dose}</em>${e0.propShort ? `<em class="pp">🧺 ${e0.propShort}</em>` : ''}</span>
         <span class="state ${done ? 'done' : ''}">${done ? '✓' : '›'}</span></button>`;
     }).join('');
@@ -647,7 +652,7 @@
     const r = rx(rt);
     $('#rtHero').innerHTML = `
       <div class="cat-hero" style="min-height:214px">
-        <img src="${poseURL(rt.plan[0][0], 2)}" alt="">
+        <img src="${poseURL(rt.plan[0][0], 2)}" alt="${r.name} — ${tx(EX_BY_ID[rt.plan[0][0]]).name}">
         <div class="shade"></div>
         <div class="tx"><span class="chip">${rt.emoji} ${r.tag}</span>
           <h2>${r.name}</h2><p>${r.desc}</p></div>
@@ -1231,6 +1236,8 @@
   document.body.dataset.motion = S.motion ? 'on' : 'off';
 
   /* ---------------- 시작 ---------------- */
+  const qLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  if (LANGS.indexOf(qLang) >= 0) S.lang = qLang;   // ?lang=en 같은 주소로 들어와도 그 언어로 보여 줍니다
   lang = S.lang && LANGS.indexOf(S.lang) >= 0 ? S.lang : 'ko';
   applyLang();
   $('#plSound').textContent = S.bell ? '🔔' : '🔕';
