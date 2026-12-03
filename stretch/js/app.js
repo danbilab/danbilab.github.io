@@ -13,7 +13,7 @@
   const fmt = s => pad(Math.floor(Math.max(0, s) / 60)) + ':' + pad(Math.max(0, Math.floor(s % 60)));
   const CAT_BY_ID = {}; CATS.forEach(c => CAT_BY_ID[c.id] = c);
   const RT_BY_ID = {}; ROUTINES.forEach(r => RT_BY_ID[r.id] = r);
-  const POSE_V = '5';
+  const POSE_V = '6';
   const poseURL = (id, n) => 'poses/' + id + '_' + n + '.webp?v=' + POSE_V;
 
   /* ---------------- 언어 ---------------- */
