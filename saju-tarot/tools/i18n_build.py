@@ -217,6 +217,18 @@ def write_pack(lang):
                     table[sd] = tp
 
 
+    # HTML 태그가 섞인 원문은 화면에서 태그 없이 한 문장으로 나온다.
+    # 태그를 지운 문장으로도 같은 번역을 찾을 수 있게 한 벌 더 넣는다.
+    plain = {}
+    for k, v in table.items():
+        if '<' not in k or not isinstance(v, str):
+            continue
+        pk = re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', ' ', k)).strip()
+        pv = re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', ' ', v)).strip()
+        if len(re.findall(r'[\uac00-\ud7a3]', pk)) >= 8 and not needs(pv) and pk not in table:
+            plain[pk] = pv
+    table.update(plain)
+
     # 용어 + 조사 형태 (수가·목이·재성은 …)
     terms = term_forms(lang)
     for k, v in terms.items():

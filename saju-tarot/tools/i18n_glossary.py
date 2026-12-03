@@ -984,3 +984,33 @@ OVERRIDES.update({
     '직업·일운': ('Career & work', '仕事・仕事運', '职业·事业运'),
     '월 직업·일운': ('Career & work this month', '今月の仕事・仕事運', '本月职业·事业运'),
 })
+
+SHELL_AND_OVERRIDES.update({
+    'AI와 글을 쓰는 단비랩입니다. 이 사이트는 회원가입도, 개인정보 수집도 없이 누구나 오늘의 기운을 가볍게 확인하도록 만든 무료 도구입니다.': (
+        'DanbiLab — writing with AI. A free tool anyone can open for a light read on today’s energy — no sign-up, no personal data collected.',
+        'AIと文章を書くDanbiLabです。このサイトは、登録も個人情報の収集もなく、誰でも今日の運気を気軽に確かめられる無料ツールです。',
+        'DanbiLab 与 AI 一起写作。本网站是一个免费工具，无需注册、不收集个人信息，任何人都能轻松查看今日的运势。'),
+    '© 2026 Danbi Lab · 무료 ·': ('© 2026 DanbiLab · Free ·', '© 2026 DanbiLab · 無料 ·', '© 2026 DanbiLab · 免费 ·'),
+    'AI 성향': ('AI personality', 'AI性格', 'AI性格'),
+})
+
+OVERRIDES.update({
+    '오늘의 행운': ('Your luck today', '今日の幸運', '今日的幸运'),
+    '별자리는 정답이 아니라 오늘을 정리하는 말이에요. 마음에 드는 한 줄만 가져가세요.': (
+        'The stars are not the answer — they are words to tidy up today. Take only the line you like.',
+        '星座は答えではなく、今日を整理する言葉です。気に入った一行だけ持っていってください。',
+        '星座不是答案，而是整理今天的一句话。只带走你喜欢的那一行就好。'),
+    '별자리는 정답이 아니라 내가 편하게 쓰는 말이에요. 마음에 드는 한 줄만 가져가세요.': (
+        'The stars are not the answer — they are words you can use comfortably. Take only the line you like.',
+        '星座は答えではなく、私が気楽に使う言葉です。気に入った一行だけ持っていってください。',
+        '星座不是答案，而是你可以随意取用的话。只带走你喜欢的那一行就好。'),
+    '아래 카드 더미에서 마음을 정하고 한 장을 눌러 주세요.': (
+        'Pick one card from the deck below.',
+        '下のカードの山から一枚選んで押してください。',
+        '从下面的牌堆里选一张点开吧。'),
+    '집착': ('attachment', '執着', '执着'),
+    '정방향': ('upright', '正位置', '正位'),
+    '역방향': ('reversed', '逆位置', '逆位'),
+    '오늘의 별자리': ('Today’s sign', '今日の星座', '今日星座'),
+    '속마음': ('inner feelings', '本音', '真心'),
+})
