@@ -246,9 +246,9 @@
         '</div>' +
       '</div>' +
       '<div class="ask-grid">' +
-        '<button type="button" class="ask-tile" data-ask-nav="pattern"><i>🌙</i><b>' + esc(T(D.ui.tilePattern)) + '</b><span>' + esc(tpl(T(D.ui.tilePatternSub), { n: String(dayCount) })) + '</span></button>' +
-        '<button type="button" class="ask-tile" data-ask-nav="history"><i>🗂️</i><b>' + esc(T(D.ui.tileHistory)) + '</b><span>' + esc(tpl(T(D.ui.tileHistorySub), { n: String(st.entries.length) })) + '</span></button>' +
-        '<button type="button" class="ask-tile" data-ask-nav="browse"><i>✧</i><b>' + esc(T(D.ui.tileBrowse)) + '</b><span>' + esc(tpl(T(D.ui.tileBrowseSub), { n: String(total) })) + '</span></button>' +
+        '<button type="button" class="ask-tile" data-ask-nav="pattern"><i>🌙</i><b>' + esc(T(D.ui.tilePattern)) + '</b><span>' + esc(plur(tpl(T(D.ui.tilePatternSub), { n: String(dayCount) }), dayCount)) + '</span></button>' +
+        '<button type="button" class="ask-tile" data-ask-nav="history"><i>🗂️</i><b>' + esc(T(D.ui.tileHistory)) + '</b><span>' + esc(plur(tpl(T(D.ui.tileHistorySub), { n: String(st.entries.length) }), st.entries.length)) + '</span></button>'
+        + '<button type="button" class="ask-tile" data-ask-nav="browse"><i>✧</i><b>' + esc(T(D.ui.tileBrowse)) + '</b><span>' + esc(plur(tpl(T(D.ui.tileBrowseSub), { n: String(total) }), total)) + '</span></button>' +
         '<button type="button" class="ask-tile" data-ask-again="1"><i>🎲</i><b>' + esc(T(D.ui.tileAgain)) + '</b><span>' + esc(T(D.ui.tileAgainSub)) + '</span></button>' +
       '</div>' +
       '<p class="ask-foot-note">' + esc(T(D.ui.homeFoot)) + '</p>';
@@ -272,6 +272,16 @@
 
   function openView(view, qid) {
     if (typeof global.DanbiAskOpen === 'function') global.DanbiAskOpen(view, qid);
+  }
+
+  /* 영어에서 1건일 때 복수형을 단수로 */
+  function plur(s, n) {
+    if (lang() !== 'en' || Number(n) !== 1) return s;
+    return String(s)
+      .replace(/\b(\d+)\s+days\b/g, '$1 day')
+      .replace(/\b(\d+)\s+entries\b/g, '$1 entry')
+      .replace(/\b(\d+)\s+questions\b/g, '$1 question')
+      .replace(/\b(\d+)\s+days recorded\b/g, '$1 day recorded');
   }
 
   /* ---------------- 그리기: 시트 ---------------- */
@@ -439,7 +449,7 @@
 
     return '<div class="ask-sheet">' + head +
       '<div class="ask-qbox">' +
-        '<p class="ask-q" style="font-size:19px">' + esc(fmt(ui('patternTitle'), { n: String(list.length) })) + '</p>' +
+        '<p class="ask-q" style="font-size:19px">' + esc(plur(fmt(ui('patternTitle'), { n: String(list.length) }), list.length)) + '</p>' +
         (top ? '<p class="ask-qsub">' + esc(topKw ? fmt(ui('patternLead'), { mood: top, kw: topKw }) : fmt(ui('patternLeadNoKw'), { mood: top })) + '</p>' : '') +
       '</div>' +
       (moods.length ? '<div class="ask-qbox" style="padding:16px 15px"><div class="ask-kicker" style="font-size:13px;font-weight:800;color:#9A6A16">' + esc(ui('moodTop')) + '</div><div class="ask-stat" style="margin-top:12px">' +
@@ -465,7 +475,7 @@
         '<div class="ask-btn-line"><button type="button" class="btn btn-ghost btn-sm" data-ask-nav="today">' + esc(ui('answerBtn')) + ' →</button></div></div>';
     }
     return '<div class="ask-sheet">' + head +
-      '<div class="ask-qbox" style="padding:16px 15px"><p class="ask-q" style="font-size:18px">' + esc(fmt(ui('historyTitle'), { n: String(list.length) })) + '</p></div>' +
+      '<div class="ask-qbox" style="padding:16px 15px"><p class="ask-q" style="font-size:18px">' + esc(plur(fmt(ui('historyTitle'), { n: String(list.length) }), list.length)) + '</p></div>' +
       '<div class="ask-hist">' + list.slice(0, 60).map(function (x) {
         var q = qById(x.q); if (!q) return '';
         var opt = (x.o != null && q.o[x.o]) ? T(q.o[x.o].l) : '';
