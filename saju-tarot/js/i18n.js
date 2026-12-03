@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261203FIX6';
+  var VER = '20261203FIX7';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -22,6 +22,7 @@
   var PAT = {};                  // lang -> {템플릿: 번역}
   var PATIDX = {};               // lang -> {'첫3글자': [{re, tpl, lit}]}
   var LEADIDX = {};              // lang -> {'리터럴 첫3글자': [{re, tpl, lit}]} 값으로 시작하는 절
+  var SHORTIDX = {};             // lang -> {'(': [{re, tpl}]} 첫 리터럴이 1~2글자인 템플릿 ('(' · '· ' 등)
   var trie = null;               // 원문 사전 트라이(최장 일치 분절용)
   var lang = 'ko';
   var miss = {};                 // 번역하지 못한 조각(검증용: window.__danbiMiss)
@@ -163,6 +164,27 @@
             var end = i + m[0].length;
             if (end - i < 2) continue;
             better(cand, fillTemplate(item.tpl, m.slice(1)), end, i);
+          }
+        }
+      }
+      /* 1.5) 첫 리터럴이 1~2글자인 템플릿 ('(' · '·' 등) */
+      if (cand.out == null) {
+        var sh = SHORTIDX[lang];
+        if (sh) {
+          for (var L = 2; L >= 1; L--) {
+            var pref = text.substr(i, L);
+            if (pref.length < L) continue;
+            var sl = sh[pref];
+            if (!sl) continue;
+            for (var sq = 0; sq < sl.length; sq++) {
+              var sit = sl[sq];
+              sit.re.lastIndex = i;
+              var sm = sit.re.exec(text);
+              if (!sm) continue;
+              var send = i + sm[0].length;
+              if (send - i < 3) continue;
+              better(cand, fillTemplate(sit.tpl, sm.slice(1)), send, i);
+            }
           }
         }
       }
@@ -605,6 +627,7 @@
     var lead = {};
     PATIDX[l] = idx;
     LEADIDX[l] = lead;
+    SHORTIDX[l] = {};
     if (!d) return idx;
     for (var key in d) {
       if (!d.hasOwnProperty(key)) continue;
@@ -619,6 +642,17 @@
         try { re = new RegExp(src, 'y'); } catch (e) { continue; }
         var k3 = first.slice(0, 3);
         (idx[k3] || (idx[k3] = [])).push({ re: re, tpl: d[key], lit: first.length });
+        continue;
+      }
+      /* 첫 리터럴이 '(' · '· ' 처럼 1~2글자인 템플릿: 같은 글자로 시작하는 자리에서 찾는다 */
+      if (first.length <= 2) {
+        var src3 = parts.map(function (p) {
+          return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }).join('([\\s\\S]{0,90}?)');
+        var re3;
+        try { re3 = new RegExp(src3, 'y'); } catch (e3) { continue; }
+        var si = SHORTIDX[l] || (SHORTIDX[l] = {});
+        (si[first] || (si[first] = [])).push({ re: re3, tpl: d[key] });
         continue;
       }
       /* 값으로 시작하는 절: 첫 리터럴은 짧고(조사 등) 뒤에 긴 리터럴이 온다 */
