@@ -689,6 +689,7 @@
 
   function mountDw(root) {
     if (!dw || !root) return;
+    paintDw(root);
     root.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('[data-dw],[data-y],[data-m]') : null;
       if (!t) return;
