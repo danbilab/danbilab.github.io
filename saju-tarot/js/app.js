@@ -453,6 +453,8 @@
     var past = r.past;
     var ys = yongsin(r);
     ys.hanja = C.ELEMENT_READING[ys.el].hanja;
+    var MJ = window.SajuManseok;
+    var mj = MJ ? MJ.build(r) : null;
 
     var html = '';
 
@@ -491,6 +493,12 @@
       '<span class="badge gold">일주 ' + r.iljuKey + ' · ' + (r.ilju ? r.ilju.k : '') + '</span>' +
       (r.johu ? '<span class="badge">' + r.season.ko + ' 조후 · ' + r.johu.need + ' 보완</span>' : '') +
       '</div>' +
+      (mj ? '<div class="mj-sub">4주 8자 원국표</div>' + MJ.tableHtml(mj, r) +
+        '<p class="note mt8">이 두 지지가 들어오는 해와 달은 한 번 비워 두면 좋습니다 — 일주 기준 공망은 <b>' +
+        mj.gongmang.map(function (z) { return SC.ZHI[z]; }).join('·') + '</b></p>' +
+        '<div class="mj-sub">신강·신약 근거</div>' + MJ.evidenceHtml(mj) + MJ.gyeokHtml(mj) +
+        '<div class="mj-sub">글자 관계 — 합·충·형·파·해</div>' + MJ.relationsHtml(mj) +
+        '<div class="mj-sub">귀인 · 특수살</div>' + MJ.noblesHtml(mj) : '') +
       '<p class="note mt14">' + r.solar.y + '년 ' + r.solar.m + '월 ' + r.solar.d + '일 (' + r.solar.weekday + ') · 음력 ' +
       r.lunar.y + '년 ' + (r.lunar.leap ? '윤' : '') + r.lunar.m + '월 ' + r.lunar.d + '일 · ' + (r.input.hour >= 0 ? SC.ZHI_KO[r.input.hour] + '시' : '시간 모름') + '</p>' +
       (r.warn.length ? '<p class="note" style="color:#E6C88A">※ ' + r.warn.join(' ') + '</p>' : ''),
@@ -554,7 +562,8 @@
 
     /* --- 08 대운 --- */
     html += sec('08', '대운 — 10년의 흐름',
-      dwHtml + '<p class="note mt8">' + dw.dir + '으로 흐르며 ' + dw.startAge + '세에 첫 대운이 시작됩니다(출생에서 절입까지 ' + dw.days + '일 ÷ 3 = ' + dw.ageExact + '년).</p>' +
+      (MJ ? MJ.daewoonHtml(r) : dwHtml) +
+      '<p class="note mt8">' + dw.dir + '으로 흐르며 ' + dw.startAge + '세에 첫 대운이 시작됩니다(출생에서 절입까지 ' + dw.days + '일 ÷ 3 = ' + dw.ageExact + '년).</p>' +
       '<p class="note" style="margin-top:6px">2026 병오년 · ' + C.YEAR_2026[r.dayGanHan] + '</p>' +
       '<p class="note" style="margin-top:4px">' + yearBranchNote(r, '未', '2027') + '</p>',
       dw.dir + ' 대운');
@@ -619,6 +628,7 @@
     var box = $('#sajuResult');
     box.innerHTML = html;
     box.hidden = false;
+    if (MJ) { var dwRoot = document.getElementById('dwMount'); if (dwRoot) MJ.mountDaewoon(dwRoot); }
     if (window.DanbiShare) window.DanbiShare.mount(box, {
       tab: 'saju', eyebrow: '단비 사주·별자리 리포트', tabName: '통합 사주·별자리', fallbackTitle: '사주·별자리 리포트',
       head: ['.fate-card .fc-name'], lines: ['.fate-card .fc-line', '.fc-row .fc-el', '.fc-tags span', '.badge', '.stat .v'], maxLines: 7

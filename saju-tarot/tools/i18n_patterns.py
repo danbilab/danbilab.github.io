@@ -16,7 +16,7 @@ HANGUL = re.compile(r'[\uac00-\ud7a3\u3131-\u318e]')
 TAG = re.compile(r'<[^>]*>')
 JS_FILES = ['content.js', 'ilju.js', 'saju-core.js', 'tarot.js', 'deep.js',
             'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js', 'diff.js',
-            'light.js']
+            'light.js', 'manseok.js']
 MAX_GAPS = 8
 CLAUSE_GAPS = 8
 END_PUNCT = re.compile(r'(다\.|\.|!|\?|—|\.\s)\s*$')

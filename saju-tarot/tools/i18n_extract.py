@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HANGUL = re.compile(r'[\uac00-\ud7a3\u3131-\u318e]')
 JS_FILES = ['content.js', 'ilju.js', 'saju-core.js', 'tarot.js', 'deep.js',
             'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js', 'diff.js',
-            'i18n.js', 'share-card.js', 'light.js']
+            'i18n.js', 'share-card.js', 'light.js', 'manseok.js']
 
 INLINE_TAGS = {'span', 'em', 'b', 'i', 'br', 'strong', 'small', 'a', 'sup', 'u', 'wbr'}
 

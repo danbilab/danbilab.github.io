@@ -832,3 +832,112 @@ body.app-lock{overflow:hidden}
   .prose p,.blk-p,.sec .prose p{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ============================================================
+   전문 만세력 — 원국표 · 관계 · 귀인 · 근거 · 대운/세운/월운
+   ============================================================ */
+.mj-sub{display:flex;align-items:center;gap:7px;margin:18px 0 9px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.mj-sub::before{content:'';display:block;width:3px;height:13px;border-radius:2px;background:var(--p-peach)}
+.mj-table{display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#fff}
+.mj-tr{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:3px;padding:5px 6px;border-top:1px dashed var(--line);align-items:center}
+.mj-tr:first-child{border-top:0;background:var(--bg-2)}
+.mj-tr.mj-head{padding-top:7px;padding-bottom:7px}
+.mj-lbl{font-size:9.5px;line-height:1.3;color:var(--ink-4);font-weight:700;letter-spacing:-.02em;word-break:keep-all}
+.mj-h{font-size:11.5px;font-weight:800;color:var(--ink-2);text-align:center}
+.mj-c{text-align:center;font-size:10px;color:var(--ink-2);line-height:1.35;word-break:keep-all}
+.mj-char{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;border:1px solid var(--line-3);background:#fff;font-size:14.5px;font-weight:700;line-height:1.05;letter-spacing:0}
+.mj-char small{font-size:8px;font-weight:500;color:var(--ink-4);letter-spacing:0}
+.mj-char.el-목{background:#EDF8F1;color:#1B6B4C;border-color:#C9E9D8}
+.mj-char.el-화{background:#FDF0EE;color:#A83A32;border-color:#F4D2CD}
+.mj-char.el-토{background:#FDF6E7;color:#8A6410;border-color:#F0E0BC}
+.mj-char.el-금{background:#F4F6F9;color:#4B5563;border-color:#E0E5EC}
+.mj-char.el-수{background:#EEF3FC;color:#2C4A85;border-color:#D3E0F5}
+.mj-jg{display:flex;flex-direction:column;gap:1px;font-size:9px;color:var(--ink-3);line-height:1.4;text-align:left}
+.mj-jg b{font-weight:800;color:var(--ink-2)}
+.mj-jg i{font-style:normal;color:var(--ink-4);font-size:8px}
+.mj-empty{color:#C3C8D2}
+.mj-gong{display:inline-block;font-size:8.5px;font-weight:800;color:#8A5A0B;background:#FFF3DC;border:1px solid #F7E3BE;border-radius:5px;padding:0 3px;line-height:1.3;margin-left:2px;vertical-align:top}
+
+/* 관계 */
+.rel-list{display:flex;flex-direction:column;gap:6px}
+.rel{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--tint)}
+.rel-tag{font-size:9.5px;font-weight:800;color:#8A5A0B;background:#FFF3DC;border:1px solid #F7E3BE;border-radius:6px;padding:2px 4px;text-align:center;line-height:1.3}
+.rel-tag.bad{color:#A83A32;background:#FEF1EF;border-color:#F4CFC9}
+.rel-tag.good{color:#1B7A5A;background:#EDF9F3;border-color:#BFE6D3}
+.rel-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rel-who{font-size:12px;font-weight:700;color:var(--ink);line-height:1.5}
+.rel-who b{font-weight:800}
+.rel-who i{font-style:normal;font-weight:500;color:var(--ink-4);font-size:10px}
+.rel-el{font-size:10.5px;font-weight:600;color:var(--ink-4)}
+.rel-d{font-size:11px;color:var(--ink-3);line-height:1.55}
+
+/* 귀인 */
+.nb-list{display:flex;flex-wrap:wrap;gap:6px}
+.nb{display:inline-flex;align-items:baseline;gap:5px;border:1px solid #F2D9A8;background:#FFF8E9;border-radius:999px;padding:4px 10px}
+.nb b{font-size:11.5px;font-weight:800;color:#8A5A0B}
+.nb em{font-style:normal;font-size:9.5px;color:#B08423}
+.nb span{font-size:9.5px;color:#A07A2D}
+
+/* 신강·신약 근거 */
+.ev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.ev{border:1px solid var(--line-2);border-radius:12px;padding:8px 6px;background:#fff;text-align:center}
+.ev-k{display:block;font-size:10.5px;font-weight:800;color:var(--ink-2)}
+.ev-v{display:block;font-size:9.5px;color:var(--ink-4);margin:1px 0 2px}
+.ev-b{font-size:15px;font-weight:900;line-height:1.1;display:block}
+.ev-b.on{color:#1B7A5A}
+.ev-b.part{color:#B08423}
+.ev-b.off{color:#A83A32}
+.ev-d{display:block;font-size:9.5px;color:var(--ink-4);line-height:1.45;margin-top:2px;word-break:keep-all}
+
+/* 격국·용신 */
+.gk-box{border:1px dashed var(--line-3);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--tint)}
+.gk-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.gk-k{font-size:10px;font-weight:800;color:#8A5A0B;background:#FFF3DC;border:1px solid #F7E3BE;border-radius:6px;padding:1px 6px}
+.gk-row b{font-size:14.5px;font-weight:800;color:var(--ink)}
+.gk-v{font-size:11px;color:var(--ink-4)}
+.ys-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ys-chip{font-size:11px;border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;background:#fff;color:var(--ink-3)}
+.ys-chip b{font-weight:800;color:var(--ink-2)}
+
+/* 대운·세운·월운 */
+.dw-rail{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.dw-card{flex:0 0 auto;min-width:68px;border:1px solid var(--line-2);border-radius:12px;padding:7px 6px;text-align:center;background:#fff;font-family:var(--sans);cursor:pointer;color:var(--ink-2);-webkit-tap-highlight-color:transparent}
+.dw-card.is-on{border-color:var(--ink);box-shadow:0 0 0 2px rgba(17,24,39,.07)}
+.dw-card .a{display:block;font-size:9.5px;color:var(--ink-4);line-height:1.3}
+.dw-card .g{display:block;font-size:15px;font-weight:800;margin:1px 0;line-height:1.2}
+.dw-card .k{display:block;font-size:9px;color:var(--ink-4)}
+.dw-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 2px;flex-wrap:wrap}
+.dw-head b{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.dw-head span{font-size:11.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.rel-line{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.rel-chip{font-size:10px;border:1px solid var(--line-2);border-radius:999px;padding:2px 7px;background:#fff;color:var(--ink-3)}
+.rel-chip.good{border-color:#BFE6D3;background:#F1FAF5;color:#1B7A5A}
+.rel-chip.bad{border-color:#F4CFC9;background:#FEF4F2;color:#A83A32}
+.rel-chip.none{color:var(--ink-4)}
+.sw-list{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.sw{display:grid;grid-template-columns:52px 30px 40px 1fr;gap:5px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 8px;font-family:var(--sans);cursor:pointer;color:var(--ink-2);-webkit-tap-highlight-color:transparent}
+.sw.is-on{border-color:var(--ink);background:#FFFDF6}
+.sw .y{font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.sw .y .now{display:inline-block;font-style:normal;font-size:8.5px;font-weight:800;color:#8A5A0B;background:#FFF3DC;border-radius:4px;padding:0 3px;margin-left:3px;vertical-align:1px}
+.sw .a{font-size:10px;color:var(--ink-4)}
+.sw .g{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.sw .t{font-size:10px;color:var(--ink-3);text-align:right;line-height:1.4}
+.mw-block{margin:4px 0 8px;border:1px solid var(--line-2);border-radius:12px;padding:9px 10px;background:var(--bg-2)}
+.mw-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mw-head b{font-size:12px;font-weight:800;color:var(--ink)}
+.mw-head span{font-size:10px;color:var(--ink-4)}
+.mw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}
+.mw-c{border:1px solid var(--line);border-radius:9px;padding:5px 2px;text-align:center;background:#fff;font-family:var(--sans);cursor:pointer;color:var(--ink-2);-webkit-tap-highlight-color:transparent}
+.mw-c.is-on{border-color:var(--ink);background:#FFF8E9}
+.mw-c .m{display:block;font-size:9.5px;color:var(--ink-4);line-height:1.2}
+.mw-c .g{display:block;font-size:11.5px;font-weight:800;line-height:1.35}
+.mw-c .t{display:block;font-size:8.5px;color:var(--ink-4);line-height:1.3}
+@media(min-width:520px){
+  .mw{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mj-tr{grid-template-columns:52px repeat(4,minmax(0,1fr));gap:5px;padding:6px 8px}
+  .mj-c{font-size:11.5px}
+  .mj-char{width:38px;height:38px;font-size:17px}
+  .mj-jg{font-size:10px}
+  .rel-d{font-size:12px}
+  .sw .t{font-size:11px}
+}
