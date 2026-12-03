@@ -68,14 +68,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .hero img.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
   animation:heroDrift 22s ease-in-out infinite alternate}
 @keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.09)}}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,31,43,0) 26%,rgba(36,31,43,.12) 52%,rgba(36,31,43,.72) 100%)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,31,43,0) 18%,rgba(36,31,43,.10) 42%,rgba(36,31,43,.48) 66%,rgba(36,31,43,.86) 100%)}
 .hero-body{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 18px;color:#fff}
 .hero-body .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(22,17,22,.42);
   border:1px solid rgba(255,255,255,.42);font-size:11px;font-weight:900;letter-spacing:.04em;backdrop-filter:blur(8px);
   box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .hero-body h2{margin:8px 0 4px;font-size:25px;letter-spacing:-.03em;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.18)}
-.hero-body p{margin:0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.86);line-height:1.5;max-width:88%}
-.hero-meta{display:flex;gap:7px;align-items:center;margin:9px 0 13px;font-size:11.5px;font-weight:800;color:rgba(255,255,255,.82)}
+.hero-body p{margin:0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.95);line-height:1.5;max-width:90%;text-shadow:0 1px 8px rgba(20,16,20,.35)}
+.hero-meta{display:flex;gap:7px;align-items:center;margin:9px 0 13px;font-size:11.5px;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(20,16,20,.3)}
 .hero-meta span.dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.6)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:16px;
   font-weight:900;font-size:14.5px;letter-spacing:-.01em;background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(40,20,10,.10);
