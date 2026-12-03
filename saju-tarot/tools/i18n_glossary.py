@@ -1194,3 +1194,14 @@ OVERRIDES.update({
         'このサイトは、登録も個人情報の収集もなく、誰でも今日の運気を気軽に確かめられる無料ツールです。',
         '本网站是一个免费工具，无需注册、不收集个人信息，任何人都能轻松查看今日的运势。'),
 })
+
+OVERRIDES.update({
+    '띠를 고르면 오늘의 운세가 펼쳐집니다. 이어서 태어난 연도별 운세도 함께 볼 수 있어요. 매일 자정에 새로 계산됩니다.': (
+        'Pick an animal sign and today’s reading opens. You can also see the reading for each birth year below. It recalculates every midnight.',
+        '干支を選ぶと今日の運勢が開きます。生まれた年ごとの運勢も続けて見られます。毎日0時に新しく計算されます。',
+        '选一个生肖，就能打开今日运势。还可以接着查看按出生年份的运势。每天零点重新计算。'),
+    '별자리를 고르면 오늘의 운세가 펼쳐집니다. 이어서 태어난 연도별 운세도 함께 볼 수 있어요. 매일 자정에 새로 계산됩니다.': (
+        'Pick a star sign and today’s reading opens. You can also see the reading for each birth year below. It recalculates every midnight.',
+        '星座を選ぶと今日の運勢が開きます。生まれた年ごとの運勢も続けて見られます。毎日0時に新しく計算されます。',
+        '选一个星座，就能打开今日运势。还可以接着查看按出生年份的运势。每天零点重新计算。'),
+})
