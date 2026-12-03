@@ -563,7 +563,7 @@
     /* --- 08 대운 --- */
     html += sec('08', '대운 — 10년의 흐름',
       (MJ ? MJ.daewoonHtml(r) : dwHtml) +
-      '<p class="note mt8">' + dw.dir + '으로 흐르며 ' + dw.startAge + '세에 첫 대운이 시작됩니다(출생에서 절입까지 ' + dw.days + '일 ÷ 3 = ' + dw.ageExact + '년).</p>' +
+      '<p class="note mt8">첫 대운은 ' + dw.startAge + '세에 시작됩니다 — 출생에서 절입까지 ' + dw.days + '일 ÷ 3 = ' + dw.ageExact + '년으로 계산합니다.</p>' +
       '<p class="note" style="margin-top:6px">2026 병오년 · ' + C.YEAR_2026[r.dayGanHan] + '</p>' +
       '<p class="note" style="margin-top:4px">' + yearBranchNote(r, '未', '2027') + '</p>',
       dw.dir + ' 대운');

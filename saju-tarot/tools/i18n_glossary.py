@@ -1406,3 +1406,7 @@ OVERRIDES.update({
     '사주 원국 · 4주 8자': ('Natal chart — four pillars, eight characters', '四柱原局 · 四柱八字', '四柱原局 · 四柱八字'),
     '축월': ('Chou month (丑月)', '丑月', '丑月'),
 })
+OVERRIDES.update({
+    '역행': ('retrograde (逆行)', '逆行', '逆行'),
+    '순행': ('forward (順行)', '順行', '顺行'),
+})

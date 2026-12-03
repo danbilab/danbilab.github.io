@@ -392,14 +392,14 @@
     var dayGan = P[2].gan;
     var gHan = GAN[g], zHan = ZHI[z];
     var gk;
-    if (P[0].gan !== null && P[0].gan !== undefined) { gk = key2(GAN[P[0].gan], gHan); if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '년간', el: GAN_HE[gk] }); else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '년간' }); }
-    if (P[1].gan !== null && P[1].gan !== undefined) { gk = key2(GAN[P[1].gan], gHan); if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '월간', el: GAN_HE[gk] }); else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '월간' }); }
+    if (P[0].gan !== null && P[0].gan !== undefined) { gk = key2(GAN[P[0].gan], gHan); if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '년간(年干)', el: GAN_HE[gk] }); else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '년간(年干)' }); }
+    if (P[1].gan !== null && P[1].gan !== undefined) { gk = key2(GAN[P[1].gan], gHan); if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '월간(月干)', el: GAN_HE[gk] }); else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '월간(月干)' }); }
     gk = key2(GAN[dayGan], gHan);
-    if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '일간', el: GAN_HE[gk] });
-    else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '일간' });
-    if (P[3].gan !== null && P[3].gan !== undefined) { gk = key2(GAN[P[3].gan], gHan); if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '시간', el: GAN_HE[gk] }); else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '시간' }); }
+    if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '일간(日干)', el: GAN_HE[gk] });
+    else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '일간(日干)' });
+    if (P[3].gan !== null && P[3].gan !== undefined) { gk = key2(GAN[P[3].gan], gHan); if (GAN_HE[gk]) out.push({ t: 'ganhap', pos: '시간(時干)', el: GAN_HE[gk] }); else if (GAN_CHUNG.indexOf(gk) >= 0) out.push({ t: 'ganchung', pos: '시간(時干)' }); }
 
-    var zpos = [['년지', P[0].zhi], ['월지', P[1].zhi], ['일지', P[2].zhi], ['시지', P[3].zhi]];
+    var zpos = [['년지(年支)', P[0].zhi], ['월지(月支)', P[1].zhi], ['일지(日支)', P[2].zhi], ['시지(時支)', P[3].zhi]];
     zpos.forEach(function (zp) {
       if (zp[1] === null || zp[1] === undefined) return;
       var ch = ZHI[zp[1]], k = key2(ch, zHan);
