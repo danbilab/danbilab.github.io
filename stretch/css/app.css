@@ -69,7 +69,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   animation:heroDrift 22s ease-in-out infinite alternate}
 @keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.09)}}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,31,43,0) 18%,rgba(36,31,43,.10) 42%,rgba(36,31,43,.48) 66%,rgba(36,31,43,.86) 100%)}
-.hero-body{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 18px;color:#fff}
+.hero-body{position:absolute;left:0;right:0;bottom:0;padding:54px 20px 20px;color:#fff;
+  background:linear-gradient(180deg,rgba(22,17,22,0) 0%,rgba(22,17,22,.42) 34%,rgba(22,17,22,.78) 70%,rgba(22,17,22,.92) 100%)}
 .hero-body .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(22,17,22,.42);
   border:1px solid rgba(255,255,255,.42);font-size:11px;font-weight:900;letter-spacing:.04em;backdrop-filter:blur(8px);
   box-shadow:0 4px 14px rgba(0,0,0,.12)}
