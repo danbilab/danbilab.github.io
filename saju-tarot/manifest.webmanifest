@@ -46,6 +46,11 @@
       "url": "./#daily"
     },
     {
+      "name": "오늘의 한 줄 질문",
+      "short_name": "한 줄 질문",
+      "url": "./#ask"
+    },
+    {
       "name": "타로 뽑기",
       "short_name": "타로",
       "url": "./#tarot"

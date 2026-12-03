@@ -417,6 +417,7 @@
   /* ====================== 카드 목록 ====================== */
   var TABS = {
     saju: { label: '사주', title: '오늘의 운세', sub: '보고 싶은 카드를 누르면 바로 보여드려요.', chips: ['전체', '재물운', '애정운', '건강운', '직업운', '성향'] },
+    ask: { label: '한 줄 질문', title: '매일 한 줄 질문', sub: '하루에 하나, 나에게 던지는 질문. 고르고 적으면 내 마음의 결이 보여요.', chips: [] },
     tarot: { label: '타로', title: '타로', sub: '마음속 질문을 정하고 카드를 뽑아 보세요.', chips: ['전체', '오늘', '연애', '고민'] },
     daily: { label: '별자리', title: '별자리·띠', sub: '오늘부터 올해 궁합까지, 별자리로 한눈에.', chips: ['전체', '오늘', '올해', '궁합', '돈', '띠', '성격'] },
     compat: { label: '궁합', title: '궁합', sub: '보고 싶은 궁합을 누르면 두 사람 케미가 바로 떠요.', chips: ['전체', '연애', '돈', '일', '친구', '가족', '반전'] },
@@ -426,6 +427,12 @@
   };
 
   var CARDS = {
+    ask: [
+      { id: 'ask-today', ask: 'today', title: '오늘의 한 줄 질문', tags: [], desc: '하루에 하나, 나에게 던지는 질문' },
+      { id: 'ask-pattern', ask: 'pattern', title: '내 마음 패턴', tags: [], desc: '최근 고른 결과 메모 키워드 요약' },
+      { id: 'ask-history', ask: 'history', title: '지난 질문과 답', tags: [], desc: '날짜별 기록 되돌아보기' },
+      { id: 'ask-browse', ask: 'browse', title: '질문 둘러보기', tags: [], desc: '64개 질문을 주제별로' }
+    ],
     saju: [
       { id: 'money', title: function () { return curMonth() + '월 재물운'; }, tags: ['재물운', '이번 달'], thumb: 'coin', desc: '이번 달 돈이 들어오는 길과 새는 곳' },
       { id: 'love', title: function () { return curMonth() + '월 애정운'; }, tags: ['애정운', '이번 달'], thumb: 'heart', desc: '이번 달 마음의 흐름과 잘 맞는 사람' },
@@ -482,6 +489,16 @@
 
   function renderList() {
     var tab = TABS[state.cat];
+    if (state.cat === 'ask' && window.DanbiAsk) {
+      var abox = $('#cardList');
+      window.DanbiAsk.renderHome(abox);
+      var am = window.DanbiAsk.homeMeta();
+      $('#homeTitle').textContent = am.title;
+      $('#homeSub').textContent = am.sub;
+      var abl = $('#birthLine'); if (abl) abl.hidden = true;
+      var alf = document.querySelector('.list-foot'); if (alf) alf.hidden = true;
+      return;
+    }
     var list = (CARDS[state.cat] || []).filter(function (c) {
       return state.chip === '전체' || (c.tags || []).indexOf(state.chip) >= 0;
     });
@@ -510,6 +527,7 @@
     $('#homeSub').textContent = tab.sub;
     var bl = $('#birthLine');
     if (bl) bl.hidden = !state.birth || ['saju', 'daily', 'compat'].indexOf(state.cat) < 0;
+    var lf = document.querySelector('.list-foot'); if (lf) lf.hidden = false;
   }
 
   function renderChips() {
@@ -565,6 +583,7 @@
     document.body.classList.remove('sheet-lock');
     restore();
     state.card = null;
+    if (state.cat === 'ask' && window.DanbiAsk) renderList();
   }
 
   function openSheetShell(crumb) {
@@ -586,6 +605,7 @@
     state.card = card;
     track('card_open', { id: card.id, cat: state.cat });
     var main = openSheetShell(TABS[state.cat].label);
+    if (card.ask && window.DanbiAsk) { window.DanbiAsk.renderInto(main, card.ask, { qid: card.qid }); return; }
     main.insertAdjacentHTML('beforeend',
       '<div class="detail-head" data-no-i18n><span class="detail-thumb">' + thumb(card.thumb) + '</span>' +
       '<div><h2 class="detail-title">' + esc(titleOf(card)) + '</h2>' +
@@ -2154,9 +2174,15 @@
     $$('[data-sheet-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#sheetRoot').hidden) closeSheet(); });
 
-    document.addEventListener('danbi:lang', function (e) {
+    window.addEventListener('danbi:lang', function (e) {
       state.lang = (e.detail && e.detail.lang) || 'ko';
+      if (state.cat === 'ask' && window.DanbiAsk) renderList();
     });
+
+    /* 한 줄 질문 코너: 홈에서 시트를 열 때 쓰는 진입점 */
+    window.DanbiAskOpen = function (view, qid) {
+      openCard({ id: 'ask-' + (view || 'today'), ask: view || 'today', qid: qid, title: '한 줄 질문', tags: [] });
+    };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
