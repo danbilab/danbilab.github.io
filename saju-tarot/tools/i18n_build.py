@@ -223,8 +223,8 @@ def write_pack(lang):
     for k, v in table.items():
         if '<' not in k or not isinstance(v, str):
             continue
-        pk = re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', ' ', k)).strip()
-        pv = re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', ' ', v)).strip()
+        pk = re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', '', k)).strip()
+        pv = re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', '', v)).strip()
         if len(re.findall(r'[\uac00-\ud7a3]', pk)) >= 8 and not needs(pv) and pk not in table:
             plain[pk] = pv
     table.update(plain)

@@ -1064,3 +1064,94 @@ OVERRIDES.update({
         '娯楽と参考のための占いです。今日一日は自分でつくるものです。',
         '这是供娱乐和参考的运势。今天这一天，由你自己创造。'),
 })
+
+OVERRIDES.update({
+    # 홈 화면 추가 버튼·앱 이름
+    '홈 화면에 추가 — 단비 운세': ('Add to Home screen — Danbi Fortune', 'ホーム画面に追加 — Danbi 運勢', '添加到主屏幕 — Danbi 运势'),
+    # 세계 점술 화면
+    '내 숫자로 보는 성향': ('What my numbers say about me', '数字で見る私の性格', '用数字看我的性格'),
+    '수비학 해': ('numerology year', '数秘の年', '数字命理年'),
+    '수비학 달': ('numerology month', '数秘の月', '数字命理月'),
+    '수비학 일': ('numerology day', '数秘の日', '数字命理日'),
+    '효': ('lines', '爻', '爻'),
+    '엽전 세 개를 여섯 번 던져 괘를 만듭니다.': (
+        'Toss three coins six times to build a hexagram.',
+        '硬貨を3枚、6回投げて卦を作ります。',
+        '掷三枚铜钱六次，组成一卦。'),
+    '질문을 하나 고르고 수정구를 눌러 주세요. 예/아니오로 답합니다.': (
+        'Pick one question and touch the crystal ball. It answers yes or no.',
+        '質問をひとつ選んで水晶玉を押してください。はい／いいえで答えます。',
+        '选一个问题，点一下水晶球。它会回答是或否。'),
+    '오늘 나를 감싸는 에너지 컬러를 확인해 보세요.': (
+        'See the energy color around you today.',
+        '今日あなたを包むエネルギーの色を確かめてみましょう。',
+        '看看今天环绕你的能量色。'),
+    '아직 색을 보지 않았어요': ('No color yet', 'まだ色を見ていません', '还没有看颜色'),
+    '오늘의 오라 보기': ('See today’s aura', '今日のオーラを見る', '查看今日气场'),
+    # 손금·관상
+    '돈이 모이는 손금은 따로 있어요': ('Some palms hold money better', 'お金が貯まる手相は別にあります', '能聚财的手相另有一种'),
+    '사람을 끄는 손금은 따로 있어요': ('Some palms draw people in', '人を惹きつける手相は別にあります', '能吸引人的手相另有一种'),
+    '내 손은 어떤지 궁금하면 사진 한 장만 올려 주세요. 서버로 보내지 않고 기기 안에서만 봐요.': (
+        'Curious about your own hand? Upload one photo — it stays on your device, never sent to a server.',
+        '自分の手が気になる方は、写真を一枚だけアップしてください。サーバーには送らず、端末の中だけで見ます。',
+        '想知道自己的手相？上传一张照片就好——不会传到服务器，只在设备里查看。'),
+    # 카드 결과 문장 (기계번역이 뒤집힌 자리)
+    '크게 벌기보다 한 번 더 챙기는 달이에요. 그 한 번이 이번 달의 복이 돼요.': (
+        'This is a month for checking once more rather than earning big. That one check becomes this month’s luck.',
+        '大きく稼ぐより、もう一度確かめる月です。その一度が今月の福になります。',
+        '比起大赚，这个月更适合再多照看一次。那一次就是本月的福气。'),
+    '서로 시험하는 달이에요. 보증·동업·큰 약속은 한 번 더 확인하세요. 특히 빌려준 돈은 잊지 말고 보내야 할 때 한 번 더 확인하세요.': (
+        'A month that tests each other. Double-check guarantees, partnerships and big promises. Above all, do not forget money you lent — check once more before you send it.',
+        'お互いを試す月です。保証・共同・大きな約束はもう一度確認してください。とくに貸したお金は忘れず、送る前にもう一度確かめましょう。',
+        '这是互相考验的月份。担保、合伙和重大约定请再确认一次。尤其是借出去的钱别忘了，转账前再核对一遍。'),
+})
+
+# 해시태그 (# + 낱말) — 사전에 낱말이 있어도 '#'이 붙은 채로 기계번역되던 자리
+TAGS = {
+    '#재물운': '#Wealth', '#애정운': '#Love', '#건강운': '#Health', '#직업운': '#Career',
+    '#오늘의운세': '#TodaysFortune', '#궁합': '#Compatibility', '#별명': '#Nickname',
+    '#성향': '#Traits', '#작명': '#Naming', '#3가지': '#Three', '#꾸준함': '#Steady',
+    '#돈궁합': '#MoneyMatch', '#돈타입': '#MoneyType', '#차분함': '#Calm',
+    '#가족궁합': '#FamilyMatch', '#반전케미': '#TwistChemistry', '#부자궁합': '#WealthMatch',
+    '#설렘궁합': '#SparkMatch', '#숨은무기': '#HiddenStrength', '#좋은달': '#GoodMonth',
+    '#찐친케미': '#BestFriendChemistry', '#찰떡궁합': '#PerfectMatch', '#대박타이밍': '#BigBreak',
+    '#쉬어갈 달': '#RestMonth', '#연애스타일': '#LoveStyle', '#파트너궁합': '#PartnerMatch',
+    '#10분 충전': '#TenMinuteRecharge', '#5문항 진단': '#FiveQuestionTest',
+}
+TAG_KO = {
+    'ko': None,
+    'en': {'#재물운': '#Wealth', '#애정운': '#Love', '#건강운': '#Health', '#직업운': '#Career',
+           '#오늘의운세': '#TodaysFortune', '#궁합': '#Compatibility', '#별명': '#Nickname',
+           '#성향': '#Traits', '#작명': '#Naming', '#3가지': '#Three', '#꾸준함': '#Steady',
+           '#돈궁합': '#MoneyMatch', '#돈타입': '#MoneyType', '#차분함': '#Calm',
+           '#가족궁합': '#FamilyMatch', '#반전케미': '#TwistChemistry', '#부자궁합': '#WealthMatch',
+           '#설렘궁합': '#SparkMatch', '#숨은무기': '#HiddenStrength', '#좋은달': '#GoodMonth',
+           '#찐친케미': '#BestFriendChemistry', '#찰떡궁합': '#PerfectMatch', '#대박타이밍': '#BigBreak',
+           '#쉬어갈 달': '#RestMonth', '#연애스타일': '#LoveStyle', '#파트너궁합': '#PartnerMatch',
+           '#10분 충전': '#TenMinuteRecharge', '#5문항 진단': '#FiveQuestionTest'},
+    'ja': {'#재물운': '#金運', '#애정운': '#恋愛運', '#건강운': '#健康運', '#직업운': '#仕事運',
+           '#오늘의운세': '#今日の運勢', '#궁합': '#相性', '#별명': '#ニックネーム',
+           '#성향': '#性格', '#작명': '#命名', '#3가지': '#3つ', '#꾸준함': '#コツコツ',
+           '#돈궁합': '#お金の相性', '#돈타입': '#お金タイプ', '#차분함': '#落ち着き',
+           '#가족궁합': '#家族の相性', '#반전케미': '#ギャップケミ', '#부자궁합': '#富豪の相性',
+           '#설렘궁합': '#ときめき相性', '#숨은무기': '#隠れた武器', '#좋은달': '#良い月',
+           '#찐친케미': '#親友ケミ', '#찰떡궁합': '#最高の相性', '#대박타이밍': '#大当たり',
+           '#쉬어갈 달': '#休む月', '#연애스타일': '#恋愛スタイル', '#파트너궁합': '#パートナー相性',
+           '#10분 충전': '#10分チャージ', '#5문항 진단': '#5問診断'},
+    'zh': {'#재물운': '#财运', '#애정운': '#爱情运', '#건강운': '#健康运', '#직업운': '#事业运',
+           '#오늘의운세': '#今日运势', '#궁합': '#合盘', '#별명': '#昵称',
+           '#성향': '#性格', '#작명': '#起名', '#3가지': '#三个', '#꾸준함': '#坚持',
+           '#돈궁합': '#金钱合盘', '#돈타입': '#金钱类型', '#차분함': '#沉稳',
+           '#가족궁합': '#家人合盘', '#반전케미': '#反差默契', '#부자궁합': '#富贵合盘',
+           '#설렘궁합': '#心动合盘', '#숨은무기': '#隐藏武器', '#좋은달': '#好月份',
+           '#찐친케미': '#至亲默契', '#찰떡궁합': '#最佳合盘', '#대박타이밍': '#爆发时机',
+           '#쉬어갈 달': '#休息月', '#연애스타일': '#恋爱风格', '#파트너궁합': '#伙伴合盘',
+           '#10분 충전': '#十分充电', '#5문항 진단': '#五题测试'},
+}
+for _i, _ls in enumerate(('en', 'ja', 'zh')):
+    for _k, _v in TAG_KO[_ls].items():
+        _cur = OVERRIDES.get(_k)
+        if _cur is None:
+            OVERRIDES[_k] = tuple([TAG_KO['en'].get(_k, _v), TAG_KO['ja'].get(_k, _v), TAG_KO['zh'].get(_k, _v)])
+        else:
+            OVERRIDES[_k] = tuple(list(_cur[:_i]) + [_v] + list(_cur[_i + 1:]))
