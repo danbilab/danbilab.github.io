@@ -1213,7 +1213,7 @@
       document.head.appendChild(l);
     }
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => { }));
     }
   }
   document.body.dataset.motion = S.motion ? 'on' : 'off';
