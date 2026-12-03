@@ -1014,3 +1014,53 @@ OVERRIDES.update({
     '오늘의 별자리': ('Today’s sign', '今日の星座', '今日星座'),
     '속마음': ('inner feelings', '本音', '真心'),
 })
+
+OVERRIDES.update({
+    # 궁합 입력 폼
+    '① 나': ('① Me', '① 私', '① 我'),
+    '② 상대': ('② Partner', '② 相手', '② 对方'),
+    '나': ('Me', '私', '我'),
+    '상대': ('Partner', '相手', '对方'),
+    '이름·별명 (선택)': ('Name or nickname (optional)', '名前・ニックネーム（任意）', '名字或昵称（可选）'),
+    '이름·별명': ('Name or nickname', '名前・ニックネーム', '名字或昵称'),
+    '태어난 해': ('year of birth', '生まれた年', '出生年份'),
+    '태어난 달': ('month of birth', '生まれた月', '出生月份'),
+    '태어난 날': ('day of birth', '生まれた日', '出生日期'),
+    '두 사람 생년월일만 넣으면 돼요.': ('Just both birth dates and you are set.', 'お二人の生年月日を入れるだけです。', '只要填上两人的出生日期就好。'),
+    '내 정보는 저장된 생일로 채워 뒀어요.': ('Your side is filled in from your saved birthday.', 'あなたの情報は保存された誕生日で埋めてあります。', '你的一栏已用保存的生日填好。'),
+    '한 번 넣으면 다음부터는 묻지 않아요.': ('Enter it once and you will not be asked again.', '一度入れれば次からは聞きません。', '填过一次，下次不再询问。'),
+    '한 번 넣으면 저장돼서 다른 궁합 카드에서도 그대로 써요.': (
+        'Enter it once and it is saved for the other compatibility cards too.',
+        '一度入れれば保存され、他の相性カードでもそのまま使えます。',
+        '填一次就会保存，其他合盘卡片也能直接用。'),
+    # 별자리 오늘 카드 (12별자리 공통 문구)
+    '오늘은 밀어붙이면 그대로 되는 날': ('Push today and it goes your way', '今日は押せばそのまま通る日', '今天是推一把就成的日子'),
+    '오늘은 먼저 말 거는 쪽이 이기는 날': ('Speak first today and you win', '今日は先に声をかけた方が勝つ日', '今天先开口的人会赢'),
+    '오늘은 한 가지만 확실히 끝내면 되는 날': ('Finish one thing cleanly today', '今日はひとつだけ確実に終えればいい日', '今天把一件事做扎实就够'),
+    '오늘은 속도보다 확인이 이기는 날': ('Today checking beats speed', '今日は速さより確認が勝つ日', '今天确认比速度更管用'),
+    '오늘은 쉬어 가도 괜찮은 날': ('It is fine to take it slow today', '今日は休んでも大丈夫な日', '今天慢一点也没关系'),
+    '미뤄 둔 제안·연락·결제를 오늘 안에 끝내세요. 타이밍이 좋아요.': (
+        'Finish the offers, calls and payments you put off today. The timing is good.',
+        '先延ばしにした提案・連絡・支払いを今日中に終えてください。タイミングがいいです。',
+        '把拖延的提案、联系和付款今天内做完。时机正好。'),
+    '먼저 인사하고 먼저 말 거세요. 오늘은 그 한마디가 기회를 데려와요.': (
+        'Greet first and speak first. Today that one line brings the chance.',
+        '先にあいさつし、先に声をかけてください。今日はその一言がチャンスを連れてきます。',
+        '先打招呼、先开口。今天这一句话会把机会带来。'),
+    '해야 할 일 세 개만 적고 위에서 하나를 끝내세요.': (
+        'Write just three to-dos and finish the first one.',
+        'やることを三つだけ書いて、上からひとつ終えましょう。',
+        '只写下三件要做的事，完成最上面那件。'),
+    '확인 없이 넘기지 마세요. 문자·송금·약속을 한 번 더 보세요.': (
+        'Do not let anything pass unchecked. Look once more at messages, transfers and appointments.',
+        '確認せずに流さないでください。メッセージ・送金・約束をもう一度見ましょう。',
+        '别不确认就放过。再看一遍消息、转账和约定。'),
+    '큰 결정은 미루세요. 잘 먹고 일찍 자는 게 오늘의 최고 선택이에요.': (
+        'Put big decisions off. Eating well and sleeping early is today’s best choice.',
+        '大きな決断は先延ばしに。よく食べて早く寝るのが今日の最善です。',
+        '大决定先推后。好好吃饭、早点睡，是今天最好的选择。'),
+    '재미와 참고로 보는 운세입니다. 오늘 하루는 내가 만드는 거예요.': (
+        'This reading is for fun and reference. Today is a day you make.',
+        '娯楽と参考のための占いです。今日一日は自分でつくるものです。',
+        '这是供娱乐和参考的运势。今天这一天，由你自己创造。'),
+})

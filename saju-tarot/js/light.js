@@ -20,13 +20,21 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function curMonth() { return new Date().getMonth() + 1; }
   function plain(t) { return String(t == null ? '' : t).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
+  function tr_(t) {
+    /* 화면에 넣기 전에 번역해 두면, 잘라 쓴 문장도 사전에 있는 온전한 문장으로 찾을 수 있다.
+       (한국어를 먼저 자르면 잘린 앞부분이 사전에 없어 그대로 한국어로 남는다.) */
+    var s = String(t == null ? '' : t);
+    var TR = window.DANBI_I18N_TR;
+    if (!TR) return s;
+    try { var o = TR(s); return o == null ? s : o; } catch (e) { return s; }
+  }
   function firstSent(t) {
-    var s = plain(t);
-    var m = s.match(/^[^.!?]*[.!?]/);
+    var s = plain(tr_(t));
+    var m = s.match(/^[^.!?。！？]*[.!?。！？]/);
     return (m ? m[0] : s).trim();
   }
   function clip(t, n) {
-    var s = plain(t);
+    var s = plain(tr_(t));
     if (s.length <= n) return s;
     var cut = s.slice(0, n);
     var i = Math.max(cut.lastIndexOf(' '), cut.lastIndexOf(','));
@@ -2175,6 +2183,11 @@
     window.addEventListener('danbi:lang', function (e) {
       state.lang = (e.detail && e.detail.lang) || 'ko';
       if (state.cat === 'ask' && window.DanbiAsk) renderList();
+      /* 첫 화면은 언어팩이 도착하기 전에 그려질 수 있다. 언어가 정해지면 카드 목록을 다시 그린다. */
+      if (e.detail && e.detail.initial) renderList();
+      /* 잘라 쓴 문장(clip)은 번역된 상태로 그려지므로, 언어를 바꾸면 현재 카드를 다시 그린다.
+         엔진 화면(타로·주역 등)은 그린 결과를 유지하기 위해 건드리지 않는다. */
+      if (state.card && !state.card.engine && !$('#sheetRoot').hidden) openCard(state.card);
     });
 
     /* 한 줄 질문 코너: 홈에서 시트를 열 때 쓰는 진입점 */
