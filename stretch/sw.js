@@ -1,20 +1,20 @@
 /* 단비랩 · 집에서 하는 부위별 스트레칭 — 서비스워커
    배포 위치: /stretch/sw.js  (index.html 과 같은 폴더)
-   - 캐시 이름: danbi-stretch-v12  (SEO·alt·검색 공개 반영)
+   - 캐시 이름: danbi-stretch-v13  (SEO·alt·검색 공개 반영)
    - 문서(navigation) 요청은 네트워크 우선 → 새로 배포한 화면이 바로 반영
    - 화면 코드(css/js)는 캐시 우선 + 뒤에서 갱신(stale-while-revalidate)
    - poses/*.webp 는 처음 볼 때 자동으로 캐시에 담깁니다 */
-const CACHE = 'danbi-stretch-v12';
+const CACHE = 'danbi-stretch-v13';
 const ASSETS = [
   './',
   './index.html',
-  './css/app.css?v=12',
-  './js/data.js?v=12',
-  './js/i18n.js?v=12',
-  './js/i18n-en.js?v=12',
-  './js/i18n-ja.js?v=12',
-  './js/i18n-zh.js?v=12',
-  './js/app.js?v=12',
+  './css/app.css?v=13',
+  './js/data.js?v=13',
+  './js/i18n.js?v=13',
+  './js/i18n-en.js?v=13',
+  './js/i18n-ja.js?v=13',
+  './js/i18n-zh.js?v=13',
+  './js/app.js?v=13',
   './manifest.json',
   './home_stretch_icon_192.png',
   './home_stretch_icon_512.png',

@@ -274,8 +274,9 @@
     }
     setEx(id) {
       const ex = EX_BY_ID[id];
-      const alt = ex ? (tx(ex).name + ' — ' + tx(ex).target) : '';
-      this.a.alt = alt; this.b.alt = alt;
+      const nm = ex ? tx(ex).name : '';
+      this.a.alt = nm ? nm + ' · ' + t('phase1') : '';
+      this.b.alt = nm ? nm + ' · ' + t('phase2') : '';
       if (this.exId === id) return;
       this.exId = id;
       this.a.src = poseURL(id, 1);
@@ -535,7 +536,7 @@
       const e = tx(e0);
       const done = isDone('move:' + e0.id);
       return `<button class="mrow" data-ex="${e0.id}">
-        <span class="thumb"><img src="${poseURL(e0.id, 1)}" alt="${i + 1}. ${e.name}" width="62" height="62" loading="lazy" decoding="async"></span>
+        <span class="thumb"><img src="${poseURL(e0.id, 1)}" alt="${e.name} · ${t('phase1')}" width="62" height="62" loading="lazy" decoding="async"></span>
         <span class="txt"><b>${i + 1}. ${e.name}</b><span>${e.target}</span><em>${e.dose}</em>${e0.propShort ? `<em class="pp">🧺 ${e0.propShort}</em>` : ''}</span>
         <span class="state ${done ? 'done' : ''}">${done ? '✓' : '›'}</span></button>`;
     }).join('');
@@ -1221,6 +1222,8 @@
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.title = t('docTitle');
     document.querySelectorAll('#moveVoice,#rtVoice').forEach(b => { b.textContent = S.voice ? '🔊' : '🔇'; b.classList.toggle('on', S.voice); });
+    if (moveView && moveView.exId) moveView.setEx(moveView.exId);   // 시범 이미지 대체텍스트도 바뀐 언어로
+    if (plView && plView.exId) plView.setEx(plView.exId);
   }
 
   /* ---------------- PWA ---------------- */
