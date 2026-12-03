@@ -1160,3 +1160,26 @@ OVERRIDES.update({
     '직업·일운': ('Career & work', '仕事運', '职业·事业运'),
     '월 직업·일운': ('Career & work this month', '今月の仕事運', '本月职业·事业运'),
 })
+
+OVERRIDES.update({
+    '특히 빌려주는 돈은 잊고 보내는 마음으로만 하세요.': (
+        'Above all, treat money you lend as money already given — lend only what you can let go.',
+        'とくに貸すお金は、あげたつもりで。手放せる分だけにしましょう。',
+        '尤其是借出去的钱，就当是送出去的——只借你能放手的数目。'),
+    '커피·배달처럼 작은 지출을 한 번만 줄여도 남아요.': (
+        'Cutting even one small expense — coffee, delivery — already leaves money behind.',
+        'コーヒーやデリバリーのような小さな出費を一度減らすだけでも残ります。',
+        '哪怕只减少一次咖啡、外卖这样的小开销，也能存下钱。'),
+    '소개·모임·동업에서 기회가 와요. 혼자 벌기보다 같이 벌 때 판이 커지는 타입이에요.': (
+        'Chances come through introductions, gatherings and partnerships. You grow more when you earn together than alone.',
+        '紹介・集まり・共同事業からチャンスが来ます。一人で稼ぐより、一緒に稼ぐと場が広がるタイプです。',
+        '机会来自介绍、聚会和合伙。你属于一起赚时局面更大的类型。'),
+    '영업·중개·공동사업·서비스처럼 사람이 통로가 되는 일이 맞아요.': (
+        'Work where people are the channel suits you — sales, brokering, joint ventures, service.',
+        '営業・仲介・共同事業・サービスのように、人が通路になる仕事が向いています。',
+        '适合以人为通道的工作——销售、中介、共同事业、服务。'),
+    '빌려주는 돈과 같이 쓰는 돈에서 새요. 동업은 시작 전에 몫을 문서로 남기세요.': (
+        'It leaks where money is lent or shared. Put the split in writing before you start a partnership.',
+        '貸すお金と一緒に使うお金から漏れます。共同事業は始める前に取り分を書面に残しましょう。',
+        '漏在借出去的钱和共同花销上。合伙之前先把份额写下来。'),
+})
