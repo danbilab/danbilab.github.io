@@ -355,26 +355,17 @@
     var de = EL_GAN[dayGan];
     var pct = r.elements.map(function (e) { return e.pct; });
     var label = r.strength.label;
-    var cands, yong, hee, gi, why;
+    var in1 = mod(de + 4, 5), bi = de, sik = mod(de + 1, 5), jae = mod(de + 2, 5), gwan = mod(de + 3, 5);
+    var yong, hee, gi;
     if (label === '신강') {
-      cands = [mod(de + 1, 5), mod(de + 2, 5), mod(de + 3, 5)];
-      cands.sort(function (a, b) { return pct[a] - pct[b]; });
-      yong = cands[0];
+      yong = [sik, jae, gwan].sort(function (a, b) { return pct[a] - pct[b]; })[0];
       hee = mod(yong + 4, 5);
-      gi = pct[de] >= pct[mod(de + 4, 5)] ? de : mod(de + 4, 5);
-      why = '신강';
-    } else if (label === '신약') {
-      var in1 = mod(de + 4, 5);
-      if (pct[in1] >= 10) { yong = in1; hee = de; }
-      else { yong = de; hee = in1; }
-      gi = pct[mod(de + 2, 5)] >= pct[mod(de + 3, 5)] ? mod(de + 2, 5) : mod(de + 3, 5);
-      why = '신약';
+      gi = pct[bi] >= pct[in1] ? bi : in1;
     } else {
-      yong = 0;
-      for (var i = 1; i < 5; i++) if (pct[i] < pct[yong]) yong = i;
-      hee = mod(yong + 4, 5);
-      gi = pct.indexOf(Math.max.apply(null, pct));
-      why = '중화';
+      /* 페이지의 기존 용신 기준(나를 돕는 두 기운 중 얇은 쪽)을 그대로 따른다 */
+      yong = pct[in1] <= pct[bi] ? in1 : bi;
+      hee = yong === in1 ? bi : in1;
+      gi = pct[jae] >= pct[gwan] ? jae : gwan;
     }
     if (yong === hee) hee = mod(yong + 4, 5);
     if (gi === yong) gi = mod(yong + 2, 5);
@@ -383,7 +374,7 @@
       yong: EL[yong], yongHan: SC.EL_HANJA[yong], yongPct: pct[yong],
       hee: EL[hee], heeHan: SC.EL_HANJA[hee], heePct: pct[hee],
       gi: EL[gi], giHan: SC.EL_HANJA[gi], giPct: pct[gi],
-      why: why, dir: label === '신강' ? '기운을 덜어내는' : label === '신약' ? '나를 돕는' : '가장 얇은'
+      why: label, dir: label === '신강' ? '기운을 덜어내는' : '나를 돕는'
     };
   }
 
@@ -598,7 +589,7 @@
       '<p class="note">' + ({
         '신강': '힘이 넘치는 사주라 덜어내는 기운을 용신으로 잡았습니다 — 그 기운을 생활 곁에 두면 판이 편해집니다.',
         '신약': '힘이 얇은 사주라 나를 돕는 기운을 용신으로 잡았습니다 — 그 기운을 생활 곁에 두면 판이 편해집니다.',
-        '중화': '균형이 잡힌 사주라 가장 얇은 기운을 용신으로 잡았습니다 — 그 기운을 생활 곁에 두면 판이 편해집니다.'
+        '중화': '균형이 잡힌 사주라 나를 돕는 두 기운 중 얇은 쪽을 용신으로 잡았습니다 — 그 기운을 생활 곁에 두면 판이 편해집니다.'
       }[m.strengthLabel] || '') + '</p>' +
       '</div>';
   }
@@ -668,7 +659,7 @@
       }).join('') + '</div>';
     var sel = s.months.filter(function (mo) { return mo.no === dw.month; })[0];
     if (sel) {
-      html += '<p class="note">' + sel.no + '월 ' + sel.zhi + '월 — ' + sel.ganGod + ' · ' + sel.zhiGod + ' · ' + sel.unseong + '</p>' +
+      html += '<p class="note">' + sel.no + '월 — ' + sel.ganGod + ' · ' + sel.zhiGod + ' · ' + sel.unseong + '</p>' +
         '<div class="rel-line">' + relChips(sel.rels) + '</div>';
     }
     html += '</div>';
@@ -699,7 +690,7 @@
         dw.sel = i;
         var d = dw.data.list[i];
         dw.year = dw.data.curYear >= d.fromYear && dw.data.curYear <= d.toYear ? dw.data.curYear : d.fromYear;
-        dw.month = dw.data.curMonth;
+        dw.month = dw.year === dw.data.curYear ? dw.data.curMonth : 0;
       } else if (t.hasAttribute('data-y')) {
         var y = +t.getAttribute('data-y');
         if (y === dw.year) return;

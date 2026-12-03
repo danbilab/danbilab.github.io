@@ -1396,3 +1396,9 @@ OVERRIDES.update({
          'この二つの地支が巡ってくる年と月は、一度空けておくのが良いです — 日柱基準の空亡は',
          '这两个地支到来的年月，最好先空一空 — 以日柱为准的空亡是'),
 })
+OVERRIDES.update({
+    '균형이 잡힌 사주라 나를 돕는 두 기운 중 얇은 쪽을 용신으로 잡았습니다 — 그 기운을 생활 곁에 두면 판이 편해집니다.':
+        ('In a balanced chart, the thinner of the two supporting elements becomes the useful god — keep that energy close in daily life and the board eases.',
+         '釣り合った四柱なので、自分を助ける二つの気のうち薄い方を用神に取りました — その気を暮らしのそばに置けば流れが楽になります。',
+         '平衡的四柱，以两个生助之气中较薄的一方为用神 — 把这股气放在生活近处，局面会顺。'),
+})
