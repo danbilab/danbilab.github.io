@@ -1002,9 +1002,9 @@
   /* ---------------- 시트 · 토스트 ---------------- */
   function openSheet(html) {
     $('#sheetBody').innerHTML = html;
-    $('#sheet').classList.add('on'); $('#sheetBg').classList.add('on');
+    $('#sheet').classList.add('on'); $('#sheet').setAttribute('aria-hidden', 'false'); $('#sheetBg').classList.add('on');
   }
-  function closeSheet() { $('#sheet').classList.remove('on'); $('#sheetBg').classList.remove('on'); }
+  function closeSheet() { $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden', 'true'); $('#sheetBg').classList.remove('on'); }
   let toastT = null;
   function toast(msg) {
     const el = $('#toast'); el.textContent = msg; el.classList.add('on');
