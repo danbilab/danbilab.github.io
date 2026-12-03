@@ -628,7 +628,7 @@
     html += '<div class="badges mt8">' +
       '<span class="badge">천간 ' + d.gan + ' · ' + d.ganGod + '</span>' +
       '<span class="badge">지지 ' + d.zhi + ' · ' + d.zhiGod + '</span>' +
-      '<span class="badge">12운성 · ' + d.unseong + '</span></div>';
+      '<span class="badge"><span>12운성</span> · ' + d.unseong + '</span></div>';
     html += '<div class="rel-line">' + relChips(d.rels) + '</div>';
 
     html += '<div class="sw-list">';
