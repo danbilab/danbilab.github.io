@@ -651,7 +651,7 @@
       '<div class="mw-head"><b>' + s.y + '년 ' + s.gan + s.zhi + ' · 월운</b><span>12개월</span></div>' +
       '<div class="rel-line">' + relChips(s.rels) + '</div>' +
       '<div class="mw">' + s.months.map(function (mo) {
-        var on = mo.no === dw.month && s.y === dw.data.curYear;
+        var on = mo.no === dw.month;
         return '<button type="button" class="mw-c' + (on ? ' is-on' : '') + '" data-m="' + mo.no + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
           '<span class="m">' + mo.no + '월</span>' +
           '<span class="g">' + mo.gan + mo.zhi + '</span>' +
