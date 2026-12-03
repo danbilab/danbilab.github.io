@@ -23,7 +23,8 @@
   let lang = 'ko';
   function t(k, vars) {
     const pack = (window.L10N && L10N.ui[lang]) || {};
-    let s = pack[k] || (window.L10N && L10N.ui.ko[k]) || k;
+    const ko = (window.L10N && L10N.ui.ko) || {};
+    let s = pack[k] !== undefined ? pack[k] : (ko[k] !== undefined ? ko[k] : k);
     if (vars) Object.keys(vars).forEach(v => { s = s.replace(new RegExp('\\{' + v + '\\}', 'g'), vars[v]); });
     return s;
   }
@@ -938,14 +939,20 @@
       ctx.strokeStyle = '#EEDCCD'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(72, H - 150); ctx.lineTo(W - 72, H - 150); ctx.stroke();
       ctx.fillStyle = '#2E6B5C'; ctx.font = `900 25px ${FONT}`;
-      ctx.fillText(t('cardStreak', { s: streak(), m: monthCount() }), 72, H - 100);
+      ctx.fillText(cardStreakText(streak(), monthCount()), 72, H - 100);
       ctx.fillStyle = '#A2948A'; ctx.font = `700 20px ${FONT}`;
-      ctx.fillText(t('brandLine') + ' · DANBI LAB', 72, H - 62);
+      ctx.fillText(t('brandLine'), 72, H - 62);
       ctx.textAlign = 'right'; ctx.font = `700 19px ${FONT}`;
       ctx.fillText('danbilab.github.io/stretch', W - 72, H - 62);
       ctx.textAlign = 'left'; ctx.fillStyle = '#FF7A50'; ctx.font = `700 21px ${FONT}`;
       ctx.fillText(t('cardTags'), 72, H - 30);
     });
+  }
+  function cardStreakText(s, m) {
+    if (lang === 'en') return s + '-day streak · ' + m + (m === 1 ? ' day' : ' days') + ' this month';
+    if (lang === 'ja') return '連続' + s + '日 · 今月' + m + '日';
+    if (lang === 'zh') return '连续 ' + s + ' 天 · 本月 ' + m + ' 天';
+    return '연속 ' + s + '일 · 이번 달 ' + m + '일';
   }
   function drawCharInto(ctx, ex, x, y, w, h, cb) {
     const img = new Image();

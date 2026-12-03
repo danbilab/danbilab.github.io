@@ -72,7 +72,7 @@ L10N.ui.ko = {
 
   cardKicker: '오늘의 스트레칭 인증', cardTitleDone: '몸을 챙긴 하루', cardTitleEmpty: '기록을 채워 볼까요',
   cardSubDone: '딱 이만큼, 나를 위해 움직였습니다.', cardSubEmpty: '한 동작만 해도 첫 도장이 찍혀요.',
-  stampDone: '완료', stampStart: '도전', cardMinutes: '총 {min}분 · {n}동작', cardEmptyLine: '아직 비어 있는 하루',
+  stampDone: '완료', stampStart: '도전', cardMinutes: '총 {min}분 움직였어요', cardEmptyLine: '아직 비어 있는 하루',
   cardMore: '외 {n}개', cardEmptyHint: '오늘 한 동작을 체크하면 이 카드가 채워집니다.',
   cardNote4: '오늘만큼은 몸이 고마워할 거예요.', cardNote1: '시작이 반이에요. 내일 한 동작만 더.',
   cardNote0: '한 동작이면 충분해요. 지금 시작해 보세요.',
@@ -156,7 +156,7 @@ L10N.ui.en = {
 
   cardKicker: 'TODAY’S STRETCH', cardTitleDone: 'A day I took care of myself', cardTitleEmpty: 'Let’s fill this in',
   cardSubDone: 'Exactly this much, moved for me.', cardSubEmpty: 'One move is enough for the first stamp.',
-  stampDone: 'DONE', stampStart: 'START', cardMinutes: '{min} min · {n} moves', cardEmptyLine: 'A day still empty',
+  stampDone: 'DONE', stampStart: 'START', cardMinutes: '{min} min in total', cardEmptyLine: 'A day still empty',
   cardMore: '+{n} more', cardEmptyHint: 'Check one move today and this card fills up.',
   cardNote4: 'Your body will thank you today.', cardNote1: 'Half the work is starting. One more tomorrow.',
   cardNote0: 'One move is enough. Start now.',
@@ -240,7 +240,7 @@ L10N.ui.ja = {
 
   cardKicker: '今日のストレッチ', cardTitleDone: '体をいたわった一日', cardTitleEmpty: '記録を埋めてみましょう',
   cardSubDone: 'これだけ、自分のために動きました。', cardSubEmpty: '1種目だけでも最初のスタンプが押されます。',
-  stampDone: '完了', stampStart: '挑戦', cardMinutes: '全{min}分 · {n}種目', cardEmptyLine: 'まだ空の一日',
+  stampDone: '完了', stampStart: '挑戦', cardMinutes: '合計{min}分', cardEmptyLine: 'まだ空の一日',
   cardMore: 'ほか{n}個', cardEmptyHint: '今日1種目チェックすると、このカードが埋まります。',
   cardNote4: '今日は体が喜んでいるはずです。', cardNote1: '始めれば半分。明日もう1種目。',
   cardNote0: '1種目で十分です。今から始めましょう。',
@@ -324,7 +324,7 @@ L10N.ui.zh = {
 
   cardKicker: '今日拉伸', cardTitleDone: '照顾了身体的一天', cardTitleEmpty: '来填满记录吧',
   cardSubDone: '就这么多，为自己动了动。', cardSubEmpty: '只做一个动作，也能得到第一个印章。',
-  stampDone: '完成', stampStart: '开始', cardMinutes: '共 {min} 分钟 · {n} 个动作', cardEmptyLine: '还是空着的一天',
+  stampDone: '完成', stampStart: '开始', cardMinutes: '共 {min} 分钟', cardEmptyLine: '还是空着的一天',
   cardMore: '还有 {n} 个', cardEmptyHint: '今天勾选一个动作，这张卡片就会被填满。',
   cardNote4: '今天身体一定会感谢你。', cardNote1: '开始就是一半。明天再做一个。',
   cardNote0: '一个动作就够了。现在开始吧。',
