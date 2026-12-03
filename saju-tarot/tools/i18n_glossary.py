@@ -1155,3 +1155,8 @@ for _i, _ls in enumerate(('en', 'ja', 'zh')):
             OVERRIDES[_k] = tuple([TAG_KO['en'].get(_k, _v), TAG_KO['ja'].get(_k, _v), TAG_KO['zh'].get(_k, _v)])
         else:
             OVERRIDES[_k] = tuple(list(_cur[:_i]) + [_v] + list(_cur[_i + 1:]))
+
+OVERRIDES.update({
+    '직업·일운': ('Career & work', '仕事運', '职业·事业运'),
+    '월 직업·일운': ('Career & work this month', '今月の仕事運', '本月职业·事业运'),
+})
