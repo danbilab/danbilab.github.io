@@ -73,6 +73,18 @@
     return sec ? m + '분 ' + sec + '초' : m + '분';
   }
   const dayUnit = n => t(n === 1 ? 'dayUnitOne' : 'dayUnitMany');
+  function movesN(n) {
+    if (lang === 'en') return n + ' ' + (n === 1 ? 'move' : 'moves');
+    if (lang === 'ja') return n + '種目';
+    if (lang === 'zh') return n + '个动作';
+    return n + '동작';
+  }
+  function todayDoneText(n, min) {
+    if (lang === 'en') return n + ' ' + (n === 1 ? 'move' : 'moves') + ' · ' + min + ' min today';
+    if (lang === 'ja') return '今日 ' + n + '個 · ' + min + '分';
+    if (lang === 'zh') return '今天 ' + n + ' 个 · ' + min + ' 分钟';
+    return '오늘 ' + n + '개 · ' + min + '분 했어요';
+  }
 
   /* ---------------- 저장 ---------------- */
   const LS_KEY = 'danbi_stretch_v3';
@@ -434,7 +446,7 @@
     $('#heroArt').src = poseURL(rt.plan[0][0], 2);
     $('#heroName').textContent = r.name;
     $('#heroDesc').textContent = r.desc;
-    $('#heroMeta1').textContent = t('movesN', { n: rt.plan.length });
+    $('#heroMeta1').textContent = movesN(rt.plan.length);
     $('#heroMeta2').textContent = t('totalTime', { time: rtTime(rt) });
     $('#heroStart').dataset.routine = rt.id;
 
@@ -467,7 +479,7 @@
       const wide = CATS.length % 2 === 1 && i === CATS.length - 1;
       const img = `<div class="cover"><img src="${poseURL(coverOf(cat.id), 1)}" alt="" loading="lazy" decoding="async"><span class="em">${cat.emoji}</span></div>`;
       return `<button class="cat ${wide ? 'wide' : ''}" data-cat="${cat.id}">
-        ${img}<div class="ci"><b>${c.name}</b><span>${c.desc}</span></div><i>${t('movesN', { n })}</i></button>`;
+        ${img}<div class="ci"><b>${c.name}</b><span>${c.desc}</span></div><i>${movesN(n)}</i></button>`;
     }).join('');
 
     refreshToday();
@@ -481,7 +493,7 @@
     if (!card) return;
     card.classList.toggle('done', items.length > 0);
     $('#todayStamp').innerHTML = `<b>${items.length}</b><span>${t('countUnit')}</span>`;
-    $('#todayHead').textContent = items.length ? t('todayDone', { n: items.length, min: minutes(sec) }) : t('todayEmpty');
+    $('#todayHead').textContent = items.length ? todayDoneText(items.length, minutes(sec)) : t('todayEmpty');
     $('#todaySub2').textContent = items.length ? t('todayDoneSub') : t('todayEmptySub');
     $('#todayList').textContent = items.map(recName).join(' · ');
     $('#todayDateSub').textContent = dateLine(new Date());
@@ -501,7 +513,7 @@
     const rt = RT_BY_ID[timeRoutineId()], r = rx(rt);
     $('#catBanner .em').textContent = rt.emoji;
     $('#catBannerTitle').textContent = r.name;
-    $('#catBannerSub').textContent = t('movesN', { n: rt.plan.length }) + ' · ' + r.tag;
+    $('#catBannerSub').textContent = movesN(rt.plan.length) + ' · ' + r.tag;
     $('#catBannerBtn').dataset.routine = rt.id;
     renderMoveList();
     $('#catGrid2').innerHTML = CATS.filter(x => x.id !== cat.id).map(x => {
@@ -568,7 +580,7 @@
     const r = rx(rt);
     const inCourse = rt.plan.some(p => p[0] === ex0.id);
     $('#moveBannerTitle').textContent = inCourse ? t('inCourse') : t('joinCourse');
-    $('#moveBannerSub').textContent = r.emoji + ' ' + r.name + ' · ' + t('movesN', { n: rt.plan.length });
+    $('#moveBannerSub').textContent = r.emoji + ' ' + r.name + ' · ' + movesN(rt.plan.length);
     $('#moveCourseBtn').dataset.routine = rt.id;
 
     if (!moveView || moveView.host !== $('#moveRig')) moveView = new PoseView($('#moveRig'), ex0.id, true);
@@ -644,7 +656,7 @@
         ${ROUTINES.map(x => { const xx = rx(x); return `<button class="sit" style="flex:0 0 118px;--c:${x.color};--cbg:${x.bg};${x.id === rt.id ? 'outline:2px solid ' + x.color + ';outline-offset:-2px' : ''}" data-routine="${x.id}">
           <b style="font-size:12.5px">${x.emoji} ${xx.name}</b><span style="font-size:10px">${rtTime(x)}</span></button>`; }).join('')}
       </div>`;
-    $('#rtTotal').textContent = t('courseTotal', { n: rt.plan.length, time: rtTime(rt), rest: rt.rest });
+    $('#rtTotal').textContent = t('courseTotal', { n: movesN(rt.plan.length), time: rtTime(rt), rest: rt.rest });
     $('#rtPlan').innerHTML = rt.plan.map((p, i) => {
       const e = tx(EX_BY_ID[p[0]]);
       return `<div class="plan"><span class="idx">${i + 1}</span><span class="nm">${e.name}</span><span class="tm">${p[1]}${t('secUnit')}</span>${i < rt.plan.length - 1 ? `<span class="rest">+${rt.rest}${t('secUnit')}</span>` : ''}</div>`;
@@ -907,7 +919,7 @@
     drawCharInto(ctx, firstEx, px + 20, py + 30, pw - 40, ph - 40, () => {
       const sy = 900;
       ctx.fillStyle = '#241F2B'; ctx.font = `900 44px ${FONT}`;
-      ctx.fillText(t('movesN', { n: items.length }), 72, sy);
+      ctx.fillText(movesN(items.length), 72, sy);
       ctx.fillStyle = '#8A7E77'; ctx.font = `800 24px ${FONT}`;
       ctx.fillText(items.length ? t('cardMinutes', { min: mins, n: items.length }) : t('cardEmptyLine'), 72, sy + 38);
       let ly = sy + 92;
