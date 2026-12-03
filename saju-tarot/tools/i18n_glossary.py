@@ -628,3 +628,101 @@ PAT_OVERRIDES.update({
     'tarot 카드 {0}': ('Tarot card {0}', 'タロットカード {0}', '塔罗牌 {0}'),
     'tarot 카드': ('Tarot card', 'タロットカード', '塔罗牌'),
 })
+
+# ── 2026-12-03: 가벼운 카드 화면(light.js)·홈/푸터 UI 보정 ─────────────────
+# 기계번역이 낱말 하나를 어색하게 옮긴 자리(전체→entire, 점→dot …)와
+# 인사말·브랜드 문구처럼 사람이 다듬어야 하는 문장을 손으로 적는다.
+OVERRIDES.update({
+    # 화면 뼈대
+    '전체': ('All', 'すべて', '全部'),
+    '바꾸기': ('Change', '変更', '更改'),
+    '보기': ('View', '表示', '查看'),
+    '오늘': ('Today', '今日', '今天'),
+    '공유': ('Share', '共有', '分享'),
+    '홈 화면에 추가': ('Add to Home Screen', 'ホーム画面に追加', '添加到主屏幕'),
+    '홈 화면': ('Home screen', 'ホーム画面', '主屏幕'),
+    '오늘의 운세': ('Today’s Fortune', '今日の運勢', '今日运势'),
+    '단비 운세': ('Danbi Fortune', 'Danbi 運勢', 'Danbi 运势'),
+    '단비 운세 홈': ('Danbi Fortune home', 'Danbi 運勢ホーム', 'Danbi 运势首页'),
+    '단비 운세 앱 아이콘': ('Danbi Fortune app icon', 'Danbi 運勢アプリアイコン', 'Danbi 运势应用图标'),
+    '안내': ('Notes', 'ご案内', '说明'),
+    '무료': ('Free', '無料', '免费'),
+    # 카드 제목·태그
+    '재물운': ('Wealth', '金運', '财运'),
+    '애정운': ('Love', '恋愛運', '爱情运'),
+    '건강운': ('Health', '健康運', '健康运'),
+    '직업운': ('Career', '仕事運', '事业运'),
+    '신년운': ('New year', '新年運', '新年运'),
+    '월별': ('Monthly', '月別', '按月'),
+    '총평': ('Overview', '総評', '总评'),
+    '성향': ('Traits', '性格', '性格'),
+    '재능': ('Talent', '才能', '才能'),
+    '작명': ('Naming', '命名', '起名'),
+    '이번 달': ('This month', '今月', '本月'),
+    '연애': ('Love', '恋愛', '恋爱'),
+    '돈': ('Money', 'お金', '金钱'),
+    '일': ('Work', '仕事', '工作'),
+    '친구': ('Friends', '友達', '朋友'),
+    '가족': ('Family', '家族', '家人'),
+    '반전': ('Twist', 'ギャップ', '反差'),
+    '질문': ('Question', '質問', '问题'),
+    '주역': ('I Ching', '易経', '易经'),
+    '결정': ('Decision', '決定', '决定'),
+    '룬': ('Rune', 'ルーン', '卢恩'),
+    '수정구': ('Crystal ball', '水晶玉', '水晶球'),
+    '오라': ('Aura', 'オーラ', '气场'),
+    '사진': ('Photo', '写真', '照片'),
+    '손금': ('Palm', '手相', '手相'),
+    '관상': ('Face', '顔相', '面相'),
+    '타로': ('Tarot', 'タロット', '塔罗'),
+    '별자리': ('Zodiac', '星座', '星座'),
+    '띠': ('Zodiac animal', '干支', '生肖'),
+    '궁합': ('Compatibility', '相性', '合盘'),
+    # 수치 단위
+    '점': (' pts', '点', '分'),
+    '만세': ('age', '満', '满'),
+    # 푸터·문의
+    '문의 메일 보내기': ('Email us', 'お問い合わせメール', '发送咨询邮件'),
+    '📩 문의하기': ('📩 Contact us', '📩 お問い合わせ', '📩 联系我们'),
+    '🛍️ 단비랩 스마트스토어 →': ('🛍️ DanbiLab Smart Store →', '🛍️ DanbiLab スマートストア →', '🛍️ DanbiLab 智能商店 →'),
+    '단비랩 Danbi Lab': ('DanbiLab', 'DanbiLab', 'DanbiLab'),
+    'AI와 글을 쓰는 단비랩입니다.': ('DanbiLab — writing with AI.', 'AIと文章を書くDanbiLabです。', 'DanbiLab 与 AI 一起写作。'),
+    'AI와 글을 쓰는 단비랩입니다. 이 사이트는 회원가입도, 개인정보 수집도 없이 누구나 오늘의 기운을 가볍게 확인하도록 만든 무료 도구입니다.': (
+        'DanbiLab — writing with AI. A free tool anyone can open for a light read on today’s energy — no sign-up, no personal data collected.',
+        'AIと文章を書くDanbiLabです。このサイトは、登録も個人情報の収集もなく、誰でも今日の運気を気軽に確かめられる無料ツールです。',
+        'DanbiLab 与 AI 一起写作。本网站是一个免费工具，无需注册、不收集个人信息，任何人都能轻松查看今日的运势。'),
+    '만세력 계산은 절입 시각을 한국 표준시(KST)로 보정합니다.': (
+        'The Four Pillars calendar adjusts solar-term boundary times to Korea Standard Time (KST).',
+        '四柱推命の暦の計算では、節入りの時刻を韓国標準時（KST）に補正します。',
+        '四柱命理的历法计算会将节气交接时刻换算为韩国标准时间（KST）。'),
+    '© 2026 Danbi Lab · 무료 ·': ('© 2026 DanbiLab · Free ·', '© 2026 DanbiLab · 無料 ·', '© 2026 DanbiLab · 免费 ·'),
+    '본 서비스는 재미와 참고용이며, 의학·법률·투자 판단의 근거가 아닙니다.': (
+        'This service is for fun and reference only, not a basis for medical, legal, or investment decisions.',
+        '本サービスは娯楽と参考のためのもので、医療・法律・投資の判断の根拠にはなりません。',
+        '本服务仅供娱乐和参考，不能作为医疗、法律、投资判断的依据。'),
+})
+
+PAT_OVERRIDES.update({
+    '별점 {0}점': ('{0} out of 5 stars', '5点中{0}点', '5分中{0}分'),
+})
+
+# 기계번역이 실패해 비어 있던 문장 (ja·zh)
+OVERRIDES.update({
+    '확인해 보면 생각보다 별일 아닙니다.': (
+        'Once you check, it is usually smaller than you feared.',
+        '確かめてみると、思ったより大したことではありません。',
+        '仔细看看，往往没有想象的那么严重。'),
+    '괘 ·': ('hexagram ·', '卦 ·', '卦 ·'),
+    '한 사람은 벌고 한 사람은 지키는 구조가 잘 맞아요. 역할을 정해 두면 새는 돈이 줄어요.': (
+        'One earning and one guarding suits you well. Split the roles and less money leaks away.',
+        '一人が稼ぎ、一人が守る形がよく合います。役割を決めておくと、漏れるお金が減ります。',
+        '一个人赚、一个人守的结构很适合你们。先把分工定好，漏掉的钱就会减少。'),
+    '좋아하는 마음이 말과 행동으로 잘 드러나는 달이에요. 다만 속도는 상대에게 맞춰 주세요.': (
+        'This is a month when your fondness shows in words and actions. Just match your pace to theirs.',
+        '好きという気持ちが言葉と行動によく表れる月です。ただ、速さは相手に合わせてください。',
+        '这个月你的心意会自然地流露在言语和行动里。只要把节奏配合对方就好。'),
+    '마음이 먼저 통해요. 말보다 함께 밥 먹는 시간이 약이에요.': (
+        'Hearts connect first. A meal together does more than words.',
+        '気持ちが先に通じます。言葉より、一緒にご飯を食べる時間が薬になります。',
+        '心会先相通。比起说话，一起吃饭的时间更管用。'),
+})

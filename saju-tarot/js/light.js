@@ -607,14 +607,13 @@
     var main = openSheetShell(TABS[state.cat].label);
     if (card.ask && window.DanbiAsk) { window.DanbiAsk.renderInto(main, card.ask, { qid: card.qid }); return; }
     main.insertAdjacentHTML('beforeend',
-      '<div class="detail-head" data-no-i18n><span class="detail-thumb">' + thumb(card.thumb) + '</span>' +
+      '<div class="detail-head"><span class="detail-thumb">' + thumb(card.thumb) + '</span>' +
       '<div><h2 class="detail-title">' + esc(titleOf(card)) + '</h2>' +
       '<div class="detail-tags">' + (card.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>');
 
     if (card.theme) { renderThemeCard(card, main); return; }
     if (card.engine) { mountEngine(card, main); return; }
     var box = document.createElement('div');
-    box.setAttribute('data-no-i18n', '');
     main.appendChild(box);
     if (card.kind === 'info') renderInfo(card, box); else renderQuick(card, box);
   }
@@ -963,7 +962,6 @@
 
   function renderThemeCard(card, main) {
     var box = document.createElement('div');
-    box.setAttribute('data-no-i18n', '');
     main.appendChild(box);
     try {
       if (card.theme === 'compat') paintCompat(card, box);

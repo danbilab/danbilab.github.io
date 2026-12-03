@@ -15,7 +15,8 @@ OUT = os.environ.get('I18N_OUT', '/workspace/i18n-work')
 HANGUL = re.compile(r'[\uac00-\ud7a3\u3131-\u318e]')
 TAG = re.compile(r'<[^>]*>')
 JS_FILES = ['content.js', 'ilju.js', 'saju-core.js', 'tarot.js', 'deep.js',
-            'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js', 'diff.js']
+            'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js', 'diff.js',
+            'light.js']
 MAX_GAPS = 8
 CLAUSE_GAPS = 8
 END_PUNCT = re.compile(r'(다\.|\.|!|\?|—|\.\s)\s*$')

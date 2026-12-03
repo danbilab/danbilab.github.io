@@ -618,7 +618,6 @@
   /* ---------------- 바깥에서 쓰는 API ---------------- */
   function renderInto(main, view, opt) {
     if (!main || !D) return;
-    main.setAttribute('data-no-i18n', '');
     mount.root = main; mount.view = view || 'today';
     mount.qid = (opt && opt.qid) || (todayQuestion() && todayQuestion().id);
     mount.period = 7; mount.theme = 'all'; mount.memo = ''; mount.saved = false;

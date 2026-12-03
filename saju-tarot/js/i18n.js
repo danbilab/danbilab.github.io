@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261203ASK1';
+  var VER = '20261203FIX1';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -25,6 +25,7 @@
   var trie = null;               // 원문 사전 트라이(최장 일치 분절용)
   var lang = 'ko';
   var miss = {};                 // 번역하지 못한 조각(검증용: window.__danbiMiss)
+  var gap = {};                  // 화면에 한글로 남은 문장(검증용: window.__danbiGap)
   var origText = new WeakMap();  // textNode -> {src, out}
   var origAttr = new WeakMap();  // element -> {attr: {src, out}}
   var metaOrig = {};
@@ -67,6 +68,7 @@
   /* 문장 속에 섞인 수치+단위 (1979년, 46세 …) */
   var UNUM_AT = /^(\d{1,4})\s*(년생|시간|개월|년|월|일|세|시|분|개|명|점|주|번|배|위|살|가지|장|종)(?![가-힣]|(?:대|째|간|동안|만|씩))/;
   var DATE_KO = /^(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/;
+  var YM_KO = /^(\d{4})\s*년\s*(\d{1,2})\s*월(?!\s*\d{1,2}\s*일)/;
   var MONTHS = {
     en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     ja: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
@@ -102,6 +104,8 @@
     if (!u) return null;
     var li = lang === 'en' ? 0 : lang === 'ja' ? 1 : 2;
     if (lang === 'en' && m[2] === '년생') return 'born ' + m[1];
+    /* 12월 → December (기간이 아니라 달 이름일 때) */
+    if (lang === 'en' && m[2] === '월' && +m[1] >= 1 && +m[1] <= 12) return MONTHS.en[+m[1] - 1];
     var tail = u[li];
     return tail === '' ? m[1] : m[1] + tail;
   }
@@ -189,13 +193,23 @@
           better(cand, lang === 'en' ? mo + ' ' + (+dm[3]) + ', ' + dm[1]
             : dm[1] + '-' + pad2(dm[2]) + '-' + pad2(dm[3]), i + dm[0].length, i);
         } else {
-          var um = UNUM_AT.exec(text.slice(i));
-          if (um) {
-            var uu = UNIT[um[2]];
-            var li2 = lang === 'en' ? 0 : lang === 'ja' ? 1 : 2;
-            if (uu) {
-              if (lang === 'en' && um[2] === '년생') better(cand, 'born ' + um[1], i + um[0].length, i);
-              else better(cand, uu[li2] === '' ? um[1] : um[1] + uu[li2], i + um[0].length, i);
+          var ym = YM_KO.exec(text.slice(i));
+          if (ym) {
+            /* 2026년 12월 → December 2026 · 2026年12月 */
+            var ymi = (+ym[2] || 1) - 1;
+            var ymo = (MONTHS[lang] || MONTHS.en)[ymi] || ym[2];
+            better(cand, lang === 'en' ? ymo + ' ' + ym[1]
+              : ym[1] + '年' + pad2(ym[2]).replace(/^0/, '') + '月', i + ym[0].length, i);
+          } else {
+            var um = UNUM_AT.exec(text.slice(i));
+            if (um) {
+              var uu = UNIT[um[2]];
+              var li2 = lang === 'en' ? 0 : lang === 'ja' ? 1 : 2;
+              if (uu) {
+                if (lang === 'en' && um[2] === '년생') better(cand, 'born ' + um[1], i + um[0].length, i);
+                else if (lang === 'en' && um[2] === '월' && +um[1] >= 1 && +um[1] <= 12) better(cand, MONTHS.en[+um[1] - 1], i + um[0].length, i);
+                else better(cand, uu[li2] === '' ? um[1] : um[1] + uu[li2], i + um[0].length, i);
+              }
             }
           }
         }
@@ -273,15 +287,16 @@
     if (!d) return null;
     var key = norm(text);
     if (!key) return null;
-    if (d[key] != null) return d[key];
+    if (d[key] != null && !hasHangul(d[key])) return d[key];
     var e = elFix(key);
     if (e != null) return e;
     var u = unitFix(key);
-    if (u != null) return u;
+    if (u != null && !hasHangul(u)) return u;
     if ((depth || 0) > 2) return null;
     var res = scanText(key);
-    if (res == null) return null;
-    if (typeof res === 'string') return res;
+    /* 조각번역이 중간에 멈춰 한글이 남으면 "문's 메일 보내기" 같은 값이 나온다.
+       문장 전체가 번역된 경우(한글 0개)만 받아들인다. */
+    if (typeof res === 'string' && !hasHangul(res)) return res;
     return null;
   }
 
@@ -292,9 +307,9 @@
   function pieceTranslate(text, depth) {
     if (lang === 'ko' || !hasHangul(text)) return text;
     var hit = trCore(text, depth);
-    if (hit != null && !hasHangul(hit)) return hit;
+    if (hit != null) return hit;
     var parts = text.split(SPLIT_RE);
-    if (parts.length < 3) return hit != null ? hit : text;
+    if (parts.length < 3) return null;
     var out = '', improved = false, left = 0;
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
@@ -305,9 +320,9 @@
       if (t != null && !hasHangul(t)) { out += t; improved = true; }
       else { out += p; left += hangulCount(p); }
     }
-    var before = hit != null ? hangulCount(hit) : hangulCount(text);
-    if (improved && left < before) return out;
-    return hit != null ? hit : text;
+    /* 한 조각이라도 한글이 남으면 섞인 문장이 되므로 번역을 쓰지 않는다 */
+    if (improved && left === 0) return out;
+    return null;
   }
 
   var WEEK = {
@@ -324,6 +339,7 @@
     var hit = pieceTranslate(key, 0);
     if (hit != null) return hit;
     if (miss[key] == null) miss[key] = 1;
+    gap[key] = 1;
     return s;
   }
 
@@ -355,6 +371,7 @@
     var hit = pieceTranslate(core, 0);
     if (hit == null) {
       if (core.length > 12) miss[core] = 1;
+      if (core.length > 1) gap[core] = 1;
       rec.out = val; return;
     }
     var out = keepSpace(rec.src, core, hit);
@@ -385,7 +402,7 @@
         continue;
       }
       var hit = trCore(norm(r.src));
-      if (hit == null) { r.out = val; continue; }
+      if (hit == null) { r.out = val; if (hasHangul(r.src)) gap[norm(r.src)] = 1; continue; }
       r.out = hit;
       if (val !== hit) el.setAttribute(a, hit);
     }
@@ -651,15 +668,15 @@
   /* ---------------- 초기화 ---------------- */
   function pickLang() {
     try {
-      var q = new URL(location.href).searchParams.get('lang');
-      if (q && LANGS.indexOf(q) >= 0) return q;
+      var q = (new URL(location.href).searchParams.get('lang') || '').toLowerCase();
+      /* ?lang=zh-CN · ?lang=zh-Hans · ?lang=en-US 처럼 지역 코드가 붙어 와도 받아 준다 */
+      var m = /^(ko|en|ja|zh)(?:[-_]|$)/.exec(q);
+      if (m) return m[1];
+      if (LANGS.indexOf(q) >= 0) return q;
       var saved = localStorage.getItem('danbi:lang');
       if (saved && LANGS.indexOf(saved) >= 0) return saved;
-      var nav = (navigator.language || 'ko').toLowerCase();
-      if (/^en/.test(nav)) return 'en';
-      if (/^ja/.test(nav)) return 'ja';
-      if (/^zh/.test(nav)) return 'zh';
     } catch (e) { }
+    /* 첫 방문 기본 언어는 한국어 — 브라우저 언어와 관계없이 KR 로 연다 */
     return 'ko';
   }
 
@@ -722,6 +739,8 @@
   global.DANBI_I18N.label = function (l) { return LABEL[l || lang]; };
   global.DANBI_I18N.refresh = function () { if (lang !== 'ko') { useTrie(lang); } walk(document.body); };
   global.DANBI_I18N.miss = function () { return Object.keys(miss); };
+  global.DANBI_I18N.gaps = function () { return Object.keys(gap); };
+  global.__danbiGap = gap;
   global.DANBI_I18N.weekday = function (i) { return (WEEK[lang] || WEEK.ko)[i % 7]; };
   global.__danbiMiss = miss;
 
