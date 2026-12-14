@@ -1962,7 +1962,7 @@
               : elBase + '내 별자리와 같은 결이라 편안한 하루예요. 대신 익숙한 답만 고르면 새로움은 없어요.';
       return {
         kicker: '오늘의 별자리 · ' + sign.symbol + ' ' + sign.name + ' · ' + koDate(gz) + ' · ' + gzLabel(gz),
-        h1: head, score: 62 + total * 7, scoreLabel: '오늘의 별자리 지수', stars: total,
+        h1: head, score: 62 + total * 7, scoreLabel: '오늘의 별자리 지수', stars: starsOf(62 + total * 7),
         meters: [{ k: '재물', v: 50 + money * 10 }, { k: '연애', v: 50 + love * 10 }, { k: '건강', v: 50 + health * 10 }, { k: '일', v: 50 + work * 10 }],
         chips: ['#' + sign.name, '#오늘의운세', '#' + color, '#' + gz.ganKo + gz.zhiKo + '일'],
         blocks: [
