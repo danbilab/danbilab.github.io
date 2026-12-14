@@ -2047,3 +2047,18 @@ PAT_OVERRIDES.update({
     '내 {0} 순위는 {1}위예요. {2}': ('{0} ranks today at No. {1}. {2}', '{0}の順位は今日{1}位です。{2}', '{0}今天排第{1}名。{2}'),
     '내 {0} 순위는 {1}위예요.': ('{0} ranks today at No. {1}.', '{0}の順位は今日{1}位です。', '{0}今天排第{1}名。'),
 })
+OVERRIDES.update({
+    '꿈 해몽': ('Dream reading', '夢占い', '解梦'),
+    '오늘의': ('Today’s', '今日の', '今天的'),
+    '랭킹': ('ranking', 'ランキング', '排名'),
+    '일진': ('day pillar', '日辰', '日辰'),
+    '오늘 가장 밝은 자리': ('the brightest spot today', '今日いちばん明るい場所', '今天最亮的位置'),
+})
+OVERRIDES.update({
+    '좋은 꿈이에요 — 오늘 흐름이 열려요': ('It’s a good dream — the flow opens today', 'いい夢です — 今日の流れが開きます', '这是好梦——今天的运势会打开'),
+    '흐름을 보는 꿈이에요': ('A dream about the flow of things', '流れを見る夢です', '看流向的梦'),
+    '마음을 살펴보라는 꿈이에요': ('A dream asking you to look at your heart', '心を見てみるという夢です', '提醒你看看内心的梦'),
+    '주역 · 3코인 점 심화': ('I Ching · three-coin reading in depth', '易経・3コイン占の深掘り', '易经·三枚铜钱占进阶'),
+    '북유럽 룬 · 3알 스프레드': ('Norse runes · three-stone spread', '北欧ルーン・3石スプレッド', '北欧卢恩·三石牌阵'),
+    'AI 성향 · 오늘 기분으로 보기': ('AI traits · today’s mood', 'AI気質・今日の気分で見る', 'AI性情·看今天的心情'),
+})

@@ -35,6 +35,8 @@
   function todayGZ() { var n = new Date(); return gzOf(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
   function dayShift(n) { var t = new Date(); var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + n); return gzOf(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
   function dateLine(gz) { return gz.m + '월 ' + gz.d + '일 ' + gz.wd; }
+  /* 날짜는 조각을 나눠 넣습니다 — 화면 번역이 조각마다 정확히 되도록. */
+  function dk(gz) { return '<span>' + gz.m + '월 ' + gz.d + '일' + '</span> <span>' + gz.wd + '</span>'; }
   function birth() { try { return API && API.birth ? API.birth() : null; } catch (e) { return null; } }
   function birthKey() { var b = birth(); return b ? (b.y + '.' + b.m + '.' + b.d) : 'none'; }
   function mySign() { var b = birth(); if (!b) return null; try { return API.signByKey(SC.sunSign(b.m, b.d)); } catch (e) { return null; } }
@@ -96,7 +98,7 @@
     var body = list.map(function (x) {
       var medal = x.rank === 1 ? '🥇 ' : x.rank === 2 ? '🥈 ' : x.rank === 3 ? '🥉 ' : '';
       return '<div class="rk' + (x.key === myKey ? ' me' : '') + '"><span class="n">' + x.rank + '</span>' +
-        '<span class="nm">' + medal + x.emoji + ' ' + esc(x.name) + '</span><span class="sc">' + x.v + '</span></div>';
+        '<span class="nm">' + medal + x.emoji + ' <span>' + esc(x.name) + '</span></span><span class="sc">' + x.v + '</span></div>';
     }).join('');
     return body;
   }
@@ -112,7 +114,8 @@
     var rng = rngOf('rkhead|' + top.key + '|' + gz.key);
     var q = {
       kicker: dateLine(gz) + ' · 오늘의 ' + kindName + ' 랭킹',
-      h1: top.emoji + ' ' + top.name + ' — 오늘 가장 밝은 자리',
+      kickerHtml: dk(gz) + ' · ' + '<span>오늘의</span> <span>' + kindName + '</span> <span>랭킹</span>',
+      h1: top.name + ' — 오늘 가장 밝은 자리',
       score: top.v, scoreLabel: '오늘 1위 지수', stars: starsOf(top.v),
       meters: [{ k: top.name, v: top.v }, { k: second.name, v: second.v }, { k: third.name, v: third.v }],
       chips: ['#오늘의랭킹', '#TOP3', '#' + top.name],
@@ -166,7 +169,7 @@
       return '<button class="chip" type="button" data-dc="' + esc(c) + '" aria-pressed="' + (c === cat ? 'true' : 'false') + '">' + esc(c) + '</button>';
     }).join('');
     var items = list.length ? list.map(function (e) {
-      return '<button class="chip" type="button" data-dk="' + esc(e.k) + '">' + e.e + ' ' + esc(e.k) + '</button>';
+      return '<button class="chip" type="button" data-dk="' + esc(e.k) + '">' + e.e + ' <span>' + esc(e.k) + '</span></button>';
     }).join('') : '<p class="note">찾는 꿈이 없어요. 다른 낱말로 한 번 더 찾아보세요.</p>';
     main.innerHTML = '<div class="res-hero"><div class="res-kicker">꿈 해몽 · 오늘의 길몽 사전</div>' +
       '<h2 class="res-h1">자주 꾸는 꿈을 눌러 보세요</h2>' +
@@ -203,7 +206,8 @@
     var love = clampN(60 + (hash('dl|' + gz.key + '|' + e.k) % 34), 58, 96);
     var q = {
       kicker: '꿈 해몽 · ' + e.cat + ' · ' + e.tone,
-      h1: e.e + ' ' + e.k + ' 꿈 — ' + (e.tone === '길몽' ? '좋은 꿈이에요' : e.tone === '주의' ? '마음을 살펴보는 꿈이에요' : '흐름을 보는 꿈이에요'),
+      kickerHtml: '<span>꿈 해몽</span> · <span>' + e.cat + '</span> · <span>' + e.tone + '</span>',
+      h1: e.tone === '길몽' ? '좋은 꿈이에요 — 오늘 흐름이 열려요' : e.tone === '주의' ? '마음을 살펴보라는 꿈이에요' : '흐름을 보는 꿈이에요',
       score: money, scoreLabel: '오늘 재물 흐름', stars: starsOf(money),
       meters: [{ k: '재물 흐름', v: money }, { k: '인연 흐름', v: love }, { k: '마음 온도', v: clampN(64 + (hash('dc|' + gz.key + '|' + e.k) % 30), 60, 96) }],
       chips: ['#' + e.k, '#' + e.cat, '#꿈해몽'],
@@ -245,16 +249,19 @@
     return {
       gz: gz, date: dateLine(gz), color: color, num: num, dir: dir, time: time, line: line,
       sign: sg ? (sg.symbol + ' ' + sg.name) : '', zhi: zinfo ? (zinfo.emoji + ' ' + zinfo.name) : '',
+      dateKo: gz.m + '월 ' + gz.d + '일', wd: gz.wd,
+      signName: sg ? sg.name : '', signSym: sg ? sg.symbol : '',
+      zhiName: zinfo ? zinfo.name : '', zhiEmoji: zinfo ? zinfo.emoji : '',
       key: gz.key
     };
   }
   function paintLuckyCard(main) {
     var d = luckyData();
-    var who = [d.sign, d.zhi].filter(Boolean).join(' · ');
+    var who = [d.signName, d.zhiName].filter(Boolean).join(' · ');
     main.innerHTML = '<div class="lucky-card" id="luckyPreview">' +
       '<div class="lc-top">단비 운세 · 오늘의 행운 카드</div>' +
-      '<div class="lc-date">' + esc(d.date) + '</div>' +
-      '<div class="lc-me">' + esc(who || '나의 오늘') + '</div>' +
+      '<div class="lc-date"><span>' + esc(d.dateKo) + '</span> <span>' + esc(d.wd) + '</span></div>' +
+      '<div class="lc-me">' + (who ? (esc(who)) : esc('나의 오늘')) + '</div>' +
       '<div class="lc-grid">' +
       '<div class="lc-cell"><span class="lc-k">행운의 색</span><b>' + esc(d.color) + '</b></div>' +
       '<div class="lc-cell"><span class="lc-k">행운의 숫자</span><b>' + esc(d.num) + '</b></div>' +
@@ -325,10 +332,10 @@
     x.fillStyle = '#B45309'; x.font = '600 30px ' + SANS;
     x.fillText(T('단비 운세 · 오늘의 행운 카드'), Wd / 2, 190);
     x.fillStyle = '#1F2937'; x.font = '800 58px ' + SANS;
-    x.fillText(T(d.date), Wd / 2, 276);
+    x.fillText(T(d.dateKo) + '  ' + T(d.wd), Wd / 2, 276);
     if (d.sign || d.zhi) {
       x.fillStyle = '#6B7280'; x.font = '500 30px ' + SANS;
-      x.fillText(T([d.sign, d.zhi].filter(Boolean).join('  ·  ')), Wd / 2, 330);
+      x.fillText([d.signName, d.zhiName].filter(Boolean).map(T).join('  ·  '), Wd / 2, 330);
     }
     var cells = [
       { k: '행운의 색', v: d.color, c: '#FDF2D8' },
@@ -451,7 +458,7 @@
       return '<div class="stamp' + (d.on ? ' on' : '') + (d.today ? ' today' : '') + '"><span class="sd">' + d.d + '</span>' + (d.on ? '<span class="sx">✓</span>' : '') + '</div>';
     }).join('');
     var stampMsg = v.streak >= 7 ? D.STAMP_SAY[4] : v.streak >= 5 ? D.STAMP_SAY[3] : v.streak >= 3 ? D.STAMP_SAY[2] : v.streak >= 2 ? D.STAMP_SAY[1] : v.streak >= 1 ? D.STAMP_SAY[0] : D.STAMP_EMPTY;
-    main.innerHTML = '<div class="res-hero"><div class="res-kicker">' + esc('오늘의 행운 숫자 · ' + dateLine(v.gz)) + '</div>' +
+    main.innerHTML = '<div class="res-hero"><div class="res-kicker"><span>오늘의 행운 숫자</span> · ' + dk(v.gz) + '</div>' +
       '<h2 class="res-h1">오늘의 행운 번호 6개</h2>' +
       '<div class="ln-row">' + v.nums.map(function (n) { return '<span class="ln-ball">' + n + '</span>'; }).join('') +
       '<span class="ln-plus">+</span><span class="ln-ball bonus">' + v.bonus + '</span></div>' +
@@ -495,7 +502,8 @@
     var total = Math.round((en + focus + warm) / 3);
     return {
       kicker: 'AI 성향 · 오늘 기분으로 보기 · ' + dateLine(gz),
-      h1: m.e + ' ' + m.head,
+      kickerHtml: '<span>AI 성향 · 오늘 기분으로 보기</span> · ' + dk(gz),
+      h1: m.head,
       score: total, scoreLabel: '오늘의 나 지수', stars: starsOf(total),
       meters: [{ k: '에너지', v: en }, { k: '집중', v: focus }, { k: '사람 온도', v: warm }],
       chips: ['#' + m.name, '#' + m.mode.replace(/\s+/g, ''), '#오늘의기분'],
@@ -597,6 +605,7 @@
         : '어제와 같은 흐름이에요. 하던 일을 이어 가면 중간까지는 갑니다.';
     var q = {
       kicker: '오늘의 나 · ' + dateLine(gz) + ' · 일진 ' + gz.ganKo + gz.zhiKo,
+      kickerHtml: '<span>오늘의 나</span> · ' + dk(gz) + ' · <span>일진</span> <span>' + gz.ganKo + gz.zhiKo + '</span>',
       h1: pick(rng, headPool),
       score: base, scoreLabel: '오늘의 나 지수', stars: starsOf(base),
       meters: [{ k: '오늘 총운', v: base }, { k: '어제와 비교', v: clampN(50 + diff * 3, 10, 96) }, { k: '마음 온도', v: clampN(base + (cur ? 4 : 0), 30, 98) }],
@@ -650,6 +659,7 @@
     var todayNum = 1 + (hash('tn|' + gz.key + '|' + birthKey()) % 9);
     var q = {
       kicker: '서양 수비학 · ' + dateLine(gz),
+      kickerHtml: '<span>서양 수비학</span> · ' + dk(gz),
       h1: '내 인생 숫자는 ' + nr.number + ' — ' + nr.title,
       score: clampN(62 + (nr.number % 9) * 2, 62, 92), scoreLabel: '숫자 흐름', stars: starsOf(72 + (nr.number % 9) * 2),
       chips: ['#수비학', '#' + nr.number, '#' + nr.title],
@@ -697,6 +707,7 @@
     var avg = Math.round(picked.reduce(function (a, p) { return a + (p.reversed ? 62 : 84); }, 0) / picked.length);
     var q = {
       kicker: '북유럽 룬 · 3알 스프레드 · ' + dateLine(gz),
+      kickerHtml: '<span>북유럽 룬 · 3알 스프레드</span> · ' + dk(gz),
       h1: '룬 세 알이 말하는 오늘',
       score: avg, scoreLabel: '룬 흐름 지수', stars: starsOf(avg),
       meters: picked.map(function (p, i) { return { k: p.rune.kw[0], v: p.reversed ? 62 : 84 }; }),
@@ -753,6 +764,7 @@
     var score = 62 + (hash('ichs|' + gz.key + '|' + h.no) % 32);
     var q = {
       kicker: '주역 · 3코인 점 심화 · ' + dateLine(gz),
+      kickerHtml: '<span>주역 · 3코인 점 심화</span> · ' + dk(gz),
       h1: '오늘 뽑힌 괘 — ' + h.hanja + ' (' + h.no + ')',
       score: score, scoreLabel: '괘의 흐름 지수', stars: starsOf(score),
       chips: ['#주역', '#동전점', cast.changing.length ? '#변효' : '#변효없음'],
@@ -799,6 +811,7 @@
     var score = res === 'yes' ? 84 : res === 'maybe' ? 70 : 62;
     var out = {
       kicker: '수정구 심층 리딩 · ' + dateLine(gz),
+      kickerHtml: '<span>수정구 심층 리딩</span> · ' + dk(gz),
       h1: '수정구의 답은 ' + label,
       score: score, scoreLabel: '수정구의 기운', stars: starsOf(score),
       chips: ['#수정구', '#' + label, '#심층리딩'],
@@ -843,6 +856,7 @@
     var score = 66 + (hash('auras|' + gz.key + '|' + a.color) % 30);
     var q = {
       kicker: '오라 컬러 · ' + dateLine(gz),
+      kickerHtml: '<span>오라 컬러</span> · ' + dk(gz),
       h1: '오늘 나를 감싸는 색은 ' + a.color,
       score: score, scoreLabel: '오라 지수', stars: starsOf(score),
       chips: ['#오라', '#' + a.color, '#' + a.kw[0]],
