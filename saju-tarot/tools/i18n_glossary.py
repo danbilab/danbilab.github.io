@@ -153,6 +153,11 @@ OVERRIDES = {
     '지금 내가 서 있는 대운': ('The 10-year cycle I am in now', '今立っている大運', '我现在所处的大运'),
     '배우자 자리(일지)로 보는 인연': ('The match seen through your spouse seat (day branch)', '配偶者の座（日支）で見る縁', '从配偶宫（日支）看缘分'),
     '오늘 지갑, 열어도 될까요': ('Should I open my wallet today?', '今日は財布を開けてもいい？', '今天可以打开钱包吗？'),
+    '오늘의 사주 총운': ('Today’s saju reading', '今日の四柱総運', '今日四柱总运'),
+    '오늘의 재물·지출운': ('Today’s money & spending', '今日の金運・出費運', '今日财运·支出运'),
+    '오늘의 인연·대인운': ('Today’s people & connection', '今日の縁・対人運', '今日缘分·人际运'),
+    '대운 — 인생 10년 흐름': ('Major luck cycle — your 10-year flow', '大運 — 人生10年の流れ', '大运 — 人生十年流'),
+    '대운': ('Major luck cycle', '大運', '大运'),
     # 오행·천간·지지
     '목': ('Wood', '木', '木'),
     '화': ('Fire', '火', '火'),
