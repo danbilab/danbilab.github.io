@@ -121,7 +121,7 @@
     if (!bar) return;
     const t = curTrack();
     $('#bgmTitle').textContent = (st.track + 1) + '/' + TRACKS.length + ' · ' + t.title;
-    $('#bgmSub').textContent = '밤새 듣는 이별 노래 · ' + t.who;
+    $('#bgmSub').textContent = '새벽에 곁에 두는 노래 · ' + t.who;
     $('#bgmPlay').textContent = playing ? '❚❚' : '▶';
     $('#bgmPlay').setAttribute('aria-label', playing ? '음악 멈추기' : '음악 재생');
     $('#bgmLink').href = 'https://www.youtube.com/watch?v=' + t.id;
@@ -209,7 +209,7 @@
           onError: function (e) {
             apiFailed = true;
             playing = false; paintBgm();
-            toast('이 곡은 앱에서 바로 틀 수 없어요. ↗ 유튜브에서 들어 주세요');
+            toast('이 곡은 앱에서 바로 재생할 수 없습니다. ↗ 유튜브에서 들어 주십시오');
           }
         }
       });
@@ -225,13 +225,13 @@
       }
     }, 7000);
     ensurePlayer(ok => {
-      if (!ok) { toast('음악을 불러오지 못했어요. 유튜브에서 들어 주세요'); return; }
+      if (!ok) { toast('음악을 불러오지 못했습니다. 유튜브에서 들어 주십시오'); return; }
       try {
         const vid = player.getVideoData ? (player.getVideoData() || {}).video_id : null;
         if (vid !== curTrack().id) player.loadVideoById(curTrack().id);
         player.setVolume(st.vol);
         player.playVideo();
-      } catch (e) { toast('음악을 재생하지 못했어요. 유튜브에서 들어 주세요'); }
+      } catch (e) { toast('음악을 재생하지 못했습니다. 유튜브에서 들어 주십시오'); }
     });
   }
 

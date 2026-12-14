@@ -1,6 +1,6 @@
 /* ============================================================
-   마음의 새벽 · 새벽 2시 재회 연구소 — 확장 B
-   재회 시뮬레이터 · 보내지 못할 편지 · 답장 번역기 · 부적
+    마음의 새벽 · 어른의 이별과 재회 — 확장 B
+    다시 만난다면 · 보내지 못할 편지 · 말과 침묵의 온도 · 오늘 밤의 문장
    ============================================================ */
 (function () {
   'use strict';
@@ -11,21 +11,21 @@
   const LETTER_KEY = 'danbi.reunion.letters.v1';
 
   /* ============================================================
-     F5 · p8 재회 시뮬레이터
+     F5 · p8 다시 만난다면
      ============================================================ */
   const CAUSES = [
-    { v: 'fight', label: '잦은 싸움', sub: '말투·서운함', base: 58 },
-    { v: 'silent', label: '잠수·연락두절', sub: '말없이 끝남', base: 66 },
-    { v: 'bored', label: '권태·무기력', sub: '설렘이 식어', base: 54 },
-    { v: 'trust', label: '신뢰·거짓말', sub: '믿음이 깨짐', base: 72 },
-    { v: 'timing', label: '상황·거리·일', sub: '현실이 버거워', base: 61 },
-    { v: 'family', label: '집안·주변 반대', sub: '우리 밖의 문제', base: 74 }
+    { v: 'fight', label: '말이 날카로워진 끝', sub: '서운함이 쌓여 터짐', base: 56 },
+    { v: 'silent', label: '말없이 멀어진 끝', sub: '설명 없이 끝남', base: 66 },
+    { v: 'bored', label: '서로가 지쳐 버팀', sub: '온기가 식어 감', base: 54 },
+    { v: 'trust', label: '믿음이 무너짐', sub: '거짓말·다른 마음', base: 72 },
+    { v: 'timing', label: '현실·거리·일', sub: '상황이 버거움', base: 60 },
+    { v: 'family', label: '가족·주변의 반대', sub: '두 사람 밖의 문제', base: 74 }
   ];
   const MISSING = [
-    { v: 'talk', label: '갈등이 생겼을 때 대화', adj: -18 },
+    { v: 'talk', label: '마주 앉아 하는 대화', adj: -18 },
     { v: 'time', label: '함께 보내는 시간', adj: -12 },
-    { v: 'express', label: '고맙고 사랑한다는 표현', adj: -10 },
-    { v: 'trust', label: '서로 확인하는 투명함', adj: -14 },
+    { v: 'express', label: '고맙고 사랑한다는 말', adj: -10 },
+    { v: 'trust', label: '서로를 확인하는 투명함', adj: -14 },
     { v: 'boundary', label: '가족·친구 사이의 경계', adj: -8 }
   ];
   const COMBO = {
@@ -33,44 +33,44 @@
   };
   const SIM = {
     fight: {
-      breakPath: ['1개월: 익숙함이 돌아오지만, 같은 말투에 또 서운함이 쌓여요.', '3개월: 사과는 늘어도 같은 자리에서 또 멈춰요.'],
-      stablePath: ['1개월: "화날 때 10분 멈추기"가 몸에 붙기 시작해요.', '3개월: 싸움의 횟수보다, 화해의 속도가 빨라져요.'],
-      promises: ['서운함은 그날 안에, 비난 없이 말로 꺼내기', '목소리가 올라가면 10분은 서로 떨어져 있기'],
-      flip: '다투는 방식만 바꾸면, 같은 사람과도 다른 관계가 돼요.'
+      breakPath: ['한 달: 익숙함이 돌아오지만, 같은 말투에 서운함이 다시 쌓입니다.', '석 달: 사과는 늘어도 같은 자리에서 또 멈춥니다.'],
+      stablePath: ['한 달: 화가 오를 때 십 분을 멈추는 일이 몸에 붙기 시작합니다.', '석 달: 싸운 횟수보다 화해의 속도가 빨라집니다.'],
+      promises: ['서운함은 그날 안에, 비난 없이 말로 꺼내기', '목소리가 올라가면 십 분은 서로 떨어져 있기'],
+      flip: '다투는 방식을 바꾸면, 같은 사람과도 다른 관계가 됩니다.'
     },
     silent: {
-      breakPath: ['1개월: 사라지는 습관이 또 반복될까 봐 서로 눈치를 봐요.', '3개월: 연락이 끊길 때마다 불안이 커져, 결국 또 조용해져요.'],
-      stablePath: ['1개월: "힘들면 한 줄이라도 남긴다"는 약속이 안심을 만들어요.', '3개월: 사라지지 않는다는 확신이 생기면, 마음이 훨씬 편해져요.'],
+      breakPath: ['한 달: 또 사라질까 봐 서로 눈치를 봅니다.', '석 달: 연락이 끊길 때마다 불안이 커져, 결국 또 조용해집니다.'],
+      stablePath: ['한 달: "힘들면 한 줄이라도 남긴다"는 약속이 안심이 됩니다.', '석 달: 사라지지 않는다는 확신이 생기면, 마음이 훨씬 편해집니다.'],
       promises: ['연락이 어려울 때도 "지금은 힘들다"는 한 줄은 남기기', '사라지기 전에 이유를 먼저 말하는 습관'],
-      flip: '잠수는 사랑이 없어서가 아니라, 말하는 법을 몰라서 생겨요.'
+      flip: '말없이 사라지는 것은 사랑이 없어서가 아니라, 말하는 법을 몰라서 생깁니다.'
     },
     bored: {
-      breakPath: ['1개월: 다시 만나도 금방 익숙해져서, 설렘이 또 사라져요.', '3개월: "이게 사랑인가" 하는 의문이 다시 고개를 들어요.'],
-      stablePath: ['1개월: 작은 새로운 것들이 관계에 공기를 넣어 줘요.', '3개월: 설렘보다 편안함이 더 오래간다는 걸 알게 돼요.'],
-      promises: ['한 달에 한 번은 둘 다 처음 해보는 걸 함께 하기', '각자의 시간을 서로의 시간만큼 존중하기'],
-      flip: '권태는 끝이 아니라, 관계가 다음 단계로 가라는 신호였어요.'
+      breakPath: ['한 달: 다시 만나도 금방 익숙해져 온기가 또 식습니다.', '석 달: "이게 사랑인가" 하는 의문이 다시 고개를 듭니다.'],
+      stablePath: ['한 달: 작은 새로운 것들이 관계에 공기를 넣어 줍니다.', '석 달: 온기보다 편안함이 더 오래간다는 걸 알게 됩니다.'],
+      promises: ['한 달에 한 번은 둘 다 처음 해보는 일을 함께 하기', '각자의 시간을 서로의 시간만큼 존중하기'],
+      flip: '권태는 끝이 아니라, 관계가 다음 단계로 가라는 신호였습니다.'
     },
     trust: {
-      breakPath: ['1개월: 확인하고 싶은 마음이 커져, 작은 일에도 불안해져요.', '3개월: 결국 같은 의심이 다시 둘을 갈라놓아요.'],
-      stablePath: ['1개월: 투명함이 쌓이면, 불안이 조금씩 줄어요.', '3개월: 믿음은 감정이 아니라 반복된 행동으로 만들어져요.'],
+      breakPath: ['한 달: 확인하고 싶은 마음이 커져, 작은 일에도 불안해집니다.', '석 달: 같은 의심이 다시 둘을 갈라놓습니다.'],
+      stablePath: ['한 달: 투명함이 쌓이면 불안이 조금씩 줄어듭니다.', '석 달: 믿음은 감정이 아니라 반복된 행동으로 만들어집니다.'],
       promises: ['휴대폰을 보는 대신, 궁금한 것을 바로 묻기', '약속이 어긋나면 변명보다 사실부터 말하기'],
-      flip: '신뢰는 한 번에 무너지지만, 한 번에 다시 세울 수도 있어요.'
+      flip: '믿음은 한 번에 무너지지만, 한 번에 다시 세울 수도 있습니다.'
     },
     timing: {
-      breakPath: ['1개월: 바쁨이 다시 시작되면, 또 서로를 뒤로 미뤄요.', '3개월: "이 시기에 만나면 안 됐나" 하는 말이 다시 나와요.'],
-      stablePath: ['1개월: 짧아도 확실한 만남이 관계를 지탱해요.', '3개월: 바쁜 시기를 함께 건너는 법을 배워요.'],
+      breakPath: ['한 달: 바쁨이 다시 시작되면, 또 서로를 뒤로 미룹니다.', '석 달: "이 시기에 만나면 안 됐나" 하는 말이 다시 나옵니다.'],
+      stablePath: ['한 달: 짧아도 확실한 만남이 관계를 지탱합니다.', '석 달: 바쁜 시기를 함께 건너는 법을 배웁니다.'],
       promises: ['바쁜 시기를 서로의 탓으로 돌리지 않기', '다음 만남의 날짜를 미리 정해 두기'],
-      flip: '상황은 변해도, 함께 건너는 방식은 지금 정할 수 있어요.'
+      flip: '상황은 변해도, 함께 건너는 방식은 지금 정할 수 있습니다.'
     },
     family: {
-      breakPath: ['1개월: 주변의 말이 다시 둘 사이에 들어와요.', '3개월: 결국 같은 문제로 또 서로가 지쳐요.'],
-      stablePath: ['1개월: 두 사람이 한 편이 되면, 밖의 소리가 작아져요.', '3개월: 주변보다 우리를 먼저 세우는 힘이 생겨요.'],
-      promises: ['주변과의 경계를 두 사람이 함께 정하기', '집안 문제로 싸울 때 편을 가르지 않기'],
-      flip: '두 사람이 같은 편이 되는 순간, 문제는 절반이 돼요.'
+      breakPath: ['한 달: 주변의 말이 다시 둘 사이에 들어옵니다.', '석 달: 같은 문제로 또 서로가 지칩니다.'],
+      stablePath: ['한 달: 두 사람이 한 편이 되면, 밖의 소리가 작아집니다.', '석 달: 주변보다 우리를 먼저 세우는 힘이 생깁니다.'],
+      promises: ['주변과의 경계를 두 사람이 함께 정하기', '집안 문제로 다툴 때 편을 가르지 않기'],
+      flip: '두 사람이 같은 편이 되는 순간, 문제는 절반이 됩니다.'
     }
   };
   const MISSING_PROMISE = {
-    talk: '갈등이 생기면 48시간 안에 얼굴 보고 이야기하기',
+    talk: '갈등이 생기면 사흘 안에 얼굴을 보고 이야기하기',
     time: '일주일에 한 번은 휴대폰 없이 함께하는 저녁',
     express: '하루에 한 번, 고마운 것을 말로 표현하기',
     trust: '서로의 하루를 나누는 작은 루틴 만들기',
@@ -89,39 +89,39 @@
 
   DW.F.sim = {
     build() {
-      const p = D.mount('p8', '두 가지만 고르면 3개월 뒤의 두 장면을 그려드려요. 확률은 운명이 아니에요.');
+      const p = D.mount('p8', '두 가지만 고르면 석 달 뒤의 두 장면을 그려 드립니다. 이 숫자는 운명이 아니라, 두 사람이 같은 자리를 피할 수 있는지를 계산한 것입니다.');
       const state = { cause: null, missing: null };
       D.form(p, {
         state,
         qs: [
-          { id: 'cause', title: '헤어진 가장 큰 원인', sub: '둘 중 더 컸던 쪽', options: CAUSES },
-          { id: 'missing', title: '그때 우리에게 가장 없었던 것', sub: '지금 돌아본다면', options: MISSING }
+          { id: 'cause', title: '헤어진 가장 큰 이유', sub: '둘 중 더 크게 작용한 쪽', options: CAUSES },
+          { id: 'missing', title: '그때 두 사람에게 가장 없었던 것', sub: '지금 돌아본다면', options: MISSING }
         ],
-        go: '3개월 뒤 시뮬레이션',
-        hint: '2개만 고르면 시뮬레이션이 시작돼요',
-        hintFn: (n) => n < 2 ? `${n}/2 · ${2 - n}개만 더` : '준비됐어요. 이 기기에서만 계산돼요 🔒',
+        go: '석 달 뒤의 두 장면 보기',
+        hint: '두 가지만 고르면 열립니다',
+        hintFn: (n) => n < 2 ? `${n}/2 · ${2 - n}가지만 더` : '준비되었습니다. 이 기기에서만 계산됩니다 🔒',
         onGo: () => {
           const r = simCompute(state);
           const out = D.show(p, `
             <div class="card result-card dw-res">
-              <div class="dw-chip" style="color:#a9763f">⚖️ 3개월 뒤 시뮬레이션</div>
-              <p class="dw-under" style="margin-bottom:12px">「${r.c.label}」 + 「${r.m.label}」 조합이에요.</p>
+              <div class="dw-chip" style="color:#a9763f">⚖️ 석 달 뒤의 두 장면</div>
+              <p class="dw-under" style="margin-bottom:12px">「${r.c.label}」 그리고 「${r.m.label}」.</p>
               <div class="split">
-                <div class="a" style="width:${r.breakP}%"><b>${r.breakP}%</b><span>같은 이유로 또 깨짐</span></div>
-                <div class="b" style="width:${r.stayP}%"><b>${r.stayP}%</b><span>안정적인 연애로</span></div>
+                <div class="a" style="width:${r.breakP}%"><b>${r.breakP}%</b><span>같은 이유로 다시 무너질 가능성</span></div>
+                <div class="b" style="width:${r.stayP}%"><b>${r.stayP}%</b><span>다른 방식으로 갈 가능성</span></div>
               </div>
-              <p class="dw-under">${r.breakP >= 60 ? '지금 그대로 다시 만나면, 같은 자리로 돌아올 가능성이 커요. 나쁜 사람이라서가 아니라, <b style="color:#1e1b26">방식이 그대로</b>이기 때문이에요.' : r.breakP >= 40 ? '반반이에요. 어느 쪽으로도 갈 수 있는, 솔직히 가장 현실적인 숫자예요.' : '가능성이 낮은 편이에요. 다만 확률이 낮다고 마음이 가벼워지는 건 아니죠.'}</p>
+              <p class="dw-under">${r.breakP >= 60 ? '지금 그대로 다시 만난다면, 같은 자리로 돌아올 가능성이 큽니다. 나쁜 사람이라서가 아니라, <b style="color:#1e1b26">방식이 그대로</b>이기 때문입니다.' : r.breakP >= 40 ? '반반입니다. 어느 쪽으로도 갈 수 있는, 솔직히 가장 현실적인 숫자입니다.' : '가능성은 낮은 편입니다. 다만 숫자가 낮다고 마음이 가벼워지는 것은 아닙니다.'}</p>
 
               <div class="read-block" style="text-align:left">
-                <h3><i>🎬</i>3개월 뒤의 두 장면</h3>
-                <p style="margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:#c2245a;font-weight:700">약속을 지키지 않으면</p>
+                <h3><i>🕯️</i>석 달 뒤의 두 장면</h3>
+                <p style="margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:#c2245a;font-weight:700">약속을 지키지 않는다면</p>
                 <ul>${r.s.breakPath.map(t => `<li>${t}</li>`).join('')}</ul>
                 <p style="margin:14px 0 6px;font-size:12px;letter-spacing:.1em;color:#0f8f6b;font-weight:700">약속을 지킨다면</p>
                 <ul>${r.s.stablePath.map(t => `<li>${t}</li>`).join('')}</ul>
               </div>
 
               <div class="read-block">
-                <h3><i>🤝</i>이번엔 반드시 짚고 넘어갈 약속 3가지</h3>
+                <h3><i>🤝</i>이번엔 반드시 짚고 넘어갈 약속 세 가지</h3>
                 <ul>
                   <li>${r.s.promises[0]}</li>
                   <li>${r.s.promises[1]}</li>
@@ -131,18 +131,18 @@
 
               <div class="gold-time" style="text-align:left">
                 <div class="ico">🔑</div>
-                <div><h4>확률을 뒤집는 한 가지</h4><p>${r.s.flip}</p></div>
+                <div><h4>가능성을 바꾸는 한 가지</h4><p>${r.s.flip}</p></div>
               </div>
 
-              <div class="warn"><span>🌿</span><div><b>확률은 운명이 아니에요</b><br>이 숫자는 두 사람이 같은 자리를 피할 수 있는지, 그 가능성을 계산한 거예요. 결말은 여전히 당신이 만들어요.</div></div>
+              <div class="warn"><span>🌿</span><div><b>숫자는 운명이 아닙니다</b><br>이 값은 두 사람이 같은 자리를 피할 수 있는지, 그 가능성을 계산한 것입니다. 결말은 여전히 두 사람이 만들어 갑니다.</div></div>
 
               ${D.btns({ again: '↺ 다른 조합으로' })}
-              <p class="disclaimer">재미로 보는 시뮬레이션이에요.<br>낮은 숫자도, 높은 숫자도 당신의 사랑을 판정하지 않아요.</p>
+              <p class="disclaimer">재미와 참고를 위한 계산입니다.<br>낮은 숫자도, 높은 숫자도 당신의 사랑을 판정하지 않습니다.</p>
             </div>`);
           D.paintMeters(out);
           Sound.stamp();
           D.acts(out, p, {
-            share: () => D.shareCard(`⚖️ 3개월 뒤 시뮬레이션\n\n같은 이유로 또 깨질 확률 ${r.breakP}%\n안정적인 연애로 갈 확률 ${r.stayP}%\n\n🤝 이번엔 꼭: ${r.s.promises[0]}\n\n— 마음의 새벽 · 단비랩`, '재회 시뮬레이션', simCanvas(r)),
+            share: () => D.shareCard(`⚖️ 석 달 뒤의 두 장면\n\n같은 이유로 다시 무너질 가능성 ${r.breakP}%\n다른 방식으로 갈 가능성 ${r.stayP}%\n\n이번엔 꼭: ${r.s.promises[0]}\n\n— 마음의 새벽 · 단비랩`, '석 달 뒤의 두 장면', simCanvas(r)),
             save: () => D.saveCard(simCanvas(r), 'danbilab_reunion_sim.png')
           });
         }
@@ -152,14 +152,14 @@
 
   function simCanvas(r) {
     return Promise.resolve(D.card({
-      title: '재회 시뮬레이션', chip: r.c.label + ' · ' + r.m.label,
+      title: '석 달 뒤의 두 장면', chip: r.c.label + ' · ' + r.m.label,
       blocks: [
-        { type: 'bars', title: '3개월 뒤', items: [{ label: '또 깨질 확률', pct: r.breakP, c1: '#c2245a', c2: '#ff5f93' }, { label: '안정으로 갈 확률', pct: r.stayP, c1: '#2f8f74', c2: '#7fe6c4' }] },
-        { type: 'box', title: '약속을 지키지 않으면', text: r.s.breakPath.join(' '), h: 200, bg: 'rgba(255,95,147,.08)', border: 'rgba(255,95,147,.24)', maxLines: 4 },
-        { type: 'box', title: '약속을 지킨다면', text: r.s.stablePath.join(' '), h: 200, bg: 'rgba(127,230,196,.08)', border: 'rgba(127,230,196,.24)', maxLines: 4 },
+        { type: 'bars', title: '석 달 뒤', items: [{ label: '다시 무너질 가능성', pct: r.breakP, c1: '#c2245a', c2: '#ff5f93' }, { label: '다른 방식으로 갈 가능성', pct: r.stayP, c1: '#2f8f74', c2: '#7fe6c4' }] },
+        { type: 'box', title: '약속을 지키지 않는다면', text: r.s.breakPath.join(' '), bg: 'rgba(255,95,147,.08)', border: 'rgba(255,95,147,.24)', maxLines: 4 },
+        { type: 'box', title: '약속을 지킨다면', text: r.s.stablePath.join(' '), bg: 'rgba(127,230,196,.08)', border: 'rgba(127,230,196,.24)', maxLines: 4 },
         { type: 'list', title: '이번엔 꼭 짚고 갈 약속', items: [r.s.promises[0], r.s.promises[1], r.promise3] }
       ],
-      footer: '확률은 운명이 아니에요 · 단비랩'
+      footer: '숫자는 운명이 아닙니다 · 단비랩'
     }));
   }
 
@@ -171,7 +171,7 @@
 
   function drawerHtml() {
     const list = getLetters();
-    if (!list.length) return `<p style="margin:0;font-size:12px;color:var(--txt-dim);line-height:1.8">아직 간직한 편지가 없어요.<br>마음에 남은 문장이 있다면, 조용히 담아두어도 괜찮아요.</p>`;
+    if (!list.length) return `<p style="margin:0;font-size:12px;color:var(--txt-dim);line-height:1.8">아직 간직한 편지가 없습니다.<br>마음에 남은 문장이 있다면, 조용히 담아 두어도 괜찮습니다.</p>`;
     return list.map((l, i) => `<div style="padding:12px 13px;border-radius:13px;background:#fcfaff;border:1px solid var(--line-soft);margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
         <span style="font-size:12px;color:var(--gold);letter-spacing:.08em">${l.at}</span>
@@ -184,7 +184,7 @@
   function openDrawer(panel) {
     openSheet(`
       <h3 style="font-family:var(--serif);margin:0 0 4px;font-size:16px;color:#1e1b26">마음 서랍</h3>
-      <p style="margin:0 0 14px;font-size:12px;color:var(--txt-mute);line-height:1.7">이 기기 안에만 간직한 편지예요. 언제든 비울 수 있어요.</p>
+      <p style="margin:0 0 14px;font-size:12px;color:var(--txt-mute);line-height:1.7">이 기기 안에만 간직한 편지입니다. 언제든 비울 수 있습니다.</p>
       <div id="drawerList" style="max-height:52vh;overflow:auto">${drawerHtml()}</div>
       <div style="display:grid;gap:8px;margin-top:12px">
         <button class="btn ghost" id="drawerClose">닫기</button>
@@ -195,7 +195,7 @@
         const i = Number(b.dataset.del);
         const list = getLetters(); list.splice(i, 1); setLetters(list);
         $('#drawerList').innerHTML = drawerHtml(); bind();
-        toast('편지를 비웠어요');
+        toast('편지를 비웠습니다');
       }));
     };
     bind();
@@ -204,8 +204,8 @@
     $('#drawerClear').onclick = (e) => {
       if (!armed) { armed = true; e.target.textContent = '정말 모두 비울까요? 한 번 더'; return; }
       setLetters([]); $('#drawerList').innerHTML = drawerHtml();
-      e.target.textContent = '모두 비웠어요'; e.target.disabled = true;
-      toast('마음 서랍을 비웠어요');
+      e.target.textContent = '모두 비웠습니다'; e.target.disabled = true;
+      toast('마음 서랍을 비웠습니다');
     };
   }
 
@@ -308,7 +308,7 @@
 
   DW.F.letter = {
     build() {
-      const p = D.mount('p9', '적은 글은 어디에도 전송되지 않아요. 선택은 언제나 당신의 몫이에요.');
+      const p = D.mount('p9', '적은 글은 어디에도 전송되지 않습니다. 선택은 언제나 당신의 몫입니다.');
       const slot = $('.dw-form-card', p);
       slot.innerHTML = `<div class="card">
         <textarea class="let-box" id="letterText" placeholder="그 사람에게 전하고 싶었지만, 보내지 못한 말&#10;&#10;예: 그때 내가 서툴렀어. 네 마음을 몰라줘서 미안했어…" maxlength="3000"></textarea>
@@ -336,14 +336,14 @@
         const list = getLetters();
         list.unshift({ at: D.fmtDate(new Date()) + ' ' + String(new Date().getHours()).padStart(2, '0') + ':' + String(new Date().getMinutes()).padStart(2, '0'), text });
         const ok = setLetters(list);
-        if (!ok) { toast('이 브라우저에 저장할 수 없어요'); return; }
+        if (!ok) { toast('이 브라우저에 저장할 수 없습니다'); return; }
         ta.value = ''; cnt.textContent = '0'; syncN();
         const out = D.show(p, `
           <div class="card result-card dw-res">
             <div class="dw-chip" style="color:#a9763f">🗂️ 마음 서랍</div>
             <div class="occ-wrap"><div class="occ-moon">🌙</div><div class="dw-big" style="font-size:40px">${getLetters().length}통</div><div class="occ-cap">이 기기에 간직된 편지</div></div>
-            <p class="block-quote" style="text-align:left">마음에 남은 문장을 여기 잘 담아두었어요.<br>보내지 않아도, 이 마음은 사라지지 않아요. 다만 조금 가벼워질 수는 있어요.</p>
-            <p class="dw-under">이 편지는 오직 이 기기 안에만 있어요. 다른 곳으로 전송되지 않아요.</p>
+            <p class="block-quote" style="text-align:left">마음에 남은 문장을 여기 고이 담아 두었습니다.<br>보내지 않아도 이 마음은 사라지지 않습니다. 다만 조금은 가벼워질 수 있습니다.</p>
+            <p class="dw-under">이 편지는 오직 이 기기 안에만 있습니다. 다른 곳으로 전송되지 않습니다.</p>
             <div class="btn-row" style="margin-top:14px">
               <button class="btn ghost" data-act="drawer">🗂️ 서랍 열기</button>
               <button class="btn ghost" data-act="burn2">🔥 태워 보내기</button>
@@ -366,23 +366,23 @@
         const out = D.show(p, `
           <div class="card result-card dw-res">
             <div class="occ-wrap"><div class="occ-moon">🌙</div></div>
-            <p class="block-quote" style="text-align:left;font-size:14px">당신의 마음은 조금 가벼워졌어요.<br>그 마음은 밤하늘이 대신 가져갔습니다.</p>
-            <p class="dw-under">적은 글은 저장되지 않았어요. 서버로도, 이 기기로도 남지 않았어요.<br>괜찮아요. 오늘 그 마음을 꺼내놓은 것만으로도 충분히 애썼어요.</p>
+            <p class="block-quote" style="text-align:left;font-size:14px">당신의 마음은 조금 가벼워졌습니다.<br>그 마음은 밤하늘이 대신 가져갔습니다.</p>
+            <p class="dw-under">적은 글은 저장되지 않았습니다. 서버로도, 이 기기로도 남지 않았습니다.<br>괜찮습니다. 오늘 그 마음을 꺼내 놓은 것만으로도 충분히 애쓰셨습니다.</p>
             <div class="btn-row" style="margin-top:16px">
               <button class="btn ghost" data-act="again2">✍️ 한 번 더 쓰기</button>
-              <button class="btn ghost" data-act="talis">🧧 오늘의 부적</button>
+              <button class="btn ghost" data-act="talis">🕯️ 오늘 밤의 문장</button>
             </div>
             <div class="btn-row">
               <button class="btn ghost" data-act="share2">🌙 이 밤 나누기</button>
               <button class="btn ghost" data-act="home2">🏠 다른 방</button>
             </div>
-            <p class="disclaimer">편지의 내용은 어디에도 남지 않아요.<br>당신의 밤을 응원해요.</p>
+            <p class="disclaimer">편지의 내용은 어디에도 남지 않습니다.<br>당신의 밤을 응원합니다.</p>
           </div>`);
         out.querySelector('[data-act="again2"]').onclick = () => D.resetPanel(p);
         out.querySelector('[data-act="talis"]').onclick = () => switchTab(11);
         out.querySelector('[data-act="home2"]').onclick = () => (D.goAll ? D.goAll() : switchTab(0));
         out.querySelector('[data-act="share2"]').onclick = () => {
-          copyText(`🌙 새벽 두 시, 보내지 못한 마음을 밤하늘에 보내고 왔어요.\n\n“당신의 마음은 조금 가벼워졌어요. 그 마음은 밤하늘이 대신 가져갔습니다.”\n\n${siteUrl()}`, '이 밤의 문장을 복사했어요 🌙');
+          copyText(`🌙 새벽 두 시, 보내지 못한 마음을 밤하늘에 보내고 왔습니다.\n\n“당신의 마음은 조금 가벼워졌습니다. 그 마음은 밤하늘이 대신 가져갔습니다.”\n\n${siteUrl()}`, '이 밤의 문장을 복사했습니다');
         };
         Sound.reveal();
       };
@@ -390,76 +390,75 @@
   };
 
   /* ============================================================
-     F7 · p10 답장 번역기
+     F7 · p10 말과 침묵의 온도
      ============================================================ */
   const REPLIES = [
     {
-      id: 'why', emoji: '😅', quote: '"갑자기 왜? ㅋㅋ"', tag: '단순 호기심 + 살짝 경계', color: '#8a5c2c',
-      mix: { '호기심': 55, '경계': 25, '미련': 15, '자존심': 5 },
-      read: ['"왜"가 먼저 나온 건, 반가움보다 놀람이 앞섰다는 뜻이에요.', 'ㅋㅋ는 분위기를 가볍게 만들려는 방어예요. 진짜 이유를 묻고 싶지만, 들키기 싫은 거죠.', '지금은 호기심이 열린 상태예요. 여기서 길게 쓰면 문이 닫혀요.'],
-      main: '그냥 문득 생각나서. 별일 아니야 :)',
-      alts: ['요즘 어떻게 지내나 궁금했어. 바쁘면 넘겨도 돼.', '네가 좋아하던 노래가 생각나서. 그것뿐이야.'],
-      dont: '놀란 상대에게 "왜냐면 보고 싶어서"라고 바로 답하면, 대화가 무거워져요.'
+      id: 'busy', emoji: '⏳', quote: '"바쁘네요. 나중에 연락드릴게요."', tag: '예의 + 지친 하루', color: '#8a5c2c',
+      mix: { '호기심': 25, '경계': 30, '여운': 30, '예의': 15 },
+      read: ['거절이 아닙니다. 다만 지금은 이 대화를 감당할 힘이 없다는 뜻입니다.', '"나중에"는 대개 오지 않습니다. 그래서 이 문장은 희망이 아니라, 정중한 유예로 읽어야 합니다.', '이때 재촉하면 상대는 다음 문장을 더 짧게 씁니다. 기다리는 편이 훨씬 오래 기억됩니다.'],
+      main: '네, 천천히 하십시오. 저도 잘 지내고 있습니다.',
+      alts: ['알겠습니다. 편하실 때 연락 주십시오.', '바쁘신 것 압니다. 신경 쓰지 마십시오.'],
+      dont: '"언제쯤 되십니까"라고 시간을 정해 달라고 하면, 그 문장은 약속이 아니라 족쇄가 됩니다.'
     },
     {
-      id: 'fine', emoji: '🙂', quote: '"응 잘 지내지 넌?"', tag: '여지 + 자존심', color: '#0f8f6b',
-      mix: { '호기심': 40, '자존심': 30, '미련': 25, '경계': 5 },
-      read: ['답장이 왔다는 것 자체가 여지예요. 완전히 닫힌 사람은 이렇게 묻지 않아요.', '"넌?"은 대화를 넘겨주는 말이에요. 상대도 이어지길 바라지만 먼저 티는 안 내는 거죠.', '여기서 길게 쓰면 부담, 짧게 쓰면 여운이 남아요.'],
-      main: '나도 잘 지내. 네가 잘 지내다니 다행이다.',
-      alts: ['그럼 다행이네. 요즘 뭐 하면서 지내?', '잘 지내는 모습 보니 좋다. 나도 조금씩 나아지고 있어.'],
-      dont: '"나 너 없어서 힘들었어"를 여기서 꺼내면, 애써 열린 문이 닫혀요.'
+      id: 'fine', emoji: '🌤️', quote: '"잘 지내고 있어요. 그쪽은요?"', tag: '여지 + 안부', color: '#0f8f6b',
+      mix: { '호기심': 35, '경계': 10, '여운': 40, '예의': 15 },
+      read: ['답장이 왔다는 것 자체가 여지입니다. 완전히 닫힌 사람은 이렇게 묻지 않습니다.', '"그쪽은요"는 대화를 넘겨주는 말입니다. 상대도 이어지길 바라지만, 먼저 티는 내지 않는 것입니다.', '여기서 길게 쓰면 부담, 짧게 쓰면 여운이 남습니다. 지금은 후자가 낫습니다.'],
+      main: '저도 잘 지냅니다. 잘 지내신다니 다행입니다.',
+      alts: ['그렇다면 다행입니다. 요즘 어떻게 지내십니까.', '잘 지내시는 모습이 좋습니다. 저도 조금씩 나아지고 있습니다.'],
+      dont: '"당신 없이 힘들었습니다"를 여기서 꺼내면, 애써 열린 문이 닫힙니다.'
     },
     {
-      id: 'whatsup', emoji: '😶', quote: '"어… 무슨 일 있어?"', tag: '걱정 + 경계', color: '#6b4bb0',
-      mix: { '경계': 45, '걱정': 30, '미련': 20, '자존심': 5 },
-      read: ['"어…"에서 멈칫한 게 보여요. 당신의 연락을 나쁘게 본 게 아니라, 예상 못 했을 뿐이에요.', '무슨 일인지 먼저 확인하려는 건, 감정적인 대화를 피하고 싶어서예요.', '용건을 명확히 주면 안심하고 대화를 이어가요.'],
-      main: '별일은 아니고, 그냥 궁금해서. 용건은 없어.',
-      alts: ['급한 일은 아니야. 네가 편할 때 얘기하자.', '물어볼 게 있어서. 바쁘면 나중에 답해도 돼.'],
-      dont: '여기서 "우리 이야기 좀 하자"고 하면, 상대는 바로 경계해요.'
+      id: 'whatsup', emoji: '🪞', quote: '"무슨 일이세요?"', tag: '걱정 + 경계', color: '#6b4bb0',
+      mix: { '호기심': 20, '경계': 45, '여운': 25, '예의': 10 },
+      read: ['놀란 것입니다. 당신의 연락을 나쁘게 본 것이 아니라, 예상하지 못했을 뿐입니다.', '무슨 일인지 먼저 확인하려는 것은, 감정적인 대화를 피하고 싶어서입니다.', '볼일을 분명히 주면 안심하고 대화를 이어 갑니다.'],
+      main: '별일은 아닙니다. 그냥 궁금했습니다. 볼일은 없습니다.',
+      alts: ['급한 일은 아닙니다. 편하실 때 이야기하십시오.', '여쭐 것이 있어서. 바쁘시면 나중에 답하셔도 됩니다.'],
+      dont: '여기서 "우리 이야기를 좀 하자"고 하면, 상대는 바로 경계합니다.'
     },
     {
-      id: 'read', emoji: '📖', quote: '읽씹 / 안읽씹', tag: '자존심 + 회피', color: '#c2245a',
-      mix: { '자존심': 45, '회피': 30, '미련': 20, '경계': 5 },
-      read: ['읽었다는 건 알림을 봤다는 뜻이에요. 답을 고민하다가 지운 가능성이 커요.', '안 읽었다면 아직 열어보지 않았거나, 열어볼 용기가 안 난 거예요. 어느 쪽이든 당신 잘못은 아니에요.', '이 상태에서 재촉하면 상대는 더 깊이 숨을 거예요.'],
-      main: '지금은 보내지 마세요. 최소 3일, 가능하면 일주일 뒤에 아무 일 없던 것처럼.',
-      alts: ['(일주일 뒤) 요즘 잘 지내?', '(용건이 있을 때) 전에 빌린 책, 다음 주에 돌려줄게.'],
-      dont: '"읽었으면서 왜 답이 없어?" — 이 문장은 절대 보내지 마세요.'
+      id: 'read', emoji: '🌙', quote: '읽음 표시만 남았습니다', tag: '회피 + 정리', color: '#c2245a',
+      mix: { '호기심': 10, '경계': 30, '여운': 25, '예의': 35 },
+      read: ['읽었다는 것은 알림을 보았다는 뜻입니다. 답을 고민하다 지웠을 가능성이 큽니다.', '답하지 않은 것이 곧 답은 아닙니다. 다만 지금 그 사람에게는 침묵이 가장 안전한 선택이었을 것입니다.', '이 상태에서 재촉하면 상대는 더 깊이 숨습니다. 기다림도 대화의 한 방식입니다.'],
+      main: '지금은 보내지 마십시오. 최소 사흘, 가능하면 일주일 뒤에 아무 일 없던 것처럼.',
+      alts: ['(일주일 뒤) 요즘 잘 지내십니까.', '(볼일이 있을 때) 전에 빌린 책, 다음 주에 돌려드리겠습니다.'],
+      dont: '"읽었으면서 왜 답이 없습니까" — 이 문장만은 보내지 마십시오. 그 문장은 당신을 초라하게 만듭니다.'
     },
     {
-      id: 'no', emoji: '🚪', quote: '"미안한데 연락 안 했으면 좋겠어"', tag: '철벽 · 거리두기', color: '#c2245a',
-      mix: { '경계': 60, '자존심': 25, '미련': 10, '호기심': 5 },
-      read: ['이 문장은 감정이 아니라 경계의 문장이에요. 상대는 지금 자기 공간을 지키고 싶어 해요.', '미안하다는 말이 붙은 건, 당신을 미워해서가 아니에요. 다만 지금은 거리를 두는 게 서로에게 낫다고 판단한 거예요.', '여기서 더 밀면 좋은 기억까지 방어 대상이 돼요.'],
-      main: '알겠어. 연락하지 않을게. 잘 지내.',
-      alts: ['(답장하지 않고 그대로 두기)', '미안하게 만들 생각은 없었어. 조심할게.'],
-      dont: '설득·해명·재차 연락은 전부 역효과예요. 지금은 물러나는 것이 가장 강한 대답이에요.'
+      id: 'no', emoji: '🚪', quote: '"연락은 여기까지 하는 게 좋겠습니다."', tag: '분명한 경계', color: '#c2245a',
+      mix: { '호기심': 5, '경계': 65, '여운': 10, '예의': 20 },
+      read: ['감정의 문장이 아니라 경계의 문장입니다. 상대는 지금 자기 공간을 지키고 있습니다.', '정중하게 말한 것은 당신을 미워해서가 아닙니다. 다만 지금은 거리를 두는 것이 서로에게 낫다고 판단한 것입니다.', '여기서 더 밀면 좋았던 기억까지 방어의 대상이 됩니다.'],
+      main: '알겠습니다. 연락하지 않겠습니다. 잘 지내십시오.',
+      alts: ['(아무 답도 보내지 않기 — 가장 어른스러운 선택)', '불편하게 하려는 마음은 없었습니다. 조심하겠습니다.'],
+      dont: '설득도, 해명도, 재차 연락도 모두 역효과입니다. 지금은 물러나는 것이 가장 강한 대답입니다.'
     },
     {
-      id: 'busy', emoji: '⏳', quote: '"바빠서 이따 연락할게"', tag: '여지 · 시간 벌기', color: '#6b4bb0',
-      mix: { '미련': 35, '경계': 30, '호기심': 25, '자존심': 10 },
-      read: ['"이따"는 완전한 거절이 아니에요. 다만 지금은 대화할 마음의 준비가 안 된 거예요.', '정말 바쁠 수도 있고, 정리할 시간을 벌고 싶을 수도 있어요.', '기다려 주는 태도가 오히려 상대의 마음을 움직여요.'],
-      main: '응, 천천히 해. 나도 바쁘게 지내고 있을게.',
-      alts: ['알겠어. 편할 때 연락 줘.', 'ㅇㅇ 바쁜 거 아니까 신경 쓰지 마.'],
-      dont: '"이따가 언제?"라고 시간을 정해 달라고 하면 부담이 돼요.'
+      id: 'time', emoji: '🕯️', quote: '"지금은 정리할 시간이 필요합니다."', tag: '여운 + 거리', color: '#6b4bb0',
+      mix: { '호기심': 20, '경계': 30, '여운': 40, '예의': 10 },
+      read: ['끝내자는 말이 아닙니다. 다만 지금은 자기 마음을 정리하지 못한 상태입니다.', '이 문장에는 아직 그리움이 섞여 있습니다. 그래서 더 조심해야 합니다. 그리움을 근거로 다가가면, 그마저도 부담이 됩니다.', '시간을 달라는 말은 시간으로만 답해야 합니다.'],
+      main: '알겠습니다. 정리되실 때까지 기다리겠습니다. 서두르지 않으셔도 됩니다.',
+      alts: ['그 마음 충분히 이해합니다. 연락은 하지 않겠습니다.', '언제든 편하실 때 말씀 주십시오. 저는 제 하루를 잘 보내고 있겠습니다.'],
+      dont: '"얼마나 걸립니까"라고 기한을 묻는 순간, 그 시간은 상대에게 시험이 됩니다.'
     },
     {
-      id: 'who', emoji: '❓', quote: '"누구세요?"', tag: '번호 삭제 · 단호한 거리', color: '#837a8e',
-      mix: { '경계': 70, '자존심': 20, '미련': 5, '호기심': 5 },
-      read: ['번호를 지웠다는 뜻이에요. 이건 꽤 단호한 경계예요.', '다만 이 말이 나오는 순간에도, 상대는 당신이 누군지 알고 있을 가능성이 커요.', '지금은 어떤 말도 통하지 않아요. 시간만이 답이에요.'],
-      main: '아, 번호가 바뀐 줄 몰랐어. 실례했어.',
-      alts: ['(아무 말도 보내지 않기 — 가장 안전한 선택)', '미안, 잘못 걸었어.'],
-      dont: '다른 번호로 다시 연락하는 건 최악이에요. 상대의 경계를 무시하는 행동으로 기억돼요.'
+      id: 'who', emoji: '📵', quote: '"누구세요?"', tag: '단호한 거리', color: '#837a8e',
+      mix: { '호기심': 5, '경계': 70, '여운': 5, '예의': 20 },
+      read: ['번호를 지웠다는 뜻입니다. 이것은 꽤 단호한 경계입니다.', '다만 이 말이 나오는 순간에도, 상대는 당신이 누구인지 알고 있을 가능성이 큽니다.', '지금은 어떤 말도 통하지 않습니다. 시간만이 답입니다.'],
+      main: '아, 번호가 바뀐 줄 몰랐습니다. 실례했습니다.',
+      alts: ['(아무 말도 보내지 않기 — 가장 안전한 선택)', '죄송합니다. 잘못 걸었습니다.'],
+      dont: '다른 번호로 다시 연락하는 것은 최악입니다. 상대의 경계를 무시한 사람으로 기억됩니다.'
     }
   ];
-
   DW.F.reply = {
     build() {
-      const p = D.mount('p10', '상대가 실제로 보낸 말에 가장 가까운 걸 골라 주세요. 해석은 참고로만요.');
+      const p = D.mount('p10', '상대가 실제로 보낸 말에 가장 가까운 것을 골라 주십시오. 같은 말도 그날의 온도에 따라 다르게 읽힙니다.');
       const slot = $('.dw-form-card', p);
       slot.innerHTML = `<div class="card">
         <div class="rb-grid">
           ${REPLIES.map(r => `<button class="rb" type="button" data-reply="${r.id}"><em>${r.emoji}</em><span>${r.quote}</span></button>`).join('')}
         </div>
-        <p class="sig-note">상대가 실제로 보낸 답장에 가장 가까운 걸 골라 주세요</p>
+        <p class="sig-note">상대가 실제로 보낸 답장에 가장 가까운 것을 골라 주십시오</p>
       </div>`;
       $$('[data-reply]', slot).forEach(b => b.addEventListener('click', () => {
         const r = REPLIES.find(x => x.id === b.dataset.reply);
@@ -467,11 +466,11 @@
         b.classList.add('sel'); Sound.tap();
         const out = D.show(p, `
           <div class="card result-card dw-res">
-            <div class="reply-bubble" style="text-align:left;font-size:14px">${r.quote}<small>상대가 보낸 답장</small></div>
+            <div class="reply-bubble" style="text-align:left;font-size:14px">${r.quote}<small>상대가 보낸 말</small></div>
             <div class="dw-tagrow" style="margin-top:2px"><span class="dw-tag" style="color:${r.color};border-color:${r.color}44">${r.tag}</span></div>
 
             <div class="read-block" style="margin-top:14px">
-              <h3><i>🔍</i>이 답장의 심리</h3>
+              <h3><i>🪞</i>이 말의 온도</h3>
               <div class="ems">
                 ${Object.entries(r.mix).map(([k, v], i) => `<div class="row ${i === 1 ? 'gold' : i === 2 ? 'lilac' : ''}"><span>${k}</span><span class="t"><i data-fill="${v}"></i></span><span class="v">${v}%</span></div>`).join('')}
               </div>
@@ -479,29 +478,29 @@
             </div>
 
             <div class="read-block">
-              <h3><i>🎯</i>지금 취해야 할 가장 안전한 다음 턴</h3>
+              <h3><i>🌿</i>지금 가장 어른스러운 다음 한마디</h3>
               <p class="block-quote" style="margin:0">“${r.main}”</p>
               <p style="margin:10px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--txt-mute);font-weight:700">다른 선택지</p>
               <ul>${r.alts.map(t => `<li>${t}</li>`).join('')}</ul>
-              <button class="btn ghost" data-copy-main style="margin-top:10px;font-size:12.5px;padding:10px">📋 다음 턴 문장 복사</button>
+              <button class="btn ghost" data-copy-main style="margin-top:10px;font-size:12.5px;padding:10px">📋 이 문장 복사</button>
             </div>
 
-            <div class="warn" style="background:#fdeaf1;border-color:rgba(194,36,90,.22);color:#8c2a52"><span>🚫</span><div><b>이건 하지 마세요</b><br>${r.dont}</div></div>
+            <div class="warn" style="background:#fdeaf1;border-color:rgba(194,36,90,.22);color:#8c2a52"><span>🚫</span><div><b>이것만은 하지 마십시오</b><br>${r.dont}</div></div>
 
             <div class="gold-time" style="text-align:left">
               <div class="ico">🌙</div>
-              <div><h4>한 가지만 기억해요</h4><p>답장의 온도는 상대의 마음이 아니라, 그날의 컨디션일 때도 많아요. 한 문장으로 모든 걸 판단하지 않아도 돼요.</p></div>
+              <div><h4>한 가지만 기억하십시오</h4><p>답장의 온도는 상대의 마음이 아니라, 그날의 컨디션일 때도 많습니다. 한 문장으로 모든 것을 판단하지 않아도 됩니다.</p></div>
             </div>
 
-            ${D.btns({ again: '↺ 다른 답장 번역' })}
-            <p class="disclaimer">답장 번역은 재미와 참고를 위한 해석이에요.<br>진짜 마음은 직접 물어봐야 알 수 있어요.</p>
+            ${D.btns({ again: '↺ 다른 답장 읽기' })}
+            <p class="disclaimer">답장 읽기는 참고를 위한 해석입니다.<br>진짜 마음은 마주 앉아야 알 수 있습니다.</p>
           </div>`);
         D.paintMeters(out);
         Sound.reveal();
-        out.querySelector('[data-copy-main]').onclick = (e) => copyText(r.main, '다음 턴 문장을 복사했어요 ✨');
+        out.querySelector('[data-copy-main]').onclick = () => copyText(r.main, '문장을 복사했습니다');
         D.acts(out, p, {
-          share: () => D.shareCard(`💬 답장 번역기\n\n${r.quote}\n→ ${r.tag}\n\n🎯 다음 턴: "${r.main}"\n\n— 마음의 새벽 · 단비랩`, '답장 번역', replyCanvas(r)),
-          save: () => D.saveCard(replyCanvas(r), 'danbilab_reply_decode.png')
+          share: () => D.shareCard(`💬 말과 침묵의 온도\n\n${r.quote}\n→ ${r.tag}\n\n다음 한마디: "${r.main}"\n\n— 마음의 새벽 · 단비랩`, '말과 침묵의 온도', replyCanvas(r)),
+          save: () => D.saveCard(replyCanvas(r), 'danbilab_reply_temperature.png')
         });
       }));
     }
@@ -509,44 +508,44 @@
 
   function replyCanvas(r) {
     return Promise.resolve(D.card({
-      title: '답장 번역기', chip: r.tag, chipColor: r.color,
+      title: '말과 침묵의 온도', chip: r.tag, chipColor: r.color,
       blocks: [
-        { type: 'quote', title: '상대가 보낸 말', text: r.quote.replace(/"/g, ''), size: 26, h: 140, bg: 'rgba(183,155,255,.12)', border: 'rgba(183,155,255,.3)' },
-        { type: 'bars', title: '이 답장의 심리', items: Object.entries(r.mix).map(([k, v], i) => ({ label: k, pct: v, c1: i === 1 ? '#b98f5c' : '#6b4fae', c2: i === 1 ? '#a9763f' : '#b79bff' })) },
-        { type: 'list', title: '이렇게 읽히고 있어요', items: r.read.slice(0, 2) },
-        { type: 'quote', title: '지금 취할 가장 안전한 다음 턴', text: r.main, size: 26, h: 160 },
-        { type: 'box', title: '하지 말 것', text: r.dont, h: 160, bg: 'rgba(255,95,147,.08)', border: 'rgba(255,95,147,.24)', maxLines: 3 }
+        { type: 'quote', title: '상대가 보낸 말', text: r.quote.replace(/"/g, ''), size: 25, bg: 'rgba(183,155,255,.12)', border: 'rgba(183,155,255,.3)', maxLines: 3 },
+        { type: 'bars', title: '이 말의 온도', items: Object.entries(r.mix).map(([k, v], i) => ({ label: k, pct: v, c1: i === 1 ? '#b98f5c' : '#6b4fae', c2: i === 1 ? '#a9763f' : '#b79bff' })) },
+        { type: 'list', title: '이렇게 읽힙니다', items: r.read.slice(0, 2) },
+        { type: 'quote', title: '지금 가장 어른스러운 한마디', text: r.main, size: 25, maxLines: 3 },
+        { type: 'box', title: '하지 말 것', text: r.dont, bg: 'rgba(255,95,147,.08)', border: 'rgba(255,95,147,.24)', maxLines: 3 }
       ],
-      footer: '답장은 그날의 컨디션일 때도 있어요 · 단비랩'
+      footer: '답장은 그날의 컨디션일 때도 있습니다 · 단비랩'
     }));
   }
 
   /* ============================================================
-     F8 · p11 새벽 처방전 · 부적
+     F8 · p11 오늘 밤의 문장
      ============================================================ */
   const TALIS = [
     {
-      id: 'wait', emoji: '🧘', name: '오늘은 연락 참기 부적', sub: '손이 근질거리는 밤에',
-      phrase: '하루만\n더디게', line: '보내지 않은 말은 사라지지 않아요. 다만 하루가 지나면, 그 말을 보내고 싶은 마음은 조금 작아져 있어요.',
-      effect: ['보내지 않은 말은 사라지지 않아요', '하루만 지나면 마음의 온도가 달라져요', '그 사람보다 당신의 밤이 먼저예요'],
+      id: 'wait', emoji: '🌙', name: '오늘은 보내지 않는 밤', sub: '손이 먼저 움직이려는 밤에',
+      phrase: '하루만\n더디게', line: '보내지 않은 말은 사라지지 않습니다. 다만 하루가 지나면, 그 말을 보내고 싶은 마음은 조금 작아져 있습니다. 사랑은 하루를 견디는 일로도 남습니다.',
+      effect: ['보내지 않은 말은 사라지지 않습니다', '하루가 지나면 마음의 온도가 달라집니다', '오늘은 그 사람보다 당신의 밤이 먼저입니다'],
       color: '#8a5c2c', c1: '233,198,154', icon: 'moon'
     },
     {
-      id: 'nopeek', emoji: '📵', name: '새벽 프사 염탐 금지 부적', sub: '손가락이 프로필로 갈 때',
-      phrase: '그 프사는\n그대로', line: '그 사람의 프사는 오늘도 그대로일 거예요. 흔들리는 건 당신의 마음뿐이에요. 오늘 하루는 당신의 화면을 들여다봐 주세요.',
-      effect: ['프사는 대개 아무 뜻도 없어요', '확인할수록 불안만 커져요', '오늘 하루, 내 화면을 먼저 봐요'],
+      id: 'quiet', emoji: '📵', name: '그 사람의 소식을 멀리 두는 밤', sub: '화면을 들여다보게 될 때',
+      phrase: '오늘은\n나를', line: '그 사람의 소식은 오늘도 그 자리에 있을 것입니다. 흔들리는 것은 그 사람이 아니라 당신의 마음입니다. 오늘 하루만, 그 화면 대신 당신의 창을 보십시오.',
+      effect: ['소식은 도망가지 않습니다', '확인할수록 불안만 커집니다', '오늘 하루, 내 쪽을 먼저 봅니다'],
       color: '#c2245a', c1: '255,120,160', icon: 'eye'
     },
     {
-      id: 'queen', emoji: '👑', name: '내가 제일 아까워 자존감 부적', sub: '내가 작게 느껴지는 밤에',
-      phrase: '나는\n아까운 사람', line: '당신은 누군가의 선택을 기다리는 사람이 아니에요. 사랑받을 자격은 누군가의 결정이 아니라, 당신이 태어난 순간부터 있었어요.',
-      effect: ['당신의 값은 누가 정하지 않아요', '기다리는 시간만큼 당신도 아까워요', '오늘은 나를 먼저 편들어 주세요'],
+      id: 'self', emoji: '🕯️', name: '나를 먼저 편드는 밤', sub: '내가 작게 느껴질 때',
+      phrase: '나는\n아까운 사람', line: '당신은 누군가의 선택을 기다리는 사람이 아닙니다. 사랑받을 자격은 누군가의 결정이 아니라, 당신이 태어난 순간부터 있었습니다.',
+      effect: ['당신의 값은 누가 정하지 않습니다', '기다린 시간만큼 당신도 아깝습니다', '오늘은 나를 먼저 편들어 주십시오'],
       color: '#6b4bb0', c1: '183,155,255', icon: 'crown'
     },
     {
-      id: 'ping', emoji: '💌', name: '기적의 선톡 유도 부적', sub: '가볍게 말을 걸고 싶을 때',
-      phrase: '가볍게\n한 문장', line: '긴 문장은 마음을 무겁게 해요. 짧고 가벼운 한 문장이 오히려 상대의 하루에 오래 남아요. 답이 없어도, 당신은 괜찮아요.',
-      effect: ['짧을수록 상대가 편해요', '용건 하나면 충분해요', '답이 없어도 당신 잘못이 아니에요'],
+      id: 'words', emoji: '✉️', name: '한 문장만 남기는 밤', sub: '말을 걸고 싶을 때',
+      phrase: '짧게\n한 문장', line: '긴 문장은 마음을 무겁게 합니다. 짧고 담백한 한 문장이 오히려 오래 남습니다. 답이 없어도, 당신이 그 문장을 쓴 사람이라는 사실은 남습니다.',
+      effect: ['짧을수록 상대가 편합니다', '볼일 하나면 충분합니다', '답이 없어도 당신의 잘못이 아닙니다'],
       color: '#0f8f6b', c1: '127,230,196', icon: 'letter'
     }
   ];
@@ -597,7 +596,7 @@
     x.fillStyle = 'rgba(140,95,50,.9)'; x.font = `600 22px ${SANS}`;
     x.fillText('마 음 의  새 벽', W / 2, 142);
     x.fillStyle = 'rgba(140,120,95,.7)'; x.font = `400 17px ${SANS}`;
-    x.fillText('DANBI LAB · 새벽 2시 재회 연구소', W / 2, 172);
+    x.fillText('DANBI LAB · 마음의 새벽', W / 2, 172);
 
     x.strokeStyle = `rgba(${t.c1},.55)`; x.lineWidth = 3;
     x.beginPath(); x.arc(W / 2, 300, 78, 0, Math.PI * 2); x.stroke();
@@ -646,7 +645,7 @@
 
   DW.F.talis = {
     build() {
-      const p = D.mount('p11', '오늘 마음에 필요한 한 장을 골라 <b>이미지로 저장</b>해 보세요. 값은 없어도 돼요.');
+      const p = D.mount('p11', '오늘 밤 마음에 필요한 한 문장을 골라 <b>이미지로 저장</b>해 두십시오. 잠들기 전에 한 번 읽으면 충분합니다.');
       const slot = $('.dw-form-card', p);
       const auto = todayTalis();
       slot.innerHTML = `<div class="card">
@@ -659,7 +658,7 @@
             <span class="te">${t.emoji}</span><b>${t.name}</b><small>${t.sub}</small>
           </button>`).join('')}
         </div>
-        <p class="sig-note">부적을 누르면 오늘의 처방이 열려요</p>
+        <p class="sig-note">문장을 누르면 오늘 밤의 글이 열립니다</p>
       </div>`;
 
       $$('[data-talis]', slot).forEach(b => b.addEventListener('click', () => {
@@ -677,17 +676,17 @@
             </div>
             <p class="block-quote" style="text-align:left;margin:14px 0 0">${t.line}</p>
             <div class="read-block">
-              <h3><i>🌿</i>이 부적의 효능</h3>
+              <h3><i>🌿</i>이 문장 곁에 두기</h3>
               <ul>${t.effect.map(e => `<li>${e}</li>`).join('')}</ul>
             </div>
-            <p class="dw-under">부적은 마음을 바꾸는 마법이 아니에요.<br>다만 오늘 하루, 이 한 장을 떠올리는 것만으로도 충분해요.</p>
-            ${D.btns({ share: '📤 부적 공유', save: '🖼️ 이미지 저장', again: '↺ 다른 부적' })}
-            <p class="disclaimer">부적 이미지는 인스타·스레드·카톡에 그대로 올릴 수 있어요.<br>단비랩의 다정한 응원이에요.</p>
+            <p class="dw-under">한 문장이 마음을 바꾸지는 않습니다.<br>다만 오늘 밤, 이 한 줄을 떠올리는 것만으로도 충분합니다.</p>
+            ${D.btns({ share: '📤 문장 공유', save: '🖼️ 이미지 저장', again: '↺ 다른 문장' })}
+            <p class="disclaimer">이미지는 저장해 두었다가, 마음이 흔들리는 밤에 꺼내 보십시오.<br>단비랩의 조용한 응원입니다.</p>
           </div>`);
         Sound.reveal();
         D.acts(out, p, {
-          share: () => D.shareCard(`🧧 오늘의 부적: ${t.name}\n\n“${t.line}”\n\n${t.effect[0]}\n\n— 마음의 새벽 · 단비랩`, '새벽 부적', Promise.resolve(talisCanvas(t))),
-          save: () => D.saveCard(Promise.resolve(talisCanvas(t)), `danbilab_talis_${t.id}.png`)
+          share: () => D.shareCard(`🕯️ 오늘 밤의 문장: ${t.name}\n\n“${t.line}”\n\n${t.effect[0]}\n\n— 마음의 새벽 · 단비랩`, '오늘 밤의 문장', Promise.resolve(talisCanvas(t))),
+          save: () => D.saveCard(Promise.resolve(talisCanvas(t)), `danbilab_night_words_${t.id}.png`)
         });
       }));
     }
