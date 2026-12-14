@@ -522,10 +522,15 @@
   }
   function nobleLine(r, gz) {
     var list = NOBLE_ZHI[r.pillars[2].gan] || [];
-    if (list.indexOf(gz.zhiIdx) >= 0) return NOBLE_LINE.cheoneul + ' ' + gz.animal + '띠' + ' — 이 띠에서 오는 소식과 인연이 오늘 나를 도와줍니다.';
-    var el = SC.elRelation(r.dayEl, gz.zhiEl);
-    var key = el.type === 'saeng' ? 'saeng' : el.type === 'same' ? 'same' : el.type === 'geuk' ? 'geuk' : 'plain';
-    return NOBLE_LINE[key] + ' ' + gz.animal + '띠' + ' — 오늘 곁에 두면 좋은 띠예요. 먼저 인사를 건네 보세요.';
+    var best = list[0], i, relBest, relCur;
+    for (i = 0; i < list.length; i++) {
+      relCur = SC.branchRelation(SC.ZHI[gz.zhiIdx], SC.ZHI[list[i]]);
+      relBest = SC.branchRelation(SC.ZHI[gz.zhiIdx], SC.ZHI[best]);
+      if (relCur.score > relBest.score) best = list[i];
+    }
+    var who = SC.ZHI_ANIMAL[best] + '띠';
+    if (best === gz.zhiIdx) return NOBLE_LINE.cheoneul + ' 오늘의 귀인 띠는 ' + who + '입니다.';
+    return NOBLE_LINE.saeng + ' 오늘의 귀인 띠는 ' + who + '입니다. 이 띠에게 먼저 인사를 건네 보세요.';
   }
   function guardLine(r, gz) {
     var rel = SC.branchRelation(SC.ZHI[r.pillars[2].zhi], SC.ZHI[gz.zhiIdx]);
