@@ -1772,7 +1772,7 @@
   }
 
   function themeHero(q) {
-    return '<div class="res-hero"><div class="res-kicker">' + esc(q.kicker || '') + '</div>' +
+    return '<div class="res-hero"><div class="res-kicker">' + (q.kickerHtml || esc(q.kicker || '')) + '</div>' +
       '<h2 class="res-h1">' + esc(q.h1 || '') + '</h2>' +
       (q.score != null ? '<div class="res-score"><b>' + q.score + '<em>점</em></b><span>' + esc(q.scoreLabel || '') + '</span></div>' : '') +
       (q.stars ? '<div class="res-stars">' + stars(q.stars) + '</div>' : '') +
@@ -2741,6 +2741,16 @@
   function daysKo(list) {
     return list.map(function (x) { return x.m + '월 ' + x.d + '일'; }).join(' · ');
   }
+  function daysSp(list) {
+    return list.map(function (x) { return sp(x.m + '월 ' + x.d + '일'); }).join(' · ');
+  }
+
+  /* 화면 문장은 한 문장씩 제 칸에 담습니다 — 다국어 번역이 문장 단위로 정확히 되도록. */
+  function sp(t) { return '<span>' + t + '</span>'; }
+  function gzKickerHtml(gz, sign) {
+    var wd = WEEK_FULL[new Date(gz.y, gz.m - 1, gz.d).getDay()];
+    return sp(gz.m + '월 ' + gz.d + '일') + ' · ' + sp(wd) + ' · ' + sp(gzLabel(gz)) + ' · ' + sign.symbol + ' ' + sp(sign.name);
+  }
 
   /* ---------- 카드 1: 오늘의 별자리 총운 ---------- */
   function qSignToday(cur) {
@@ -2756,23 +2766,24 @@
       return { label: band.label, line: pickR(rng, SIGN_TIME_LINE[band.key][tone]) };
     });
     var elLine = trFill('오늘 일진 {gz} · {el} 기운이에요.', { gz: gzLabel(gz), el: elTag(gz.zhiEl) })
-      + ' ' + tr_(pickR(rng, SIGN_DAY_EL[t.dd])) + ' ' + tr_(pickR(rng, DAY_GENERAL[p5]));
+      + ' ' + sp(pickR(rng, SIGN_DAY_EL[t.dd])) + ' ' + sp(pickR(rng, DAY_GENERAL[p5]));
     var warm = t.tot >= 86 ? '오늘은 별자리 흐름이 내 편이에요. 미뤄 둔 일 하나를 <b>오늘 안에</b> 끝내 보세요.'
       : t.tot >= 76 ? '오늘은 반 보 앞서 가는 날이에요. <b>한 가지만 확실히</b> 해 두면 충분합니다.'
         : '조금 천천히 가도 괜찮은 날이에요. 좋지 않은 날이 아니라 <b>충전하는 날</b>이라고 생각하세요.';
     return {
       kicker: koDate(gz) + ' · ' + gzLabel(gz) + ' · ' + sign.symbol + ' ' + sign.name,
+      kickerHtml: gzKickerHtml(gz, sign),
       h1: rotPick(gz, 'sgtot|' + sign.key, DAY_HEAD[p5]),
       score: t.tot, scoreLabel: '오늘의 별자리 지수', stars: starsOf(t.tot),
       meters: [{ k: '총운', v: t.tot }, { k: '애정', v: t.love }, { k: '재물', v: t.money }, { k: '컨디션', v: t.health }],
       chips: ['#' + sign.name, '#오늘의운세', '#' + color, '#' + sign.planet],
       blocks: [
         { i: '🌟', t: '오늘의 별자리 기운', p: elLine },
-        { i: '🍀', t: '오늘의 행운 포인트', p: '<b>행운의 색</b> ' + color + ' · <b>숫자</b> ' + num + ' · <b>방향</b> ' + dir + ' · <b>황금 시간</b> ' + luckTime + '<br><b>별자리 귀인</b> ' + noble.symbol + ' ' + noble.name + ' — ' + tr_(pairLine(sign.el, noble.el)) },
+        { i: '🍀', t: '오늘의 행운 포인트', p: '<b>행운의 색</b> ' + sp(color) + ' · <b>숫자</b> ' + sp(num) + ' · <b>방향</b> ' + sp(dir) + ' · <b>황금 시간</b> ' + sp(luckTime) + '<br><b>별자리 귀인</b> ' + noble.symbol + ' ' + sp(noble.name) + '<br>' + sp(pairLine(sign.el, noble.el)) },
         { i: '🌅', t: times[0].label, p: times[0].line },
         { i: '🌞', t: times[1].label, p: times[1].line },
         { i: '🌙', t: times[2].label, p: times[2].line },
-        { i: '🤝', t: '오늘 조심할 별자리', p: guard.symbol + ' ' + guard.name + ' — ' + tr_(SIGN_CARE_LINE[guard.el] || SIGN_CARE_LINE['물']) },
+        { i: '🤝', t: '오늘 조심할 별자리', p: guard.symbol + ' ' + sp(guard.name) + ' — ' + sp(SIGN_CARE_LINE[guard.el] || SIGN_CARE_LINE['물']) },
         { i: '🚫', t: '오늘 피하면 좋은 것', p: pickR(rng, SIGN_AVOID[sign.el]) }
       ],
       warm: warm,
@@ -2791,15 +2802,16 @@
     var bestTime = pickR(rng, DAY_TIMES);
     return {
       kicker: koDate(gz) + ' · ' + sign.symbol + ' ' + sign.name + ' · ' + '인연',
+      kickerHtml: sp(gz.m + '월 ' + gz.d + '일') + ' · ' + sign.symbol + ' ' + sp(sign.name) + ' · ' + sp('인연'),
       h1: pickR(rng, SIGN_LOVE_HEAD[b]),
       score: t.love, scoreLabel: '오늘의 애정·대인 지수', stars: starsOf(t.love),
       meters: [{ k: '대화 온도', v: t.love }, { k: '새 인연', v: meet }, { k: '오래 가기', v: keep }],
       chips: ['#' + sign.name, '#애정운', '#인간관계', '#' + sign.planet],
       blocks: [
         { i: '💬', t: '오늘의 애정·대인 지수', p: pickR(rng, SIGN_LOVE_INDEX[b]) },
-        { i: '🤍', t: '호감과 연락의 흐름', p: pickR(rng, SIGN_LOVE_FLOW[sign.el]) + ' ' + REL_LOVE[sameKeyOf(t.dd)] },
-        { i: '💞', t: '오늘 케미 좋은 별자리', p: noble.symbol + ' ' + noble.name + ' — ' + tr_(pairLine(sign.el, noble.el)) },
-        { i: '😅', t: '오늘 조심할 별자리', p: guard.symbol + ' ' + guard.name + ' — ' + tr_(SIGN_CARE_LINE[guard.el] || SIGN_CARE_LINE['물']) },
+        { i: '🤍', t: '호감과 연락의 흐름', p: sp(pickR(rng, SIGN_LOVE_FLOW[sign.el])) + ' ' + sp(REL_LOVE[sameKeyOf(t.dd)]) },
+        { i: '💞', t: '오늘 케미 좋은 별자리', p: noble.symbol + ' ' + sp(noble.name) + ' — ' + sp(pairLine(sign.el, noble.el)) },
+        { i: '😅', t: '오늘 조심할 별자리', p: guard.symbol + ' ' + sp(guard.name) + ' — ' + sp(SIGN_CARE_LINE[guard.el] || SIGN_CARE_LINE['물']) },
         { i: '🌸', t: '오늘 건네면 좋은 한마디', p: pickR(rng, SIGN_LOVE_SAY[sign.el]) },
         { i: '⏰', t: '연락하기 좋은 시간', p: trFill('오늘 마음을 꺼내기 좋은 시간은 {t}이에요. 길게 쓰지 말고 한두 줄이면 충분합니다.', { t: bestTime }) },
         { i: '🌱', t: '오늘 관계를 위해 한 가지', p: pickR(rng, SIGN_REL_DO) }
@@ -2816,11 +2828,12 @@
     var sign = signByKey(cur), t = signTodayBase(sign), gz = t.gz;
     var rng = rngOf('sgm|' + gz.key + '|' + sign.key);
     var b = signBand(Math.min(t.money, t.work));
-    var sp = SIGN_SPEND[sign.el] || SIGN_SPEND['흙'];
+    var spend = SIGN_SPEND[sign.el] || SIGN_SPEND['흙'];
     var deal = clampN(t.money + (t.dd === 4 || t.dd === 1 ? 4 : 0) - (t.dd === 3 ? 5 : 0), 55, 97);
     var keep = clampN(t.money - 3 + (sign.el === '흙' ? 3 : 0), 52, 96);
     return {
       kicker: koDate(gz) + ' · ' + sign.symbol + ' ' + sign.name + ' · ' + '돈과 일',
+      kickerHtml: sp(gz.m + '월 ' + gz.d + '일') + ' · ' + sign.symbol + ' ' + sp(sign.name) + ' · ' + sp('돈과 일'),
       h1: pickR(rng, SIGN_MONEY_HEAD[b]),
       score: t.money, scoreLabel: '오늘의 재물·일 지수', stars: starsOf(t.money),
       meters: [{ k: '들어오는 돈', v: t.money }, { k: '남는 돈', v: keep }, { k: '계약·협상', v: deal }],
@@ -2828,9 +2841,9 @@
       blocks: [
         { i: '💰', t: '오늘의 재물·일 지수', p: pickR(rng, SIGN_MONEY_INDEX[b]) },
         { i: '⏰', t: '돈이 움직이는 타이밍', p: pickR(rng, SIGN_MONEY_TIME[sign.el]) },
-        { i: '👛', t: '지갑 단속 포인트', p: sp.hole },
-        { i: '🪴', t: '돈이 모이는 습관', p: sp.habit },
-        { i: '🎯', t: '오늘의 집중 키워드', p: '<b>' + sign.kw.join(' · ') + '</b> — ' + pickR(rng, SIGN_MONEY_FOCUS[sign.el]) },
+        { i: '👛', t: '지갑 단속 포인트', p: spend.hole },
+        { i: '🪴', t: '돈이 모이는 습관', p: spend.habit },
+        { i: '🎯', t: '오늘의 집중 키워드', p: sign.kw.map(function (k) { return sp(k); }).join(' · ') + '<br>' + sp(pickR(rng, SIGN_MONEY_FOCUS[sign.el])) },
         { i: '🚫', t: '피해야 할 지출', p: pickR(rng, SIGN_MONEY_AVOID[sign.el]) },
         { i: '📌', t: '오늘 일에서 한 가지', p: trFill('{kw} 쪽으로 한 걸음만 더 가 보세요. 오늘은 그 한 걸음이 결과로 남습니다.', { kw: sign.kw[1] }) }
       ],
@@ -2859,14 +2872,15 @@
     }).join('');
     return {
       kicker: days[0].m + '월 ' + days[0].d + '일 ~ ' + days[6].m + '월 ' + days[6].d + '일 · ' + sign.symbol + ' ' + sign.name,
+      kickerHtml: sp(days[0].m + '월 ' + days[0].d + '일') + ' – ' + sp(days[6].m + '월 ' + days[6].d + '일') + ' · ' + sign.symbol + ' ' + sp(sign.name),
       h1: pickR(rng, SIGN_WEEK_HEAD[b]),
       score: avg, scoreLabel: '이번 주 별자리 지수', stars: starsOf(avg),
       meters: [{ k: '주간 총운', v: avg }, { k: '일', v: avgWork }, { k: '재물', v: avgMoney }, { k: '관계', v: avgRel }],
       chips: ['#' + sign.name, '#이번주운세', '#' + sign.el + ' 기운'],
       blocks: [
         { i: '🌈', t: '이번 주 별자리 흐름', p: pickR(rng, SIGN_WEEK_FLOW[b]) },
-        { i: '🥇', t: '이번 주 가장 빛나는 요일', p: '<b>' + best.gz.wd + '</b> (' + best.gz.m + '월 ' + best.gz.d + '일 · ' + best.s.tot + '점) — ' + pickR(rng, SIGN_WEEK_BEST) },
-        { i: '😮‍💨', t: '이번 주 숨 고를 요일', p: '<b>' + rest.gz.wd + '</b> (' + rest.gz.m + '월 ' + rest.gz.d + '일 · ' + rest.s.tot + '점) — ' + pickR(rng, SIGN_WEEK_REST) },
+        { i: '🥇', t: '이번 주 가장 빛나는 요일', p: '<b>' + sp(best.gz.wd) + '</b> ' + sp(best.gz.m + '월 ' + best.gz.d + '일') + ' · ' + sp(best.s.tot + '점') + '<br>' + sp(pickR(rng, SIGN_WEEK_BEST)) },
+        { i: '😮‍💨', t: '이번 주 숨 고를 요일', p: '<b>' + sp(rest.gz.wd) + '</b> ' + sp(rest.gz.m + '월 ' + rest.gz.d + '일') + ' · ' + sp(rest.s.tot + '점') + '<br>' + sp(pickR(rng, SIGN_WEEK_REST)) },
         { i: '💼', t: '이번 주 일·재물 포인트', p: pickR(rng, SIGN_WEEK_WORK[sign.el]) },
         { i: '💗', t: '이번 주 관계 포인트', p: pickR(rng, SIGN_WEEK_REL[sign.el]) },
         { i: '📌', t: '이번 주에 한 가지', p: SIGN_WEEK_DO[sign.el] }
@@ -2902,11 +2916,12 @@
       var pool = SIGN_PHASE[signBand(p.avg)];
       var tip = SIGN_PHASE_TIP[no];
       var tipNo = (p.avg + no) % tip.length;
-      return tr_(tip[tipNo]) + ' ' + tr_(pool[no - 1])
-        + ' ' + trFill('가운데 날의 일진은 {gz}이에요.', { gz: gzLabel(p.gz) });
+      return sp(tip[tipNo]) + ' ' + sp(pool[no - 1])
+        + ' ' + sp(trFill('가운데 날의 일진은 {gz}이에요.', { gz: gzLabel(p.gz) }));
     };
     return {
       kicker: now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 · ' + sign.symbol + ' ' + sign.name,
+      kickerHtml: sp(now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월') + ' · ' + sign.symbol + ' ' + sp(sign.name),
       h1: pickR(rng, SIGN_MONTH_HEAD[b]),
       score: avg, scoreLabel: '이번 달 별자리 지수', stars: starsOf(avg),
       meters: [{ k: '월간 총운', v: avg }, { k: '애정', v: love }, { k: '재물', v: money }, { k: '건강', v: health }],
@@ -2916,10 +2931,10 @@
         { i: '🌱', t: '상순 · 1일–10일', p: ph(p1, 1) },
         { i: '🌿', t: '중순 · 11일–20일', p: ph(p2, 2) },
         { i: '🍂', t: '하순 · 21일–말일', p: ph(p3, 3) },
-        { i: '🌟', t: '이번 달 좋은 날', p: daysKo(bestDays.map(function (x) { return x.gz; })) + ' — 이 날에 중요한 약속·계약·부탁을 잡으면 잘 풀려요.' },
-        { i: '🍃', t: '이번 달 조심할 날', p: daysKo(careDays.map(function (x) { return x.gz; })) + ' — 큰 결정과 큰 지출은 이 날을 피하고, 정리와 휴식으로 쓰면 좋아요.' },
+        { i: '🌟', t: '이번 달 좋은 날', p: daysSp(bestDays.map(function (x) { return x.gz; })) + '<br>' + sp('이 날에 중요한 약속·계약·부탁을 잡으면 잘 풀려요.') },
+        { i: '🍃', t: '이번 달 조심할 날', p: daysSp(careDays.map(function (x) { return x.gz; })) + '<br>' + sp('큰 결정과 큰 지출은 이 날을 피하고, 정리와 휴식으로 쓰면 좋아요.') },
         { i: '📌', t: '이번 달 챙겨야 할 한 가지', p: pickR(rng, SIGN_MONTH_KEY[sign.el]) },
-        { i: '🪐', t: '이번 달 나를 살리는 것', p: '수호행성 ' + sign.planet + ', 탄생석 ' + sign.stone + '. 이 둘을 곁에 두면 마음이 정리됩니다.' }
+        { i: '🪐', t: '이번 달 나를 살리는 것', p: '<b>수호행성</b> ' + sp(sign.planet) + ' · <b>탄생석</b> ' + sp(sign.stone) + '<br>' + sp('이 둘을 곁에 두면 마음이 정리됩니다.') }
       ],
       warm: avg >= 86 ? '이번 달은 흐름이 크게 열려 있어요. <b>좋은 날</b>에 중요한 일을 몰아 보세요.'
         : avg >= 76 ? '이번 달은 반 보 앞서 가요. <b>상순·중순·하순</b>의 결이 다르니 좋은 시기에 힘을 쓰세요.'
