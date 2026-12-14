@@ -1968,7 +1968,9 @@ OVERRIDES.update({
     '출석 기록 지우기': ('Clear check-ins', '出席記録を消す', '清除签到记录'),
     '오늘의 행운 숫자': ('Today’s lucky numbers', '今日のラッキーナンバー', '今天的幸运数字'),
     '오늘의 행운 카드': ('Today’s lucky card', '今日のラッキーカード', '今天的幸运卡'),
-    '단비 운세 · 오늘의 행운 카드': ('Danbi Fortune · Today’s lucky card', 'ダンビ運勢・今日のラッキーカード', '丹비运势 · 今天的幸运卡'),
+    '단비 운세 · 오늘의 행운 카드': ('Danbi Fortune · Today’s lucky card', 'ダンビ運勢・今日のラッキーカード', '丹比运势 · 今天的幸运卡'),
+    '단비 운세': ('Danbi Fortune', 'ダンビ運勢', '丹比运势'),
+    '꿈 찾기': ('Find a dream', '夢を探す', '找梦'),
     '이미지로 저장': ('Save as image', '画像で保存', '保存为图片'),
     '공유하기': ('Share', '共有する', '分享'),
     '저장한 카드는 사진첩에서 카톡·인스타에 그대로 붙여넣을 수 있어요.': ('Saved cards can be pasted straight into KakaoTalk or Instagram from your photo album.', '保存したカードは写真からカカオトークやインスタにそのまま貼れます。', '保存的卡片可以从相册直接贴到KakaoTalk或Instagram。'),
@@ -2037,4 +2039,11 @@ OVERRIDES.update({
 PAT_OVERRIDES.update({
     '내 {0}은 {1}위예요. {2}': ('{0} ranks {1} today. {2}', '{0}は今日{1}位です。{2}', '{0}今天排第{1}名。{2}'),
     '내 {0}은 {1}위예요.': ('{0} ranks {1} today.', '{0}は今日{1}位です。', '{0}今天排第{1}名。'),
+})
+OVERRIDES.update({
+    '본괘 풀이': ('Reading of the main hexagram', '本卦の読み', '本卦解读'),
+})
+PAT_OVERRIDES.update({
+    '내 {0} 순위는 {1}위예요. {2}': ('{0} ranks today at No. {1}. {2}', '{0}の順位は今日{1}位です。{2}', '{0}今天排第{1}名。{2}'),
+    '내 {0} 순위는 {1}위예요.': ('{0} ranks today at No. {1}.', '{0}の順位は今日{1}位です。', '{0}今天排第{1}名。'),
 })

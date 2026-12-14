@@ -79,7 +79,7 @@
       items = C.SIGN.map(function (s) { return { key: s.key, name: s.name, emoji: s.symbol }; });
     }
     items.forEach(function (it) {
-      it.v = 60 + (hash('rk|' + kind + '|' + dk + '|' + it.key) % 38);
+      it.v = 61 + (hash('rk|' + kind + '|' + dk + '|' + it.key) % 31) + (hash('rk3|' + kind + '|' + dk + '|' + it.key) % 5);
       it.j = hash('rk2|' + kind + '|' + dk + '|' + it.key);
     });
     items.sort(function (a, b) { return (b.v - a.v) || (a.j - b.j); });
@@ -121,7 +121,7 @@
         { i: '🥈', t: second.name, p: pick(rng, D.RANK_REASON[2]) },
         { i: '🥉', t: third.name, p: pick(rng, D.RANK_REASON[3]) },
         { i: '🎯', t: '오늘 1위가 잘 맞는 일', p: pick(rng, D.RANK_DO) },
-        { i: '🙋', t: '내 순위', p: me ? ('내 ' + kindName + '은 ' + me.rank + '위예요. ' + pick(rng, D.RANK_TAIL)) : '생년월일을 넣으면 내 순위도 함께 보여드려요.' }
+        { i: '🙋', t: '내 순위', p: me ? ('내 ' + kindName + ' 순위는 ' + me.rank + '위예요. ' + pick(rng, D.RANK_TAIL)) : '생년월일을 넣으면 내 순위도 함께 보여드려요.' }
       ],
       warm: '순위는 오늘의 출발점일 뿐이에요. <b>내 자리에서 한 가지만</b> 해도 하루는 충분히 좋아집니다.',
       note: '재미로 보는 순위예요. 매일 0시에 새로 계산됩니다.'
@@ -171,7 +171,7 @@
     main.innerHTML = '<div class="res-hero"><div class="res-kicker">꿈 해몽 · 오늘의 길몽 사전</div>' +
       '<h2 class="res-h1">자주 꾸는 꿈을 눌러 보세요</h2>' +
       '<p class="note" style="margin-top:8px">꿈은 마음이 남긴 메모예요. 오늘의 재물·인연·주의할 점까지 같이 읽어 드려요.</p></div>' +
-      '<div class="mt14"><input type="text" id="dreamQ" placeholder="꿈 키워드로 찾기 — 예: 돼지, 물, 이빨" value="' + esc(q) + '" aria-label="꿈 검색"></div>' +
+      '<div class="mt14"><input type="text" id="dreamQ" placeholder="꿈 키워드로 찾기 — 예: 돼지, 물, 이빨" value="' + esc(q) + '" aria-label="꿈 찾기"></div>' +
       '<div class="chip-grid mt8" id="dreamCats">' + chips + '</div>' +
       '<div class="chip-grid mt14" id="dreamList">' + items + '</div>' +
       '<p class="note" style="margin-top:14px">꿈은 재미와 참고로 보는 거예요. 마음이 힘들 때는 꿈보다 사람과 이야기하는 게 도움이 됩니다.</p>';
@@ -307,6 +307,10 @@
     cv.width = Wd; cv.height = Hd;
     var x = cv.getContext('2d');
     var SANS = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+    /* 화면 언어로 카드를 그립니다 (한국어 화면이면 그대로). */
+    var T = function (s) {
+      try { return (global.DANBI_I18N_TR && global.DANBI_I18N_TR(s)) || s; } catch (e) { return s; }
+    };
     var g = x.createLinearGradient(0, 0, Wd, Hd);
     g.addColorStop(0, '#FFF8EE'); g.addColorStop(0.55, '#FDF1E4'); g.addColorStop(1, '#F7E8F2');
     x.fillStyle = g; x.fillRect(0, 0, Wd, Hd);
@@ -315,45 +319,47 @@
     x.beginPath(); x.arc(980, 1230, 230, 0, Math.PI * 2); x.fill();
     x.globalAlpha = 1;
     x.fillStyle = '#FFFFFF';
-    roundRect(x, 72, 92, Wd - 144, Hd - 240, 54); x.fill();
+    roundRect(x, 72, 88, Wd - 144, Hd - 176, 54); x.fill();
     x.strokeStyle = 'rgba(180,83,9,0.16)'; x.lineWidth = 3; x.stroke();
     x.textAlign = 'center';
     x.fillStyle = '#B45309'; x.font = '600 30px ' + SANS;
-    x.fillText('단비 운세 · 오늘의 행운 카드', Wd / 2, 200);
-    x.fillStyle = '#1F2937'; x.font = '800 62px ' + SANS;
-    x.fillText(d.date, Wd / 2, 292);
+    x.fillText(T('단비 운세 · 오늘의 행운 카드'), Wd / 2, 190);
+    x.fillStyle = '#1F2937'; x.font = '800 58px ' + SANS;
+    x.fillText(T(d.date), Wd / 2, 276);
     if (d.sign || d.zhi) {
-      x.fillStyle = '#6B7280'; x.font = '500 32px ' + SANS;
-      x.fillText([d.sign, d.zhi].filter(Boolean).join('  ·  '), Wd / 2, 350);
+      x.fillStyle = '#6B7280'; x.font = '500 30px ' + SANS;
+      x.fillText(T([d.sign, d.zhi].filter(Boolean).join('  ·  ')), Wd / 2, 330);
     }
     var cells = [
       { k: '행운의 색', v: d.color, c: '#FDF2D8' },
-      { k: '행운의 숫자', v: String(d.num), c: '#E9F5EC' },
+      { k: '행운의 숫자', v: d.num, c: '#E9F5EC' },
       { k: '행운의 방향', v: d.dir, c: '#EAF0FB' },
       { k: '황금 시간', v: d.time, c: '#FBEAEF' }
     ];
-    var cw = (Wd - 240 - 28) / 2, ch = 168, cx0 = 120, cy0 = 420;
+    var cw = (Wd - 240 - 28) / 2, ch = 158, cx0 = 120, cy0 = 386;
     cells.forEach(function (c, i) {
-      var cx = cx0 + (i % 2) * (cw + 28), cy = cy0 + Math.floor(i / 2) * (ch + 28);
+      var cx = cx0 + (i % 2) * (cw + 28), cy = cy0 + Math.floor(i / 2) * (ch + 24);
       x.fillStyle = c.c; roundRect(x, cx, cy, cw, ch, 32); x.fill();
       x.textAlign = 'left';
-      x.fillStyle = '#8A6A4F'; x.font = '600 26px ' + SANS;
-      x.fillText(c.k, cx + 34, cy + 56);
-      x.fillStyle = '#1F2937'; x.font = '800 40px ' + SANS;
-      x.fillText(c.v, cx + 34, cy + 118, cw - 60);
+      x.fillStyle = '#8A6A4F'; x.font = '600 25px ' + SANS;
+      x.fillText(T(c.k), cx + 32, cy + 52, cw - 56);
+      x.fillStyle = '#1F2937'; x.font = '800 38px ' + SANS;
+      x.fillText(T(String(c.v)), cx + 32, cy + 112, cw - 56);
       x.textAlign = 'center';
     });
     x.textAlign = 'center';
-    x.fillStyle = '#B45309'; x.font = '600 28px ' + SANS;
-    x.fillText('오늘의 한 줄', Wd / 2, 860);
-    x.fillStyle = '#374151'; x.font = '600 40px ' + SANS;
-    wrapCanvas(x, d.line, Wd - 320).slice(0, 3).forEach(function (ln, i) {
-      x.fillText(ln, Wd / 2, 920 + i * 56);
+    x.fillStyle = '#B45309'; x.font = '600 27px ' + SANS;
+    x.fillText(T('오늘의 한 줄'), Wd / 2, 790);
+    x.fillStyle = '#374151'; x.font = '600 36px ' + SANS;
+    wrapCanvas(x, T(d.line), Wd - 300).slice(0, 3).forEach(function (ln, i) {
+      x.fillText(ln, Wd / 2, 848 + i * 50);
     });
-    x.fillStyle = 'rgba(120,110,100,0.6)'; x.font = '400 24px ' + SANS;
-    x.fillText('재미와 참고로 보는 무료 운세예요. 입력한 정보는 서버로 보내지 않습니다.', Wd / 2, 1176);
-    x.fillStyle = '#B45309'; x.font = '700 28px ' + SANS;
-    x.fillText('DanbiLab · 단비 운세', Wd / 2, 1226);
+    x.fillStyle = 'rgba(120,110,100,0.62)'; x.font = '400 22px ' + SANS;
+    wrapCanvas(x, T('재미와 참고로 보는 무료 운세예요. 입력한 정보는 서버로 보내지 않습니다.'), Wd - 260).slice(0, 2).forEach(function (ln, i) {
+      x.fillText(ln, Wd / 2, 1042 + i * 30);
+    });
+    x.fillStyle = '#B45309'; x.font = '700 27px ' + SANS;
+    x.fillText('DanbiLab · ' + T('단비 운세'), Wd / 2, 1132);
     return cv;
   }
   function saveLuckyPNG(d) {
@@ -656,7 +662,7 @@
         { i: '🌞', t: '오늘의 숫자', p: '오늘은 ' + todayNum + '의 기운이 들어와요. ' + (W.NUM_TODAY[todayNum] || '차분히 정리하기 좋은 날') + '.' }
       ],
       warm: '숫자는 <b>내가 편하게 쓰는 언어</b>예요. 좋은 숫자만 골라 기억해도 충분합니다.',
-      note: '재미로 보는 수비학 풀이입니다. 계산 과정은 아래에 그대로 적어 두었어요.'
+      note: '재미로 보는 수비학 풀이입니다. 계산 과정은 위에 그대로 적어 두었어요.'
     };
     var steps = (nr.steps || []).join(' → ');
     main.innerHTML = API.hero(q) + API.blocks(q.blocks) +
@@ -751,8 +757,7 @@
       score: score, scoreLabel: '괘의 흐름 지수', stars: starsOf(score),
       chips: ['#주역', '#동전점', cast.changing.length ? '#변효' : '#변효없음'],
       blocks: [
-        { i: '☯️', t: '본괘', p: h.verdict },
-        { i: '🌊', t: '상괘·하괘의 만남', p: R.overview },
+        { i: '☯️', t: '본괘 풀이', p: R.overview },
         { i: '💼', t: '일·사업운', p: R.work },
         { i: '💰', t: '재물운', p: R.money },
         { i: '💗', t: '인연·대인운', p: R.love },
@@ -800,7 +805,7 @@
       blocks: [
         { i: '🔮', t: '수정구의 답', p: pick(rng, (W.CRYSTAL_YESNO[res] || ['수정구가 조용히 빛납니다.'])) },
         { i: '❓', t: '왜 이런 흐름인가', p: det.why },
-        { i: '⏳', t: '때는 언제인가', p: '때는 ' + det.when + '입니다.' },
+        { i: '⏳', t: '때는 언제인가', p: det.when },
         { i: '🌱', t: '오늘 할 일', p: det.action + ' (행운의 시간 ' + time + ')' },
         { i: '✨', t: '행운의 징조', p: omen + ' ' + det.sign },
         { i: '⚠️', t: '주의할 점', p: det.warning }
