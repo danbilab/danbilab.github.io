@@ -601,7 +601,7 @@
               <div class="warn"><span>🌿</span><div><b>여운이 크다고 재회의 신호는 아닙니다</b><br>그 사람이 당신을 떠올리는 시간과, 다시 시작할 용기는 다른 문제입니다. 오늘은 이 숫자보다 당신의 저녁을 먼저 챙겨 주십시오.</div></div>
 
               ${D.btns({ again: '↺ 다시 보기' })}
-              <p class="disclaimer">“${r.rea.label} · ${r.per.label}”을 기준으로 읽은 글입니다.<br>당신의 마음은 숫자로 재단되지 않습니다.</p>
+              <p class="disclaimer">“${r.rea.label} · ${r.per.label}” — 이 두 답을 기준으로 읽은 글입니다.<br>당신의 마음은 숫자로 재단되지 않습니다.</p>
             </div>`);
           D.paintMeters(out);
           Sound.reveal();
