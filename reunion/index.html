@@ -1508,7 +1508,7 @@ const T3 = {
       ],
       p2m: [
         '요즘 어떻게 지내십니까. 문득 생각이 나서 여쭙습니다.',
-        '지난번에 같이 산 것 중에 제가 정산하지 않은 것이 있습니다. 별것 아니지만 한 번에 정리하시지요.',
+        '지난번에 같이 산 것 중에 제가 정산하지 않은 것이 있습니다. 별것 아니지만 한 번에 정리하는 편이 좋겠습니다.',
         '저는 요즘 산책을 다시 시작했습니다. 별것 아닌데 좀 좋더군요. 좋은 것이 있으면 알려 주십시오.'
       ],
       p3m: [
@@ -2604,7 +2604,7 @@ function renderTarotReading(){
 
       <div class="read-block" style="margin-top:14px">
         <h3><i>🌙</i>세 장을 한 줄로 읽으면</h3>
-        <p class="block-quote">지금 그 사람의 마음에는 <b>${esc(kwOf(items[0]))}</b>이 자리하고 있습니다. 그런데 <b>${esc(kwOf(items[1]))}</b>이 길을 막고 있고, 이번 주에는 <b>${esc(kwOf(items[2]))}</b> 쪽으로 움직이는 편이 좋습니다.<small>카드가 말하는 것은 정답이 아니라 방향입니다</small></p>
+        <p class="block-quote">지금 그 사람의 마음은 <b>${esc(kwOf(items[0]))}</b>, 길을 막고 있는 것은 <b>${esc(kwOf(items[1]))}</b>, 이번 주에 움직일 방향은 <b>${esc(kwOf(items[2]))}</b>입니다.<small>카드가 말하는 것은 정답이 아니라 방향입니다</small></p>
       </div>
 
       <div class="btn-row">
@@ -2687,7 +2687,7 @@ async function drawTarotCanvas(items){
   x.fillStyle = '#ff9db2'; x.font = `700 19px ${SANS}`;
   x.fillText('세 장을 한 줄로 읽으면', 120, y + 38);
   const kwOf = (it) => (it.d.rev ? it.d.card.rev.kw : it.d.card.up.kw).split(' · ')[0];
-  const line = `지금 마음에는 ${kwOf(items[0])}, 길을 막는 것은 ${kwOf(items[1])}. 이번 주에는 ${kwOf(items[2])} 쪽으로 움직이는 편이 좋습니다.`;
+  const line = `지금 마음은 ${kwOf(items[0])}, 길을 막는 것은 ${kwOf(items[1])}, 이번 주에 움직일 방향은 ${kwOf(items[2])}입니다.`;
   wrapText(x, line, 120, y + 78, W - 240, 34, { font: `400 23px ${SANS}`, color: 'rgba(255,255,255,.94)', maxLines: 2 });
 
   brandFooter(x, W, H, '마음의 새벽 · 세 장의 타로');
