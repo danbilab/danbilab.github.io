@@ -289,12 +289,24 @@
     });
   }
   function wrapCanvas(ctx, text, maxW) {
+    /* 띄어쓰기가 있는 글(영어 등)은 낱말 단위로, 없으면 글자 단위로 줄을 바꿉니다. */
     var out = [], cur = '';
-    var chars = String(text).split('');
-    for (var i = 0; i < chars.length; i++) {
-      var t = cur + chars[i];
-      if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = chars[i]; }
-      else cur = t;
+    var src = String(text);
+    if (src.indexOf(' ') >= 0) {
+      var words = src.split(' ');
+      for (var i = 0; i < words.length; i++) {
+        var t = cur ? cur + ' ' + words[i] : words[i];
+        if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = words[i]; }
+        else cur = t;
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+    var chars = src.split('');
+    for (var j = 0; j < chars.length; j++) {
+      var c = cur + chars[j];
+      if (ctx.measureText(c).width > maxW && cur) { out.push(cur); cur = chars[j]; }
+      else cur = c;
     }
     if (cur) out.push(cur);
     return out;
@@ -332,7 +344,7 @@
     x.fillStyle = '#B45309'; x.font = '600 30px ' + SANS;
     x.fillText(T('단비 운세 · 오늘의 행운 카드'), Wd / 2, 190);
     x.fillStyle = '#1F2937'; x.font = '800 58px ' + SANS;
-    x.fillText(T(d.dateKo) + '  ' + T(d.wd), Wd / 2, 276);
+    x.fillText(T(d.dateKo) + ' ' + T(d.wd), Wd / 2, 276);
     if (d.sign || d.zhi) {
       x.fillStyle = '#6B7280'; x.font = '500 30px ' + SANS;
       x.fillText([d.signName, d.zhiName].filter(Boolean).map(T).join('  ·  '), Wd / 2, 330);
