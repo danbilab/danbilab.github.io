@@ -617,7 +617,7 @@
       h1: rotPick(gz, 'tot', TOT_HEAD[t.grp] || TOT_HEAD['비겁']),
       score: t.tot, scoreLabel: '오늘의 사주 지수', stars: starsOf(t.tot),
       meters: [{ k: '오늘 흐름', v: t.tot }, { k: '재물', v: t.money }, { k: '인연', v: t.love }, { k: '컨디션', v: t.health }],
-      chips: ['#오늘의운세', '#' + t.god, '#' + gz.ganKo + gz.zhiKo + '일', '#' + String(t.rel.label).replace(/\(.*\)/, '')],
+      chips: ['#오늘의운세', '#' + t.god, '#' + gz.ganKo + gz.zhiKo, '#' + String(t.rel.label).replace(/\(.*\)/, '')],
       blocks: [
         { i: '🌟', t: '오늘 들어오는 기운', p: flow },
         { i: '🌈', t: '오늘의 오행과 행운', p: elline + minLine + '<br><b>행운의 색</b> ' + luckColor + ' · <b>숫자</b> ' + luckNum + ' · <b>방향</b> ' + luckDir + ' · <b>황금 시간</b> ' + luckTime },
@@ -651,7 +651,7 @@
       h1: rotPick(gz, 'money', MONEY_HEAD[t.grp] || MONEY_HEAD['비겁']),
       score: t.money, scoreLabel: '오늘의 재물 지수', stars: starsOf(t.money),
       meters: [{ k: '들어오는 돈', v: t.money }, { k: '남는 돈', v: keep }, { k: '계약·협상', v: deal }],
-      chips: ['#오늘', '#재물운', '#' + t.god, '#' + gz.ganKo + gz.zhiKo + '일'],
+      chips: ['#오늘', '#재물운', '#' + t.god, '#' + gz.ganKo + gz.zhiKo],
       blocks: [
         { i: '💰', t: '오늘 돈이 움직이는 방향', p: trFill(pick1(rng, MONEY_FLOW[t.grp] || MONEY_FLOW['비겁']), vars) + ' ' + tr_(REL_MONEY[t.rel.type] || REL_MONEY.plain) },
         { i: '🏦', t: '오늘 지갑, 열어도 될까요', p: walletDay(r, t) },
@@ -1028,7 +1028,7 @@
         { i: '🧭', t: '지금 내가 서 있는 대운', p: cur ? '만 ' + cur.ageFrom + '세부터 ' + (cur.ageFrom + 9) + '세까지 ' + cur.ganKo + cur.zhiKo + '(' + cur.gan + cur.zhi + ') 대운이에요. 천간은 ' + info.god + ', 지지는 내 일지와 ' + info.rel.label + ' 관계로 들어옵니다.' : '아직 첫 대운이 시작되기 전이에요. 주변 환경과 가족의 영향이 큰 시기라, 좋은 사람 곁에 있는 것이 가장 큰 개운입니다.' },
         { i: '✨', t: '이번 10년의 핵심 키워드', p: cur ? DW_THEME[curG] : '기반을 다지는 시기 — 지금 하는 공부와 습관이 다음 10년의 바탕이 됩니다.' },
         { i: '🍀', t: '내게 필요한 기운과 이 대운', p: '내게 필요한 기운은 ' + ELW[yong.el] + '이에요. ' + (info && info.el === yong.el ? '이번 대운의 오행이 바로 그 기운이라, 힘이 덜 들고 일이 자연스럽게 풀립니다.' : info ? '이번 대운은 ' + ELW[info.el] + ' 기운이라 그 결을 쓰는 일에서 배울 것이 많아요. ' + ELW[yong.el] + ' 기운은 생활 속에서 따로 채워 주세요.' : '첫 대운 전이라 ' + ELW[yong.el] + ' 기운을 생활에서 먼저 채워 두면 좋아요.') },
-        { i: '🚪', t: '다음 대운으로 넘어가는 환절기', p: next ? next.ageFrom + '세(' + (r.solar.y + next.ageFrom - 1) + '년) 전후에 ' + next.ganKo + next.zhiKo + ' 대운으로 넘어가요. ' + DW_SHORT[nextG] + '이라 사람·일·사는 곳이 한 번 정리될 수 있어요. 정리는 새 판의 준비이니 그 전에 ' + DW_PREP[nextG] + '을 해 두세요.' : '이번이 마지막으로 표시된 대운이에요. 지금의 기반을 오래 쓰는 쪽으로 준비하면 됩니다.' }
+        { i: '🚪', t: '다음 대운으로 넘어가는 환절기', p: next ? '다음 대운은 ' + next.ageFrom + '세에 시작해요. ' + next.ganKo + next.zhiKo + ' 대운이라 ' + DW_SHORT[nextG] + '이 이어집니다. 사람·일·사는 곳이 한 번 정리될 수 있는데, 이는 새 판의 준비예요. 그 전에 ' + DW_PREP[nextG] + '을 해 두세요.' : '이번이 마지막으로 표시된 대운이에요. 지금의 기반을 오래 쓰는 쪽으로 준비하면 됩니다.' }
       ],
       warm: '대운은 좋고 나쁨이 아니라 <b>계절</b>이에요. 지금 계절에 맞는 옷을 입으면 됩니다.',
       table: daewunTableHtml(r, dw)

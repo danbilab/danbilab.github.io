@@ -176,7 +176,9 @@ def clean_target(t):
         return t
     t = MARK_LEFT.sub('', t)
     t = MARK_CHARS.sub('', t)
-    return HAN_PAREN.sub('', t)
+    t = HAN_PAREN.sub('', t)
+    t = re.sub(r'\.\.(?=\s|$)', '.', t)
+    return t
 
 
 def jsexport(pairs):
