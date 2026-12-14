@@ -1449,3 +1449,254 @@ OVERRIDES.update({
     '역행': ('retrograde (逆行)', '逆行', '逆行'),
     '순행': ('forward (順行)', '順行', '顺行'),
 })
+# 별자리 카드 — 원소 태그(#불 기운 등)는 조각으로 만들기 때문에 완성형으로 넣는다.
+OVERRIDES.update({
+    '#불 기운': ('#Fire sign', '#火のサイン', '#火象星座'),
+    '#흙 기운': ('#Earth sign', '#地のサイン', '#土象星座'),
+    '#공기 기운': ('#Air sign', '#風のサイン', '#风象星座'),
+    '#물 기운': ('#Water sign', '#水のサイン', '#水象星座'),
+    '#화 기운': ('#Fire energy', '#火の気', '#火能量'),
+    '#토 기운': ('#Earth energy', '#土の気', '#土能量'),
+    '#목 기운': ('#Wood energy', '#木の気', '#木能量'),
+    '#수 기운': ('#Water energy', '#水の気', '#水能量'),
+    '별자리 귀인': ('Your sign benefactor', '星座の貴人', '星座贵人'),
+    '오늘의 별자리 기운': ('Today’s sign energy', '今日の星座の気', '今天星座的气'),
+    '오늘의 행운 포인트': ('Today’s lucky points', '今日の幸運ポイント', '今天的幸运要点'),
+    '오늘 조심할 별자리': ('Sign to watch today', '今日気をつける星座', '今天要留意的星座'),
+    '오늘 피하면 좋은 것': ('Best to avoid today', '今日避けたいこと', '今天最好避开的事'),
+    '오늘의 애정·대인 지수': ('Today’s love & people index', '今日の恋愛・対人指数', '今天的爱情·人际指数'),
+    '호감과 연락의 흐름': ('Flow of interest and contact', '好感と連絡の流れ', '好感与联络的流向'),
+    '오늘 케미 좋은 별자리': ('Sign that clicks with you today', '今日相性の良い星座', '今天与你合拍的星座'),
+    '오늘 건네면 좋은 한마디': ('A good line for today', '今日かけると良い一言', '今天适合说的一句话'),
+    '연락하기 좋은 시간': ('Best time to reach out', '連絡に良い時間', '适合联络的时间'),
+    '오늘 관계를 위해 한 가지': ('One thing for your relationships today', '今日の人間関係のために一つ', '今天为关系做一件事'),
+    '오늘의 재물·일 지수': ('Today’s money & work index', '今日の金運・仕事指数', '今天的财运·工作指数'),
+    '돈이 움직이는 타이밍': ('When money moves', 'お金が動くタイミング', '钱财流动的时机'),
+    '지갑 단속 포인트': ('Where to tighten your wallet', '財布の締めどころ', '钱包要收紧的地方'),
+    '돈이 모이는 습관': ('Habit that grows money', 'お金が貯まる習慣', '让钱聚起来的习惯'),
+    '오늘의 집중 키워드': ('Today’s focus keyword', '今日の集中キーワード', '今天的专注关键词'),
+    '피해야 할 지출': ('Spending to avoid', '避けたい支出', '该避开的支出'),
+    '오늘 일에서 한 가지': ('One step for your work today', '今日の仕事で一つ', '今天工作上的一步'),
+    '이번 주 별자리 흐름': ('This week’s sign flow', '今週の星座の流れ', '本周星座流向'),
+    '이번 주 가장 빛나는 요일': ('Brightest day this week', '今週いちばん輝く日', '本周最闪亮的日子'),
+    '이번 주 숨 고를 요일': ('Day to catch your breath', '今週ひと息つく日', '本周喘口气的日子'),
+    '이번 주 일·재물 포인트': ('Work & money point this week', '今週の仕事・金運ポイント', '本周工作·财运要点'),
+    '이번 주 관계 포인트': ('Relationship point this week', '今週の人間関係ポイント', '本周关系要点'),
+    '이번 주에 한 가지': ('One thing to do this week', '今週やる一つ', '本周要做的一件事'),
+    '요일별 기운 보기': ('Day-by-day energy', '曜日ごとの気', '每天的运势'),
+    '요일마다 그날의 일진과 내 별자리를 비교한 점수예요. 점수가 낮은 날은 쉬어 가는 날로 쓰면 됩니다.':
+        ('Each day is scored by comparing that day’s pillar with your sign. Use the lower days for rest.',
+         '曜日ごとにその日の日辰と自分の星座を比べた点数です。低い日は休む日として使えば大丈夫です。',
+         '这是把当天日辰和你的星座比较后的分数。分数低的日子当作休息日就好。'),
+    '이번 달 별자리 총운': ('This month’s sign outlook', '今月の星座の全体運', '本月星座总运'),
+    '이번 달 좋은 날': ('Good days this month', '今月の良い日', '本月的好日子'),
+    '이번 달 조심할 날': ('Days to be careful this month', '今月気をつける日', '本月要留意的日子'),
+    '이번 달 챙겨야 할 한 가지': ('One thing to keep this month', '今月押さえる一つ', '本月要把握的一件事'),
+    '이번 달 나를 살리는 것': ('What keeps you well this month', '今月あなたを生かすもの', '本月滋养你的事物'),
+    '이번 주': ('This week', '今週', '本周'),
+    '주간 총운': ('Weekly luck', '週間の全体運', '本周总运'),
+    '상순 · 1일–10일': ('Early month · 1st–10th', '上旬 · 1〜10日', '上旬 · 1–10日'),
+    '중순 · 11일–20일': ('Mid month · 11th–20th', '中旬 · 11〜20日', '中旬 · 11–20日'),
+    '하순 · 21일–말일': ('Late month · 21st–end', '下旬 · 21〜月末', '下旬 · 21–月底'),
+    '달 초에는 새로 시작하는 일을 꺼내기 좋아요.': ('Early in the month is good for starting something new.', '月初めは新しいことを始めるのに良い時期です。', '月初适合拿出新开始的事。'),
+    '달 초에는 지난달에 정리한 것을 바탕으로 첫걸음을 떼 보세요.': ('Early in the month, take the first step from what you sorted out last month.', '月初めは先月整理したことを土台に第一歩を踏み出してみてください。', '月初以整理好的上月为基础迈出第一步吧。'),
+    '달 중순에는 사람을 만나고 확인하는 일이 잘 풀려요.': ('Mid month is good for meeting people and checking things.', '中旬は人に会い、確認する仕事がよく進みます。', '中旬适合见人和确认事情。'),
+    '달 중순에는 미뤄 둔 연락과 약속을 한 번에 정리하세요.': ('Mid month, clear the calls and plans you put off.', '中旬は後回しにした連絡と約束を一度に片づけてください。', '中旬把拖延的联络和约定一次整理好。'),
+    '달 말에는 마무리와 정산이 잘 맞아요.': ('Late in the month, wrapping up and settling accounts go well.', '月末は締めくくりと精算に向いています。', '月底适合收尾和结算。'),
+    '달 말에는 벌인 일을 닫고 다음 달 준비를 하세요.': ('Late in the month, close what you opened and prepare for the next.', '月末は広げたことを閉じて、来月の準備をしてください。', '月底把铺开的事收好，为下月做准备。'),
+    '가운데 날의 일진은 {gz}이에요.': ('The middle day’s pillar is {gz}.', '中日の日辰は{gz}です。', '中间那天的日辰是{gz}。'),
+    '오늘 일진 {gz} · {el} 기운이에요.': ('Today’s pillar is {gz} · {el} energy.', '今日の日辰は{gz} · {el}の気です。', '今天的日辰是{gz} · {el}之气。'),
+})
+# 별자리 오늘·이번 주·이번 달 — 화면 맨 앞에 나오는 문장은 손으로 다듬습니다.
+OVERRIDES.update({
+    '오늘은 내 별자리와 같은 결의 기운이 들어와요. 편안하고 익숙한 하루지만, 익숙한 답만 고르면 새로움은 없어요.':
+        ('Today brings energy of the same grain as your sign. It is a comfortable, familiar day — but if you only pick the familiar answer, nothing new comes.',
+         '今日は自分の星座と同じ質の気が入ってきます。楽で慣れた一日ですが、慣れた答えだけを選ぶと新しさは生まれません。',
+         '今天进来的是与你星座同质的气。舒适而熟悉的一天，但只选熟悉的答案，就不会有新鲜事。'),
+    '오늘은 내 기운이 그대로 겹치는 날이에요. 힘이 세지는 만큼 고집도 세지니 한 번씩 물러서 주세요.':
+        ('Today your own energy doubles up. You are stronger, but also more stubborn — step back once in a while.',
+         '今日は自分の気がそのまま重なる日です。力が強くなる分、頑固さも強くなるので、時々一歩引いてください。',
+         '今天你自身的气重叠在一起。力量变强的同时也更固执，请偶尔退一步。'),
+    '오늘 들어오는 기운이 내 별자리를 살려 줘요. 먼저 말을 걸고 먼저 움직이는 쪽이 반응을 받아요.':
+        ('Today’s energy supports your sign. Whoever speaks first and moves first gets the response.',
+         '今日入ってくる気が自分の星座を生かしてくれます。先に声をかけ、先に動いた方が反応を受け取ります。',
+         '今天进来的气在扶助你的星座。先开口、先行动的一方会得到回应。'),
+    '내가 기운을 뻗는 날이에요. 만들고 말하고 시작하기에 좋은 하루입니다.':
+        ('It is a day you push your energy outward — good for making, speaking and starting.',
+         '自分が気を伸ばす日です。作り、話し、始めるのに良い一日です。',
+         '这是你向外伸展气的一天，适合创造、表达和开始。'),
+    '오늘은 내가 하루를 누르는 쪽이에요. 결정이 빨라지는 대신 말이 세질 수 있으니 톤만 낮춰 보세요.':
+        ('Today you hold the upper hand over the day. Decisions come fast, but words can turn sharp — lower your tone a little.',
+         '今日は自分が一日を押さえる側です。決断は速くなりますが言葉が強くなりやすいので、口調だけ下げてみてください。',
+         '今天你压着这一天走。决定会变快，但话容易变重，只要把语气放低就好。'),
+    '오늘은 주도권이 내게 있어요. 밀어붙이되 힘은 일곱만 쓰면 끝까지 갑니다.':
+        ('You have the initiative today. Push forward, but use only seven-tenths of your strength and you will last to the end.',
+         '今日は主導権が自分にあります。押し進めますが、力は七分だけ使えば最後まで行けます。',
+         '今天主动权在你手上。可以推进，但只用七分力就能走到最后。'),
+    '오늘 기운이 내 별자리 결을 살짝 눌러요. 큰일은 아니지만 무리하면 하루가 무거워집니다.':
+        ('Today’s energy presses lightly on your sign. Nothing serious, but if you overdo it the day turns heavy.',
+         '今日の気が自分の星座の質を少し押さえます。大ごとではありませんが、無理をすると一日が重くなります。',
+         '今天的气微微压着你的星座。不是大事，但硬撑就会让一天变沉。'),
+    '오늘은 흐름이 반 박자 비껴가요. 속도를 조금 늦추면 오히려 편해져요.':
+        ('The flow misses a half beat today. Slow down a little and it actually gets easier.',
+         '今日は流れが半拍ずれます。少し速度を落とすと、かえって楽になります。',
+         '今天的节奏慢了半拍。稍微放慢，反而更轻松。'),
+    '오늘 들어오는 기운이 내게 모자란 결을 채워 줘요. 마음이 한결 편안한 하루입니다.':
+        ('Today’s energy fills what your sign lacks. Your heart is easier all day.',
+         '今日入ってくる気が自分に足りない質を満たしてくれます。心が一段と楽な一日です。',
+         '今天进来的气会补上你所缺的部分。心里比平时更安稳的一天。'),
+    '오늘은 하루가 나를 도와주는 쪽이에요. 미뤄 둔 일을 꺼내면 뜻밖에 잘 풀립니다.':
+        ('The day works in your favour. Take out what you have been putting off and it goes better than expected.',
+         '今日は一日が自分を助けてくれる側です。後回しにしたことを出せば、思いのほか良く進みます。',
+         '今天是日子在帮你的方向。把拖延的事拿出来，会意外地顺利。'),
+})
+OVERRIDES.update({
+    '곁에 있는 사람에게 먼저 안부를 건네 보세요.': ('Say hello to the person beside you first.', 'そばにいる人に先に安否を伝えてみてください。', '先向身边的人问一声好。'),
+    '고맙다는 말을 한 번 더 하면 관계가 한 칸 올라갑니다.': ('One more thank-you lifts the relationship a notch.', 'ありがとうをあと一度言えば関係が一段上がります。', '多说一次谢谢，关系就上一格。'),
+    '서운한 마음은 그날 안에 짧게 말해 두세요.': ('Say the hurt in one short line before the day ends.', '寂しい気持ちはその日のうちに短く伝えておいてください。', '委屈的心情当天简短说出来。'),
+    '같은 결이라 말이 통하고 템포도 비슷해요.': ('Same element — you understand each other fast and keep the same tempo.', '同じ質なので話が通じ、テンポも似ています。', '同一质气，话互通，节奏也相似。'),
+    '바람이 불을 키워요. 같이 있으면 서로의 아이디어가 살아나요.': ('Air feeds fire. Together, each other’s ideas come alive.', '風が火を育てます。一緒にいると互いのアイデアが生き返ります。', '风助火。在一起时彼此的想法会活起来。'),
+    '물이 흙을 적셔요. 곁에 있으면 마음이 편안해져요.': ('Water softens earth. Being near brings calm.', '水が土を潤します。そばにいると心が楽になります。', '水润土。在身边会让人安心。'),
+    '서로 다른 결이라 배울 게 많아요.': ('Different elements — there is a lot to learn from each other.', '違う質なので学ぶことが多いです。', '质气不同，互相能学到的很多。'),
+    '불의 별자리와 만나면 서로 세게 나가다 부딪히기 쉬워요. 오늘은 한 번 양보하는 쪽이 이깁니다.':
+        ('With a fire sign you both push hard and clash easily. Give way once today and you win.',
+         '火の星座とは互いに強く出てぶつかりやすいです。今日は一度譲った方が勝ちます。',
+         '和火象星座，双方都硬着来容易撞上。今天让一步的一方赢。'),
+    '흙의 별자리와는 확인하고 또 확인하려는 마음이 부딪혀요. 말을 짧게 하면 편해집니다.':
+        ('With an earth sign your urge to double-check collides. Keep sentences short and it eases.',
+         '地の星座とは確認を重ねたい気持ちがぶつかります。言葉を短くすると楽になります。',
+         '和土象星座，反复确认的心会撞上。把话说短就轻松了。'),
+    '공기의 별자리와는 말이 자꾸 새는 쪽으로 흘러요. 약속은 문자로 남겨 두세요.':
+        ('With an air sign words keep slipping. Leave plans in writing.',
+         '風の星座とは話が流れやすいです。約束はメッセージで残してください。',
+         '和风象星座，话容易漏出去。约定用文字留下来。'),
+    '물의 별자리와는 서운한 마음이 안으로 쌓이기 쉬워요. 지금 느낀 감정을 그날 안에 꺼내세요.':
+        ('With a water sign, hurt feelings build up inside. Say what you feel before the day ends.',
+         '水の星座とは寂しい気持ちが内に積もりやすいです。今感じた感情をその日のうちに出してください。',
+         '和水象星座，委屈容易在心里堆积。当天的感受当天说出来。'),
+    '오전 6–12시': ('6 AM – 12 PM', '午前6〜12時', '上午6–12时'),
+    '오후 12–18시': ('12 – 6 PM', '午後12〜18時', '下午12–18时'),
+    '저녁·밤 18–24시': ('6 PM – 12 AM', '夕方・夜18〜24時', '傍晚·夜18–24时'),
+    '오늘 마음을 꺼내기 좋은 시간은 {t}이에요. 길게 쓰지 말고 한두 줄이면 충분합니다.':
+        ('{t} is a good time to bring your feelings out today. Keep it short — one or two lines is enough.',
+         '今日、気持ちを出すのに良い時間は{t}です。長く書かず、一、二行で十分です。',
+         '今天适合把心意说出来的时间是{t}。不用写长，一两行就够。'),
+    '오늘은 계획한 지출만 하면 충분한 날': ('A day where spending only what you planned is enough', '今日は計画した支出だけで十分な日', '今天只花计划内的钱就够了'),
+    '#일운': ('#Work luck', '#仕事運', '#工作运'),
+    '큰 지출은 하루 묵히기. 장바구니에 넣고 다음 날 보면 절반은 안 사요.':
+        ('Let big spending wait a day. Put it in the cart and tomorrow half of it you will not buy.',
+         '大きな支出は一日寝かせる。カートに入れて翌日見ると半分は買いません。',
+         '大笔支出先放一天。放进购物车第二天再看，一半都不会买。'),
+})
+
+# 별자리 오늘 — 오전·오후·밤 세 토막 (27문장)
+OVERRIDES.update({
+    '오전에는 시작하는 기운이 올라와요. 미뤄 둔 연락 하나를 이 시간에 보내면 답이 잘 옵니다.':
+        ('Morning lifts the energy of starting. Send the one message you have been putting off and a reply comes easily.',
+         '午前は始める気が上がります。後回しにした連絡を一つこの時間に送れば、返事が来やすいです。',
+         '上午起势的气会升起来。把拖延的一条联络在这个时间发出去，容易得到回复。'),
+    '오전에는 머리가 맑아요. 오늘 결정할 일은 점심 전에 정해 두면 오후가 가벼워집니다.':
+        ('Your head is clear in the morning. Decide before lunch what must be decided today and the afternoon gets light.',
+         '午前は頭が澄んでいます。今日決めることは昼前に決めておくと、午後が軽くなります。',
+         '上午头脑清楚。今天要定的事在午饭前定下，下午就轻松了。'),
+    '오전은 몸이 먼저 움직이는 시간이에요. 미루던 정리 하나를 해 두면 하루가 트입니다.':
+        ('Morning is when the body moves first. Finish one thing you have been tidying off and the whole day opens up.',
+         '午前は体が先に動く時間です。先延ばしの片づけを一つ済ませておくと、一日が開けます。',
+         '上午是身体先动的时段。把拖延的整理做一件，一整天就打开了。'),
+    '오전은 무난하게 흘러가요. 하던 순서대로 하나씩 처리하면 됩니다.':
+        ('The morning passes evenly. Just work through things one at a time in your usual order.',
+         '午前は無難に流れます。いつもの順番どおり一つずつ片づければ大丈夫です。',
+         '上午平顺地过去。按平常的顺序一件件处理就好。'),
+    '오전에는 큰 결정보다 준비가 잘 맞아요. 오후에 쓸 재료를 미리 모아 두세요.':
+        ('Morning suits preparation more than big decisions. Gather what the afternoon will need.',
+         '午前は大きな決断より準備が向いています。午後に使う材料を先に集めておいてください。',
+         '上午更适合准备而不是大决定。先把下午要用的材料收齐。'),
+    '오전 기운은 담백해요. 오늘 할 일 세 개만 적어 두면 마음이 정리됩니다.':
+        ('The morning energy is plain. Write down just three things for today and your mind settles.',
+         '午前の気は淡白です。今日やることを三つだけ書けば、心が整います。',
+         '上午的气清淡。只写下今天要做的三件事，心就定下来了。'),
+    '오전에는 서두르면 두 번 일하게 돼요. 순서를 적고 위에서부터 하나만 하세요.':
+        ('Rush in the morning and you do the work twice. Write the order down and do only the top one.',
+         '午前に急ぐと二度手間になります。順番を書いて上から一つだけやってください。',
+         '上午急着来会做两遍。把顺序写下，只做最上面的一件。'),
+    '오전은 마음이 조금 예민할 수 있어요. 답장은 한 번 더 읽고 쓰면 오해가 줄어요.':
+        ('Your feelings can be a little raw in the morning. Read once more before you reply and misunderstandings shrink.',
+         '午前は心が少し敏感かもしれません。返信はもう一度読んでから書けば誤解が減ります。',
+         '上午心里可能有点敏感。回信前再读一遍，误会就少了。'),
+    '오전에는 컨디션이 늦게 올라와요. 따뜻한 물 한 잔으로 몸을 먼저 깨워 주세요.':
+        ('Your body wakes slowly in the morning. Warm water first, then start.',
+         '午前は調子が上がるのが遅いです。温かい水を一杯で体を先に起こしてください。',
+         '上午状态起得慢。先用一杯温水把身体唤醒。'),
+    '오후에는 사람을 만나기 좋은 기운이 와요. 미뤄 둔 부탁이나 이야기는 이 시간에 꺼내 보세요.':
+        ('The afternoon brings good energy for meeting people. Bring out the request or the talk you have been holding.',
+         '午後は人に会うのに良い気が来ます。後回しにした頼みごとや話をこの時間に出してみてください。',
+         '下午来了适合见人的气。把拖延的请求或话在这个时间拿出来。'),
+    '오후에는 일이 손에 잡혀요. 가장 중요한 하나를 이 시간에 끝내면 하루가 남습니다.':
+        ('Work sits in your hands in the afternoon. Finish the single most important thing now and the day is a gain.',
+         '午後は仕事が手につきます。いちばん大事な一つをこの時間に終えれば、一日が残ります。',
+         '下午手上的事抓得住。把最重要的那件在这个时段完成，一天就赚了。'),
+    '오후 기운이 밝아요. 웃는 얼굴로 먼저 인사하면 그게 그대로 돌아옵니다.':
+        ('The afternoon is bright. Greet first with a smile and it comes straight back.',
+         '午後の気は明るいです。笑顔で先に挨拶すれば、そのまま返ってきます。',
+         '下午的气明亮。带着笑脸先打招呼，就会原样回来。'),
+    '오후는 잔잔하게 흘러요. 급한 일보다 순서대로 정리하는 쪽이 이득입니다.':
+        ('The afternoon runs calm. Sorting in order pays more than rushing.',
+         '午後は穏やかに流れます。急ぐことより順に片づける方が得です。',
+         '下午平缓地流。按顺序整理比急着赶更划算。'),
+    '오후에는 집중이 길게 가지 않아요. 짧게 일하고 짧게 쉬는 방식이 잘 맞습니다.':
+        ('Focus does not last long in the afternoon. Short work and short rests suit you.',
+         '午後は集中が長く続きません。短く働いて短く休むやり方が合います。',
+         '下午注意力不长久。短做短歇的方式更适合。'),
+    '오후 기운은 무난해요. 해야 할 일을 반만 끝내도 오늘은 충분합니다.':
+        ('The afternoon energy is ordinary. Finishing half of your list is enough for today.',
+         '午後の気は無難です。やるべきことの半分を終えれば今日は十分です。',
+         '下午的气中平。把该做的做一半，今天就够了。'),
+    '오후에는 말이 앞서기 쉬워요. 보내기 전에 한 번만 더 읽어 보세요.':
+        ('Words run ahead of you in the afternoon. Read once more before you send.',
+         '午後は言葉が先走りやすいです。送る前にもう一度読んでください。',
+         '下午话容易跑在前面。发送前再读一遍。'),
+    '오후 기운이 무거워질 수 있어요. 앉아만 있지 말고 10분 걸으면 판단이 맑아집니다.':
+        ('The afternoon can turn heavy. Do not stay seated — ten minutes of walking clears your judgement.',
+         '午後の気が重くなることがあります。座りっぱなしにせず10分歩けば判断が澄みます。',
+         '下午的气会变重。别一直坐着，走十分钟判断就清明。'),
+    '오후에는 일이 한 번 꺾일 수 있어요. 조급해하지 말고 다음 순서로 넘어가세요.':
+        ('Work may stall once in the afternoon. Do not get impatient — move on to the next item.',
+         '午後は仕事が一度折れることがあります。焦らず次の順番に移ってください。',
+         '下午事情可能卡一次。别着急，换到下一件。'),
+    '밤에는 마음이 부드러워져요. 곁에 있는 사람에게 짧은 안부를 보내면 관계가 한 칸 올라갑니다.':
+        ('Evening softens the heart. A short hello to someone near you lifts the relationship a notch.',
+         '夜は心が柔らかくなります。そばにいる人に短い安否を送れば、関係が一段上がります。',
+         '夜晚心会变软。给身边的人发一句短短的问候，关系就上一格。'),
+    '밤 기운이 차분해요. 내일 할 일을 세 줄만 적어 두면 아침이 가벼워집니다.':
+        ('The evening energy is calm. Three lines for tomorrow make the morning light.',
+         '夜の気は落ち着いています。明日やることを三行だけ書けば朝が軽くなります。',
+         '夜的气安静。把明天要做的事写三行，早晨就轻了。'),
+    '밤에는 생각이 잘 정리돼요. 오늘 고마웠던 일 하나를 적어 두면 마음이 남습니다.':
+        ('Thoughts sort well at night. Write one thing you were grateful for and it stays with you.',
+         '夜は考えがよく整います。今日ありがたかったことを一つ書けば心に残ります。',
+         '夜里思路理得清。把今天感谢的一件事写下来，就会留在心里。'),
+    '밤은 조용히 마무리하기 좋아요. 오늘 쓴 돈과 한 일을 한 줄씩 적어 보세요.':
+        ('Night is good for a quiet close. Note one line each for what you spent and what you did.',
+         '夜は静かに締めるのに良いです。今日使ったお金とやったことを一行ずつ書いてみてください。',
+         '夜晚适合安静收尾。把今天花的钱和做的事各写一行。'),
+    '밤에는 결정보다 정리가 잘 맞아요. 내일로 넘길 일은 미련 없이 넘기세요.':
+        ('Night suits sorting more than deciding. Hand tomorrow’s work over without regret.',
+         '夜は決断より整理が向いています。明日に回すことは未練なく回してください。',
+         '夜晚更适合整理而不是决定。交到明天的事就干脆交出去。'),
+    '밤 기운은 담백해요. 따뜻하게 씻고 조금 일찍 눕는 게 오늘의 좋은 선택입니다.':
+        ('The night energy is plain. A warm wash and going to bed a little early is today’s best choice.',
+         '夜の気は淡白です。温かく洗って少し早く横になるのが今日の良い選択です。',
+         '夜的气清淡。洗个暖水澡，早一点躺下，是今天最好的选择。'),
+    '밤에는 생각이 깊어져 서운한 마음이 커지기 쉬워요. 그 마음은 내일 아침에 다시 보세요.':
+        ('Night deepens thought and hurt feelings grow. Look at that feeling again tomorrow morning.',
+         '夜は考えが深まり、寂しい気持ちが大きくなりやすいです。その気持ちは明日の朝にもう一度見てください。',
+         '夜里想得深，委屈的心容易变大。那份心情留到明天早上再看。'),
+    '밤에는 화면을 조금 멀리하세요. 눈과 마음이 같이 쉬어야 내일이 편해집니다.':
+        ('Keep the screen a little further away at night. Eyes and heart rest together, and tomorrow is easier.',
+         '夜は画面を少し遠ざけてください。目と心が一緒に休むと明日が楽になります。',
+         '夜里把屏幕放远一点。眼睛和心一起休息，明天才轻松。'),
+    '밤 기운이 얇아요. 큰 결정은 내일로 미루고 일찍 눕는 쪽이 이깁니다.':
+        ('The night energy is thin. Postpone big decisions and going to bed early wins.',
+         '夜の気は薄いです。大きな決断は明日に回し、早く横になる方が勝ちます。',
+         '夜的气薄。大决定推到明天，早点躺下才是赢。'),
+})

@@ -1229,7 +1229,7 @@
     saju: { label: '사주', title: '오늘의 운세', sub: '보고 싶은 카드를 누르면 바로 보여드려요.', chips: ['전체', '오늘', '재물운', '애정운', '건강운', '직업운', '성향'] },
     ask: { label: '한 줄 질문', title: '매일 한 줄 질문', sub: '하루에 하나, 나에게 던지는 질문. 고르고 적으면 내 마음의 결이 보여요.', chips: [] },
     tarot: { label: '타로', title: '타로', sub: '마음속 질문을 정하고 카드를 뽑아 보세요.', chips: ['전체', '오늘', '연애', '고민'] },
-    daily: { label: '별자리', title: '별자리·띠', sub: '오늘부터 올해 궁합까지, 별자리로 한눈에.', chips: ['전체', '오늘', '올해', '궁합', '돈', '띠', '성격'] },
+    daily: { label: '별자리', title: '별자리·띠', sub: '오늘·이번 주·이번 달, 별자리로 하루를 정리해요.', chips: ['전체', '오늘', '이번 주', '이번 달', '올해', '궁합', '돈', '띠', '성격'] },
     compat: { label: '궁합', title: '궁합', sub: '보고 싶은 궁합을 누르면 두 사람 케미가 바로 떠요.', chips: ['전체', '연애', '돈', '일', '친구', '가족', '반전'] },
     physio: { label: '손금·관상', title: '손금·관상', sub: '사진 한 장, 또는 그림으로 골라서 봐요.', chips: ['전체', '손금', '관상'] },
     world: { label: '세계 점술', title: '세계 점술', sub: '룬·수정구·주역, 다른 결의 지혜.', chips: ['전체', '룬', '수정구', '주역', '오라'] },
@@ -1263,7 +1263,11 @@
       { id: 'decide3', title: '선택의 기로 3장', tags: ['고민', '타로'], thumb: 'compass', desc: '지금 상황 · 조언 · 결과', engine: 'tarot', preset: function () { presetTarot('decide', 3); } }
     ],
     daily: [
-      { id: 'today', title: '오늘 내 별자리 한 줄 승부수', tags: ['오늘'], thumb: 'star', desc: '오늘의 기운 · 행운 컬러와 숫자', theme: 'daily' },
+      { id: 'signToday', title: '오늘의 별자리 총운', tags: ['오늘'], thumb: 'star', desc: '지수 · 시간대별 기운 · 행운 포인트', theme: 'daily' },
+      { id: 'signTodayLove', title: '오늘의 별자리 애정·인간관계', tags: ['오늘', '궁합'], thumb: 'ring', desc: '오늘 케미 좋은 별자리 · 연락 흐름', theme: 'daily' },
+      { id: 'signTodayMoney', title: '오늘의 별자리 재물·일운', tags: ['오늘', '돈'], thumb: 'coin3', desc: '돈이 움직이는 타이밍 · 지갑 단속', theme: 'daily' },
+      { id: 'signWeek', title: '이번 주 별자리 운세', tags: ['이번 주'], thumb: 'cal', desc: '베스트 데이 · 요일별 기운', theme: 'daily' },
+      { id: 'signMonth', title: '이번 달 별자리 운세', tags: ['이번 달'], thumb: 'moon', desc: '상순·중순·하순 흐름 · 좋은 날', theme: 'daily' },
       { id: 'yearRank', title: '올해 제일 잘 풀리는 별자리 TOP', tags: ['올해'], thumb: 'cal', desc: '내 별자리 순위까지 한눈에', theme: 'daily' },
       { id: 'match', title: '나랑 찰떡 vs 삐걱거리는 별자리', tags: ['궁합'], thumb: 'ring', desc: '잘 맞는 별자리 Top 3 공개', theme: 'daily' },
       { id: 'sMoney', title: '별자리로 보는 내 돈 새는 구멍', tags: ['돈'], thumb: 'coin', desc: '이번 달 소비 주의점까지', theme: 'daily' },
@@ -2263,7 +2267,7 @@
       (q.extra || '') +
       '<details class="acc"' + (b ? '' : ' open') + '><summary>' + (isZhi ? '다른 띠로 보기' : '다른 별자리로 보기') + '</summary><div class="acc-body">' +
       (isZhi ? zhiPicker(cur) : signPicker(cur)) + '</div></details>' +
-      (card.id === 'today' ? '<div style="margin-top:14px"><button class="btn btn-ghost btn-sm" type="button" id="dFull">오늘 운세 전체 보기</button></div>' : '');
+      ((card.id === 'signToday' || card.id === 'signTodayLove' || card.id === 'signTodayMoney') ? '<div style="margin-top:14px"><button class="btn btn-ghost btn-sm" type="button" id="dFull">오늘 운세 전체 보기</button></div>' : '');
     bindPick(card, box);
     var full = $('#dFull');
     if (full) full.addEventListener('click', function () {
@@ -2389,53 +2393,547 @@
     '일': { high: '일이 잘 풀리는 날이에요. 미뤄 둔 일을 오늘 밀어붙이세요.', mid: '해야 할 일 세 개 중 하나만 확실히 끝내면 좋아요.', low: '속도보다 정확한 날이에요. 확인 한 번이 실수를 막습니다.' }
   };
 
-  function dailyQuick(card, isZhi, cur) {
-    if (card.id === 'today') {
-      var sign = signByKey(cur);
-      var gz = todayGZ();
-      var r = rngOf(dayKey() + '|sign|' + cur + '|' + (state.birth ? state.birth.y + '.' + state.birth.m + '.' + state.birth.d : 'x'));
-      var total = 1 + Math.floor(r() * 5);
-      var money = 1 + Math.floor(r() * 5), love = 1 + Math.floor(r() * 5), health = 1 + Math.floor(r() * 5), work = 1 + Math.floor(r() * 5);
-      var color = pickR(r, C.LUCKY_COLORS), num = pickR(r, C.LUCKY_NUMS), dir = pickR(r, C.LUCKY_DIRS);
-      var time = pickR(r, DAY_TIMES);
-      var t5 = clampN(total, 1, 5);
-      var sIdx = 0;
-      for (var si = 0; si < C.SIGN.length; si++) if (C.SIGN[si].key === sign.key) sIdx = si;
-      var rot = function (arr, salt) { return arr[(gz.idx + sIdx + TR.hash('day|' + salt)) % arr.length]; };
-      var generalPool = DAY_GENERAL[t5].concat(C.TODAY_TEXT.general[t5] || []);
-      var general = rot(generalPool, 'g');
-      var head = rot(DAY_HEAD[t5], 'h');
-      var act = rot(DAY_ACT[t5], 'a');
-      var subs = [['재물', money], ['연애', love], ['건강', health], ['일', work]];
-      var best = subs[0], worst = subs[0];
-      subs.forEach(function (s) { if (s[1] > best[1]) best = s; if (s[1] < worst[1]) worst = s; });
-      var bandOf5 = function (v) { return v >= 4 ? 'high' : v >= 3 ? 'mid' : 'low'; };
-      var subLine = '오늘 제일 좋은 쪽은 <b>' + best[0] + ' ' + best[1] + '/5</b>예요. ' + SUB_TIP[best[0]][bandOf5(best[1])]
-        + (worst[0] !== best[0] ? ' 조금 아쉬운 쪽은 <b>' + worst[0] + ' ' + worst[1] + '/5</b> — ' + SUB_TIP[worst[0]][bandOf5(worst[1])] : '');
-      var mineEl = SIGN_EL5[sign.el] || '토';
-      var d5 = elDayIdx(mineEl, gz.zhiEl);
-      var elBase = '오늘 일진 ' + gzLabel(gz) + '은 ' + gz.zhiEl + '(' + ELW[gz.zhiEl] + ') 기운이에요. ';
-      var signLine = d5 === 4 ? elBase + sign.name + '의 ' + mineEl + ' 결을 오늘이 채워 줘요 — 몸도 마음도 편안한 날입니다.'
-        : d5 === 1 ? elBase + '내 별자리 기운이 오늘 하루를 살려 주는 날이에요 — 내가 먼저 움직이면 반응이 옵니다.'
-          : d5 === 2 ? elBase + '내 별자리 결이 오늘 하루를 누르는 쪽이라 주도권이 내게 와요 — 밀어붙이되 힘은 7할만 쓰세요.'
-            : d5 === 3 ? elBase + '오늘 기운이 내 별자리 결을 살짝 눌러요 — 큰일은 아니지만 무리하면 하루가 무거워집니다.'
-              : elBase + '내 별자리와 같은 결이라 편안한 하루예요. 대신 익숙한 답만 고르면 새로움은 없어요.';
-      return {
-        kicker: '오늘의 별자리 · ' + sign.symbol + ' ' + sign.name + ' · ' + koDate(gz) + ' · ' + gzLabel(gz),
-        h1: head, score: 62 + total * 7, scoreLabel: '오늘의 별자리 지수', stars: starsOf(62 + total * 7),
-        meters: [{ k: '재물', v: 50 + money * 10 }, { k: '연애', v: 50 + love * 10 }, { k: '건강', v: 50 + health * 10 }, { k: '일', v: 50 + work * 10 }],
-        chips: ['#' + sign.name, '#오늘의운세', '#' + color, '#' + gz.ganKo + gz.zhiKo + '일'],
-        blocks: [
-          { i: '🌤️', t: '오늘의 기운', p: general },
-          { i: '🍀', t: '오늘의 행운', p: '행운의 색 <b>' + color + '</b> · 숫자 <b>' + num + '</b> · 방향 <b>' + dir + '</b> · 황금 시간 <b>' + time + '</b>' },
-          { i: '🎯', t: '오늘의 한 수', p: act },
-          { i: '📊', t: '재물 · 연애 · 건강 · 일', p: subLine },
-          { i: '✨', t: '내 별자리와 오늘 일진', p: signLine }
-        ],
-        warm: '별자리는 정답이 아니라 <b>오늘을 정리하는 말</b>이에요. 마음에 드는 한 줄만 가져가세요.',
-        note: '재미와 참고로 보는 운세입니다. 오늘 하루는 내가 만드는 거예요.'
-      };
+  /* ====================== 별자리 — 오늘 · 이번 주 · 이번 달 ======================
+     · 별자리의 원소(불·흙·공기·물)를 오행(화·토·목·수)으로 옮겨, 오늘 일진(日辰)의 지지 오행과
+       만나는 관계(같은 결 · 내가 살림 · 내가 누름 · 오늘이 누름 · 오늘이 살림)로 점수를 냅니다.
+     · 날짜 + 별자리를 시드로 쓰기 때문에 같은 날에는 같은 답, 날짜가 바뀌면 새 답이 나옵니다.
+     · 주간은 이번 주 월~일의 일진을 모두 계산해 요일별로, 월간은 이번 달 날짜를 모두 계산해
+       좋은 날·조심할 날을 뽑습니다. 모두 브라우저 안에서만 계산하고 저장하지 않습니다. */
+  var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  /* 하루를 세 토막으로 볼 때의 대표 오행 — 오전은 나무(卯), 오후는 불(午), 밤은 물(亥) */
+  var SIGN_TIME_BANDS = [
+    { key: 'morning', label: '오전 6–12시', el: '목' },
+    { key: 'afternoon', label: '오후 12–18시', el: '화' },
+    { key: 'night', label: '저녁·밤 18–24시', el: '수' }
+  ];
+
+  function gzOfDate(y, m, d) {
+    var idx = SC.mod(jdnLite(y, m, d) + 49, 60);
+    var gi = SC.mod(idx, 10), zi = SC.mod(idx, 12);
+    var dt = new Date(y, m - 1, d);
+    return {
+      y: y, m: m, d: d, wd: WEEK_FULL[dt.getDay()], wdShort: WEEK_KO[dt.getDay()],
+      key: y + '-' + pad(m) + '-' + pad(d), idx: idx, ganIdx: gi, zhiIdx: zi,
+      ganHan: SC.GAN[gi], ganKo: SC.GAN_KO[gi], zhiHan: SC.ZHI[zi], zhiKo: SC.ZHI_KO[zi],
+      ganEl: SC.EL[SC.EL_GAN[gi]], zhiEl: SC.EL[SC.EL_ZHI[zi]], animal: SC.ZHI_ANIMAL[zi]
+    };
+  }
+  function signEl5(sign) { return SIGN_EL5[sign.el] || '토'; }
+  function signDayScore(sign, gz) {
+    var dd = elDayIdx(signEl5(sign), gz.zhiEl);
+    var base = 78 + (dd === 4 ? 5 : dd === 1 ? 3 : dd === 0 ? 1 : dd === 2 ? -1 : -4);
+    return clampN(base + (TR.hash('sg|' + gz.key + '|' + sign.key) % 9) - 4, 60, 97);
+  }
+  function signBand(v) { return v >= 86 ? 'good' : v >= 73 ? 'mid' : 'care'; }
+  function band5(v) { return v >= 90 ? 5 : v >= 82 ? 4 : v >= 72 ? 3 : v >= 64 ? 2 : 1; }
+  function nobleSign(sign, gz) {
+    var goods = GOOD_EL[sign.el] || ['불'];
+    var pool = C.SIGN.filter(function (s) { return s.key !== sign.key && goods.indexOf(s.el) >= 0; });
+    var today = pool.filter(function (s) { return SIGN_EL5[s.el] === gz.zhiEl; });
+    var use = today.length ? today : pool;
+    return use[TR.hash('noble|' + gz.key + '|' + sign.key) % use.length] || C.SIGN[0];
+  }
+  function guardSign(sign, gz) {
+    var bad = BAD_EL[sign.el] || '물';
+    var pool = C.SIGN.filter(function (s) { return s.el === bad; });
+    return pool[TR.hash('guard|' + gz.key + '|' + sign.key) % pool.length] || pool[0] || C.SIGN[0];
+  }
+  function signTodayBase(sign) {
+    var gz = todayGZ();
+    var dd = elDayIdx(signEl5(sign), gz.zhiEl);
+    var tot = signDayScore(sign, gz);
+    var j = function (k) { return (TR.hash('sz|' + gz.key + '|' + sign.key + '|' + k) % 11) - 5; };
+    return {
+      gz: gz, dd: dd, tot: tot,
+      love: clampN(tot + 2 + j('l'), 58, 97),
+      money: clampN(tot - 1 + j('m'), 56, 97),
+      health: clampN(tot + j('h'), 58, 96),
+      work: clampN(tot + 1 + j('w'), 58, 97)
+    };
+  }
+  function signTimeDd(sign, band) { return elDayIdx(signEl5(sign), band.el); }
+  function signTimeTone(dd) { return dd === 4 || dd === 1 ? 'good' : dd === 0 || dd === 2 ? 'mid' : 'care'; }
+
+  /* ---------- 별자리 오늘: 오늘 일진이 내 별자리와 만나는 방식 ---------- */
+  var SIGN_DAY_EL = {
+    0: ['오늘은 내 별자리와 같은 결의 기운이 들어와요. 편안하고 익숙한 하루지만, 익숙한 답만 고르면 새로움은 없어요.',
+      '오늘은 내 기운이 그대로 겹치는 날이에요. 힘이 세지는 만큼 고집도 세지니 한 번씩 물러서 주세요.'],
+    1: ['오늘 들어오는 기운이 내 별자리를 살려 줘요. 먼저 말을 걸고 먼저 움직이는 쪽이 반응을 받아요.',
+      '내가 기운을 뻗는 날이에요. 만들고 말하고 시작하기에 좋은 하루입니다.'],
+    2: ['오늘은 내가 하루를 누르는 쪽이에요. 결정이 빨라지는 대신 말이 세질 수 있으니 톤만 낮춰 보세요.',
+      '오늘은 주도권이 내게 있어요. 밀어붙이되 힘은 일곱만 쓰면 끝까지 갑니다.'],
+    3: ['오늘 기운이 내 별자리 결을 살짝 눌러요. 큰일은 아니지만 무리하면 하루가 무거워집니다.',
+      '오늘은 흐름이 반 박자 비껴가요. 속도를 조금 늦추면 오히려 편해져요.'],
+    4: ['오늘 들어오는 기운이 내게 모자란 결을 채워 줘요. 마음이 한결 편안한 하루입니다.',
+      '오늘은 하루가 나를 도와주는 쪽이에요. 미뤄 둔 일을 꺼내면 뜻밖에 잘 풀립니다.']
+  };
+
+  /* ---------- 별자리 오늘: 오전·오후·밤 세 토막 ---------- */
+  var SIGN_TIME_LINE = {
+    morning: {
+      good: ['오전에는 시작하는 기운이 올라와요. 미뤄 둔 연락 하나를 이 시간에 보내면 답이 잘 옵니다.',
+        '오전에는 머리가 맑아요. 오늘 결정할 일은 점심 전에 정해 두면 오후가 가벼워집니다.',
+        '오전은 몸이 먼저 움직이는 시간이에요. 미루던 정리 하나를 해 두면 하루가 트입니다.'],
+      mid: ['오전은 무난하게 흘러가요. 하던 순서대로 하나씩 처리하면 됩니다.',
+        '오전에는 큰 결정보다 준비가 잘 맞아요. 오후에 쓸 재료를 미리 모아 두세요.',
+        '오전 기운은 담백해요. 오늘 할 일 세 개만 적어 두면 마음이 정리됩니다.'],
+      care: ['오전에는 서두르면 두 번 일하게 돼요. 순서를 적고 위에서부터 하나만 하세요.',
+        '오전은 마음이 조금 예민할 수 있어요. 답장은 한 번 더 읽고 쓰면 오해가 줄어요.',
+        '오전에는 컨디션이 늦게 올라와요. 따뜻한 물 한 잔으로 몸을 먼저 깨워 주세요.']
+    },
+    afternoon: {
+      good: ['오후에는 사람을 만나기 좋은 기운이 와요. 미뤄 둔 부탁이나 이야기는 이 시간에 꺼내 보세요.',
+        '오후에는 일이 손에 잡혀요. 가장 중요한 하나를 이 시간에 끝내면 하루가 남습니다.',
+        '오후 기운이 밝아요. 웃는 얼굴로 먼저 인사하면 그게 그대로 돌아옵니다.'],
+      mid: ['오후는 잔잔하게 흘러요. 급한 일보다 순서대로 정리하는 쪽이 이득입니다.',
+        '오후에는 집중이 길게 가지 않아요. 짧게 일하고 짧게 쉬는 방식이 잘 맞습니다.',
+        '오후 기운은 무난해요. 해야 할 일을 반만 끝내도 오늘은 충분합니다.'],
+      care: ['오후에는 말이 앞서기 쉬워요. 보내기 전에 한 번만 더 읽어 보세요.',
+        '오후 기운이 무거워질 수 있어요. 앉아만 있지 말고 10분 걸으면 판단이 맑아집니다.',
+        '오후에는 일이 한 번 꺾일 수 있어요. 조급해하지 말고 다음 순서로 넘어가세요.']
+    },
+    night: {
+      good: ['밤에는 마음이 부드러워져요. 곁에 있는 사람에게 짧은 안부를 보내면 관계가 한 칸 올라갑니다.',
+        '밤 기운이 차분해요. 내일 할 일을 세 줄만 적어 두면 아침이 가벼워집니다.',
+        '밤에는 생각이 잘 정리돼요. 오늘 고마웠던 일 하나를 적어 두면 마음이 남습니다.'],
+      mid: ['밤은 조용히 마무리하기 좋아요. 오늘 쓴 돈과 한 일을 한 줄씩 적어 보세요.',
+        '밤에는 결정보다 정리가 잘 맞아요. 내일로 넘길 일은 미련 없이 넘기세요.',
+        '밤 기운은 담백해요. 따뜻하게 씻고 조금 일찍 눕는 게 오늘의 좋은 선택입니다.'],
+      care: ['밤에는 생각이 깊어져 서운한 마음이 커지기 쉬워요. 그 마음은 내일 아침에 다시 보세요.',
+        '밤에는 화면을 조금 멀리하세요. 눈과 마음이 같이 쉬어야 내일이 편해집니다.',
+        '밤 기운이 얇아요. 큰 결정은 내일로 미루고 일찍 눕는 쪽이 이깁니다.']
     }
+  };
+
+  /* ---------- 별자리 오늘: 피하면 좋은 것 ---------- */
+  var SIGN_AVOID = {
+    '불': ['기분이 오르는 대로 바로 결제하는 것', '말이 앞서서 결론부터 던지는 것', '약속을 두 개도 세 개도 겹쳐 잡는 것'],
+    '흙': ['안전하다는 말만 믿고 큰 지출을 정하는 것', '바뀌는 일을 미루며 끝까지 버티는 것', '괜찮다는 말만 하고 속을 감추는 것'],
+    '공기': ['생각만 하다 결정을 하루 미루는 것', '대화 중에 다른 사람 이야기를 옮기는 것', '새로 배우겠다는 결제를 충동으로 하는 것'],
+    '물': ['기분이 가라앉을 때 혼자 오래 곱씹는 것', '서운한 마음을 그날 안에 말하지 않는 것', '마음 약한 날 선물로 위로하려는 것']
+  };
+
+  /* ---------- 별자리 오늘: 애정·인간관계 ---------- */
+  var SIGN_LOVE_HEAD = {
+    good: ['오늘은 마음이 잘 통해요 — 먼저 건네는 한마디가 관계를 올려요',
+      '오늘은 눈이 마주치면 마음이 먼저 알아요',
+      '오늘은 말투가 부드러워지는 날이에요'],
+    mid: ['오늘은 잔잔한 날 — 곁에 있는 사람에게 안부 한 번이면 충분해요',
+      '오늘은 마음이 조용해요. 익숙한 사이를 챙기면 좋은 날',
+      '오늘은 대화가 무난하게 흘러요'],
+    care: ['오늘은 마음이 예민해지기 쉬운 날이에요',
+      '오늘은 말이 다르게 전해질 수 있어요 — 한 걸음씩 가세요',
+      '오늘은 마음을 아껴도 괜찮은 날이에요']
+  };
+  var SIGN_LOVE_INDEX = {
+    good: ['오늘은 마음이 잘 통해요. 먼저 건네는 한마디가 관계를 한 칸 올려 놓습니다.',
+      '오늘은 눈이 마주치면 마음이 먼저 알아요. 짧게라도 표현하는 쪽이 이깁니다.',
+      '오늘은 말투가 부드러워지는 날이에요. 고맙다는 말을 한 번 더 해 보세요.'],
+    mid: ['오늘은 잔잔한 날이에요. 곁에 있는 사람에게 안부 한 번이면 충분합니다.',
+      '오늘은 마음이 조용해요. 새로 다가가기보다 익숙한 사이를 챙기면 좋습니다.',
+      '오늘은 대화가 무난하게 흘러요. 오래 이야기하는 것만으로 정이 쌓입니다.'],
+    care: ['오늘은 마음이 예민해지기 쉬워요. 서두르면 오히려 멀어지니 한 걸음씩 가세요.',
+      '오늘은 말이 다르게 전해질 수 있어요. 중요한 이야기는 직접 만나서 하세요.',
+      '오늘은 마음을 아껴도 괜찮아요. 좋은 때에 자연스럽게 전해집니다.']
+  };
+  var SIGN_LOVE_FLOW = {
+    '불': ['호감은 빠르게 올라가요. 다만 연락이 잦으면 상대가 숨이 찰 수 있으니 한 번씩 쉬어 주세요.',
+      '오늘은 내가 먼저 말 거는 쪽이 잘 풀려요. 답장이 늦어도 서운해하지 마세요.'],
+    '흙': ['천천히 쌓이는 쪽이 잘 맞아요. 오늘은 짧은 안부 하나가 오래 남습니다.',
+      '연락은 적어도 한 번에 진심이 담겨요. 그게 상대에게는 크게 들립니다.'],
+    '공기': ['대화가 잘 이어지는 날이에요. 재미있는 이야기 하나면 대화가 길게 갑니다.',
+      '말로 마음을 만드는 날이에요. 다만 가벼운 농담이 지나치면 톤을 낮추세요.'],
+    '물': ['마음이 깊게 움직여요. 오늘은 많이 말하지 않아도 통하는 사이가 있습니다.',
+      '상대의 기분을 먼저 읽게 되는 날이에요. 그 마음을 말로 한 줄 남겨 보세요.']
+  };
+  var SIGN_LOVE_SAY = {
+    '불': ['“오늘 생각났어. 잘 지내?” — 짧고 밝은 한마디가 오늘 제일 잘 먹혀요.',
+      '“이번 주에 시간 되면 같이 밥 먹어요.” — 먼저 정하는 쪽이 이기는 날이에요.'],
+    '흙': ['“밥은 챙겨 먹었어?” — 챙기는 한마디가 마음을 움직입니다.',
+      '“지난번에 고마웠어. 다음엔 내가 살게.” — 오늘 이 말이 다음 만남을 만듭니다.'],
+    '공기': ['“이거 보면 네 생각이 나서.” — 사진 한 장에 이 말을 붙이면 대화가 시작돼요.',
+      '“요즘 어떤 게 재미있어?” — 묻는 말로 대화를 여는 게 잘 맞아요.'],
+    '물': ['“말 안 해도 알 것 같아서.” — 오늘은 이 한마디가 오래 남습니다.',
+      '“조금만 더 이야기해 줄래?” — 듣고 싶다는 말이 상대를 편하게 합니다.']
+  };
+  /* 오늘 기운이 내 별자리에 하는 일 → 관계 문장(合·生은 편안, 剋·沖은 조심) */
+  var SAME_KEY = { 0: 'same', 1: 'yukhap', 2: 'hyung', 3: 'hae', 4: 'samhap' };
+  function sameKeyOf(dd) { return SAME_KEY[dd] || 'plain'; }
+  var SIGN_REL_DO = ['곁에 있는 사람에게 먼저 안부를 건네 보세요.',
+    '고맙다는 말을 한 번 더 하면 관계가 한 칸 올라갑니다.',
+    '서운한 마음은 그날 안에 짧게 말해 두세요.'];
+  var SIGN_CARE_LINE = {
+    '불': '불의 별자리와 만나면 서로 세게 나가다 부딪히기 쉬워요. 오늘은 한 번 양보하는 쪽이 이깁니다.',
+    '흙': '흙의 별자리와는 확인하고 또 확인하려는 마음이 부딪혀요. 말을 짧게 하면 편해집니다.',
+    '공기': '공기의 별자리와는 말이 자꾸 새는 쪽으로 흘러요. 약속은 문자로 남겨 두세요.',
+    '물': '물의 별자리와는 서운한 마음이 안으로 쌓이기 쉬워요. 지금 느낀 감정을 그날 안에 꺼내세요.'
+  };
+
+  /* ---------- 별자리 오늘: 재물·일 ---------- */
+  var SIGN_MONEY_HEAD = {
+    good: ['오늘은 돈이 움직이는 날이에요 — 들어온 만큼 남기는 한 번을 하세요',
+      '오늘은 청구·정산·계약을 꺼내기 좋은 날이에요',
+      '오늘은 일이 돈으로 이어지는 날이에요'],
+    mid: ['오늘은 큰 지출 없이 지나가면 남는 날이에요',
+      '오늘은 계획한 지출만 하면 충분한 날',
+      '오늘은 챙기는 쪽에 힘이 있는 날이에요'],
+    care: ['오늘은 지갑을 반쯤 닫아 두는 게 좋아요',
+      '오늘은 돈이 새기 쉬운 날 — 큰 결제는 하루 묵히세요',
+      '오늘은 확인이 곧 돈이 되는 날이에요']
+  };
+  var SIGN_MONEY_INDEX = {
+    good: ['오늘은 돈이 움직이는 쪽이에요. 들어오는 만큼 남기는 한 번을 같이 하세요.',
+      '오늘은 청구·정산·계약을 꺼내기 좋은 날이에요. 미뤄 둔 돈 이야기가 잘 풀립니다.',
+      '오늘은 일이 돈으로 이어져요. 해 둔 일을 정리해 값으로 바꿔 보세요.'],
+    mid: ['오늘은 큰 지출 없이 지나가면 남는 날이에요. 작은 결제 하나만 참아 보세요.',
+      '오늘은 계획한 지출만 하면 충분해요. 새로 시작하는 돈은 내일 다시 보세요.',
+      '오늘은 챙기는 쪽에 힘이 있어요. 구독과 자동결제를 한 번 점검해 보세요.'],
+    care: ['오늘은 지갑을 반쯤 닫아 두는 게 좋아요. 사고 싶은 건 장바구니에만 담으세요.',
+      '오늘은 돈이 새기 쉬워요. 큰 결제와 투자는 하루만 묵히면 답이 달라집니다.',
+      '오늘은 확인이 곧 돈이에요. 송금 전에 금액과 이름을 한 번 더 보세요.']
+  };
+  var SIGN_MONEY_TIME = {
+    '불': ['돈 이야기는 오전에 꺼내면 잘 풀려요. 오후에는 지출이 커지기 쉬워요.',
+      '오전에 정산과 결제를 끝내 두면 하루가 남습니다. 저녁 약속은 예산을 먼저 정하세요.'],
+    '흙': ['큰 지출은 하루 묵히면 남아요. 오늘은 비교만 하고 결정은 내일로 미루세요.',
+      '오후에 큰 지출을 정하지 마세요. 필요한 것만 사고 나머지는 적어 두세요.'],
+    '공기': ['온라인 결제는 밤에 커져요. 오늘 밤에는 결제 앱을 닫아 두세요.',
+      '오전에 구독과 자동결제를 점검하면 작은 돈이 새는 걸 막습니다.'],
+    '물': ['기분이 가라앉는 시간에는 결제하지 마세요. 그 마음은 10분만 걸으면 가라앉습니다.',
+      '저녁에는 마음이 약해져 선물 결제가 나오기 쉬워요. 오늘은 미뤄 두세요.']
+  };
+  var SIGN_MONEY_FOCUS = {
+    '불': ['오늘의 키워드는 속도예요. 미루지 않고 하나씩 끝내면 돈이 남습니다.',
+      '시작한 일을 끝까지 가져가는 게 오늘의 돈 버는 법이에요.'],
+    '흙': ['오늘의 키워드는 정리예요. 서류와 영수증을 한곳에 모으면 새는 돈이 보입니다.',
+      '한 번 시작한 관리를 오래 이어가는 게 오늘의 재물운입니다.'],
+    '공기': ['오늘의 키워드는 연결이에요. 소개와 대화에서 기회가 옵니다.',
+      '배운 것을 바로 써먹어 보세요. 아는 것이 오늘 값이 됩니다.'],
+    '물': ['오늘의 키워드는 흐름이에요. 들어온 돈을 어디로 보낼지 먼저 정하세요.',
+      '사람의 마음을 읽는 일이 오늘 재물로 이어집니다.']
+  };
+  var SIGN_MONEY_AVOID = {
+    '불': ['오늘은 기분 좋은 날의 결제를 피하세요. 모임 2차와 과시용 지출이 새기 쉽습니다.',
+      '새 취미 장비와 큰 단위 결제는 오늘 미뤄 두세요.'],
+    '흙': ['가전·가구·집처럼 큰 지출은 세 곳을 비교한 뒤에 정하세요.',
+      '안전하다는 말만 믿고 정하는 돈은 오늘 피하는 게 좋아요.'],
+    '공기': ['구독과 강의 중복 결제를 피하세요. 안 쓸 것 같으면 오늘 정리하세요.',
+      '정보를 사는 돈은 남지만 기분으로 사는 돈은 새요.'],
+    '물': ['마음 약한 날의 선물 결제와 대신 내주는 돈을 피하세요.',
+      '빌려주는 돈은 오늘 다음으로 미루세요.']
+  };
+
+  /* ---------- 별자리 이번 주 ---------- */
+  var SIGN_WEEK_HEAD = {
+    good: ['이번 주는 흐름이 내 편이에요 — 한 가지를 끝까지 밀어 보세요',
+      '이번 주는 사람을 통해 풀리는 주예요'],
+    mid: ['이번 주는 반 보 앞서 가는 주예요',
+      '이번 주는 정리와 준비가 잘 맞는 주예요'],
+    care: ['이번 주는 쉬어 가며 가는 주예요',
+      '이번 주는 속도보다 확인이 이기는 주예요']
+  };
+  var SIGN_WEEK_FLOW = {
+    good: ['이번 주는 문이 열려 있어요. 미뤄 둔 연락·신청·결제를 이번 주 안에 끝내면 다음 주가 가벼워집니다.',
+      '이번 주는 결정이 빨라도 탈이 없어요. 마음먹은 일 하나를 월요일에 시작하면 금요일엔 모양이 됩니다.'],
+    mid: ['이번 주는 무난하게 흘러요. 하던 일을 이어 가면 중간까지는 갑니다.',
+      '이번 주는 크게 오르지도 내리지도 않아요. 대신 하나씩 정리하면 남는 주입니다.'],
+    care: ['이번 주는 속도보다 확인이 이겨요. 약속과 금액을 한 번 더 보세요.',
+      '이번 주는 기운이 얇아요. 무리하지 않고 잘 먹고 잘 자는 것만으로 충분합니다.']
+  };
+  var SIGN_WEEK_BEST = ['이날은 일이 손에 잡히고 사람도 잘 맞아요. 중요한 약속과 제안은 이날로 잡으세요.',
+    '이날은 막혀 있던 일이 풀리는 날이에요. 미뤄 둔 전화 한 통을 이날 하세요.',
+    '이날은 말이 잘 먹히는 날이에요. 부탁과 상담은 이날이 제일 좋습니다.'];
+  var SIGN_WEEK_REST = ['이날은 기운이 얇아요. 큰 결정을 피하고 일찍 쉬면 다음 날이 편해집니다.',
+    '이날은 말이 부딪히기 쉬워요. 중요한 대화는 다음 날로 미루세요.',
+    '이날은 손이 많이 가는 날이에요. 해야 할 일을 절반으로 줄여 잡으세요.'];
+  var SIGN_WEEK_WORK = {
+    '불': ['일은 앞에서 끌고 가는 쪽이 잘 풀려요. 이번 주는 먼저 손드는 사람이 이깁니다.',
+      '발표·영업·콘텐츠처럼 사람을 향한 일에 힘을 쓰면 결과가 남아요.'],
+    '흙': ['쌓아 올리는 일이 잘 맞아요. 이번 주는 정리와 마무리에 힘을 쓰세요.',
+      '한 번 잡은 일을 오래 지키는 게 이번 주의 무기예요.'],
+    '공기': ['기획·정리·전달이 잘 풀려요. 이번 주는 아이디어를 문서로 만드세요.',
+      '사람과 사람을 잇는 역할이 이번 주 빛을 봅니다.'],
+    '물': ['사람 마음을 읽는 일이 잘 맞아요. 이번 주는 돌보고 정리하는 쪽에 힘을 쓰세요.',
+      '혼자 깊이 파는 일이 성과로 이어지는 주예요.']
+  };
+  var SIGN_WEEK_REL = {
+    '불': ['관계는 먼저 인사하는 쪽이 이겨요. 이번 주는 한 번 더 웃어 주세요.',
+      '가까운 사이일수록 말투를 부드럽게. 이번 주는 그게 제일 큰 힘입니다.'],
+    '흙': ['관계는 천천히 쌓이는 쪽이 잘 맞아요. 이번 주는 약속을 작게 잡고 꼭 지키세요.',
+      '챙기는 말 한마디가 이번 주 관계를 데웁니다.'],
+    '공기': ['대화가 잘 통하는 주예요. 소개와 모임에서 좋은 인연이 붙습니다.',
+      '말로 푸는 게 잘 맞아요. 서운한 건 그날 안에 한 문장으로 꺼내세요.'],
+    '물': ['마음이 오가는 주예요. 이번 주는 곁에 있는 사람을 먼저 챙기세요.',
+      '상대의 기분을 먼저 읽게 돼요. 그 마음을 말로 남겨 두면 관계가 깊어집니다.']
+  };
+  var SIGN_WEEK_DO = {
+    '불': '이번 주에는 미뤄 둔 연락 한 통과 결제 하나를 월요일에 끝내 두세요. 그게 한 주를 바꿉니다.',
+    '흙': '이번 주에는 책상과 서류를 한 번 정리하세요. 그 자리에서 다음 할 일이 보입니다.',
+    '공기': '이번 주에는 배운 것을 한 장으로 정리해 두세요. 다음 기회에 그대로 쓰입니다.',
+    '물': '이번 주에는 잠을 30분 더 자세요. 그게 이번 주 가장 큰 성과입니다.'
+  };
+
+  /* ---------- 별자리 이번 달 ---------- */
+  var SIGN_MONTH_HEAD = {
+    good: ['이번 달은 흐름이 크게 열려요 — 미뤄 둔 일을 꺼낼 달입니다',
+      '이번 달은 사람을 통해 풀리는 달이에요'],
+    mid: ['이번 달은 반 보 앞서 가는 달이에요',
+      '이번 달은 정리와 준비가 잘 맞는 달이에요'],
+    care: ['이번 달은 내실을 다지는 달이에요 — 서두르지 마세요',
+      '이번 달은 확인이 약이 되는 달이에요']
+  };
+  var SIGN_MONTH_FLOW = {
+    good: ['이번 달은 문이 열려 있어요. 새로 시작하는 일 하나를 정해 밀어붙이면 달 말에 모양이 됩니다.',
+      '이번 달은 결정이 빨라도 탈이 없어요. 미뤄 둔 계약·신청·정산을 이번 달에 끝내세요.'],
+    mid: ['이번 달은 무난하게 흐르는 달이에요. 하던 일을 이어 가며 하나씩 정리하면 남습니다.',
+      '이번 달은 크게 벌이기보다 챙기는 쪽이 이득이에요. 새 일은 하나만 정하세요.'],
+    care: ['이번 달은 판이 조금 흔들려요. 이사·이직·큰 계약은 하루만 더 생각하세요.',
+      '이번 달은 기운이 얇아요. 무리하지 않고 몸을 먼저 챙기면 달 말이 편해집니다.']
+  };
+  var SIGN_PHASE = {
+    good: ['이 시기에는 일이 손에 잡혀요. 중요한 약속과 제안은 이때 잡으세요.',
+      '이 시기는 결정이 빨라도 탈이 없어요. 미뤄 둔 일을 꺼내면 잘 풀립니다.',
+      '이 시기에는 사람도 일도 나를 향해 웃어요. 먼저 다가가면 두 배로 돌아옵니다.'],
+    mid: ['이 시기는 무난해요. 하던 일을 이어 가면 중간까지는 갑니다.',
+      '이 시기는 확인과 정리에 잘 맞아요. 작은 일을 끝내 두면 다음 시기가 편합니다.',
+      '이 시기는 크게 오르지도 내리지도 않아요. 그래서 마음이 편한 시기입니다.'],
+    care: ['이 시기는 속도를 늦추는 게 좋아요. 큰 결정은 다음 시기로 넘기세요.',
+      '이 시기는 말이 부딪히기 쉬워요. 약속과 금액을 한 번 더 확인하세요.',
+      '이 시기는 기운이 얇아요. 잘 먹고 일찍 자는 것만으로 충분합니다.']
+  };
+  var SIGN_PHASE_TIP = {
+    1: ['달 초에는 새로 시작하는 일을 꺼내기 좋아요.', '달 초에는 지난달에 정리한 것을 바탕으로 첫걸음을 떼 보세요.'],
+    2: ['달 중순에는 사람을 만나고 확인하는 일이 잘 풀려요.', '달 중순에는 미뤄 둔 연락과 약속을 한 번에 정리하세요.'],
+    3: ['달 말에는 마무리와 정산이 잘 맞아요.', '달 말에는 벌인 일을 닫고 다음 달 준비를 하세요.']
+  };
+  var SIGN_MONTH_KEY = {
+    '불': ['이번 달 챙길 한 가지는 속도예요. 미루지 않고 하나씩 끝내면 달 말에 남습니다.',
+      '이번 달은 시작한 일을 끝까지 가져가는 게 제일 큰 재물입니다.'],
+    '흙': ['이번 달 챙길 한 가지는 정리예요. 서류와 돈의 흐름을 한 장에 적어 보세요.',
+      '이번 달은 한 번 시작한 관리를 오래 이어가는 게 힘입니다.'],
+    '공기': ['이번 달 챙길 한 가지는 기록이에요. 배운 것을 한 장으로 남기면 다음 돈벌이가 됩니다.',
+      '이번 달은 말과 글로 남기는 사람이 이깁니다.'],
+    '물': ['이번 달 챙길 한 가지는 쉼이에요. 잠과 물을 먼저 챙기면 나머지가 따라옵니다.',
+      '이번 달은 마음을 정리하는 시간을 먼저 두세요. 그게 다음 달의 힘이 됩니다.']
+  };
+
+  /* ---------- 이번 주 · 이번 달 날짜 계산 ---------- */
+  function weekOf(now) {
+    var off = (now.getDay() + 6) % 7;
+    var out = [], i, d;
+    for (i = 0; i < 7; i++) {
+      d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - off + i);
+      out.push(gzOfDate(d.getFullYear(), d.getMonth() + 1, d.getDate()));
+    }
+    return out;
+  }
+  function monthDays(now) {
+    var y = now.getFullYear(), m = now.getMonth() + 1;
+    var last = new Date(y, m, 0).getDate(), out = [], d;
+    for (d = 1; d <= last; d++) out.push(gzOfDate(y, m, d));
+    return out;
+  }
+  function dayScoreSet(sign, gz) {
+    var tot = signDayScore(sign, gz);
+    var j = function (k) { return (TR.hash('ss|' + gz.key + '|' + sign.key + '|' + k) % 9) - 4; };
+    return { tot: tot, work: clampN(tot + 1 + j('w'), 55, 97), money: clampN(tot - 1 + j('m'), 54, 97), rel: clampN(tot + 2 + j('r'), 55, 97) };
+  }
+  function daysKo(list) {
+    return list.map(function (x) { return x.m + '월 ' + x.d + '일'; }).join(' · ');
+  }
+
+  /* ---------- 카드 1: 오늘의 별자리 총운 ---------- */
+  function qSignToday(cur) {
+    var sign = signByKey(cur), t = signTodayBase(sign), gz = t.gz;
+    var rng = rngOf('sg|' + gz.key + '|' + sign.key + '|today');
+    var p5 = band5(t.tot);
+    var color = pickR(rng, C.LUCKY_COLORS), num = pickR(rng, C.LUCKY_NUMS), dir = pickR(rng, C.LUCKY_DIRS);
+    var luckTime = pickR(rng, DAY_TIMES);
+    var noble = nobleSign(sign, gz), guard = guardSign(sign, gz);
+    var mineEl = signEl5(sign);
+    var times = SIGN_TIME_BANDS.map(function (band) {
+      var tone = signTimeTone(signTimeDd(sign, band));
+      return { label: band.label, line: pickR(rng, SIGN_TIME_LINE[band.key][tone]) };
+    });
+    var elLine = trFill('오늘 일진 {gz} · {el} 기운이에요.', { gz: gzLabel(gz), el: elTag(gz.zhiEl) })
+      + ' ' + tr_(pickR(rng, SIGN_DAY_EL[t.dd])) + ' ' + tr_(pickR(rng, DAY_GENERAL[p5]));
+    var warm = t.tot >= 86 ? '오늘은 별자리 흐름이 내 편이에요. 미뤄 둔 일 하나를 <b>오늘 안에</b> 끝내 보세요.'
+      : t.tot >= 76 ? '오늘은 반 보 앞서 가는 날이에요. <b>한 가지만 확실히</b> 해 두면 충분합니다.'
+        : '조금 천천히 가도 괜찮은 날이에요. 좋지 않은 날이 아니라 <b>충전하는 날</b>이라고 생각하세요.';
+    return {
+      kicker: koDate(gz) + ' · ' + gzLabel(gz) + ' · ' + sign.symbol + ' ' + sign.name,
+      h1: rotPick(gz, 'sgtot|' + sign.key, DAY_HEAD[p5]),
+      score: t.tot, scoreLabel: '오늘의 별자리 지수', stars: starsOf(t.tot),
+      meters: [{ k: '총운', v: t.tot }, { k: '애정', v: t.love }, { k: '재물', v: t.money }, { k: '컨디션', v: t.health }],
+      chips: ['#' + sign.name, '#오늘의운세', '#' + color, '#' + sign.planet],
+      blocks: [
+        { i: '🌟', t: '오늘의 별자리 기운', p: elLine },
+        { i: '🍀', t: '오늘의 행운 포인트', p: '<b>행운의 색</b> ' + color + ' · <b>숫자</b> ' + num + ' · <b>방향</b> ' + dir + ' · <b>황금 시간</b> ' + luckTime + '<br><b>별자리 귀인</b> ' + noble.symbol + ' ' + noble.name + ' — ' + tr_(pairLine(sign.el, noble.el)) },
+        { i: '🌅', t: times[0].label, p: times[0].line },
+        { i: '🌞', t: times[1].label, p: times[1].line },
+        { i: '🌙', t: times[2].label, p: times[2].line },
+        { i: '🤝', t: '오늘 조심할 별자리', p: guard.symbol + ' ' + guard.name + ' — ' + tr_(SIGN_CARE_LINE[guard.el] || SIGN_CARE_LINE['물']) },
+        { i: '🚫', t: '오늘 피하면 좋은 것', p: pickR(rng, SIGN_AVOID[sign.el]) }
+      ],
+      warm: warm,
+      note: '재미와 참고로 보는 운세입니다. 오늘 하루는 내가 만드는 거예요.'
+    };
+  }
+
+  /* ---------- 카드 2: 오늘의 별자리 애정·인간관계 ---------- */
+  function qSignTodayLove(cur) {
+    var sign = signByKey(cur), t = signTodayBase(sign), gz = t.gz;
+    var rng = rngOf('sgl|' + gz.key + '|' + sign.key);
+    var b = signBand(t.love);
+    var noble = nobleSign(sign, gz), guard = guardSign(sign, gz);
+    var meet = clampN(t.love + 3 - (t.dd === 3 ? 4 : 0), 55, 97);
+    var keep = clampN(t.love + 4 - (t.dd === 2 ? 5 : 0), 54, 96);
+    var bestTime = pickR(rng, DAY_TIMES);
+    return {
+      kicker: koDate(gz) + ' · ' + sign.symbol + ' ' + sign.name + ' · ' + '인연',
+      h1: pickR(rng, SIGN_LOVE_HEAD[b]),
+      score: t.love, scoreLabel: '오늘의 애정·대인 지수', stars: starsOf(t.love),
+      meters: [{ k: '대화 온도', v: t.love }, { k: '새 인연', v: meet }, { k: '오래 가기', v: keep }],
+      chips: ['#' + sign.name, '#애정운', '#인간관계', '#' + sign.planet],
+      blocks: [
+        { i: '💬', t: '오늘의 애정·대인 지수', p: pickR(rng, SIGN_LOVE_INDEX[b]) },
+        { i: '🤍', t: '호감과 연락의 흐름', p: pickR(rng, SIGN_LOVE_FLOW[sign.el]) + ' ' + REL_LOVE[sameKeyOf(t.dd)] },
+        { i: '💞', t: '오늘 케미 좋은 별자리', p: noble.symbol + ' ' + noble.name + ' — ' + tr_(pairLine(sign.el, noble.el)) },
+        { i: '😅', t: '오늘 조심할 별자리', p: guard.symbol + ' ' + guard.name + ' — ' + tr_(SIGN_CARE_LINE[guard.el] || SIGN_CARE_LINE['물']) },
+        { i: '🌸', t: '오늘 건네면 좋은 한마디', p: pickR(rng, SIGN_LOVE_SAY[sign.el]) },
+        { i: '⏰', t: '연락하기 좋은 시간', p: trFill('오늘 마음을 꺼내기 좋은 시간은 {t}이에요. 길게 쓰지 말고 한두 줄이면 충분합니다.', { t: bestTime }) },
+        { i: '🌱', t: '오늘 관계를 위해 한 가지', p: pickR(rng, SIGN_REL_DO) }
+      ],
+      warm: t.love >= 86 ? '오늘은 마음이 잘 통해요. <b>먼저 건네는 한마디</b>가 관계를 한 칸 올려 놓습니다.'
+        : t.love >= 76 ? '오늘은 곁에 있는 사람을 챙기면 좋은 날이에요. <b>짧은 안부</b> 하나면 충분합니다.'
+          : '오늘은 서두르지 않아도 괜찮아요. 마음을 아껴 두면 더 좋은 때에 자연스럽게 전해집니다.',
+      note: '재미로 보는 운세예요. 나와 다른 사람을 이해하는 데 써 보세요.'
+    };
+  }
+
+  /* ---------- 카드 3: 오늘의 별자리 재물·일운 ---------- */
+  function qSignTodayMoney(cur) {
+    var sign = signByKey(cur), t = signTodayBase(sign), gz = t.gz;
+    var rng = rngOf('sgm|' + gz.key + '|' + sign.key);
+    var b = signBand(Math.min(t.money, t.work));
+    var sp = SIGN_SPEND[sign.el] || SIGN_SPEND['흙'];
+    var deal = clampN(t.money + (t.dd === 4 || t.dd === 1 ? 4 : 0) - (t.dd === 3 ? 5 : 0), 55, 97);
+    var keep = clampN(t.money - 3 + (sign.el === '흙' ? 3 : 0), 52, 96);
+    return {
+      kicker: koDate(gz) + ' · ' + sign.symbol + ' ' + sign.name + ' · ' + '돈과 일',
+      h1: pickR(rng, SIGN_MONEY_HEAD[b]),
+      score: t.money, scoreLabel: '오늘의 재물·일 지수', stars: starsOf(t.money),
+      meters: [{ k: '들어오는 돈', v: t.money }, { k: '남는 돈', v: keep }, { k: '계약·협상', v: deal }],
+      chips: ['#' + sign.name, '#재물운', '#일운', '#' + sign.el + ' 기운'],
+      blocks: [
+        { i: '💰', t: '오늘의 재물·일 지수', p: pickR(rng, SIGN_MONEY_INDEX[b]) },
+        { i: '⏰', t: '돈이 움직이는 타이밍', p: pickR(rng, SIGN_MONEY_TIME[sign.el]) },
+        { i: '👛', t: '지갑 단속 포인트', p: sp.hole },
+        { i: '🪴', t: '돈이 모이는 습관', p: sp.habit },
+        { i: '🎯', t: '오늘의 집중 키워드', p: '<b>' + sign.kw.join(' · ') + '</b> — ' + pickR(rng, SIGN_MONEY_FOCUS[sign.el]) },
+        { i: '🚫', t: '피해야 할 지출', p: pickR(rng, SIGN_MONEY_AVOID[sign.el]) },
+        { i: '📌', t: '오늘 일에서 한 가지', p: trFill('{kw} 쪽으로 한 걸음만 더 가 보세요. 오늘은 그 한 걸음이 결과로 남습니다.', { kw: sign.kw[1] }) }
+      ],
+      warm: t.money >= 86 ? '오늘은 돈이 움직이는 날이에요. 들어오는 것만큼 <b>남기는 한 번</b>을 같이 하면 이번 주가 든든해집니다.'
+        : t.money >= 76 ? '오늘은 챙기는 쪽에 힘이 있어요. <b>작은 지출 하나</b>만 막아도 하루가 남습니다.'
+          : '오늘은 벌기보다 지키는 날이에요. 큰 결제를 하루만 묵히면 그 돈이 그대로 남아요.',
+      note: '재미로 보는 운세예요. 큰 지출은 하루 묵혀 결정하세요.'
+    };
+  }
+
+  /* ---------- 카드 4: 이번 주 별자리 운세 ---------- */
+  function qSignWeek(cur) {
+    var sign = signByKey(cur), now = new Date();
+    var days = weekOf(now);
+    var set = days.map(function (gz) { return { gz: gz, s: dayScoreSet(sign, gz) }; });
+    var avg = Math.round(set.reduce(function (a, x) { return a + x.s.tot; }, 0) / set.length);
+    var avgWork = Math.round(set.reduce(function (a, x) { return a + x.s.work; }, 0) / set.length);
+    var avgMoney = Math.round(set.reduce(function (a, x) { return a + x.s.money; }, 0) / set.length);
+    var avgRel = Math.round(set.reduce(function (a, x) { return a + x.s.rel; }, 0) / set.length);
+    var best = set.slice().sort(function (a, b) { return b.s.tot - a.s.tot; })[0];
+    var rest = set.slice().sort(function (a, b) { return a.s.tot - b.s.tot; })[0];
+    var rng = rngOf('sgw|' + days[0].key + '|' + sign.key);
+    var b = signBand(avg);
+    var rows = set.map(function (x) {
+      return '<div class="rk' + (x.gz.key === best.gz.key ? ' me' : '') + '"><span class="n">' + x.gz.d + '</span><span class="nm">' + x.gz.wd + '</span><span class="sc">' + x.s.tot + '</span></div>';
+    }).join('');
+    return {
+      kicker: days[0].m + '월 ' + days[0].d + '일 ~ ' + days[6].m + '월 ' + days[6].d + '일 · ' + sign.symbol + ' ' + sign.name,
+      h1: pickR(rng, SIGN_WEEK_HEAD[b]),
+      score: avg, scoreLabel: '이번 주 별자리 지수', stars: starsOf(avg),
+      meters: [{ k: '주간 총운', v: avg }, { k: '일', v: avgWork }, { k: '재물', v: avgMoney }, { k: '관계', v: avgRel }],
+      chips: ['#' + sign.name, '#이번주운세', '#' + sign.el + ' 기운'],
+      blocks: [
+        { i: '🌈', t: '이번 주 별자리 흐름', p: pickR(rng, SIGN_WEEK_FLOW[b]) },
+        { i: '🥇', t: '이번 주 가장 빛나는 요일', p: '<b>' + best.gz.wd + '</b> (' + best.gz.m + '월 ' + best.gz.d + '일 · ' + best.s.tot + '점) — ' + pickR(rng, SIGN_WEEK_BEST) },
+        { i: '😮‍💨', t: '이번 주 숨 고를 요일', p: '<b>' + rest.gz.wd + '</b> (' + rest.gz.m + '월 ' + rest.gz.d + '일 · ' + rest.s.tot + '점) — ' + pickR(rng, SIGN_WEEK_REST) },
+        { i: '💼', t: '이번 주 일·재물 포인트', p: pickR(rng, SIGN_WEEK_WORK[sign.el]) },
+        { i: '💗', t: '이번 주 관계 포인트', p: pickR(rng, SIGN_WEEK_REL[sign.el]) },
+        { i: '📌', t: '이번 주에 한 가지', p: SIGN_WEEK_DO[sign.el] }
+      ],
+      extra: '<div class="acc" style="margin-top:14px"><details open><summary>요일별 기운 보기</summary><div class="acc-body"><div class="rk-list">' + rows + '</div><p class="note" style="margin-top:8px">요일마다 그날의 일진과 내 별자리를 비교한 점수예요. 점수가 낮은 날은 쉬어 가는 날로 쓰면 됩니다.</p></div></details></div>',
+      warm: avg >= 86 ? '이번 주는 흐름이 내 편이에요. <b>가장 빛나는 요일</b>에 중요한 일을 몰아 보세요.'
+        : avg >= 76 ? '이번 주는 반 보 앞서 가요. <b>베스트 데이 하나</b>만 잘 써도 한 주가 남습니다.'
+          : '이번 주는 조금 천천히 가는 게 좋아요. <b>숨 고를 요일</b>에 잘 쉬면 다음 주가 가벼워집니다.',
+      note: '재미와 참고로 보는 운세입니다. 요일 점수는 그날 일진과 내 별자리의 관계로 계산해요.'
+    };
+  }
+
+  /* ---------- 카드 5: 이번 달 별자리 운세 ---------- */
+  function qSignMonth(cur) {
+    var sign = signByKey(cur), now = new Date();
+    var all = monthDays(now), i;
+    var scored = all.map(function (gz) { var s = signDayScore(sign, gz); return { gz: gz, s: s }; });
+    var avg = Math.round(scored.reduce(function (a, x) { return a + x.s; }, 0) / scored.length);
+    var love = clampN(avg + (TR.hash('sml|' + sign.key + '|' + now.getMonth()) % 11) - 5, 56, 96);
+    var money = clampN(avg + (TR.hash('smm|' + sign.key + '|' + now.getMonth()) % 11) - 6, 54, 96);
+    var health = clampN(avg + (TR.hash('smh|' + sign.key + '|' + now.getMonth()) % 9) - 4, 58, 96);
+    var bestDays = scored.slice().sort(function (a, b) { return b.s - a.s; }).slice(0, 3).sort(function (a, b) { return a.gz.d - b.gz.d; });
+    var careDays = scored.slice().sort(function (a, b) { return a.s - b.s; }).slice(0, 2).sort(function (a, b) { return a.gz.d - b.gz.d; });
+    function phase(start, end) {
+      var pick = scored.filter(function (x) { return x.gz.d >= start && x.gz.d <= end; });
+      var mid = pick[Math.floor(pick.length / 2)] || pick[0];
+      return { avg: Math.round(pick.reduce(function (a, x) { return a + x.s; }, 0) / pick.length), gz: mid.gz };
+    }
+    var p1 = phase(1, 10), p2 = phase(11, 20), p3 = phase(21, 31);
+    var rng = rngOf('sgmon|' + now.getFullYear() + '-' + (now.getMonth() + 1) + '|' + sign.key);
+    var b = signBand(avg);
+    var ph = function (p, no) {
+      var pool = SIGN_PHASE[signBand(p.avg)];
+      var tip = SIGN_PHASE_TIP[no];
+      var tipNo = (p.avg + no) % tip.length;
+      return tr_(tip[tipNo]) + ' ' + tr_(pool[no - 1])
+        + ' ' + trFill('가운데 날의 일진은 {gz}이에요.', { gz: gzLabel(p.gz) });
+    };
+    return {
+      kicker: now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 · ' + sign.symbol + ' ' + sign.name,
+      h1: pickR(rng, SIGN_MONTH_HEAD[b]),
+      score: avg, scoreLabel: '이번 달 별자리 지수', stars: starsOf(avg),
+      meters: [{ k: '월간 총운', v: avg }, { k: '애정', v: love }, { k: '재물', v: money }, { k: '건강', v: health }],
+      chips: ['#' + sign.name, '#이번달운세', '#' + (now.getMonth() + 1) + '월', '#' + sign.el + ' 기운'],
+      blocks: [
+        { i: '🌙', t: '이번 달 별자리 총운', p: pickR(rng, SIGN_MONTH_FLOW[b]) },
+        { i: '🌱', t: '상순 · 1일–10일', p: ph(p1, 1) },
+        { i: '🌿', t: '중순 · 11일–20일', p: ph(p2, 2) },
+        { i: '🍂', t: '하순 · 21일–말일', p: ph(p3, 3) },
+        { i: '🌟', t: '이번 달 좋은 날', p: daysKo(bestDays.map(function (x) { return x.gz; })) + ' — 이 날에 중요한 약속·계약·부탁을 잡으면 잘 풀려요.' },
+        { i: '🍃', t: '이번 달 조심할 날', p: daysKo(careDays.map(function (x) { return x.gz; })) + ' — 큰 결정과 큰 지출은 이 날을 피하고, 정리와 휴식으로 쓰면 좋아요.' },
+        { i: '📌', t: '이번 달 챙겨야 할 한 가지', p: pickR(rng, SIGN_MONTH_KEY[sign.el]) },
+        { i: '🪐', t: '이번 달 나를 살리는 것', p: '수호행성 ' + sign.planet + ', 탄생석 ' + sign.stone + '. 이 둘을 곁에 두면 마음이 정리됩니다.' }
+      ],
+      warm: avg >= 86 ? '이번 달은 흐름이 크게 열려 있어요. <b>좋은 날</b>에 중요한 일을 몰아 보세요.'
+        : avg >= 76 ? '이번 달은 반 보 앞서 가요. <b>상순·중순·하순</b>의 결이 다르니 좋은 시기에 힘을 쓰세요.'
+          : '이번 달은 내실을 다지는 달이에요. 서두르지 않으면 달 말에 남는 게 있습니다.',
+      note: '재미와 참고로 보는 운세입니다. 날짜 점수는 그날 일진과 내 별자리의 관계로 계산해요.'
+    };
+  }
+
+  function dailyQuick(card, isZhi, cur) {
+    if (card.id === 'signToday') return qSignToday(cur);
+    if (card.id === 'signTodayLove') return qSignTodayLove(cur);
+    if (card.id === 'signTodayMoney') return qSignTodayMoney(cur);
+    if (card.id === 'signWeek') return qSignWeek(cur);
+    if (card.id === 'signMonth') return qSignMonth(cur);
 
     if (card.id === 'yearRank') {
       var sg = signByKey(cur);
