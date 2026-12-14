@@ -921,7 +921,7 @@
       var kw3 = (c3.reversed ? c3.card.rev.kw : c3.card.up.kw).slice(0, 3);
       var revN = entries.filter(function (e) { return e.reversed; }).length;
       adviceParas.push('흐름 — ' + pos[0] + '의 ' + c1.card.ko + ', ' + pos[1] + '의 ' + c2.card.ko + ', ' + pos[2] + '의 ' + c3.card.ko + '이 순서대로 놓였어요. ' +
-        (allUp ? '세 장이 모두 정방향이라 지금은 미는 힘이 살아 있는 때입니다.' : allRev ? '세 장이 모두 역방향이라 지금은 멈추고 정리하라는 신호입니다.' : '정방향과 역방향이 섬여 있어 흐름이 바뀌는 중입니다.'));
+        (allUp ? '세 장이 모두 정방향이라 지금은 미는 힘이 살아 있는 때입니다.' : allRev ? '세 장이 모두 역방향이라 지금은 멈추고 정리하라는 신호입니다.' : '정방향과 역방향이 섞여 있어 흐름이 바뀌는 중입니다.'));
       adviceParas.push('지금 내 자리 — ' + pos[1] + ' 자리에 놓인 ' + c2.card.ko + '은 ' + kw2.join(' · ') + '을 말해요. ' + THEME_MID[theme]);
       adviceParas.push('앞으로 — ' + pos[2] + ' 자리의 ' + c3.card.ko + '은 ' + kw3.join(' · ') + ' 쪽으로 움직이라고 해요. ' + THEME_FRAME[theme] + ' ' + lastTail);
       adviceParas.push('한 걸음 — ' + (revN >= 2 ? '오늘은 결정보다 정리예요. 미뤄 둔 일 하나를 끝내면 흐름이 가벼워집니다.' : '오늘 할 수 있는 가장 작은 한 가지를 지금 정해 보세요. 세 장이 가리키는 방향은 그 한 걸음에서 시작됩니다.') + (tarotState.question ? ' 질문에 대한 답은 결국 지금 내가 움직이는 쪽에서 나옵니다.' : ''));
