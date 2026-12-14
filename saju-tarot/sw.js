@@ -1,7 +1,7 @@
 /* 단비 사주·타로 — 통과형 서비스 워커 (캐시 없음)
    "홈 화면에 추가"를 위해 존재하며, 아무것도 저장하지 않습니다.
    scope: ./ 로 좁혀 기존 상위 서비스워커와 간섭하지 않습니다.
-   v20261214TODAY1 — 오늘의 일진(日辰) 기반 '오늘의 운세' 카드 3종(총운·재물·인연) 추가, 별자리 오늘 카드 문장 풀 확장
+   v20261214DEEP1 — 오늘의 운세 카드 3종에 시간대·귀인·지갑 타이밍 심화, 사주 카드 5종 명리 심화, 대운 카드·2027 정미년·궁합·타로 3장 종합 해석 보강
    · 파일을 캐시하지 않으므로 이 버전을 올리지 않아도 새 파일이 바로 내려갑니다. */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) { event.waitUntil(self.clients.claim()); });

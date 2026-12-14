@@ -144,6 +144,15 @@ INLINE = [
 
 # 정확히 이 문자열일 때만 적용하는 보정
 OVERRIDES = {
+    # 오늘의 운세 카드 · 대운 (2026-12-14 심화)
+    '오늘 일진 ': ('Today’s day pillar ', '今日の日辰 ', '今日日辰 '),
+    '오늘 일진': ('Today’s day pillar', '今日の日辰', '今日日辰'),
+    '오늘의 지갑': ('Today’s wallet', '今日のお財布', '今日的钱包'),
+    '오늘의 귀인과 조심할 기운': ('Today’s benefactor and the energy to guard against', '今日の貴人と気をつける気運', '今日的贵人与需提防的气运'),
+    '오늘의 귀인과 조심할 띠': ('Today’s benefactor and the zodiac to watch', '今日の貴人と気をつける干支', '今日的贵人与需提防的生肖'),
+    '지금 내가 서 있는 대운': ('The 10-year cycle I am in now', '今立っている大運', '我现在所处的大运'),
+    '배우자 자리(일지)로 보는 인연': ('The match seen through your spouse seat (day branch)', '配偶者の座（日支）で見る縁', '从配偶宫（日支）看缘分'),
+    '오늘 지갑, 열어도 될까요': ('Should I open my wallet today?', '今日は財布を開けてもいい？', '今天可以打开钱包吗？'),
     # 오행·천간·지지
     '목': ('Wood', '木', '木'),
     '화': ('Fire', '火', '火'),

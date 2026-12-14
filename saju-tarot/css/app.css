@@ -962,3 +962,21 @@ body.app-lock{overflow:hidden}
   .mw-c .t{font-size:8px}
   .ev-d{font-size:9px}
 }
+
+/* ============================================================
+   대운 10년 흐름표 — 밝은 화이트 카드 규격
+   ============================================================ */
+.dw-wrap{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow-x:auto;box-shadow:var(--shadow)}
+.dw-table{width:100%;border-collapse:collapse;font-size:14.5px;color:var(--ink-2);min-width:420px}
+.dw-table thead th{background:var(--bg-2);color:var(--ink-3);font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dw-table td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.dw-table tbody tr:first-child td{border-top:0}
+.dw-table td b{color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.dw-table td small{color:var(--ink-4);font-size:11.5px;margin-left:2px}
+.dw-table tr.dw-now td{background:#FFF8E9;color:var(--ink)}
+.dw-table tr.dw-now td:first-child{box-shadow:inset 3px 0 0 var(--p-peach)}
+@media(max-width:430px){
+  .dw-table{font-size:13px;min-width:0}
+  .dw-table thead th{padding:8px 9px;font-size:11.5px}
+  .dw-table td{padding:9px}
+}

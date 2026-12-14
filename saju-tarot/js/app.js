@@ -867,6 +867,13 @@
     money: '금전·사업의 관점에서 보면,', decide: '결정의 갈림길에서 이 카드는,'
   };
 
+  var THEME_MID = {
+    daily: '오늘 하루는 이 카드의 결대로 흘러갑니다. 큰 결정보다 지금 손에 잡히는 일 하나에 집중하세요.',
+    love: '마음이 움직이는 지점이 이 카드에 담겨 있어요. 상대의 반응을 기다리기보다 내가 먼저 건네는 말이 관계를 바꿉니다.',
+    money: '지금 재물의 흐름을 이 카드가 보여 줍니다. 큰 지출보다 새는 곳 하나를 막는 쪽이 남습니다.',
+    decide: '두 갈래 사이에서 이 카드가 지금 내 상태를 말해 줍니다. 서두르지 말고 기준 하나를 먼저 정하세요.'
+  };
+
   function tarotLine(card, reversed, theme) {
     var c = reversed ? card.rev : card.up;
     if (theme === 'love') return reversed ? card.love : card.up.love;
@@ -901,16 +908,25 @@
         esc(tarotState.question.text) + '</h4><span class="ans-sit">' + tarotState.themeLabels[theme] + ' · ' +
         (entries.length === 3 ? '3장 스프레드' : '원카드') + '</span></div></div>' +
         '<div class="prose"><p>' + qa + '</p></div></div>';
-    }    var adviceText;
+    }    var adviceParas = [];
     if (entries.length === 1) {
       var line = tarotLine(entries[0].card, entries[0].reversed, theme) || entries[0].card.up.decide;
-      adviceText = '한 장이 답합니다. ' + line;
+      adviceParas.push('한 장이 답합니다. ' + line);
     } else {
+      var pos = POS3[theme];
       var lastE = entries[entries.length - 1];
       var lastTail = tarotLine(lastE.card, lastE.reversed, theme) || (lastE.reversed ? lastE.card.rev.tail : lastE.card.up.decide);
-      adviceText = '세 장의 흐름을 보면 ' + (allUp ? '전체적으로 앞으로 나아가는 신호입니다.' : allRev ? '지금은 멈추고 정리하라는 신호입니다.' : '흐름이 바뀌는 중이라는 신호입니다.') + ' ' +
-        THEME_FRAME[theme] + ' ' + lastTail;
+      var c1 = entries[0], c2 = entries[1], c3 = entries[2];
+      var kw2 = (c2.reversed ? c2.card.rev.kw : c2.card.up.kw).slice(0, 3);
+      var kw3 = (c3.reversed ? c3.card.rev.kw : c3.card.up.kw).slice(0, 3);
+      var revN = entries.filter(function (e) { return e.reversed; }).length;
+      adviceParas.push('흐름 — ' + pos[0] + '의 ' + c1.card.ko + ', ' + pos[1] + '의 ' + c2.card.ko + ', ' + pos[2] + '의 ' + c3.card.ko + '이 순서대로 놓였어요. ' +
+        (allUp ? '세 장이 모두 정방향이라 지금은 미는 힘이 살아 있는 때입니다.' : allRev ? '세 장이 모두 역방향이라 지금은 멈추고 정리하라는 신호입니다.' : '정방향과 역방향이 섬여 있어 흐름이 바뀌는 중입니다.'));
+      adviceParas.push('지금 내 자리 — ' + pos[1] + ' 자리에 놓인 ' + c2.card.ko + '은 ' + kw2.join(' · ') + '을 말해요. ' + THEME_MID[theme]);
+      adviceParas.push('앞으로 — ' + pos[2] + ' 자리의 ' + c3.card.ko + '은 ' + kw3.join(' · ') + ' 쪽으로 움직이라고 해요. ' + THEME_FRAME[theme] + ' ' + lastTail);
+      adviceParas.push('한 걸음 — ' + (revN >= 2 ? '오늘은 결정보다 정리예요. 미뤄 둔 일 하나를 끝내면 흐름이 가벼워집니다.' : '오늘 할 수 있는 가장 작은 한 가지를 지금 정해 보세요. 세 장이 가리키는 방향은 그 한 걸음에서 시작됩니다.') + (tarotState.question ? ' 질문에 대한 답은 결국 지금 내가 움직이는 쪽에서 나옵니다.' : ''));
     }
+    var adviceText = adviceParas.join(' ');
 
     var deepReady = entries.length === 3 && tarotState.deepStage === 'done' && tarotState.deepPicked.length === 3 && window.TarotDeep;
     if (deepReady) {
@@ -921,7 +937,7 @@
 
     out.innerHTML = qHtml + cardsHtml +
       '<div class="sec" style="margin-top:4px"><div class="sec-head"><span class="num">Summary</span><h3>' + tarotState.themeLabels[theme] + ' 종합 조언</h3></div>' +
-      '<div class="prose"><p>' + adviceText + '</p></div>' +
+      '<div class="prose">' + adviceParas.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
       '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Tarot</span><button class="btn btn-ghost btn-sm" id="copyTarot" type="button">📋 결과 복사하기</button></div></div>' +
       deepCtaHtml(entries) + (deepReady ? renderDeepSection() : '');
     if (window.DanbiShare) window.DanbiShare.mount(out, {
