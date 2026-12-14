@@ -1815,3 +1815,23 @@ OVERRIDES.update({
     '이번 달은 반 보 앞서 가요. 상순·중순·하순의 결이 다르니 좋은 시기에 힘을 쓰세요.': ('You are half a step ahead this month. The early, mid and late parts differ, so spend your strength in the good stretch.', '今月は半歩先を行きます。上旬・中旬・下旬で質が違うので、良い時期に力を入れてください。', '这个月走在前半步。上旬、中旬、下旬质感不同，在好的时段使劲。'),
     '이번 달은 내실을 다지는 달이에요. 서두르지 않으면 달 말에 남는 게 있습니다.': ('This month is for firming up the inside. Do not rush and something stays at month end.', '今月は内実を固める月です。急がなければ月末に残るものがあります。', '这个月是打实底的月份。不着急的话，月底会留下东西。'),
 })
+OVERRIDES.update({
+    '오늘의 별자리 총운': ('Today’s sign overview', '今日の星座の全体運', '今天星座总运'),
+    '오늘의 별자리 애정·인간관계': ('Today’s sign love & people', '今日の星座の恋愛・人間関係', '今天星座的爱情·人际'),
+    '오늘의 별자리 재물·일운': ('Today’s sign money & work', '今日の星座の金運・仕事運', '今天星座的财运·工作运'),
+    '이번 주 별자리 운세': ('This week’s sign fortune', '今週の星座運勢', '本周星座运势'),
+    '이번 달 별자리 운세': ('This month’s sign fortune', '今月の星座運勢', '本月星座运势'),
+    '지수 · 시간대별 기운 · 행운 포인트': ('Index · energy by time · lucky points', '指数・時間帯別の気・ラッキーポイント', '指数 · 各时段的气 · 幸运要点'),
+    '오늘 케미 좋은 별자리 · 연락 흐름': ('Sign that clicks today · contact flow', '今日相性の良い星座・連絡の流れ', '今天合拍的星座 · 联络流向'),
+    '돈이 움직이는 타이밍 · 지갑 단속': ('When money moves · wallet watch', 'お金が動くタイミング・財布の締め', '钱财流动的时机 · 管好钱包'),
+    '베스트 데이 · 요일별 기운': ('Best day · energy by weekday', 'ベストデイ・曜日別の気', '最佳日 · 每天的气'),
+    '상순·중순·하순 흐름 · 좋은 날': ('Early, mid, late flow · good days', '上旬・中旬・下旬の流れ・良い日', '上中下旬流向 · 好日子'),
+    '재미와 참고로 보는 운세입니다. 요일 점수는 그날 일진과 내 별자리의 관계로 계산해요.':
+        ('This reading is for fun and reference. Each weekday score compares that day’s day pillar with your sign.',
+         '娯楽と参考のための占いです。曜日の点数は、その日の日辰と自分の星座の関係から計算します。',
+         '这是娱乐参考的运势。每天的分数是用当天的日辰和你的星座比较算出来的。'),
+    '재미와 참고로 보는 운세입니다. 날짜 점수는 그날 일진과 내 별자리의 관계로 계산해요.':
+        ('This reading is for fun and reference. Each date score compares that day’s day pillar with your sign.',
+         '娯楽と参考のための占いです。日付の点数は、その日の日辰と自分の星座の関係から計算します。',
+         '这是娱乐参考的运势。日期的分数是用当天的日辰和你的星座比较算出来的。'),
+})
