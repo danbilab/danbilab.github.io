@@ -1232,8 +1232,9 @@
     daily: { label: '별자리', title: '별자리·띠', sub: '오늘·이번 주·이번 달, 별자리로 하루를 정리해요.', chips: ['전체', '오늘', '이번 주', '이번 달', '올해', '궁합', '돈', '띠', '성격'] },
     compat: { label: '궁합', title: '궁합', sub: '보고 싶은 궁합을 누르면 두 사람 케미가 바로 떠요.', chips: ['전체', '연애', '돈', '일', '친구', '가족', '반전'] },
     physio: { label: '손금·관상', title: '손금·관상', sub: '사진 한 장, 또는 그림으로 골라서 봐요.', chips: ['전체', '손금', '관상'] },
-    world: { label: '세계 점술', title: '세계 점술', sub: '룬·수정구·주역, 다른 결의 지혜.', chips: ['전체', '룬', '수정구', '주역', '오라'] },
-    aime: { label: 'AI 성향', title: 'AI 성향', sub: '카드를 고르면 5문항으로 내 성향을 풀어 드려요.', chips: ['전체', '성향', '돈', '연애', '멘탈', '강점'] }
+    world: { label: '세계 점술', title: '세계 점술', sub: '룬·수정구·주역·수비학, 다른 결의 지혜.', chips: ['전체', '룬', '수정구', '주역', '수비학', '오라'] },
+    aime: { label: 'AI 성향', title: 'AI 성향', sub: '카드를 고르면 5문항으로 내 성향을 풀어 드려요.', chips: ['전체', '오늘', '기분', '성향', '돈', '연애', '멘탈', '강점'] },
+    fun: { label: '꿈·행운', title: '꿈·행운', sub: '꿈 해몽부터 오늘의 행운 카드까지, 매일 새로 채워집니다.', chips: ['전체', '꿈', '행운'] }
   };
 
   var CARDS = {
@@ -1302,6 +1303,23 @@
       { id: 'aPower', title: '남들이 부러워하는 내 숨은 무기 3가지', tags: ['강점'], thumb: 'spark', desc: '5문항이면 내 무기 3가지', theme: 'aime' }
     ]
   };
+
+  /* 매일 찾아오는 볼거리 카드(fun.js)를 카드 목록에 합칩니다. */
+  if (window.DanbiFun) {
+    try {
+      window.DanbiFun.setAPI({
+        hero: themeHero, blocks: blocksHtml, esc: esc,
+        birthFormHtml: birthFormHtml, bindBirthForm: bindBirthForm,
+        toast: toast, loadJSON: loadJSON, saveJSON: saveJSON,
+        birth: function () { return state.birth; }, signByKey: signByKey
+      });
+      var extraCards = window.DanbiFun.cards();
+      Object.keys(extraCards).forEach(function (k) {
+        if (!CARDS[k]) CARDS[k] = [];
+        CARDS[k] = CARDS[k].concat(extraCards[k]);
+      });
+    } catch (e) { }
+  }
 
   function titleOf(card) { return typeof card.title === 'function' ? card.title() : card.title; }
 
@@ -1429,6 +1447,13 @@
       '<div><h2 class="detail-title">' + esc(titleOf(card)) + '</h2>' +
       '<div class="detail-tags">' + (card.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>');
 
+    if (card.paint) {
+      try { card.paint(main); }
+      catch (e) {
+        main.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:12px">' + esc('잠시만요, 다시 열어 볼게요. 화면을 새로 고침하고 한 번 더 눌러 주세요.') + '</p>');
+      }
+      return;
+    }
     if (card.theme) { renderThemeCard(card, main); return; }
     if (card.engine) { mountEngine(card, main); return; }
     var box = document.createElement('div');
@@ -2863,12 +2888,18 @@
     var avgWork = Math.round(set.reduce(function (a, x) { return a + x.s.work; }, 0) / set.length);
     var avgMoney = Math.round(set.reduce(function (a, x) { return a + x.s.money; }, 0) / set.length);
     var avgRel = Math.round(set.reduce(function (a, x) { return a + x.s.rel; }, 0) / set.length);
-    var best = set.slice().sort(function (a, b) { return b.s.tot - a.s.tot; })[0];
-    var rest = set.slice().sort(function (a, b) { return a.s.tot - b.s.tot; })[0];
+    /* 가장 빛나는 요일 = 이번 주 최고점, 숨 고를 요일 = 최저점.
+       점수가 같으면 일·관계 점수로 한 번 더 가립니다(빛나는 쪽은 일이 나은 날, 쉬는 쪽은 관계가 낮은 날). */
+    var best = set[0], rest = set[0];
+    set.forEach(function (x) {
+      if (x.s.tot > best.s.tot || (x.s.tot === best.s.tot && x.s.work > best.s.work)) best = x;
+      if (x.s.tot < rest.s.tot || (x.s.tot === rest.s.tot && x.s.rel < rest.s.rel)) rest = x;
+    });
     var rng = rngOf('sgw|' + days[0].key + '|' + sign.key);
     var b = signBand(avg);
     var rows = set.map(function (x) {
-      return '<div class="rk' + (x.gz.key === best.gz.key ? ' me' : '') + '"><span class="n">' + x.gz.d + '</span><span class="nm">' + x.gz.wd + '</span><span class="sc">' + x.s.tot + '</span></div>';
+      var mark = x.gz.key === best.gz.key ? '🥇 ' : x.gz.key === rest.gz.key ? '😮‍💨 ' : '';
+      return '<div class="rk' + (x.gz.key === best.gz.key ? ' me' : '') + '"><span class="n">' + x.gz.d + '</span><span class="nm">' + mark + x.gz.wd + '</span><span class="sc">' + x.s.tot + '</span></div>';
     }).join('');
     return {
       kicker: days[0].m + '월 ' + days[0].d + '일 ~ ' + days[6].m + '월 ' + days[6].d + '일 · ' + sign.symbol + ' ' + sign.name,
@@ -2879,8 +2910,8 @@
       chips: ['#' + sign.name, '#이번주운세', '#' + sign.el + ' 기운'],
       blocks: [
         { i: '🌈', t: '이번 주 별자리 흐름', p: pickR(rng, SIGN_WEEK_FLOW[b]) },
-        { i: '🥇', t: '이번 주 가장 빛나는 요일', p: '<b>' + sp(best.gz.wd) + '</b> ' + sp(best.gz.m + '월 ' + best.gz.d + '일') + ' · ' + sp(best.s.tot + '점') + '<br>' + sp(pickR(rng, SIGN_WEEK_BEST)) },
-        { i: '😮‍💨', t: '이번 주 숨 고를 요일', p: '<b>' + sp(rest.gz.wd) + '</b> ' + sp(rest.gz.m + '월 ' + rest.gz.d + '일') + ' · ' + sp(rest.s.tot + '점') + '<br>' + sp(pickR(rng, SIGN_WEEK_REST)) },
+        { i: '🥇', t: '이번 주 가장 빛나는 요일', p: '<b>' + sp(best.gz.wd) + '</b> ' + sp(best.gz.m + '월 ' + best.gz.d + '일') + ' · ' + sp(best.s.tot + '점') + ' · ' + sp('이번 주 최고점') + '<br>' + sp(pickR(rng, SIGN_WEEK_BEST)) },
+        { i: '😮‍💨', t: '이번 주 숨 고를 요일', p: '<b>' + sp(rest.gz.wd) + '</b> ' + sp(rest.gz.m + '월 ' + rest.gz.d + '일') + ' · ' + sp(rest.s.tot + '점') + ' · ' + sp('이번 주 가장 낮은 점수') + '<br>' + sp(pickR(rng, SIGN_WEEK_REST)) },
         { i: '💼', t: '이번 주 일·재물 포인트', p: pickR(rng, SIGN_WEEK_WORK[sign.el]) },
         { i: '💗', t: '이번 주 관계 포인트', p: pickR(rng, SIGN_WEEK_REL[sign.el]) },
         { i: '📌', t: '이번 주에 한 가지', p: SIGN_WEEK_DO[sign.el] }

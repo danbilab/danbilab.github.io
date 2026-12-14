@@ -980,3 +980,96 @@ body.app-lock{overflow:hidden}
   .dw-table thead th{padding:8px 9px;font-size:11.5px}
   .dw-table td{padding:9px}
 }
+
+/* ==========================================================================
+   2026-12-15 매일 찾아오는 볼거리 — 꿈·행운 · 랭킹 · 세계 점술 심화 · 오늘의 나
+   ========================================================================== */
+
+/* ---------- 오늘의 행운 카드 ---------- */
+.lucky-card{
+  margin-top:6px;padding:22px 20px 18px;border-radius:22px;text-align:center;
+  background:linear-gradient(140deg,#FFF8EE 0%,#FDF1E4 55%,#F7E8F2 100%);
+  border:1px solid rgba(180,83,9,.12);box-shadow:var(--shadow);
+}
+.lc-top{font-size:12.5px;font-weight:700;color:var(--accent-2);letter-spacing:.02em}
+.lc-date{margin-top:6px;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.lc-me{margin-top:2px;font-size:13.5px;color:var(--ink-3);font-weight:600}
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.lc-cell{background:rgba(255,255,255,.82);border-radius:14px;padding:11px 12px;text-align:left}
+.lc-k{display:block;font-size:11.5px;font-weight:700;color:#8A6A4F}
+.lc-cell b{display:block;margin-top:3px;font-size:16px;font-weight:800;color:var(--ink)}
+.lc-line{margin-top:16px;font-size:15px;line-height:1.62;color:var(--ink-2);font-weight:600}
+.lc-foot{margin-top:14px;font-size:11px;color:var(--ink-4);letter-spacing:.02em}
+
+/* ---------- 행운 숫자 · 출석 ---------- */
+.ln-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:14px}
+.ln-ball{
+  width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--peach);color:#8A4B08;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;
+}
+.ln-ball.bonus{background:var(--lav);color:#5B3FA8}
+.ln-plus{color:var(--ink-4);font-weight:800;padding:0 2px}
+.ln-diffs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ln-diff{
+  flex:1 1 140px;display:flex;align-items:baseline;gap:6px;background:var(--bg-2);
+  border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--ink-2);
+}
+.ln-diff b{font-size:15px;font-variant-numeric:tabular-nums}
+.ln-diff .note{font-size:11.5px;font-weight:600}
+.stamp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.stamp{
+  position:relative;aspect-ratio:1/1;border-radius:9px;background:var(--bg-3);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ink-4);
+}
+.stamp.on{background:var(--mint);color:#1F6B4F}
+.stamp.today{outline:2px solid #2F9E76;outline-offset:1px}
+.stamp .sx{position:absolute;right:3px;top:1px;font-size:10px}
+
+/* ---------- 랭킹 표 ---------- */
+.rk-h{background:var(--bg-2);font-weight:800;font-size:12px;color:var(--ink-4)}
+.rk-h .n{font-size:11px}
+
+/* ---------- 룬 3알 ---------- */
+.rune-row{display:flex;gap:10px;justify-content:center;margin:4px 0 16px}
+.rune-stone{
+  flex:1 1 0;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--lav);border-radius:16px;padding:14px 8px;
+}
+.rune-stone.rev{background:#F3E7FA}
+.rs-s{font-size:28px;line-height:1.1;color:#5B3FA8}
+.rune-stone.rev .rs-s{transform:rotate(180deg)}
+.rs-n{font-size:12.5px;font-weight:800;color:#3F2F6B}
+.rs-r{font-size:10.5px;font-weight:700;color:#8B6BD6}
+
+/* ---------- 주역 괘 ---------- */
+.hx-wrap{display:flex;align-items:center;gap:16px;margin:6px 0 14px}
+.hx-box{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.hx-line{position:relative;width:112px;border-radius:2px;display:flex;justify-content:space-between}
+.hx-line i{display:block;height:100%;width:100%;background:var(--ink-2);border-radius:2px}
+.hx-line:not(.yang) i{width:45%}
+.hx-line.chg i{background:#B45309}
+.hx-line.chg:not(.yang) i{background:#B45309}
+.hx-meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink-3)}
+.hx-meta b{font-size:16px;color:var(--ink)}
+
+/* ---------- 오라 ---------- */
+.aura-chip{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;
+  background:var(--bg-2);margin-bottom:14px;
+}
+.ac-orb{
+  width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+  background:var(--glow,#EFE7D6);box-shadow:0 0 0 8px color-mix(in srgb, var(--glow,#EFE7D6) 30%, transparent);
+}
+.aura-chip b{font-size:16px}
+
+/* ---------- 상단 탭이 길어질 때 ---------- */
+.cat-tabs{padding-bottom:1px}
+.cat-tab{font-size:16.5px;padding:10px 11px 11px}
+
+@media(max-width:430px){
+  .ln-ball{width:36px;height:36px;font-size:15px}
+  .lc-date{font-size:23px}
+  .hx-line{width:88px}
+  .cat-tab{font-size:15.5px;padding:9px 9px 10px}
+}
