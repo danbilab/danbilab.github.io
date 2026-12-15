@@ -820,10 +820,10 @@
   var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   /* 화면 제목은 언어마다 따로 둡니다. */
   var HOME_TITLE = {
-    ko: '단비랩 AI 활용·응용 가이드 — AI 도구 8종 · 목적별 레시피 6종',
-    en: 'DanbiLab AI Guide — eight tools, six jobs',
-    jp: 'DanbiLab AIガイド — AIツール8種・目的別レシピ6種',
-    cn: 'DanbiLab AI 指南 — AI 工具 8 种 · 按用途配方 6 种'
+    ko: '단비랩 AI 활용·응용 가이드 — AI 도구 10종 · 목적별 레시피 6종',
+    en: 'DanbiLab AI Guide — ten tools, six jobs',
+    jp: 'DanbiLab AIガイド — AIツール10種・目的別レシピ6種',
+    cn: 'DanbiLab AI 指南 — AI 工具 10 种 · 按用途配方 6 种'
   };
   function todayLabel() {
     var d = new Date();

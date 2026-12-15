@@ -326,6 +326,28 @@ const TOOLSPEC = {
       { ko: "결과를 확인한 뒤에 매일 실행으로 예약합니다.", en: "Check the result, then schedule it daily." }
     ],
     privacy: { ko: "자동화는 한 번 잘못 돌면 계속 틀립니다. 처음에는 메일 발송·결제 없이 “정리만” 하게 만드세요.", en: "Automation repeats its mistakes. At first, let it tidy only — no sending, no paying." }
+  },
+  "personal-agent": {
+    signup: { ko: "모두의 AI는 ai4all.go.kr에서 서비스를 고릅니다. 에이닷올은 전화(1532-1000)·문자로도 쓸 수 있고, 증명서 발급에는 PASS 본인인증이 필요합니다. 톡톡박사는 카카오톡에서 바로 열리고, Gemini Tasks는 구글 계정만 있으면 됩니다.", en: "Pick a service at ai4all.go.kr. The A.ll service works by phone (1532-1000) or text, and certificates need PASS verification; 톡톡박사 opens inside KakaoTalk; Gemini Tasks needs only a Google account." },
+    free: { ko: "모두의 AI 기본 기능은 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획입니다. 연결되는 공공서비스는 단계적으로 늘어납니다(올해 31개, 내년 15개). 통신사 비서는 통신사·요금제에 따라, Gemini Tasks는 한국에서 무료로 한 번에 15개까지입니다.", en: "Modu AI is planned to be free for everyone with no usage cap; linked public services arrive in stages (31 this year, 15 next). Carrier assistants depend on your carrier and plan; Gemini Tasks is free in Korea, 15 tasks at a time." },
+    steps: [
+      { ko: "ai4all.go.kr을 열고 내가 편한 통로(전화·카톡·TV·앱)의 서비스를 고릅니다.", en: "Open ai4all.go.kr and choose the service whose channel suits you — phone, KakaoTalk, TV or app." },
+      { ko: "날짜·인원·장소를 넣어 한 문장으로 시킵니다.", en: "Ask in one sentence with the date, headcount and place." },
+      { ko: "AI가 보여 주는 처리 계획을 읽고 승인합니다. 증명서는 PASS 인증을 거칩니다.", en: "Read the plan it shows you and approve it; certificates go through PASS verification." },
+      { ko: "결과는 발급·예매 내역이나 상대 기관의 확인 문자로 다시 봅니다.", en: "Check the result in the issued record or the other side\'s confirmation text." }
+    ],
+    privacy: { ko: "주민번호·카드번호는 대화창이 아니라 공식 인증 화면에만 입력하세요. 금융 거래와 민감정보를 요구하는 일은 맡기지 말고, 승인 화면의 날짜·이름·금액을 읽고 승인하세요.", en: "Type ID and card numbers only into the official verification screen. Do not delegate financial transactions or anything needing sensitive data, and read the date, name and amount on the approval screen." }
+  },
+  "autonomous-agent": {
+    signup: { ko: "마누스·젠스파크는 이메일 또는 구글 계정으로 가입합니다. ChatGPT Work와 클로드 Computer Use는 각 서비스의 유료 플랜에 들어 있습니다.", en: "Manus and Genspark sign up by email or Google. ChatGPT Work and Claude Computer Use come with paid plans." },
+    free: { ko: "무료로도 시작할 수 있습니다 — 마누스 하루 300크레딧(월 1,500 한도), 젠스파크 하루 100크레딧(파일 내보내기 불가). 클라우드 브라우저와 내 PC 제어는 Plus·Pro(각 월 $20부터)입니다.", en: "You can start free — Manus gives 300 credits a day within a 1,500 monthly cap, Genspark 100 a day with no file export. The cloud browser and PC control come with Plus or Pro, from $20 a month each." },
+    steps: [
+      { ko: "도구 사이트에 로그인하고 남은 크레딧을 봅니다.", en: "Sign in and check the remaining credits." },
+      { ko: "결과물의 모양(장수·형식)과 하지 말아야 할 일을 함께 적어 맡깁니다.", en: "Ask for it with the output shape (pages, format) and the prohibitions in the same message." },
+      { ko: "끝나면 파일을 열어 숫자와 출처를 원문과 대조합니다.", en: "When it finishes, open the file and check numbers and sources against the original." },
+      { ko: "마음에 들면 그 요청을 저장해 다음에 같은 형식으로 다시 씁니다.", en: "If it works, save the request and run it again in the same shape next time." }
+    ],
+    privacy: { ko: "클라우드형에 로그인 정보를 맡기지 마세요. 내 PC를 읽는 도구는 작업 전에 다른 창과 비밀번호 관리자·은행 창을 닫아 두세요. 결제·발송·삭제는 직접 하세요.", en: "Never hand a login to a cloud agent. Before a PC-reading tool starts, close other windows, your password manager and banking. Do the paying, sending and deleting yourself." }
   }
 };
 

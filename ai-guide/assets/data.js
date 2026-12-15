@@ -15,7 +15,7 @@ const UI = {
     navTools: 'AI 도구별 활용법',
     navRecipes: '목적별 응용 레시피',
     navBooks: '단비랩 전자책 서가',
-    navToolsCount: '8종',
+    navToolsCount: '10종',
     navRecipesCount: '6종',
     navBooksCount: '14권',
     sideHint: '왼쪽에서 궁금한 항목을 누르면 바로 열립니다.',
@@ -23,8 +23,8 @@ const UI = {
     back: '목록으로',
     kicker: '단비랩 무료 가이드 · 2026년 12월 기준',
     title: 'AI별로, 목적별로 <br>바로 쓰는 법',
-    lead: 'AI와 글을 쓰는 단비랩이 여덟 가지 AI와 여섯 가지 목적을 실제로 쓰는 순서 그대로 정리했습니다. 각 항목 끝에는 단비랩 전자책에서 뽑은 핵심 노하우와 책 속 프롬프트도 조금씩 담았습니다.',
-    chipTools: 'AI 도구 8종',
+    lead: 'AI와 글을 쓰는 단비랩이 열 가지 AI와 여섯 가지 목적을 실제로 쓰는 순서 그대로 정리했습니다. 각 항목 끝에는 단비랩 전자책에서 뽑은 핵심 노하우와 책 속 프롬프트도 조금씩 담았습니다.',
+    chipTools: 'AI 도구 10종',
     chipRecipes: '목적별 레시피 6종',
     chipPrompts: '복사되는 프롬프트',
     chipBooks: '책 속 맛보기 14권',
@@ -165,7 +165,7 @@ const UI = {
     navTools: 'AI tools',
     navRecipes: 'Recipes by goal',
     navBooks: 'DanbiLab books',
-    navToolsCount: '8',
+    navToolsCount: '10',
     navRecipesCount: '6',
     navBooksCount: '14',
     sideHint: 'Pick anything on the left and it opens right here.',
@@ -173,8 +173,8 @@ const UI = {
     back: 'Back to list',
     kicker: 'A free DanbiLab guide · as of December 2026',
     title: 'Which AI, <br>and for what job',
-    lead: 'Eight AI tools and six real jobs, written in the order DanbiLab — writing with AI — works through them. Each page ends with know-how and prompts taken from a DanbiLab e-book.',
-    chipTools: '8 AI tools',
+    lead: 'Ten AI tools and six real jobs, written in the order DanbiLab — writing with AI — works through them. Each page ends with know-how and prompts taken from a DanbiLab e-book.',
+    chipTools: '10 AI tools',
     chipRecipes: '6 recipes by goal',
     chipPrompts: 'copy-ready prompts',
     chipBooks: 'inside 14 books',
@@ -386,6 +386,30 @@ const TOOLFACTS = {
       { name: 'Notion', url: 'https://www.notion.com' }
     ],
     note: { ko: '무료로 시작할 수 있고, 한 번 만들어 두면 계속 돌아갑니다.', en: 'Free to start, and it keeps running once built.' }
+  },
+  'personal-agent': {
+    free: { ko: '있음 · 모두의 AI 무료, 통신사 기능별', en: 'Yes · Modu AI free, carrier extras vary' },
+    ko: { ko: '좋음', en: 'Good' },
+    img: { ko: '없음', en: 'No' }, vid: { ko: '—', en: '—' },
+    doc: { ko: '좋음', en: 'Good' }, code: { ko: '약함', en: 'Weak' },
+    sites: [
+      { name: '모두의 AI', url: 'https://ai4all.go.kr' },
+      { name: 'Gemini', url: 'https://gemini.google.com' }
+    ],
+    note: { ko: '전화·카톡·TV처럼 익숙한 통로에서 부르는 비서입니다. 증명서와 예약은 승인 화면을 읽고 진행하세요.', en: 'Assistants you call from a phone, KakaoTalk or the TV. Read the approval screen before certificates and bookings go through.' }
+  },
+  'autonomous-agent': {
+    free: { ko: '일부 · 무료 크레딧 제한', en: 'Some · limited free credits' },
+    ko: { ko: '좋음', en: 'Good' },
+    img: { ko: '일부', en: 'Some' }, vid: { ko: '—', en: '—' },
+    doc: { ko: '강함', en: 'Strong' }, code: { ko: '강함', en: 'Strong' },
+    sites: [
+      { name: 'Manus', url: 'https://manus.im' },
+      { name: 'Genspark', url: 'https://www.genspark.ai' },
+      { name: 'ChatGPT', url: 'https://chatgpt.com' },
+      { name: 'Claude', url: 'https://claude.ai' }
+    ],
+    note: { ko: '여러 단계를 알아서 끝내지만, 결과물 확인은 사람 몫입니다. 실행 위치(클라우드·내 PC)에 따라 위험이 다릅니다.', en: 'It finishes multi-step work alone, but checking the output is yours. The risk depends on where it runs.' }
   }
 };
 
@@ -512,7 +536,7 @@ const BOOKS = {
 };
 
 const ITEMS = [
-  /* ───────────────────────── AI 도구 8종 ───────────────────────── */
+  /* ───────────────────────── AI 도구 10종 ───────────────────────── */
   {
     id: 'chatgpt', group: 'tool', emoji: '💬', c1: '#D8F0E6', c2: '#BFE6D5',
     name: { ko: 'ChatGPT', en: 'ChatGPT' },
@@ -1000,6 +1024,140 @@ const ITEMS = [
         { n: '6장 · 응대 프롬프트', t: { ko: '다섯 줄 프롬프트', en: 'The five-line prompt' }, b: '너는 무인매장 사장을 돕는 응대 도우미다.\n상황: 손님이 음료가 안 나왔다고 화가 난 상태로 문자를 보냈다.\n조건: 세 문장 이내, 첫 문장은 사과, 마지막은 처리 기한.\n형식: 문자로 바로 보낼 수 있게, 인사말 없이 본문만.\n금지: 규정에 없는 환불·보상을 약속하지 말 것. 추측하지 말 것.' },
         { n: '5-4 · 첫 문의', t: { ko: '첫 문의 자동 답변', en: 'First-reply template' }, b: '안녕하세요, [매장명]입니다. 문의 주셔서 감사합니다.\n확인 후 10분 안에 답드리겠습니다. 급하신 경우 매장 입구의 호출 버튼을 눌러 주세요.' },
         { n: '5-4 · 점검 공지', t: { ko: '휴무·점검을 알릴 때', en: 'Closure or service notice' }, b: '[날짜] [시간]에 정기 점검이 있습니다.\n해당 시간에는 [영향 범위] 이용이 어렵습니다. 문의는 문자로 남겨 주시면 점검 후 순서대로 답드리겠습니다.' }
+      ]
+    }
+  },
+
+  {
+    id: 'personal-agent', group: 'tool', emoji: '🤝', c1: '#FFEDD9', c2: '#FFDDBD',
+    name: { ko: '생활 · 개인 비서 AI', en: 'Everyday personal assistants' },
+    sub: { ko: '모두의 AI · 통신사 비서 · 피클 · Gemini Tasks', en: 'Modu AI · carrier assistants · Pickle · Gemini Tasks' },
+    tag: { ko: '전화 한 통, 카톡 한 줄로 심부름', en: 'One call or one KakaoTalk line, and the errand is done' },
+    when: {
+      ko: '예약·증명서 발급·전화처럼 손이 필요한 일을 AI에게 맡기는 자리입니다. 모두의 AI(2026년 12월 15일 출시)는 전 국민 무료이고, 앱 하나가 아니라 세 곳 가운데 골라 쓰는 방식입니다. 통신사 통화 비서와 Gemini Tasks도 기본 기능은 무료입니다. 실행 위치가 셋으로 갈립니다 — ① 전화·문자·카카오톡·TV(모두의 AI) ② 내 폰 안(에이닷·익시오·Gemini Tasks) ③ 폰과 PC를 함께(피클 AI, PC 앱 지원). 무인카페·스터디카페처럼 전화를 받을 사람이 없는 매장이나, 병원 예약과 증명서 일이 잦은 분에게 먼저 권합니다.',
+      en: 'For the errands that need a hand — bookings, certificate copies, phone calls. Modu AI (모두의 AI), opened on 15 December 2026, is free for everyone in Korea, and it is not one app but three services you pick from. The carriers\' call assistants and Gemini Tasks are free at their basic level too. Where they run is the real difference: (1) phone, text, KakaoTalk and TV for Modu AI, (2) inside your phone for the carrier assistants and Gemini Tasks, (3) across phone and PC for Pickle, which also has a desktop app. Start here if nobody sits at the desk to answer the phone, or if clinic bookings and government paper fill your week.'
+    },
+    tips: [
+      { ko: '쓰는 순서는 셋입니다. ① 평소 쓰는 통로를 정합니다 — 전화가 편하면 에이닷올(1532-1000), 카톡이 편하면 톡톡박사, TV·포털이면 이음큐브. ② “토요일 저녁 6시 4명, 단골 식당 예약”처럼 날짜·인원·장소를 한 문장에 넣습니다. ③ AI가 보여 주는 처리 계획과 승인 화면에서 날짜·이름·금액을 소리 내어 읽고 승인합니다.', en: 'Three steps. (1) Pick the channel you already use — the phone (1532-1000) if apps annoy you, KakaoTalk if you live in it, the portal or TV if that is where you sit. (2) Put date, headcount and place in one sentence: “Saturday 6pm, four people, our usual restaurant.” (3) On the plan and approval screen, read the date, name and amount aloud, then approve.' },
+      { ko: '누구에게 무엇을 맡기는지도 다릅니다. 모두의 AI는 세 갈래입니다 — 에이닷올은 앱·웹·전화(1532-1000)·문자로 증명서 79종 발급과 KTX 예매·전화 대신 걸기를 하고, 톡톡박사는 카톡 대화창에서 질문·신청·예약을, 이음큐브는 다음 포털·지니TV에서 생활 정보 비교와 혜택 안내를 맡습니다. 통신사 통화 비서는 통화를 녹음해 요약과 일정을 뽑아 주고(에이닷), 전화를 대신 받아 보이스피싱을 걸러 줍니다(익시오). Gemini Tasks는 지메일·캘린더·드라이브를 묶어 반복 요약·예약 작업을 돌리고, 피클 AI는 메일·일정 정리부터 전화 대행·웹 예약·정기 감시까지 맡습니다.', en: 'What each one takes on differs. Modu AI comes in three: the A.ll service makes 79 kinds of certificates, books KTX and places calls for you from an app, the web, the phone (1532-1000) or a text; 톡톡박사 answers, applies and books inside a KakaoTalk chat; 이음큐브 compares everyday information and finds benefits on the Daum portal and Genie TV. The carriers\' call assistants record a call and pull out a summary and a to-do list (A.), or answer for you and filter voice-phishing calls (ixi-O). Gemini Tasks ties Gmail, Calendar and Drive together for repeated summaries and bookings, and Pickle handles mail, calendar, calls, web bookings and regular checks.' },
+      { ko: '무료 범위와 선은 함께 봐야 합니다. 모두의 AI는 기본 기능이 전 국민 무료이고 사용량 제한도 없다는 것이 정부 계획입니다. 다만 연결되는 공공서비스는 올해 31개, 내년에 15개가 더 붙는 단계라 처음에는 되는 일과 안 되는 일이 섞여 있습니다. 통신사 비서는 통신사·요금제에 따라 기능이 갈리고, Gemini Tasks는 한국에서 무료로 한 번에 15개까지입니다. 금융 거래와 주민번호·계좌번호를 요구하는 일은 모두의 AI도 하지 않는다고 밝혔고, 피클 AI도 결제·발송처럼 되돌리기 어려운 일은 마지막에 내 승인을 받습니다.', en: 'Free range and the line go together. Modu AI is planned to be free for everyone with no usage cap, but the linked public services arrive in stages — 31 this year, 15 more next — so some things will not work yet. Carrier assistants depend on your carrier and plan; Gemini Tasks is free in Korea, 15 tasks at a time. Modu AI says it does not handle financial transactions or anything needing a resident or account number, and Pickle asks you before a payment or a message goes out.' }
+    ],
+    prompts: [
+      {
+        t: { ko: '전화로 병원 예약 맡기기', en: 'Book a clinic by phone' },
+        b: {
+          ko: '에이닷올(1532-1000)에 전화해서 이렇게 말해 주세요.\n\n“안성 ○○의원에 전화해서 이번 주 금요일 오후 3시 이후로 허리 진료 예약을 잡아 줘. 안 되면 다음 주 월요일 오전으로 잡아 줘. 끝나면 날짜·시간·준비물을 문자로 보내 줘.”\n\n통화가 끝나면 ① 확정된 날짜와 시간 ② 취소 규정 ③ 내가 챙길 것, 세 줄로 확인해 주세요.',
+          en: 'Call the A.ll number (1532-1000) and say this.\n\n“Call Anseong ○○ Clinic and book a back appointment for this Friday after 3pm. If that is full, next Monday morning. Text me the date, time and what to bring.”\n\nWhen the call ends, confirm in three lines: the confirmed date and time, the cancellation rule, and what I need to bring.'
+        }
+      },
+      {
+        t: { ko: '카톡으로 KTX·공공시설 예약', en: 'KTX and public facilities in KakaoTalk' },
+        b: {
+          ko: '톡톡박사에게 카카오톡으로 이렇게 보내세요.\n\n“이번 금요일 오전 9시 이후 안성에서 서울 가는 KTX 2명, 왕복으로 예매해 줘. 돌아오는 편은 일요일 오후 6시 이후야. 좌석은 창가 두 자리로. 결제 전에 금액과 시간을 먼저 보여 줘.”\n\n예매가 끝나면 ① 열차 번호 ② 출발·도착 시각 ③ 결제 금액 ④ 취소 마감 시각을 표로 정리해 주세요.',
+          en: 'Send this to 톡톡박사 in KakaoTalk.\n\n“Book KTX for two from Anseong to Seoul after 9am this Friday, returning after 6pm Sunday, two window seats. Show me the times and the price before paying.”\n\nAfterwards, put these in a table: train numbers, departure and arrival times, amount paid, and the cancellation deadline.'
+        }
+      },
+      {
+        t: { ko: '매주 월요일 임대 관리 정리', en: 'A Monday rental check' },
+        b: {
+          ko: '매주 월요일 오전 9시에 임대 공간 관리를 정리해 알려 줘. 소스는 Gmail·캘린더·Drive의 “임대관리” 시트만.\n1) 계약 만기가 90·30·7일 안에 남은 공간\n2) 이번 주 입금 확인이 필요한 월세\n3) 지난주 임차인 문의 중 아직 답하지 않은 것\n표로 정리하고, 메일 발송이나 일정 변경은 하지 마.',
+          en: 'Every Monday at 9am, sort out the rental units. Sources: Gmail, Calendar and the “Rentals” sheet in Drive only.\n(1) Leases ending within 90, 30 and 7 days\n(2) Rent to confirm this week\n(3) Tenant questions from last week still unanswered\nAs a table. Send no mail and change no event.'
+        }
+      },
+      {
+        t: { ko: '통화 한 건을 할 일로 바꾸기', en: 'Turn one call into a to-do list' },
+        b: {
+          ko: '방금 통화한 내용을 정리해 줘.\n① 상대가 요청한 일 (누가·무엇을·언제까지)\n② 내가 약속한 것 (날짜·금액 포함)\n③ 다시 확인해야 할 숫자와 이름\n③은 통화 내용에 없으면 “확인 필요”로 표시하고, 통화에 없던 내용은 만들지 마.',
+          en: 'Sort out the call I just had.\n(1) What they asked for — who, what, by when\n(2) What I promised, with dates and amounts\n(3) Numbers and names I should check again\nMark anything missing from the call as “needs checking”, and invent nothing that was not said.'
+        }
+      },
+      {
+        t: { ko: '취소표 감시 맡기기', en: 'Watch for a cancellation' },
+        b: {
+          ko: '[매장 이름]의 예약 취소 자리를 매일 오전 9시와 오후 6시에 확인해서, 자리가 나면 알려 줘. 예약이 잡히면 결제 전에 나에게 먼저 물어봐. 확인한 시각과 결과는 한 줄로 남겨 줘.',
+          en: 'Check [shop] for cancelled bookings at 9am and 6pm each day and tell me when a slot opens. Ask me before paying. Leave one line with the time you checked and what you saw.'
+        }
+      }
+    ],
+    notes: [
+      { ko: '사칭에 주의하세요. 출시를 노린 “모두의 AI 가입” 문자와 링크가 돌 수 있습니다. 앱은 스토어 검색이 아니라 ai4all.go.kr의 서비스 화면 버튼으로 들어가세요.', en: 'Watch for imitations. “Sign up for Modu AI” texts and links appear around a launch. Enter through the service buttons on ai4all.go.kr, not a store search.' },
+      { ko: '주민등록번호·카드번호는 대화창에 적지 말고 공식 인증 화면(PASS 등)에서만 입력하세요. 증명서와 예매는 발급·예매 내역에서 한 번 더 확인합니다.', en: 'Never type a resident or card number into a chat window; use the official verification screen (PASS and the like). Confirm certificates and tickets in the issued record.' },
+      { ko: 'AI가 했다고 말한 일이 실제로 안 된 경우가 있습니다. 예약·전화·발급은 상대 기관의 확인 문자나 내역으로 확인하고, 안 되면 사람에게 다시 전화하세요.', en: 'An assistant sometimes reports work it did not finish. Check bookings, calls and certificates in the other side\'s confirmation or record, and call a person if it is missing.' }
+    ],
+    preview: {
+      books: ['ai1'],
+      keys: [
+        { ko: '이 책은 다섯 AI 비서를 처음 켜는 사람의 순서로 썼습니다 — 가입, 첫 요청, 승인 규칙, 일주일 연습.', en: 'The book follows the order a first-time user needs: sign up, first request, approval rules, one week of practice.' },
+        { ko: '안전 3줄은 비서가 늘어나도 그대로입니다. 결제·전송·예약 확정은 승인 뒤에, 전화는 AI라고 먼저 밝히게, 비밀번호·인증번호는 채팅창에 쓰지 않기.', en: 'The three safety lines hold as assistants multiply: nothing paid, sent or confirmed without approval; say it is an AI on calls; never type passwords or codes into a chat.' },
+        { ko: '사례 220개는 무엇을 시키면 되는지 찾는 목차로, 프롬프트 620개는 대괄호만 바꿔 쓰도록 만들었습니다.', en: 'The 220 cases work as an index of what to ask for; the 620 prompts are built to be used by swapping the brackets.' },
+        { ko: '일주일 연습 코스는 하루 한 가지씩 작은 일부터 — 첫날 일정 정리, 마지막 날 예약 대행처럼 올라갑니다.', en: 'The one-week course takes one small job a day, from tidying the calendar to delegating a booking.' }
+      ]
+    }
+  },
+
+  {
+    id: 'autonomous-agent', group: 'tool', emoji: '🚀', c1: '#DCE7FB', c2: '#C3D4F5',
+    name: { ko: '자율 실행 AI 에이전트', en: 'Autonomous AI agents' },
+    sub: { ko: '마누스 · 젠스파크 · ChatGPT Work · 클로드 · Perplexity', en: 'Manus · Genspark · ChatGPT Work · Claude · Perplexity' },
+    tag: { ko: '알아서 여러 단계를 끝까지 해 두는 AI', en: 'It carries a multi-step job through to the end' },
+    when: {
+      ko: '한 번 시키면 검색하고, 사이트를 열고, 파일을 만들고, 보고서·슬라이드까지 스스로 끝내는 AI입니다. 실행 위치가 셋으로 갈리는 것이 가장 중요한 차이입니다 — ① 클라우드 가상 컴퓨터(마누스·젠스파크) ② 클라우드 브라우저(ChatGPT Work) ③ 내 PC 화면(클로드 Cowork·Computer Use). 무료로도 시작할 수 있습니다. 결과물을 파일로 받아야 하거나, 여러 사이트를 비교한 표가 필요하거나, 매주 같은 폼 입력을 대신 맡기고 싶을 때 씁니다.',
+      en: 'Give it one instruction and it searches, opens sites, makes files and finishes the report or the slide deck on its own. Where it runs matters more than the price: (1) a cloud virtual machine (Manus, Genspark), (2) a cloud browser (ChatGPT Work), (3) your own PC screen (Claude Cowork and Computer Use). You can start free. Use it when you need the file in hand, a comparison table across several sites, or the same form filled in every week.'
+    },
+    tips: [
+      { ko: '순서는 셋입니다. ① 결과물의 모양을 먼저 정합니다(보고서 2장·슬라이드 8장·표 1개). ② 맡길 범위와 금지할 일을 함께 적습니다(“로그인은 내가 직접, 결제는 하지 마”). ③ 끝나면 결과물을 열어 숫자와 출처를 원문과 대조합니다.', en: 'Three steps. (1) Fix the shape of the output first — a two-page report, eight slides, one table. (2) Write the scope and the prohibition together: “I log in myself; do not pay for anything.” (3) When it finishes, open the file and check the numbers and sources against the original.' },
+      { ko: '다섯 도구의 성격도 다릅니다. 마누스는 클라우드 가상 컴퓨터에서 리서치·보고서·슬라이드·웹 제작까지 끝내고, 젠스파크는 여러 사이트를 비교한 보고서·슬라이드·표를 만듭니다. ChatGPT Work는 클라우드 브라우저로 로그인·예약·폼 입력을 대신하고, 클로드 Cowork·Computer Use는 내 PC 화면과 파일을 직접 읽어 문서를 정리합니다. Perplexity Computer는 출처 중심 검색과 조사를 여러 단계로 이어 갑니다.', en: 'The five differ in what they do. Manus finishes research, reports, slides and simple sites on a cloud virtual machine; Genspark builds comparison reports, slides and tables across several sites; ChatGPT Work logs in, books and fills forms through a cloud browser; Claude Cowork and Computer Use read your own PC screen and files to tidy documents; Perplexity Computer carries a sourced search through several steps.' },
+      { ko: '무료 범위와 위험은 함께 봐야 합니다. 마누스는 하루 300크레딧(월 1,500 한도, Lite 모델만), 젠스파크는 하루 100크레딧에 무료 계정은 만든 파일을 내보낼 수 없습니다. 클라우드 브라우저와 클로드 Computer Use는 Plus·Pro(각 월 $20부터)에 들어 있습니다. 실행 위치가 곧 위험이라, 내 PC를 읽는 도구는 작업 전에 다른 창과 비밀번호 관리자·은행 창을 닫고, 클라우드형에는 로그인 정보를 맡기지 마세요.', en: 'Free range and risk belong together. Manus gives 300 credits a day within 1,500 a month, Lite model only; Genspark 100 a day, and free accounts cannot export what they make; the cloud browser and Claude\'s Computer Use come with Plus or Pro, from $20 a month each. Where it runs is the risk: close other windows, your password manager and banking before a PC-reading tool starts, and never hand a cloud agent a login.' }
+    ],
+    prompts: [
+      {
+        t: { ko: '리서치 보고서 한 장', en: 'One research report, finished' },
+        b: {
+          ko: '다음 주제로 조사 보고서를 만들어 줘.\n\n주제: [2027년 안성시 소상공인 지원사업 중 우리 매장이 쓸 수 있는 것]\n· 공식 공고만 쓰고, 각 항목에 링크와 공고일을 붙여 줘\n· 표: 사업명 / 지원 내용·금액 / 자격 / 신청 기간 / 공식 링크\n· 마감이 지난 것은 빼 줘\n· A4 2장, 표지 없이\n· 확인하지 못한 값은 “확인 필요”로 표시\n· 마지막에 내가 전화로 물어볼 질문 3개\n\n완성되면 파일로 내려받을 수 있게 해 줘.',
+          en: 'Build a research report on the topic below.\n\nTopic: [2027 support programmes in Anseong that our shop could use]\n· Official notices only, each with a link and a publication date\n· Table: programme / support and amount / eligibility / application window / official link\n· Drop what has already closed\n· Two A4 pages, no cover page\n· Mark anything unverified “needs checking”\n· Close with three questions I should ask by phone\n\nMake the finished report downloadable as a file.'
+        }
+      },
+      {
+        t: { ko: '여러 사이트 비교표와 슬라이드', en: 'A comparison table and slides' },
+        b: {
+          ko: '[무인카페 창업용 커피머신] 세 제품을 비교해 줘.\n· 제조사 공식 페이지의 용량·전력·가격·보증만 사용\n· 표 1개: 제품 / 용량 / 전력 / 가격 / 보증 / 알아둘 점\n· 같은 내용을 슬라이드 5장으로도 만들어 줘(표지 1, 비교 2, 추천 1, 주의 1)\n· 판매 순위나 후기는 쓰지 말고, 가격에는 확인한 날짜를 붙여 줘\n· 유료 플랜이 아니면 내보내기가 안 되니 화면으로 먼저 보여 줘.',
+          en: 'Compare three [coffee machines for an unmanned cafe].\n· Use only capacity, power, price and warranty from the maker\'s own page\n· One table: product / capacity / power / price / warranty / what to watch\n· Also make five slides of the same, with a cover, two comparison slides, a recommendation and a caution\n· No sales rankings or reviews, and put the date you checked next to each price\n· Free plans cannot export, so show me the result on screen first.'
+        }
+      },
+      {
+        t: { ko: '신청서 작성 대행, 제출은 내가', en: 'Fill the form, but I submit' },
+        b: {
+          ko: '[지자체 지원사업 신청 페이지]에서 신청서 작성을 도와줘.\n· 내가 미리 알려 준 정보만 쓰고, 모르는 칸은 비워 둔 채 무엇을 물어야 하는지 알려 줘\n· 주민번호·계좌번호는 절대 입력하지 마\n· 제출 버튼은 누르지 말고, 다 채우면 화면을 캡처해서 보여 줘\n· 내가 확인하고 직접 제출할게.',
+          en: 'Help me fill in the application on [the local grant page].\n· Use only the details I gave you; leave unknown fields empty and tell me what to ask about\n· Never enter a resident or bank account number\n· Do not press submit — capture the completed screen and show me\n· I will check it and submit myself.'
+        }
+      },
+      {
+        t: { ko: '내 PC 폴더 정리, 지우지 말고', en: 'Tidy my PC folder, nothing deleted' },
+        b: {
+          ko: '내 PC의 [바탕화면] 폴더를 정리해 줘.\n· 파일을 지우지 말고, 폴더 4개(계약서·사진·전자책·기타)로 나눠 이동만 하기\n· 이름이 같은 중복 파일은 목록만 만들고 그대로 두기\n· 옮기기 전에 전체 목록을 먼저 보여 주고, 내가 “진행”이라고 하면 실행\n· 끝나면 옮긴 파일 수와 폴더별 개수를 알려 줘.',
+          en: 'Tidy the [Desktop] folder on my PC.\n· Delete nothing; only move files into four folders — contracts, photos, e-books, other\n· For duplicate names, make a list and leave them where they are\n· Show me the full list first and wait for me to say “go”\n· Finish with the number of files moved and a count per folder.'
+        }
+      },
+      {
+        t: { ko: '조사를 여러 단계로 이어 가기', en: 'Research that continues in steps' },
+        b: {
+          ko: '[2027년 전기요금 개편]에 대해 조사해 줘.\n· 정부·한전 공식 발표만 사용\n· ① 무엇이 바뀌는지 ② 우리 매장(무인카페·스터디카페)에 미치는 영향 ③ 지금 해 둘 일 3개\n· 각 항목에 출처 링크와 발표일\n· 확정되지 않은 내용은 “확정 전”으로 표시\n· 마지막에 내가 다시 열어 볼 공식 페이지 2개.',
+          en: 'Research [the 2027 electricity tariff changes].\n· Government and KEPCO announcements only\n· (1) What changes (2) What it means for our shops — an unmanned cafe and a study cafe (3) Three things to do now\n· A source link and a date for each point\n· Mark anything not settled as “not confirmed yet”\n· Finish with two official pages I should open myself.'
+        }
+      }
+    ],
+    notes: [
+      { ko: '로그인 정보를 넘기지 마세요. 클라우드형 에이전트에 계정 아이디·비밀번호를 맡기면 그 작업 시간 동안 내 계정으로 무엇이든 할 수 있습니다. 공개 정보만으로 되는 일부터 맡기세요.', en: 'Never hand over a login. An account password given to a cloud agent lets it do anything as you for the length of the job. Start with public information only.' },
+      { ko: '결과물은 원문과 대조하세요. 출처가 붙어 있어도 없는 공고를 인용하거나 금액을 틀리게 옮기는 일이 있습니다. 지원사업 마감일과 금액은 공고문에서 직접 확인합니다.', en: 'Check the output against the sources. Even with links attached, it can cite a notice that does not exist or move a number. Confirm grant deadlines and amounts in the notice itself.' },
+      { ko: '크레딧은 생각보다 빨리 줄어듭니다. 마누스 무료는 하루 300크레딧을 다섯 번 쓰면 그달 몫이 끝납니다. 큰 작업 전에 작은 예시로 한 번 돌려 보세요.', en: 'Credits go faster than you expect. Use Manus\'s 300 daily credits five times and the month is over. Run a small sample before the big job.' }
+    ],
+    preview: {
+      books: ['agent10'],
+      keys: [
+        { ko: '에이전트 10종을 같은 순서로 비교한 안내서입니다. 무료 범위, 실행 위치, 첫 작업, 승인 규칙 순서라 새 도구가 나와도 같은 방식으로 볼 수 있습니다.', en: 'Ten agents compared in the same order — free range, where it runs, the first task, the approval rule — so a new tool can be read the same way.' },
+        { ko: '제미나이 Tasks와 퍼플렉시티 코메트 장에는 화면 순서와 프롬프트가 그대로 실려 있습니다.', en: 'The Gemini Tasks and Perplexity Comet chapters carry the screen order and the prompts as they are.' },
+        { ko: '크레딧제 도구는 만들 것을 먼저 정할수록 적게 씁니다. 결과물의 장수와 형식을 미리 못 박는 이유입니다.', en: 'With credit-based tools, the more precisely you name the output, the fewer credits it takes — hence the page count and format up front.' },
+        { ko: '되돌리기 어려운 일 — 발송, 결제, 삭제 — 은 마지막 승인 단계로 남겨 둡니다.', en: 'Sending, paying and deleting stay behind a final approval step.' }
       ]
     }
   },
