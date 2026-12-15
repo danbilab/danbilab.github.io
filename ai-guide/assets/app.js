@@ -531,8 +531,8 @@
             '<h3 class="book-h">' + esc(t.bookPreviewTitle) + '</h3>' +
             '<p class="sec-hint">' + esc(t.bookPreviewLead) + '</p>' +
             '<div class="book-body">' + bookCards +
-              '<h4 class="q-title">' + esc(t.bookPrompts) + '</h4>' +
-              '<div class="prompts">' + quotes + '</div>' +
+              (quotes ? '<h4 class="q-title">' + esc(t.bookPrompts) + '</h4>' +
+                '<div class="prompts">' + quotes + '</div>' : '') +
             '</div>' : '') +
           '<div class="buy-line">' +
             '<a class="btn-store" href="' + STORE + '" target="_blank" rel="noopener">' + esc(t.bookAll) + ' ↗</a>' +
