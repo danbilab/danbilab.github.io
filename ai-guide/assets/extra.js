@@ -241,7 +241,7 @@ const PURPOSES = [
 const TOOLSPEC = {
   chatgpt: {
     signup: { ko: "이메일 하나로 가입. 구글·애플 계정으로 바로 시작할 수도 있습니다.", en: "One email address. You can also start with a Google or Apple account." },
-    free: { ko: "무료 플랜 있음. 하루 메시지 수와 이미지 생성 횟수에 제한이 있고, 가장 최신 모델은 제한적으로 열립니다.", en: "Free plan. Daily message and image limits apply, and the newest model is only partly available." },
+    free: { ko: "무료 플랜 있음. 글 대화는 무제한이지만 이미지 생성·파일 올리기·깊은 조사에는 따로 횟수 제한이 있고, 가장 최신 모델은 일부만 열립니다.", en: "Free plan. Everyday text chats are unlimited, but image creation, file uploads and deep research keep their own limits, and the newest model is only partly available." },
     steps: [
       { ko: "chatgpt.com 을 엽니다.", en: "Open chatgpt.com." },
       { ko: "오른쪽 위에서 로그인하고, 내 이름이 보이는지 확인합니다.", en: "Sign in top right and check your name appears." },
@@ -263,7 +263,7 @@ const TOOLSPEC = {
   },
   gemini: {
     signup: { ko: "구글 계정으로 바로 시작합니다. 별도 가입이 없습니다.", en: "Start with your Google account — no separate sign-up." },
-    free: { ko: "무료로 쓸 수 있고, 무거운 모델과 기능은 하루 횟수 제한이 있습니다.", en: "Free, with daily limits on the heavier models and features." },
+    free: { ko: "무료로 쓸 수 있고, 사용량은 5시간마다 다시 채워지다 주 단위 상한에서 멈춥니다. 무거운 기능일수록 빨리 줄어들고, 영상 생성은 유료 플랜에만 있습니다.", en: "Free, with usage that refreshes every five hours until a weekly cap. Heavier features use it faster, and video generation comes only with a paid plan." },
     steps: [
       { ko: "gemini.google.com 을 엽니다.", en: "Open gemini.google.com." },
       { ko: "오른쪽 위 프로필이 내 계정인지 확인합니다. 회사 계정이면 자료 접근 범위가 다릅니다.", en: "Check the profile top right is the account you mean; a work account sees different material." },

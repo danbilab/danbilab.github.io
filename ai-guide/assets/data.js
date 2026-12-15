@@ -315,7 +315,7 @@ const UI = {
    사이트 주소는 공식 사이트만 적습니다. */
 const TOOLFACTS = {
   chatgpt: {
-    free: { ko: '있음 · 하루 제한', en: 'Yes · daily limit' },
+    free: { ko: '있음 · 글은 무제한, 그림·파일은 제한', en: 'Yes · unlimited text, tools limited' },
     ko: { ko: '좋음', en: 'Good' },
     img: { ko: '가능', en: 'Yes' }, vid: { ko: '—', en: '—' },
     doc: { ko: '강함', en: 'Strong' }, code: { ko: '강함', en: 'Strong' },
@@ -331,9 +331,9 @@ const TOOLFACTS = {
     note: { ko: '긴 글을 끝까지 읽고 고치는 일, 코드 정리에 강합니다. 그림은 만들지 못합니다.', en: 'Best at long documents and code; it does not draw.' }
   },
   gemini: {
-    free: { ko: '있음 · 하루 제한', en: 'Yes · daily limit' },
+    free: { ko: '있음 · 5시간·주 단위 제한', en: 'Yes · 5-hourly & weekly limits' },
     ko: { ko: '좋음', en: 'Good' },
-    img: { ko: '가능', en: 'Yes' }, vid: { ko: '일부', en: 'Some' },
+    img: { ko: '가능', en: 'Yes' }, vid: { ko: '유료만', en: 'Paid only' },
     doc: { ko: '강함', en: 'Strong' }, code: { ko: '좋음', en: 'Good' },
     sites: [{ name: 'gemini.google.com', url: 'https://gemini.google.com' }],
     note: { ko: '지메일·드라이브·캘린더 안에서 바로 부를 수 있는 게 가장 큰 차이입니다.', en: 'It lives inside Gmail, Drive and Calendar — that is the real difference.' }
@@ -363,8 +363,8 @@ const TOOLFACTS = {
     img: { ko: '첫 프레임', en: 'First frame' }, vid: { ko: '강함', en: 'Strong' },
     doc: { ko: '—', en: '—' }, code: { ko: '—', en: '—' },
     sites: [
-      { name: 'Kling', url: 'https://app.klingai.com' },
-      { name: 'Runway', url: 'https://runwayml.com' }
+      { name: 'Kling', url: 'https://kling.ai' },
+      { name: 'Runway', url: 'https://runway.com' }
     ],
     note: { ko: '긴 영상보다 5~10초 컷을 여러 개 만들어 잇는 방식이 현실적입니다.', en: 'Several short clips joined together beat one long scene.' }
   },
