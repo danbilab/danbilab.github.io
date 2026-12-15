@@ -89,6 +89,15 @@
 - **숫자·법·요금은 단정하지 않습니다.** 각 항목 ④ 주의할 점에 개인정보·저작권·원문 확인을 둡니다.
 - 인용은 단비랩이 지은 책에서만, 출처(책 제목)를 밝혀 씁니다.
 
+## 확인 기록 (2026-12-15 · AI 에이전트 2종 추가)
+
+- 항목 2개 추가: `personal-agent`(생활 · 개인 비서 AI — 모두의 AI·통신사 비서·피클·Gemini Tasks), `autonomous-agent`(자율 실행 AI 에이전트 — 마누스·젠스파크·ChatGPT Work·클로드·Perplexity). 도구 8종 → 10종, 항목 14 → 16.
+- 각 항목에 실행 위치(카톡·폰 vs 클라우드 vs 내 PC)와 무료/유료 범위를 팁 2번째 줄에, 3단계 사용법을 1번째 줄에 두고 프롬프트 5개·주의 3개·TOOLSPEC(가입·무료·4단계·개인정보)을 채움.
+- 8종 기준 문구를 10종으로: `data.js` UI(KR·EN)·`i18n-jp-cn.js` UI(JP·CN)·`app.js` HOME_TITLE·`index.html` 메타(OG·Twitter·JSON-LD)·`manifest.webmanifest`·`README`·`danbi-guide-bar.js`(하단 공통 띠).
+- 책 속 프롬프트가 없는 책을 연결한 항목에서 `본문 속 프롬프트` 제목만 빈 채 남던 것을 숨김 처리(`app.js`).
+- 확인: esprima 구문 검사(data·extra·app·i18n·bar) / quickjs로 ITEMS 16·도구 10, 네 언어 값이 모두 채워졌고 영어로 대체된 자리 0인지 확인 / 라이브 `#personal-agent`·`#autonomous-agent` 상세와 `#compare` 표를 KR·EN·JP·CN 네 언어로 열어 본문·프롬프트·TOOLSPEC·공식 사이트 링크·툴팁 표시 확인(스크린샷 7장).
+- 기준일 2026-12-15. 무료·요금 정보의 근거: 모두의 AI(ai4all.go.kr·과기정통부 12-02 보도·12-14~15 보도), 마누스·젠스파크·ChatGPT Work·클로드 공식 요금/도움말(2026-12 확인 기사).
+
 ## 확인 기록 (2026-12-01 · 두 주 점검)
 
 - 근거: ChatGPT(chatgpt.com/pricing)·Claude(anthropic.com/pricing)·Gemini 구독 안내·Perplexity 요금/도움말·Midjourney 요금·
