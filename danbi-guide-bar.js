@@ -27,7 +27,7 @@
     {
       key: 'ai-guide', folder: 'ai-guide/', emoji: '🤖',
       ko: 'AI 가이드', en: 'AI Guide',
-      koSub: 'AI 도구 8종 · 프롬프트', enSub: '8 tools · prompts'
+      koSub: 'AI 도구 10종 · 프롬프트', enSub: '10 tools · prompts'
     },
     {
       key: 'korea-travel', folder: 'korea-travel/', emoji: '🧭',
