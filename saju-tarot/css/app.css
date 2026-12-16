@@ -1073,3 +1073,48 @@ body.app-lock{overflow:hidden}
   .hx-line{width:88px}
   .cat-tab{font-size:15.5px;padding:9px 9px 10px}
 }
+
+/* ---------- 심리·도파민 테스트 5종 (psyche.js) ---------- */
+.psy-intro{margin:0 0 12px;font-size:15.5px;color:var(--ink-3);line-height:1.6}
+.psy-note-in{margin:12px 0 0;font-size:14.5px;color:var(--accent-2);font-weight:600}
+.psy-callout{
+  display:flex;flex-direction:column;gap:3px;margin-top:14px;padding:15px 16px;
+  border-radius:16px;background:#FFF3DC;border:1px solid #F7E3BE;
+}
+.psy-callout-k{font-size:13.5px;font-weight:800;color:#B45309;letter-spacing:.01em}
+.psy-callout-v{font-size:19px;font-weight:800;color:#7A4708;line-height:1.45;letter-spacing:-.02em}
+.psy-rx{
+  margin-top:14px;padding:16px 15px;border-radius:16px;background:#FFF8E9;border:1px solid #F7E3BE;
+}
+.psy-rx-t{margin:0;font-size:16.5px;font-weight:800;color:#8A5A0B;line-height:1.45;letter-spacing:-.02em}
+.psy-rx ul{margin:10px 0 0;padding:0 0 0 4px;list-style:none}
+.psy-rx li{position:relative;padding-left:18px;margin:9px 0;font-size:15.5px;line-height:1.62;color:#6B4A12}
+.psy-rx li::before{content:"✓";position:absolute;left:0;top:0;font-weight:800;color:#B45309;font-size:14px;line-height:1.75}
+.psy-extra{
+  margin-top:12px;padding:15px 15px;border-radius:16px;background:#F6F8FC;border:1px solid #E3E9F4;
+}
+.psy-extra-h{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;color:#2F4A73;margin:0 0 6px;letter-spacing:-.02em}
+.psy-extra p{margin:0;font-size:15.5px;line-height:1.68;color:#3D4E68}
+.psy-extra b{font-weight:800;color:#1F2937}
+.psy-twin{
+  margin-top:12px;padding:15px 15px;border-radius:16px;background:#FDF1F4;border:1px solid #F7DCE4;
+}
+.psy-twin-h{font-size:16px;font-weight:800;color:#9B3554;margin:0 0 5px;letter-spacing:-.02em}
+.psy-twin p{margin:0;font-size:15.5px;line-height:1.65;color:#6B3345}
+.psy-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.psy-acts .btn{padding:13px 16px;font-size:15px}
+.psy-next{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.psy-next-t{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.psy-next-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.psy-next-card{
+  display:flex;align-items:center;gap:8px;text-align:left;padding:12px 12px;
+  border:1px solid var(--line-2);border-radius:14px;background:#fff;cursor:pointer;
+  font-family:var(--sans);color:var(--ink);
+}
+.psy-next-card:hover{background:var(--bg-2);border-color:var(--line-3)}
+.psy-next-ic{flex:0 0 auto;font-size:19px;line-height:1.2}
+.psy-next-nm{font-size:14px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+@media(max-width:430px){
+  .psy-acts .btn{flex:1 1 100%;justify-content:center}
+  .psy-next-grid{grid-template-columns:1fr}
+}

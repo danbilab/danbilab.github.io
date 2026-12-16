@@ -1200,7 +1200,12 @@
     ring: '<circle cx="48" cy="60" r="17" fill="#fff"' + sw() + '/><circle cx="72" cy="60" r="17" fill="#fff"' + sw() + '/>',
     friends: '<circle cx="48" cy="54" r="13" fill="#fff"' + sw() + '/><circle cx="74" cy="60" r="13" fill="#fff"' + sw() + '/><path d="M34 88c2-8 7-13 14-13s12 5 14 13" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><path d="M62 88c2-7 6-11 12-11s10 4 12 11" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>',
     num: '<path d="M46 34h28a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z" fill="#fff"' + sw() + '/><path d="M49 52h14M49 64h22M49 76h10"' + sw() + '/><text x="76" y="46" font-size="14" font-weight="800" fill="' + INK + '" font-family="sans-serif">7</text>',
-    paw: '<g fill="#fff"' + sw() + '><ellipse cx="60" cy="73" rx="17" ry="14"/><circle cx="41" cy="51" r="7"/><circle cx="55" cy="43" r="7.5"/><circle cx="70" cy="43" r="7.5"/><circle cx="83" cy="53" r="7"/></g>'
+    paw: '<g fill="#fff"' + sw() + '><ellipse cx="60" cy="73" rx="17" ry="14"/><circle cx="41" cy="51" r="7"/><circle cx="55" cy="43" r="7.5"/><circle cx="70" cy="43" r="7.5"/><circle cx="83" cy="53" r="7"/></g>',
+    robot: '<path d="M60 44V31"' + sw() + '/><circle cx="60" cy="27" r="5" fill="#fff"' + sw() + '/><rect x="30" y="44" width="60" height="44" rx="13" fill="#fff"' + sw() + '/><circle cx="47" cy="63" r="4" fill="' + INK + '"/><circle cx="73" cy="63" r="4" fill="' + INK + '"/><path d="M50 76c6 4 14 4 20 0"' + sw() + '/><path d="M30 56h-6M90 56h6"' + sw() + '/>',
+    wallet: '<path d="M40 42c0-7 5-11 12-11h14c7 0 12 4 12 11"' + sw() + '/><rect x="26" y="42" width="68" height="46" rx="11" fill="#fff"' + sw() + '/><path d="M26 54h68"' + sw() + '/><rect x="64" y="60" width="32" height="20" rx="7" fill="#fff"' + sw() + '/><circle cx="79" cy="70" r="3.6" fill="' + INK + '"/>',
+    chat: '<path d="M26 40c0-7 5-12 12-12h34c7 0 12 5 12 12v20c0 7-5 12-12 12H50l-14 10V72c-6-1-10-6-10-12z" fill="#fff"' + sw() + '/><path d="M44 46h26M44 56h16" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="86" cy="78" r="12" fill="#fff"' + sw() + '/><circle cx="82" cy="78" r="2" fill="' + INK + '"/><circle cx="90" cy="78" r="2" fill="' + INK + '"/>',
+    battery: '<rect x="26" y="42" width="58" height="36" rx="10" fill="#fff"' + sw() + '/><path d="M90 54v12"' + sw() + '/><rect x="34" y="50" width="18" height="20" rx="4" fill="#E9A23B"/><path d="M64 49l-8 12h7l-3 10 10-14h-7z" fill="#fff" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>',
+    hourglass: '<path d="M38 28h44M38 92h44"' + sw() + '/><path d="M44 31c0 14 12 19 16 25 4-6 16-11 16-25z" fill="#fff"' + sw() + '/><path d="M44 89c0-14 12-19 16-25 4 6 16 11 16 25z" fill="#fff"' + sw() + '/><path d="M53 82c4-4 10-4 14 0" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/>'
   };
 
   function thumb(key) {
@@ -1209,7 +1214,8 @@
       coin: 'peach', heart: 'rose', leaf: 'mint', brief: 'sky', star: 'lemon', cal: 'peach', compass: 'sky',
       spark: 'lav', tag: 'lemon', tarot: 'lav', moon: 'sky', zodiac: 'sky', hand: 'peach', handHeart: 'rose',
       camera: 'mint', face: 'peach', ball: 'lav', rune: 'lav', coin3: 'lemon', aura: 'mint', brain: 'sky',
-      ring: 'rose', friends: 'mint', num: 'lemon', paw: 'peach'
+      ring: 'rose', friends: 'mint', num: 'lemon', paw: 'peach',
+      robot: 'sky', wallet: 'mint', chat: 'peach', battery: 'lemon', hourglass: 'lav'
     };
     pal = map[artKey] || 'peach';
     if (!ART[artKey]) artKey = 'star';
@@ -1234,7 +1240,8 @@
     physio: { label: '손금·관상', title: '손금·관상', sub: '사진 한 장, 또는 그림으로 골라서 봐요.', chips: ['전체', '손금', '관상'] },
     world: { label: '세계 점술', title: '세계 점술', sub: '룬·수정구·주역·수비학, 다른 결의 지혜.', chips: ['전체', '룬', '수정구', '주역', '수비학', '오라'] },
     aime: { label: 'AI 성향', title: 'AI 성향', sub: '카드를 고르면 5문항으로 내 성향을 풀어 드려요.', chips: ['전체', '오늘', '기분', '성향', '돈', '연애', '멘탈', '강점'] },
-    fun: { label: '꿈·행운', title: '꿈·행운', sub: '꿈 해몽부터 오늘의 행운 카드까지, 매일 새로 채워집니다.', chips: ['전체', '꿈', '행운'] }
+    fun: { label: '꿈·행운', title: '꿈·행운', sub: '꿈 해몽부터 오늘의 행운 카드까지, 매일 새로 채워집니다.', chips: ['전체', '꿈', '행운'] },
+    psyche: { label: '심리 테스트', title: '심리·도파민 테스트', sub: '1분이면 내 본캐가 보여요. 카드를 눌러 바로 시작해 보세요.', chips: [] }
   };
 
   var CARDS = {
@@ -1301,22 +1308,41 @@
       { id: 'aLove', title: '연애할 때 자꾸 꼬이는 진짜 이유', tags: ['연애'], thumb: 'heart', desc: '5문항이면 꼬이는 이유가 보여요', theme: 'aime' },
       { id: 'aMental', title: '지금 내 멘탈 배터리 몇 %?', tags: ['멘탈'], thumb: 'leaf', desc: '5문항이면 오늘 배터리 확인', theme: 'aime' },
       { id: 'aPower', title: '남들이 부러워하는 내 숨은 무기 3가지', tags: ['강점'], thumb: 'spark', desc: '5문항이면 내 무기 3가지', theme: 'aime' }
-    ]
+    ],
+    psyche: []
+  };
+
+  /* 내부 모듈(fun.js · psyche.js)이 함께 쓰는 화면 도우미 */
+  var lightAPI = {
+    hero: themeHero, blocks: blocksHtml, esc: esc,
+    birthFormHtml: birthFormHtml, bindBirthForm: bindBirthForm,
+    toast: toast, loadJSON: loadJSON, saveJSON: saveJSON,
+    birth: function () { return state.birth; }, signByKey: signByKey,
+    openCardById: function (id) { return openCardById(id); },
+    closeSheet: closeSheet,
+    saju: function () { try { return getR(); } catch (e) { return null; } }
   };
 
   /* 매일 찾아오는 볼거리 카드(fun.js)를 카드 목록에 합칩니다. */
   if (window.DanbiFun) {
     try {
-      window.DanbiFun.setAPI({
-        hero: themeHero, blocks: blocksHtml, esc: esc,
-        birthFormHtml: birthFormHtml, bindBirthForm: bindBirthForm,
-        toast: toast, loadJSON: loadJSON, saveJSON: saveJSON,
-        birth: function () { return state.birth; }, signByKey: signByKey
-      });
+      window.DanbiFun.setAPI(lightAPI);
       var extraCards = window.DanbiFun.cards();
       Object.keys(extraCards).forEach(function (k) {
         if (!CARDS[k]) CARDS[k] = [];
         CARDS[k] = CARDS[k].concat(extraCards[k]);
+      });
+    } catch (e) { }
+  }
+
+  /* 심리·도파민 테스트 5종(psyche.js)을 '심리 테스트' 탭에 합칩니다. */
+  if (window.DanbiPsyche) {
+    try {
+      window.DanbiPsyche.setAPI(lightAPI);
+      var psycheCards = window.DanbiPsyche.cards();
+      Object.keys(psycheCards).forEach(function (k) {
+        if (!CARDS[k]) CARDS[k] = [];
+        CARDS[k] = CARDS[k].concat(psycheCards[k]);
       });
     } catch (e) { }
   }
@@ -1339,7 +1365,7 @@
       return state.chip === '전체' || (c.tags || []).indexOf(state.chip) >= 0;
     });
     var box = $('#cardList');
-    box.className = state.cat === 'physio' ? 'grid2' : 'list';
+    box.className = (state.cat === 'physio' || state.cat === 'psyche') ? 'grid2' : 'list';
     box.innerHTML = '';
     list.forEach(function (card) {
       var b = document.createElement('button');
@@ -1459,6 +1485,26 @@
     var box = document.createElement('div');
     main.appendChild(box);
     if (card.kind === 'info') renderInfo(card, box); else renderQuick(card, box);
+  }
+
+  /* 카드 id 로 바로 열기 — 다른 테스트 이어하기·사주 메뉴로 건너갈 때 씁니다. */
+  function openCardById(id) {
+    for (var cat in CARDS) {
+      if (!CARDS.hasOwnProperty(cat)) continue;
+      var arr = CARDS[cat] || [];
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].id === id) {
+          if (state.cat !== cat) {
+            state.cat = cat; state.chip = '전체';
+            $$('.cat-tab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+            renderChips(); renderList();
+          }
+          openCard(arr[i]);
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   /* ---------- 생년월일 입력 ---------- */
@@ -1799,7 +1845,7 @@
   function themeHero(q) {
     return '<div class="res-hero"><div class="res-kicker">' + (q.kickerHtml || esc(q.kicker || '')) + '</div>' +
       '<h2 class="res-h1">' + esc(q.h1 || '') + '</h2>' +
-      (q.score != null ? '<div class="res-score"><b>' + q.score + '<em>점</em></b><span>' + esc(q.scoreLabel || '') + '</span></div>' : '') +
+      (q.score != null ? '<div class="res-score">' + (q.scoreRaw || ('<b>' + q.score + '<em>점</em></b>')) + '<span>' + esc(q.scoreLabel || '') + '</span></div>' : '') +
       (q.stars ? '<div class="res-stars">' + stars(q.stars) + '</div>' : '') +
       (q.meters ? metersHtml(q.meters) : '') +
       (q.axis ? q.axis : '') +
