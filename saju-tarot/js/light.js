@@ -1844,7 +1844,7 @@
 
   function themeHero(q) {
     return '<div class="res-hero"><div class="res-kicker">' + (q.kickerHtml || esc(q.kicker || '')) + '</div>' +
-      '<h2 class="res-h1">' + esc(q.h1 || '') + '</h2>' +
+      '<h2 class="res-h1">' + (q.h1Html || esc(q.h1 || '')) + '</h2>' +
       (q.score != null ? '<div class="res-score">' + (q.scoreRaw || ('<b>' + q.score + '<em>점</em></b>')) + '<span>' + esc(q.scoreLabel || '') + '</span></div>' : '') +
       (q.stars ? '<div class="res-stars">' + stars(q.stars) + '</div>' : '') +
       (q.meters ? metersHtml(q.meters) : '') +

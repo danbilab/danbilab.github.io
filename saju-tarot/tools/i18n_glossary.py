@@ -2116,3 +2116,15 @@ OVERRIDES.update({
     '작게 더하는 저속노화 습관': ('Small Slow-Aging Habits', '小さく足すスローエイジング習慣', '每天加一点点的慢老化习惯'),
     '저속노화 포인트': ('Slow-Aging Point', 'スローエイジングのポイント', '慢老化要点'),
 })
+
+OVERRIDES.update({
+    '환장의 짝꿍': ('Chaotic Bestie', '相性バツグンの相棒', '绝配搭档'),
+    'AI본캐': ('AI True Self', 'AI本質キャラ', 'AI真实人设'),
+    '소비본캐': ('Spending Self', '消費キャラ', '消费人设'),
+    '인간관계 방어기제': ('Relationship Defense', '人間関係の防衛機制', '人际关系防御机制'),
+    '뇌 배터리 누수': ('Brain Battery Leak', '脳バッテリー漏れ', '大脑电量漏电'),
+    '오늘의 소비 처방전': ('Today’s Spending Prescription', '今日の消費処方箋', '今日消费处方'),
+    '카톡 습관': ('KakaoTalk Habits', 'カトク習慣', '聊天习惯'),
+    '에너지 1순위': ('No.1 Energy', 'エネルギー1位', '能量第1位'),
+    '6문항 진단': ('6-question test', '6問診断', '6题诊断'),
+})

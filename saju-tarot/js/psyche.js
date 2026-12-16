@@ -662,29 +662,26 @@
       res.age = age;
       res.metric = age + '세';
       res.metricLabel = t.metricLabel;
-      res.chips = ['#' + nameTag(type.name), '#' + t.metricLabel.replace(/\s+/g, '') + '_' + age + '세', '#저속노화'];
+      res.chips = [type.name, age + '세', '저속노화'];
       return res;
     }
     key = winnerOf(t);
     type = t.types[key];
     res.key = key; res.type = type;
     res.metric = '';
-    res.chips = ['#' + nameTag(type.name), '#' + tagOf(t), '#' + tailTagOf(t)];
+    res.chips = [type.name, tagOf(t), tailTagOf(t)];
     return res;
   }
-  function nameTag(n) { return String(n).replace(/\s+/g, '').replace(/[·]/g, ''); }
+  /* 칩은 통째로 한 문장으로 번역되도록 낱개 이름만 담습니다(#은 화면에서 따로 붙입니다). */
   function tagOf(t) {
-    return t.id === 'psyAi' ? 'AI본캐' : t.id === 'psyMoney' ? '소비본캐' : t.id === 'psyTalk' ? '인간관계방어기제' : '뇌배터리누수';
+    return t.id === 'psyAi' ? 'AI본캐' : t.id === 'psyMoney' ? '소비본캐' : t.id === 'psyTalk' ? '인간관계 방어기제' : '뇌 배터리 누수';
   }
   function tailTagOf(t) {
-    var type = null;
     if (t.id === 'psyAi') {
-      var k = winnerOf(t); type = t.types[k];
-      var tw = type.twin ? t.types[type.twin] : null;
-      if (tw) return '환장의짝꿍_' + nameTag(tw.name);
-      return '6문항진단';
+      var k = winnerOf(t), type = t.types[k], tw = type.twin ? t.types[type.twin] : null;
+      return tw ? '환장의 짝꿍' : '6문항 진단';
     }
-    return t.id === 'psyMoney' ? '오늘의소비처방전' : t.id === 'psyTalk' ? '카톡습관' : '에너지1순위';
+    return t.id === 'psyMoney' ? '오늘의 소비 처방전' : t.id === 'psyTalk' ? '카톡 습관' : '에너지 1순위';
   }
 
   /* ==========================================================================
@@ -763,8 +760,9 @@
     var r = API.saju ? API.saju() : null;
     var h1 = type.emoji + ' ' + type.name + ' — ' + type.line;
     var q = {
-      kicker: t.kicker, h1: h1,
-      chips: res.chips,
+      kicker: t.kicker,
+      h1: h1,
+      h1Html: '<span class="psy-e">' + type.emoji + '</span> <span>' + esc(type.name) + '</span> — <span>' + esc(type.line) + '</span>',
       blocks: type.blocks
     };
     if (res.age) {
@@ -773,13 +771,16 @@
       q.scoreLabel = t.metricLabel;
     }
     var html = API.hero(q);
+    html += '<div class="res-chips psy-chips">' + res.chips.map(function (c) {
+      return '<span><i>#</i>' + esc(c) + '</span>';
+    }).join('') + '</div>';
     if (type.callout) {
       html += '<div class="psy-callout"><span class="psy-callout-k">' + esc(t.calloutLabel) + '</span>' +
         '<b class="psy-callout-v">' + esc(type.callout) + '</b></div>';
     }
     html += API.blocks(type.blocks);
     if (type.rx && type.rx.length) {
-      html += '<div class="psy-rx"><h4 class="psy-rx-t">💊 ' + esc(t.rxTitle) + '</h4><ul>' +
+      html += '<div class="psy-rx"><h4 class="psy-rx-t"><span>💊</span> ' + esc(t.rxTitle) + '</h4><ul>' +
         type.rx.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     }
     if (type.extra) {
@@ -788,7 +789,7 @@
     }
     if (type.twin && t.types[type.twin]) {
       var tw = t.types[type.twin];
-      html += '<div class="psy-twin"><div class="psy-twin-h">💞 환장의 짝꿍 — ' + tw.emoji + ' ' + esc(tw.name) + '</div>' +
+      html += '<div class="psy-twin"><div class="psy-twin-h"><span>💞</span> <span>환장의 짝꿍</span> — <span>' + tw.emoji + '</span> <span>' + esc(tw.name) + '</span></div>' +
         '<p>' + esc(type.twinWhy || '') + '</p></div>';
     }
     html += '<div class="warm">' + t.warm + '</div>';
@@ -900,6 +901,16 @@
   }
 
   /* ---------------- 캔버스 카드 ---------------- */
+  function wrapLimit(ctx, text, maxW, maxLines) {
+    var lines = wrapCanvas(ctx, text, maxW);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last.replace(/\s+$/, '') + '…';
+    }
+    return lines;
+  }
   function wrapCanvas(ctx, text, maxW) {
     var out = [], cur = '', words = String(text || '').split(' ');
     words.forEach(function (w0) {
@@ -981,25 +992,26 @@
     dg.addColorStop(0, 'rgba(180,83,9,0)'); dg.addColorStop(.5, 'rgba(180,83,9,.45)'); dg.addColorStop(1, 'rgba(180,83,9,0)');
     x.fillStyle = dg; x.fillRect(300, y, Wd - 600, 2);
 
-    var top = y + 34, bottom = 1110;
-    var gap = 16, bh = Math.min(190, Math.max(120, Math.floor((bottom - top - gap * 2) / 3)));
+    var top = y + 34, bottom = 1128;
+    var gap = 16, bh = Math.min(216, Math.max(120, Math.floor((bottom - top - gap * 2) / 3)));
     var bx = 124, bw = Wd - 248;
     var tones = ['#FFF8EE', '#F3FAF6', '#F3F6FD'];
+    var maxL = bh >= 190 ? 3 : bh >= 150 ? 2 : 1;
     (type.blocks || []).slice(0, 3).forEach(function (b, i) {
       var by = top + i * (bh + gap);
       x.fillStyle = tones[i % 3];
       rr(x, bx, by, bw, bh, 26); x.fill();
       x.fillStyle = '#B45309';
-      x.beginPath(); x.arc(bx + 46, by + 46, 20, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.arc(bx + 46, by + 48, 20, 0, Math.PI * 2); x.fill();
       x.fillStyle = '#FFFFFF'; x.font = '800 24px ' + SANS;
       x.textAlign = 'center';
-      x.fillText(String(i + 1), bx + 46, by + 54);
+      x.fillText(String(i + 1), bx + 46, by + 56);
       x.textAlign = 'left';
       x.fillStyle = '#1F2937'; x.font = '800 29px ' + SANS;
       x.fillText(clip(T(plain(b.t)), 26), bx + 82, by + 56, bw - 110);
       x.fillStyle = '#4B5563'; x.font = '500 26px ' + SANS;
-      var plines = wrapCanvas(x, T(plain(b.p)), bw - 116).slice(0, bh >= 150 ? 2 : 1);
-      plines.forEach(function (ln, k) { x.fillText(ln, bx + 82, by + 98 + k * 36, bw - 110); });
+      var plines = wrapLimit(x, T(plain(b.p)), bw - 116, maxL);
+      plines.forEach(function (ln, k) { x.fillText(ln, bx + 82, by + 96 + k * 36, bw - 110); });
       x.textAlign = 'center';
     });
 
