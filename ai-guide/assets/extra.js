@@ -334,8 +334,7 @@ const TOOLSPEC = {
       { ko: "ai4all.go.kr을 열고 내가 편한 통로(전화·카톡·TV·다음)의 서비스를 고릅니다. 네이버를 쓴다면 네이버 앱에서 버드를 엽니다.", en: "Open ai4all.go.kr and choose the service whose channel suits you — phone, KakaoTalk, TV or Daum. If you use Naver, open Bird in the Naver app." },
       { ko: "날짜·인원·장소를 넣어 한 문장으로 시킵니다.", en: "Ask in one sentence with the date, headcount and place." },
       { ko: "AI가 보여 주는 처리 계획을 읽고 승인합니다. 증명서는 PASS 인증을 거칩니다.", en: "Read the plan it shows you and approve it; certificates go through PASS verification." },
-      { ko: "신청서·서류는 문서로 받아 원본 파일을 열어 확인하고, 최종 제출은 내가 직접 합니다.", en: "Take any form as a document, open the original file to check it, and submit it yourself." },
-      { ko: "결과는 발급·예매 내역이나 상대 기관의 확인 문자로 다시 봅니다.", en: "Check the result in the issued record or the other side's confirmation text." }
+      { ko: "신청서·서류는 문서로 받아 원본 파일을 열어 확인하고 최종 제출은 내가 직접 합니다. 결과는 발급·예매 내역이나 상대 기관의 확인 문자로 다시 봅니다.", en: "Take any form as a document, open the original file to check it and submit it yourself; check the result in the issued record or the other side's confirmation text." }
     ],
     privacy: { ko: "주민번호·카드번호는 대화창이 아니라 공식 인증 화면에만 입력하세요. 금융 거래와 민감정보를 요구하는 일은 맡기지 말고, 승인 화면의 날짜·이름·금액을 읽고 승인하세요. AI가 채운 신청서는 원본으로 열어 제출합니다.", en: "Type ID and card numbers only into the official verification screen. Do not delegate financial transactions or anything needing sensitive data, read the date, name and amount on the approval screen, and submit any filled-in form from the original file." }
   },
