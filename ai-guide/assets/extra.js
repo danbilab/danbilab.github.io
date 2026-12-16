@@ -328,15 +328,16 @@ const TOOLSPEC = {
     privacy: { ko: "자동화는 한 번 잘못 돌면 계속 틀립니다. 처음에는 메일 발송·결제 없이 “정리만” 하게 만드세요.", en: "Automation repeats its mistakes. At first, let it tidy only — no sending, no paying." }
   },
   "personal-agent": {
-    signup: { ko: "모두의 AI는 ai4all.go.kr에서 서비스를 고릅니다. 에이닷올은 전화(1532-1000)·문자로도 쓸 수 있고, 증명서 발급에는 PASS 본인인증이 필요합니다. 톡톡박사는 카카오톡에서 바로 열리고, Gemini Tasks는 구글 계정만 있으면 됩니다.", en: "Pick a service at ai4all.go.kr. The A.ll service works by phone (1532-1000) or text, and certificates need PASS verification; 톡톡박사 opens inside KakaoTalk; Gemini Tasks needs only a Google account." },
-    free: { ko: "모두의 AI 기본 기능은 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획입니다. 연결되는 공공서비스는 단계적으로 늘어납니다(올해 31개, 내년 15개). 통신사 비서는 통신사·요금제에 따라, Gemini Tasks는 한국에서 무료로 한 번에 15개까지입니다.", en: "Modu AI is planned to be free for everyone with no usage cap; linked public services arrive in stages (31 this year, 15 next). Carrier assistants depend on your carrier and plan; Gemini Tasks is free in Korea, 15 tasks at a time." },
+    signup: { ko: "모두의 AI는 ai4all.go.kr에서 서비스를 고릅니다. 에이닷올은 전화(1532-1000)·문자로도 쓸 수 있고, 통신사와 상관없이 됩니다. 앱에서 증명서를 발급할 때는 PASS 본인인증이 필요합니다. 톡톡박사는 카카오톡에서 바로 열리고, 이음큐브는 지니TV·전화 100번·다음에서, 네이버 버드는 네이버 앱에서 19세 이상 실명인증 회원이 씁니다. Gemini Tasks는 구글 계정만 있으면 됩니다.", en: "Pick a service at ai4all.go.kr. A.ll works by phone (1532-1000) or text on any carrier, and issuing a certificate in the app needs PASS verification; 톡톡박사 opens inside KakaoTalk; 이음큐브 runs on Genie TV, phone 100 and Daum; Naver Bird is for real-name verified members aged 19 and over in the Naver app; Gemini Tasks needs only a Google account." },
+    free: { ko: "모두의 AI 3종은 기본 기능이 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획입니다(최소 2030년까지 지원, 내년 예산 2,500억원). 붙는 공공서비스는 올해 31개, 내년 15개로 늘어납니다. 통신사 비서는 통신사·요금제에 따라, Gemini Tasks는 한국에서 무료로 한 번에 15개까지이고, 네이버 버드의 무료 범위와 요금은 네이버 앱 안 안내에서 확인하세요.", en: "The plan is for all three Modu AI services to be free for everyone with no usage cap, backed at least to 2030 with 250 billion won in next year's budget. Linked public services grow from 31 this year to 46 next. Carrier assistants depend on your carrier and plan; Gemini Tasks is free in Korea, 15 tasks at a time; check Bird's free range and pricing in the Naver app." },
     steps: [
-      { ko: "ai4all.go.kr을 열고 내가 편한 통로(전화·카톡·TV·앱)의 서비스를 고릅니다.", en: "Open ai4all.go.kr and choose the service whose channel suits you — phone, KakaoTalk, TV or app." },
+      { ko: "ai4all.go.kr을 열고 내가 편한 통로(전화·카톡·TV·다음)의 서비스를 고릅니다. 네이버를 쓴다면 네이버 앱에서 버드를 엽니다.", en: "Open ai4all.go.kr and choose the service whose channel suits you — phone, KakaoTalk, TV or Daum. If you use Naver, open Bird in the Naver app." },
       { ko: "날짜·인원·장소를 넣어 한 문장으로 시킵니다.", en: "Ask in one sentence with the date, headcount and place." },
       { ko: "AI가 보여 주는 처리 계획을 읽고 승인합니다. 증명서는 PASS 인증을 거칩니다.", en: "Read the plan it shows you and approve it; certificates go through PASS verification." },
-      { ko: "결과는 발급·예매 내역이나 상대 기관의 확인 문자로 다시 봅니다.", en: "Check the result in the issued record or the other side\'s confirmation text." }
+      { ko: "신청서·서류는 문서로 받아 원본 파일을 열어 확인하고, 최종 제출은 내가 직접 합니다.", en: "Take any form as a document, open the original file to check it, and submit it yourself." },
+      { ko: "결과는 발급·예매 내역이나 상대 기관의 확인 문자로 다시 봅니다.", en: "Check the result in the issued record or the other side's confirmation text." }
     ],
-    privacy: { ko: "주민번호·카드번호는 대화창이 아니라 공식 인증 화면에만 입력하세요. 금융 거래와 민감정보를 요구하는 일은 맡기지 말고, 승인 화면의 날짜·이름·금액을 읽고 승인하세요.", en: "Type ID and card numbers only into the official verification screen. Do not delegate financial transactions or anything needing sensitive data, and read the date, name and amount on the approval screen." }
+    privacy: { ko: "주민번호·카드번호는 대화창이 아니라 공식 인증 화면에만 입력하세요. 금융 거래와 민감정보를 요구하는 일은 맡기지 말고, 승인 화면의 날짜·이름·금액을 읽고 승인하세요. AI가 채운 신청서는 원본으로 열어 제출합니다.", en: "Type ID and card numbers only into the official verification screen. Do not delegate financial transactions or anything needing sensitive data, read the date, name and amount on the approval screen, and submit any filled-in form from the original file." }
   },
   "autonomous-agent": {
     signup: { ko: "마누스·젠스파크는 이메일 또는 구글 계정으로 가입합니다. ChatGPT Work와 클로드 Computer Use는 각 서비스의 유료 플랜에 들어 있습니다.", en: "Manus and Genspark sign up by email or Google. ChatGPT Work and Claude Computer Use come with paid plans." },

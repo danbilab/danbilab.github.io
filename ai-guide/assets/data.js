@@ -388,15 +388,16 @@ const TOOLFACTS = {
     note: { ko: '무료로 시작할 수 있고, 한 번 만들어 두면 계속 돌아갑니다.', en: 'Free to start, and it keeps running once built.' }
   },
   'personal-agent': {
-    free: { ko: '있음 · 모두의 AI 무료, 통신사 기능별', en: 'Yes · Modu AI free, carrier extras vary' },
+    free: { ko: '있음 · 모두의 AI 3종 무료, 버드는 네이버 앱 안내 확인', en: 'Yes · the three Modu AI services are free; check Bird terms in the Naver app' },
     ko: { ko: '좋음', en: 'Good' },
     img: { ko: '없음', en: 'No' }, vid: { ko: '—', en: '—' },
     doc: { ko: '좋음', en: 'Good' }, code: { ko: '약함', en: 'Weak' },
     sites: [
       { name: '모두의 AI', url: 'https://ai4all.go.kr' },
+      { name: '네이버(Naver)', url: 'https://www.naver.com' },
       { name: 'Gemini', url: 'https://gemini.google.com' }
     ],
-    note: { ko: '전화·카톡·TV처럼 익숙한 통로에서 부르는 비서입니다. 증명서와 예약은 승인 화면을 읽고 진행하세요.', en: 'Assistants you call from a phone, KakaoTalk or the TV. Read the approval screen before certificates and bookings go through.' }
+    note: { ko: '전화·카톡·TV·네이버 앱처럼 익숙한 통로에서 부르는 비서입니다. 증명서·예약·신청서는 승인 화면과 원본 파일로 확인하세요.', en: 'Assistants you call from a phone, KakaoTalk, the TV or the Naver app. Check certificates, bookings and forms on the approval screen and in the original file.' }
   },
   'autonomous-agent': {
     free: { ko: '일부 · 무료 크레딧 제한', en: 'Some · limited free credits' },
@@ -1031,30 +1032,51 @@ const ITEMS = [
   {
     id: 'personal-agent', group: 'tool', emoji: '🤝', c1: '#FFEDD9', c2: '#FFDDBD',
     name: { ko: '생활 · 개인 비서 AI', en: 'Everyday personal assistants' },
-    sub: { ko: '모두의 AI · 통신사 비서 · 피클 · Gemini Tasks', en: 'Modu AI · carrier assistants · Pickle · Gemini Tasks' },
-    tag: { ko: '전화 한 통, 카톡 한 줄로 심부름', en: 'One call or one KakaoTalk line, and the errand is done' },
+    sub: { ko: '모두의 AI 3종 · 네이버 버드 · 피클 · Gemini Tasks', en: 'Modu AI (3 services) · Naver Bird · Pickle · Gemini Tasks' },
+    tag: { ko: '전화·카톡·네이버에서 부르는 비서', en: 'Assistants you call from a phone, KakaoTalk or Naver' },
     when: {
-      ko: '예약·증명서 발급·전화처럼 손이 필요한 일을 AI에게 맡기는 자리입니다. 모두의 AI(2026년 12월 15일 출시)는 전 국민 무료이고, 앱 하나가 아니라 세 곳 가운데 골라 쓰는 방식입니다. 통신사 통화 비서와 Gemini Tasks도 기본 기능은 무료입니다. 실행 위치가 셋으로 갈립니다 — ① 전화·문자·카카오톡·TV(모두의 AI) ② 내 폰 안(에이닷·익시오·Gemini Tasks) ③ 폰과 PC를 함께(피클 AI, PC 앱 지원). 무인카페·스터디카페처럼 전화를 받을 사람이 없는 매장이나, 병원 예약과 증명서 일이 잦은 분에게 먼저 권합니다.',
-      en: 'For the errands that need a hand — bookings, certificate copies, phone calls. Modu AI (모두의 AI), opened on 15 December 2026, is free for everyone in Korea, and it is not one app but three services you pick from. The carriers\' call assistants and Gemini Tasks are free at their basic level too. Where they run is the real difference: (1) phone, text, KakaoTalk and TV for Modu AI, (2) inside your phone for the carrier assistants and Gemini Tasks, (3) across phone and PC for Pickle, which also has a desktop app. Start here if nobody sits at the desk to answer the phone, or if clinic bookings and government paper fill your week.'
+      ko: '예약·증명서·전화·서류처럼 손이 필요한 일을 AI에게 맡기는 자리입니다. 2026년 12월 15일 오전 10시에 정부의 모두의 AI 3종 — 에이닷올(SK텔레콤)·톡톡박사(카카오)·이음큐브(KT) — 이 무료로 문을 열었고, 하루 뒤인 12월 16일에는 네이버가 개인형 에이전트 버드를 앱으로 내놓았습니다. 앱 하나가 아니라 어디서 부르는지가 차이입니다 — ① 전화·문자(에이닷올 1532-1000, 통신사 무관) ② 카카오톡 대화창(톡톡박사) ③ 지니TV·전화 100번·다음(이음큐브) ④ 네이버 앱(버드, 19세 이상 실명인증) ⑤ 내 폰 안(통신사 통화 비서·Gemini Tasks) ⑥ 폰과 PC를 함께(피클 AI). 무인카페·스터디카페처럼 전화를 받을 사람이 없거나, 병원 예약·증명서·지원사업 서류가 잦은 분에게 먼저 권합니다.',
+      en: 'For the errands that need a hand — bookings, certificates, calls and application forms. On 15 December 2026 at 10am the government opened three free Modu AI services — A.ll (SK Telecom), Toktok Baksa (Kakao) and EumCube (KT) — and on 16 December Naver launched its personal agent Bird as an app. There is no single app; what differs is where you call them from: (1) phone or text with A.ll on 1532-1000, any carrier, with no app and no sign-up, (2) a KakaoTalk chat with Toktok Baksa, (3) Genie TV, phone 100 or Daum for EumCube, (4) the Naver app for Bird, 19 and over with real-name verification, (5) inside your phone for the carrier call assistants and Gemini Tasks, (6) across phone and PC for Pickle. Start here if nobody is at the desk to answer the phone, or if clinic bookings, certificates and grant paperwork fill your week.'
     },
     tips: [
-      { ko: '쓰는 순서는 셋입니다. ① 평소 쓰는 통로를 정합니다 — 전화가 편하면 에이닷올(1532-1000), 카톡이 편하면 톡톡박사, TV·포털이면 이음큐브. ② “토요일 저녁 6시 4명, 단골 식당 예약”처럼 날짜·인원·장소를 한 문장에 넣습니다. ③ AI가 보여 주는 처리 계획과 승인 화면에서 날짜·이름·금액을 소리 내어 읽고 승인합니다.', en: 'Three steps. (1) Pick the channel you already use — the phone (1532-1000) if apps annoy you, KakaoTalk if you live in it, the portal or TV if that is where you sit. (2) Put date, headcount and place in one sentence: “Saturday 6pm, four people, our usual restaurant.” (3) On the plan and approval screen, read the date, name and amount aloud, then approve.' },
-      { ko: '누구에게 무엇을 맡기는지도 다릅니다. 모두의 AI는 세 갈래입니다 — 에이닷올은 앱·웹·전화(1532-1000)·문자로 증명서 79종 발급과 KTX 예매·전화 대신 걸기를 하고, 톡톡박사는 카톡 대화창에서 질문·신청·예약을, 이음큐브는 다음 포털·지니TV에서 생활 정보 비교와 혜택 안내를 맡습니다. 통신사 통화 비서는 통화를 녹음해 요약과 일정을 뽑아 주고(에이닷), 전화를 대신 받아 보이스피싱을 걸러 줍니다(익시오). Gemini Tasks는 지메일·캘린더·드라이브를 묶어 반복 요약·예약 작업을 돌리고, 피클 AI는 메일·일정 정리부터 전화 대행·웹 예약·정기 감시까지 맡습니다.', en: 'What each one takes on differs. Modu AI comes in three: the A.ll service makes 79 kinds of certificates, books KTX and places calls for you from an app, the web, the phone (1532-1000) or a text; 톡톡박사 answers, applies and books inside a KakaoTalk chat; 이음큐브 compares everyday information and finds benefits on the Daum portal and Genie TV. The carriers\' call assistants record a call and pull out a summary and a to-do list (A.), or answer for you and filter voice-phishing calls (ixi-O). Gemini Tasks ties Gmail, Calendar and Drive together for repeated summaries and bookings, and Pickle handles mail, calendar, calls, web bookings and regular checks.' },
-      { ko: '무료 범위와 선은 함께 봐야 합니다. 모두의 AI는 기본 기능이 전 국민 무료이고 사용량 제한도 없다는 것이 정부 계획입니다. 다만 연결되는 공공서비스는 올해 31개, 내년에 15개가 더 붙는 단계라 처음에는 되는 일과 안 되는 일이 섞여 있습니다. 통신사 비서는 통신사·요금제에 따라 기능이 갈리고, Gemini Tasks는 한국에서 무료로 한 번에 15개까지입니다. 금융 거래와 주민번호·계좌번호를 요구하는 일은 모두의 AI도 하지 않는다고 밝혔고, 피클 AI도 결제·발송처럼 되돌리기 어려운 일은 마지막에 내 승인을 받습니다.', en: 'Free range and the line go together. Modu AI is planned to be free for everyone with no usage cap, but the linked public services arrive in stages — 31 this year, 15 more next — so some things will not work yet. Carrier assistants depend on your carrier and plan; Gemini Tasks is free in Korea, 15 tasks at a time. Modu AI says it does not handle financial transactions or anything needing a resident or account number, and Pickle asks you before a payment or a message goes out.' }
+      { ko: '쓰는 순서는 셋입니다. ① 평소 쓰는 통로를 정합니다 — 앱을 깔기 싫으면 전화 1532-1000, 카톡이 생활이면 톡톡박사, 거실 TV나 다음 포털이면 이음큐브, 이미 네이버 앱을 쓴다면 버드. ② “토요일 저녁 6시 4명, 단골 식당 예약”처럼 날짜·인원·장소를 한 문장에 넣습니다. ③ AI가 보여 주는 처리 계획과 승인 화면에서 날짜·이름·금액을 소리 내어 읽고 승인합니다.', en: 'Three steps. (1) Pick the channel you already use — the phone on 1532-1000 if you would rather not install anything, KakaoTalk if you live in it, the TV or the Daum portal if that is where you sit, the Naver app if you are already there. (2) Put date, headcount and place in one sentence: “Saturday 6pm, four people, our usual restaurant.” (3) On the plan and approval screen, read the date, name and amount aloud, then approve.' },
+      { ko: '맡는 일은 이렇게 갈립니다. 에이닷올은 앱 설치·회원가입 없이 전화(1532-1000)·문자로 기초연금 신청 방법 같은 민원을 안내하고, 통신사와 상관없이 쓸 수 있습니다. 앱에서는 공공 증명서 79종을 발급하고(이때는 PASS 본인인증), 내 번호로 식당·주차를 확인하는 ‘전화 대신 걸기’(SK텔레콤 가입자 우선)와 전공 맞춤 채용공고 알림도 됩니다. 톡톡박사는 카톡에서 캐릭터 복심이와 대화하며, 한글(HWP) 신청서를 올리면 비어 있는 항목을 짚어 주고 채팅으로 입력한 내용을 문서에 반영합니다. 코레일과 붙어 KTX 조회·예약·결제·발권까지 하고 전자증명서·세무 서비스도 연결됩니다. 이음큐브는 지니TV·전화 100번·다음에서 쓰고, 중3 과학 문제지를 사진으로 올리면 단계별 풀이와 비슷한 문제 2개를 제시합니다(콴다 연계). 네이버 버드는 19세 이상 실명인증 회원이 네이버 앱에서 쓰며, 쇼핑·지도·페이와 연결해 구매·장소 탐색·일상 업무를 돕습니다. 통신사 통화 비서는 통화를 녹음해 요약과 일정을 뽑아 주거나(에이닷) 전화를 대신 받아 보이스피싱을 걸러 주고(익시오), Gemini Tasks는 지메일·캘린더·드라이브를 묶어 반복 요약·예약 작업을 돌립니다.', en: 'What each one takes on differs. A.ll answers civil-service questions — how to apply for the basic pension, for example — by phone or text, with no app and no sign-up, on any carrier. In the app it issues 79 kinds of public certificates (PASS verification needed), calls restaurants on your number to check a booking or parking (“call instead”, SK Telecom subscribers first), and alerts you to job postings that match your major. Toktok Baksa talks to you as its character Boksimi inside KakaoTalk, reads an uploaded HWP application form to point out the empty fields, and writes what you type in the chat into the document; it is tied to Korail for KTX search, booking, payment and ticketing, plus electronic certificates and tax services. EumCube runs on Genie TV, phone 100 and Daum, and given a photo of a Year-9 science worksheet it shows a step-by-step solution and two similar problems (with QANDA). Naver Bird is for real-name verified users aged 19 and over inside the Naver app, and links shopping, maps and Naver Pay to help with purchases, finding places and everyday tasks. The carriers’ call assistants record a call and pull out a summary and a to-do list (A.), or answer for you and filter voice-phishing calls (ixi-O), and Gemini Tasks ties Gmail, Calendar and Drive together for repeated summaries and bookings.' },
+      { ko: '무료 범위와 한계를 함께 봅니다. 모두의 AI 3종은 기본 기능이 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획이며, 최소 2030년까지 지원하고 내년 예산에 2,500억원을 반영했습니다. 다만 붙는 공공서비스는 올해 31개, 내년에 15개가 더해지는 단계라 처음에는 되는 일과 안 되는 일이 섞여 있습니다. 출시 첫날 오전에는 세 서비스 모두 접속 지연과 답변 생성 오류가 있었으니, 서류·일정은 정부24·홈택스 같은 원문에서 다시 확인하고 AI가 채운 신청서는 원본으로 열어 제출하세요. 금융 거래와 주민번호·계좌번호를 요구하는 일은 모두의 AI도 하지 않는다고 밝혔으니 맡기지 않습니다.', en: 'Free range and limits go together. The plan is for all three Modu AI services to be free for everyone with no usage cap, backed at least until 2030, with 250 billion won set in next year’s budget. The public services they connect to arrive in stages — 31 this year, 15 more next — so at first some errands work and some do not. On launch morning all three were slow and returned answer errors, so check papers and dates in Government24 or HomeTax, and open any form the AI filled in from the original file before submitting. Never delegate a financial transaction or anything that asks for a resident or bank account number — Modu AI says it does not handle them either.' }
     ],
     prompts: [
       {
-        t: { ko: '전화로 병원 예약 맡기기', en: 'Book a clinic by phone' },
+        t: { ko: '전화 한 통으로 민원·병원 예약', en: 'One call for a civil errand or a clinic' },
         b: {
-          ko: '에이닷올(1532-1000)에 전화해서 이렇게 말해 주세요.\n\n“안성 ○○의원에 전화해서 이번 주 금요일 오후 3시 이후로 허리 진료 예약을 잡아 줘. 안 되면 다음 주 월요일 오전으로 잡아 줘. 끝나면 날짜·시간·준비물을 문자로 보내 줘.”\n\n통화가 끝나면 ① 확정된 날짜와 시간 ② 취소 규정 ③ 내가 챙길 것, 세 줄로 확인해 주세요.',
-          en: 'Call the A.ll number (1532-1000) and say this.\n\n“Call Anseong ○○ Clinic and book a back appointment for this Friday after 3pm. If that is full, next Monday morning. Text me the date, time and what to bring.”\n\nWhen the call ends, confirm in three lines: the confirmed date and time, the cancellation rule, and what I need to bring.'
+          ko: '에이닷올(1532-1000)에 전화해서 이렇게 말해 주세요. 앱 설치도 회원가입도 필요 없고, 통신사와 상관없이 됩니다.\n\n“기초연금 신청 방법을 알려 주세요. 저는 [출생연도]년생이고 [사는 곳]에 살아요. 준비 서류와 신청할 수 있는 곳, 온라인 신청이 되는지도 알려 주세요.”\n\n같은 방식으로 병원 예약도 맡길 수 있습니다. “안성 ○○의원에 전화해서 이번 주 금요일 오후 3시 이후로 허리 진료 예약을 잡아 줘. 안 되면 다음 주 월요일 오전으로. 끝나면 날짜·시간·준비물을 문자로 보내 줘.”\n\n통화가 끝나면 ① 확정된 날짜와 시간 ② 준비물과 취소 규정 ③ 다시 확인할 숫자, 세 줄로 적어 두고 정부24나 병원 앱에서 한 번 더 봅니다.',
+          en: 'Call A.ll on 1532-1000 and say this. No app, no sign-up, and it works on any carrier.\n\n“Tell me how to apply for the basic pension. I was born in [year] and I live in [place]. What papers do I need, where do I apply, and can I do it online?”\n\nYou can hand over a clinic booking the same way. “Call Anseong ○○ Clinic and book a back appointment for this Friday after 3pm. If that is full, next Monday morning. Text me the date, time and what to bring.”\n\nWhen the call ends, write three lines — the confirmed date and time, what to bring and the cancellation rule, and the numbers to check again — then look once more in Government24 or the clinic’s app.'
         }
       },
       {
-        t: { ko: '카톡으로 KTX·공공시설 예약', en: 'KTX and public facilities in KakaoTalk' },
+        t: { ko: 'HWP 신청서 빈 칸 점검 (톡톡박사)', en: 'Check the empty fields of an HWP form' },
         b: {
-          ko: '톡톡박사에게 카카오톡으로 이렇게 보내세요.\n\n“이번 금요일 오전 9시 이후 안성에서 서울 가는 KTX 2명, 왕복으로 예매해 줘. 돌아오는 편은 일요일 오후 6시 이후야. 좌석은 창가 두 자리로. 결제 전에 금액과 시간을 먼저 보여 줘.”\n\n예매가 끝나면 ① 열차 번호 ② 출발·도착 시각 ③ 결제 금액 ④ 취소 마감 시각을 표로 정리해 주세요.',
-          en: 'Send this to 톡톡박사 in KakaoTalk.\n\n“Book KTX for two from Anseong to Seoul after 9am this Friday, returning after 6pm Sunday, two window seats. Show me the times and the price before paying.”\n\nAfterwards, put these in a table: train numbers, departure and arrival times, amount paid, and the cancellation deadline.'
+          ko: '톡톡박사에게 카카오톡으로 이렇게 보내세요. 신청서 파일을 먼저 올립니다.\n\n“[지원사업 신청서.hwp] 파일이야. 이 서식에서 내가 채워야 하는 칸을 순서대로 알려 줘. 이미 적힌 내용은 그대로 두고, 비어 있는 칸과 헷갈리기 쉬운 칸을 따로 표시해 줘. 우리 정보는 이래 — 상호 [ ], 주소 [ ], 업종 [ ], 대표자 [ ], 연락처 [ ].”\n\n① 빈 칸 목록 ② 헷갈리는 칸과 이유 ③ 내가 준비해야 할 서류, 세 가지로 정리해 달라고 하세요. 문서에 반영된 내용은 원본 파일을 열어 확인하고, 최종 제출은 원본으로 직접 합니다.',
+          en: 'Send this to Toktok Baksa in KakaoTalk, uploading the form first.\n\n“This is [grant-application.hwp]. Walk me through the fields I have to fill in, in order. Leave what is already written alone and mark separately the fields that are empty and the ones that are easy to confuse. Our details: name [ ], address [ ], trade [ ], representative [ ], phone [ ].”\n\nAsk for three things — the list of empty fields, the confusing fields with the reason, and the papers I need to prepare. Open the original file to check what the chat wrote into the document, and submit the original yourself.'
+        }
+      },
+      {
+        t: { ko: '카톡으로 KTX 조회·예매·발권', en: 'KTX search, booking and ticket in KakaoTalk' },
+        b: {
+          ko: '톡톡박사에게 카카오톡으로 이렇게 보내세요. 코레일과 연결되어 조회부터 결제·발권까지 됩니다.\n\n“이번 금요일 오전 9시 이후 안성에서 서울 가는 KTX 2명, 왕복으로 예매해 줘. 돌아오는 편은 일요일 오후 6시 이후야. 좌석은 창가 두 자리로. 결제 전에 금액과 시간을 먼저 보여 줘.”\n\n예매가 끝나면 ① 열차 번호 ② 출발·도착 시각 ③ 결제 금액 ④ 취소 마감 시각을 표로 정리하고, 승차권은 코레일 앱의 예매 내역에서 한 번 더 확인하세요.',
+          en: 'Send this to Toktok Baksa in KakaoTalk. It is linked to Korail, so search, payment and ticketing all happen there.\n\n“Book KTX for two from Anseong to Seoul after 9am this Friday, returning after 6pm Sunday, two window seats. Show me the times and the price before paying.”\n\nAfterwards, put these in a table — train numbers, departure and arrival times, amount paid, cancellation deadline — and check the ticket once more in the Korail app.'
+        }
+      },
+      {
+        t: { ko: '문제지 사진으로 단계별 풀이 (이음큐브)', en: 'A worksheet photo, solved step by step' },
+        b: {
+          ko: '이음큐브(지니TV·전화 100번·다음)에 중3 과학 문제지 사진을 올리고 이렇게 물어보세요.\n\n“이 문제를 풀어 줘. ① 문제에서 묻는 것이 무엇인지 한 줄 ② 단계별 풀이 ③ 내가 틀리기 쉬운 부분 ④ 같은 개념의 비슷한 문제 2개. 정답만 먼저 말하지 말고 풀이 순서를 먼저 보여 줘.”\n\n아이에게 보여 주기 전에 교과서의 그 단원을 펴서 개념 설명이 맞는지 함께 확인하세요. 답이 맞아도 설명이 교과서와 다르면 시험에서는 틀립니다.',
+          en: 'Upload a photo of a Year-9 science worksheet to EumCube (Genie TV, phone 100 or Daum) and ask this.\n\n“Solve this problem. (1) One line on what it is asking (2) the solution step by step (3) where I am likely to go wrong (4) two similar problems on the same idea. Do not give the answer first — show me the order of the steps.”\n\nBefore you show your child, open the textbook chapter and check the explanation together. A right answer explained differently from the textbook still fails the exam.'
+        }
+      },
+      {
+        t: { ko: '네이버 버드로 갈 곳·살 것 정리', en: 'Places and purchases with Naver Bird' },
+        b: {
+          ko: '네이버 앱에서 버드를 열고 이렇게 물어보세요. 버드는 19세 이상 실명인증 회원만 쓸 수 있습니다.\n\n“이번 주말에 [동네 이름]에서 가족 4명이 갈 만한 곳을 찾아 줘. ① 비 오는 날에도 괜찮은 실내 ② 주차가 되는 곳 ③ 1인 예산 2만원 안쪽 ④ 지도에서 거리와 이동 시간. 마음에 드는 곳은 네이버 지도에 저장해 줘. 결제는 하지 말고, 예약·장바구니 화면까지만 보여 줘.”\n\n보여 준 가격과 영업시간이 지도·플레이스의 실제 정보와 같은지 한 번 더 보고, 결제는 내가 직접 합니다.',
+          en: 'Open Bird in the Naver app and ask this. Bird is for real-name verified members aged 19 and over.\n\n“Find places in [neighbourhood] for a family of four this weekend. (1) indoors, fine in the rain (2) parking available (3) under 20,000 won a person (4) distance and travel time on the map. Save the ones I would like to Naver Map. Do not pay — show me up to the booking or cart screen.”\n\nCheck that the price and opening hours match the map listing, and do the paying yourself.'
         }
       },
       {
@@ -1080,9 +1102,11 @@ const ITEMS = [
       }
     ],
     notes: [
-      { ko: '사칭에 주의하세요. 출시를 노린 “모두의 AI 가입” 문자와 링크가 돌 수 있습니다. 앱은 스토어 검색이 아니라 ai4all.go.kr의 서비스 화면 버튼으로 들어가세요.', en: 'Watch for imitations. “Sign up for Modu AI” texts and links appear around a launch. Enter through the service buttons on ai4all.go.kr, not a store search.' },
-      { ko: '주민등록번호·카드번호는 대화창에 적지 말고 공식 인증 화면(PASS 등)에서만 입력하세요. 증명서와 예매는 발급·예매 내역에서 한 번 더 확인합니다.', en: 'Never type a resident or card number into a chat window; use the official verification screen (PASS and the like). Confirm certificates and tickets in the issued record.' },
-      { ko: 'AI가 했다고 말한 일이 실제로 안 된 경우가 있습니다. 예약·전화·발급은 상대 기관의 확인 문자나 내역으로 확인하고, 안 되면 사람에게 다시 전화하세요.', en: 'An assistant sometimes reports work it did not finish. Check bookings, calls and certificates in the other side\'s confirmation or record, and call a person if it is missing.' }
+      { ko: '출시 첫날인 12월 15일 오전에는 세 서비스 모두 접속 지연과 답변 생성 오류가 있었습니다. 무료라 사람이 몰리는 시간에는 느려질 수 있으니, 중요한 서류·일정은 정부24·홈택스·코레일 화면에서 원문을 확인하세요.', en: 'On launch morning, 15 December, all three services were slow and returned answer errors. Free services slow down when everyone arrives at once — check important papers and dates in Government24, HomeTax or Korail.' },
+      { ko: 'AI가 채운 신청서는 제출 전에 원본으로 확인하세요. 톡톡박사가 HWP 문서에 내용을 반영해도 서식이 밀리거나 칸이 비는 일이 있습니다. 내려받은 원본 파일을 열어 보고, 최종 제출은 그 파일로 직접 합니다.', en: 'Check a form the AI filled in against the original before submitting. Even when the HWP document is updated, the layout can shift or a field stay empty. Open the downloaded original, then submit it yourself.' },
+      { ko: '주민등록번호·카드번호는 채팅창이 아니라 공식 인증 화면(PASS 등)에만 넣습니다. 증명서 발급에는 PASS 본인인증이 필요하고, 네이버 버드는 19세 이상 실명인증 회원만 쓸 수 있습니다. 결제는 승인 화면에서 금액을 읽고 직접 승인하세요.', en: 'Put resident or card numbers only into the official verification screen (PASS and the like), never a chat. Certificates need PASS verification, and Naver Bird is only for real-name verified members aged 19 and over. Read the amount on the approval screen and approve it yourself.' },
+      { ko: '사칭에 주의하세요. 출시를 노린 “모두의 AI 가입” 문자와 링크가 돌 수 있습니다. 앱은 스토어 검색이 아니라 ai4all.go.kr의 서비스 화면 버튼으로 들어가고, 버드는 네이버 앱 안에서 확인하세요.', en: 'Watch for imitations. “Sign up for Modu AI” texts and links appear around a launch. Enter through the service buttons on ai4all.go.kr, not a store search, and open Bird inside the Naver app.' },
+      { ko: 'AI가 했다고 말한 일이 실제로 안 된 경우가 있습니다. 예약·전화·발급은 상대 기관의 확인 문자나 내역으로 확인하고, 안 되면 사람에게 다시 전화하세요.', en: 'An assistant sometimes reports work it did not finish. Check bookings, calls and certificates in the other side’s confirmation or record, and call a person if it is missing.' }
     ],
     preview: {
       books: ['ai1'],
