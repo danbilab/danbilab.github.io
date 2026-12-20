@@ -350,6 +350,104 @@
     </section>`;
   }
 
+  /* 한눈에 조건별 요약 — 기준일(자료 확인일)과 조건별 한 줄. GEO/AEO·1초 요약용 */
+  const SUM_ASOF = '2026-12-20';
+
+  function sumBudget(key) {
+    const P = (typeof PRACTICAL !== 'undefined' && PRACTICAL[key]) || null;
+    const s = (P && P.budget && P.budget[state.lang]) || '';
+    if (!s) return '';
+    if (state.lang === 'en') {
+      const i = s.indexOf(':');
+      return (i > 0 ? s.slice(0, i) : s).trim();
+    }
+    const parts = s.split(/[=＝]/);
+    let tail = parts.length > 1 ? parts[parts.length - 1] : s;
+    tail = tail.split(/\.\s|。/)[0];
+    return tail.trim();
+  }
+
+  /* 무료 여부 — 페이지에 이미 적힌 '무료' 문장/조각만 그대로 꺼내 씁니다 */
+  function sumFreeLine(kind, data, key) {
+    if (kind === 'theme' && data.conds) {
+      const c = data.conds.find((x) => x.v && /무료/.test(x.v.ko || ''));
+      if (c) return String(c.v[state.lang] || c.v.ko || '').trim();
+    }
+    const tip = data.tip || {};
+    if (/무료/.test(tip.ko || '')) {
+      const tx = String(tip[state.lang] || '');
+      const idx = String(tip.ko).split('. ').findIndex((x) => x.includes('무료'));
+      if (idx > -1) {
+        if (state.lang === 'ja' || state.lang === 'zh') {
+          const ts = tx.split('。').map((x) => x.trim()).filter(Boolean);
+          if (ts[idx]) return ts[idx] + '。';
+        } else {
+          const ts = tx.split('. ');
+          if (ts[idx]) {
+            const seg = ts[idx].trim();
+            return (idx < ts.length - 1 && !/[.。]$/.test(seg)) ? seg + '.' : seg;
+          }
+        }
+      }
+      return tx.trim();
+    }
+    const P = (typeof PRACTICAL !== 'undefined' && PRACTICAL[key]) || null;
+    const b = (P && P.budget) || null;
+    if (b && /무료/.test(b.ko || '')) {
+      const idx = String(b.ko).split('+').findIndex((x) => x.includes('무료'));
+      const tx = String(b[state.lang] || '');
+      const ts = (state.lang === 'en' ? tx.split(/,\s+/) : tx.split('+')).map((x) => x.trim());
+      if (idx > -1 && ts[idx]) return ts[idx];
+    }
+    return '';
+  }
+
+  /* 추천 대상 — 테마 이름·조건·소개에 명시된 경우에만 */
+  function sumWho(kind, data) {
+    const t = T();
+    if (kind === 'theme') {
+      if (/혼자/.test((data.name && data.name.ko) || '')) return t.sumWhoSolo;
+      if (/반려견/.test((data.name && data.name.ko) || '')) return t.sumWhoDog;
+      const c = (data.conds || []).find((x) => x.k && x.k.ko === '동반');
+      if (c) return String(c.v[state.lang] || '').trim();
+      return '';
+    }
+    if (/처음 온 사람/.test((data.intro && data.intro.ko) || '')) return t.sumWhoFirst;
+    return '';
+  }
+
+  function sumPlan(data) {
+    const t = T();
+    if (data.overnight) return t.sumNight2;
+    if (/1박/.test((data.duration && data.duration.ko) || '')) return t.sumNightRec;
+    return t.sumDayTrip;
+  }
+
+  function summaryHTML(kind, data) {
+    const t = T();
+    const key = kind + ':' + data.id;
+    const rows = [];
+    const add = (k, v) => { if (v) rows.push(`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`); };
+    add(t.sumSeason, (data.seasons || []).map((s) => s[state.lang]).filter(Boolean).join(' · '));
+    add(t.sumMove, [data.transport && data.transport[state.lang], data.duration && data.duration[state.lang]].filter(Boolean).join(' · '));
+    add(t.sumBudget, sumBudget(key));
+    add(t.sumPlan, sumPlan(data));
+    add(t.sumFree, sumFreeLine(kind, data, key));
+    add(t.sumWho, sumWho(kind, data));
+    if (!rows.length) return '';
+    return `<section class="sumcard" aria-labelledby="sumTitle">
+      <div class="sum-head">
+        <h3 class="sum-h" id="sumTitle">📌 ${esc(t.sumTitle)}</h3>
+        <span class="sum-asof"><time datetime="${SUM_ASOF}">${esc(t.sumAsOf)} ${esc(SUM_ASOF)}</time></span>
+      </div>
+      <table class="sum-tbl">
+        <caption class="sr-only">${esc(data.name[state.lang])} · ${esc(t.sumTitle)} · ${esc(t.sumAsOf)} ${esc(SUM_ASOF)}</caption>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+      <p class="sum-note">${esc(t.sumNote)}</p>
+    </section>`;
+  }
+
   /* --------------------------------------------------------------- home */
   function renderStickers() {
     const picks = ['seoul', 'busan', 'jeju', 'gyeongju', 'gangneung', 'anseong'];
@@ -524,6 +622,7 @@
     </div>
     <div class="city-body">
       <p class="city-intro">${esc(c.intro[state.lang])}</p>
+      <div id="sumBox">${summaryHTML('city', c)}</div>
       ${practicalHTML('city:' + c.id, c, course)}
       ${klookSecHTML('city', c)}
       <div class="city-cols">
@@ -666,6 +765,7 @@
     </div>
     <div class="city-body">
       <p class="city-intro">${esc(th.intro[state.lang])}</p>
+      <div id="sumBox">${summaryHTML('theme', th)}</div>
       <div id="pracBox">${practicalHTML('theme:' + th.id, th, course)}</div>
       ${klookSecHTML('theme', th)}
       <div class="city-cols">
@@ -1062,6 +1162,8 @@
           $$('.season-tabs [data-season]').forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.season) === state.seasonIdx)));
           const panel = $('#seasonPanel');
           if (panel) panel.innerHTML = seasonPanelHTML(th);
+          const sb = $('#sumBox');
+          if (sb) sb.innerHTML = summaryHTML('theme', th);
           const pb = $('#pracBox');
           if (pb) pb.innerHTML = practicalHTML('theme:' + th.id, th, themeCourse(th, state.seasonIdx));
         }

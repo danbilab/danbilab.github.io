@@ -55,7 +55,7 @@
   },
   conds: [
     { k: { ko: '예약', ja: '予約', zh: '预约', en: 'Booking' }, v: { ko: '산림치유·템플스테이는 예약제, 주말은 2주 전 마감', ja: '森林癒し・テンプルステイは予約制、週末は2週間前締め切り', zh: '森林疗愈和寺庙住宿需要预约，周末提前两周关闭', en: 'Forest therapy and templestay need booking; weekends close two weeks out' } },
-    { k: { ko: '비용', ja: '費用', zh: '费用', en: 'Cost' }, v: { ko: '숲길·사찰 산책은 무료~5,000원, 프로그램 2~10만원', ja: '森道・査察散策は無料～5,000ウォン、プログラム2～10万ウォン', zh: '森林步道和寺庙散步免费 - 5,000韩元，项目费用为20,000 - 100,000韩元。', en: 'Forest paths and temples ₩0–5,000; programmes ₩20,000–100,000' } },
+    { k: { ko: '비용', ja: '費用', zh: '费用', en: 'Cost' }, v: { ko: '숲길·사찰 산책은 무료~5,000원, 프로그램 2~10만원', ja: '森道・寺院散策は無料～5,000ウォン、プログラム2～10万ウォン', zh: '森林步道和寺庙散步免费 - 5,000韩元，项目费用为20,000 - 100,000韩元。', en: 'Forest paths and temples ₩0–5,000; programmes ₩20,000–100,000' } },
     { k: { ko: '숙박', ja: '宿泊', zh: '住宿', en: 'Staying over' }, v: { ko: '당일 가능, 1박으로 늘리면 아침 명상까지', ja: '当日可能、1泊に増やすと朝瞑想まで', zh: '当天可用，如果延长至1晚，您甚至可以享受早晨冥想。', en: 'Day visits work; a night adds the morning sitting' } },
     { k: { ko: '주의', ja: '注意', zh: '小心', en: 'Note' }, v: { ko: '치료가 아닌 휴식·성찰의 여행입니다. 몸이 아프면 병원이 먼저입니다.', ja: '治療ではなく休息・省察の旅です。体が痛くなったら、病院が最初です。', zh: '这是一个休息和反思的旅程，而不是治疗的旅程。如果你生病了，请先去医院。', en: 'This is rest and reflection, not treatment; if you are ill, a doctor comes first' } }
   ],

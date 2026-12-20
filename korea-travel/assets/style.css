@@ -868,3 +868,28 @@ html[lang="zh-CN"] #danbi-guide-bar .dlg-legal{display:none}
   .fb-go{flex:1 1 auto;justify-content:center}
   .fb-code{padding:8px 10px;font-size:11px}
 }
+
+/* ───────── 한눈에 조건별 요약 (기준일 · 조건별 한 줄) ───────── */
+.sumcard{margin:16px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:14px clamp(13px,2.2vw,18px) 12px;
+  box-shadow:0 14px 30px -30px rgba(150,100,80,.7);scroll-margin-top:84px}
+.sum-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 7px}
+.sum-h{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.sum-asof{margin-left:auto;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:linear-gradient(145deg,#FFF4EA,#FFE9DF);border:1px solid #FFD3BF;color:#8A4A2E;
+  font-size:11px;font-weight:800;letter-spacing:.01em;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.sum-tbl th{width:114px;text-align:left;vertical-align:top;padding:8px 10px 8px 0;
+  font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.6;color:var(--ink-3);
+  border-top:1px dashed var(--line-2)}
+.sum-tbl td{vertical-align:top;padding:8px 0;font-size:clamp(13px,1.15vw,14.2px);font-weight:700;line-height:1.6;
+  color:#42394B;letter-spacing:-.01em;overflow-wrap:anywhere;border-top:1px dashed var(--line-2)}
+.sum-tbl tbody tr:first-child th,.sum-tbl tbody tr:first-child td{border-top:0}
+.sum-note{margin:6px 0 0;font-size:10.8px;line-height:1.6;color:var(--ink-3)}
+@media(max-width:560px){
+  .sumcard{padding:12px 13px 10px;border-radius:18px}
+  .sum-h{font-size:12.8px}
+  .sum-tbl th{width:84px;font-size:10.8px;padding:7px 7px 7px 0}
+  .sum-tbl td{padding:7px 0;font-size:12.8px}
+  .sum-asof{font-size:10.3px;padding:3px 8px}
+}

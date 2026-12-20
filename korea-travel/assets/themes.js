@@ -1013,7 +1013,7 @@ const THEMES = [
   conds: [
     { k: { ko: '예약', ja: '予約', zh: '预约', en: 'Booking' }, v: { ko: '퍼스널컬러 1인 5~15만원 · 주말은 1~2주 전 마감', ja: 'パーソナルカラー1人5～15万ウォン・週末は1～2週間前締め切り', zh: '个人色彩50,000-150,000韩元/人 · 周末提前1-2周关闭', en: '₩50,000–150,000 per person; weekends book out one to two weeks ahead' } },
     { k: { ko: '진단 전', ja: '診断前', zh: '诊断前', en: 'Before the session' }, v: { ko: '평소 화장·민낯 중 선택, 흰 옷이 결과 보기 편함', ja: '普段の化粧・すっきりの選択、白い服が結果見やすさ', zh: '选择化妆或素颜，白色衣服更容易看到效果', en: 'Come as you normally are; white clothing makes the draping easier to see' } },
-    { k: { ko: '동반', ja: '同伴', zh: '伴随', en: 'Together' }, v: { ko: '커플·친구 동반 가능, 2인 패키지가 많은 편', ja: 'カップル・友達同伴可能、2人パッケージが多い方', zh: '允许情侣和朋友入住，大多数套餐可供2人使用。', en: 'Couples and friends are welcome; many studios offer two-person packages' } }
+    { k: { ko: '동반', ja: '同伴', zh: '同行', en: 'Together' }, v: { ko: '커플·친구 동반 가능, 2인 패키지가 많은 편', ja: 'カップル・友達同伴可能、2人パッケージが多い方', zh: '情侣·朋友可同行，2人套餐较多', en: 'Couples and friends are welcome; many studios offer two-person packages' } }
   ],
   places: [
     { name: { ko: '강남 퍼스널컬러 스튜디오', ja: '江南パーソナルカラースタジオ', zh: '江南个人色彩工作室', en: 'Gangnam colour studios' }, region: 'capital', q: '강남 퍼스널컬러', note: { ko: '신논현·강남역 일대에 집중. 예약제 60~90분.', ja: 'シンノンヒョン・江南駅一帯に集中。予約制60～90分。', zh: '重点关注新论岘和江南站地区。需要预约，60至90分钟。', en: 'Clustered around Sinnonhyeon and Gangnam; 60–90 minutes, by booking.' } },
@@ -1249,7 +1249,7 @@ const THEMES = [
   },
   conds: [
     { k: { ko: '예약', ja: '予約', zh: '预约', en: 'Booking' }, v: { ko: '산림치유·템플스테이는 예약제, 주말은 2주 전 마감', ja: '森林癒し・テンプルステイは予約制、週末は2週間前締め切り', zh: '森林疗愈和寺庙住宿需要预约，周末提前两周关闭', en: 'Forest therapy and templestay need booking; weekends close two weeks out' } },
-    { k: { ko: '비용', ja: '費用', zh: '费用', en: 'Cost' }, v: { ko: '숲길·사찰 산책은 무료~5,000원, 프로그램 2~10만원', ja: '森道・査察散策は無料～5,000ウォン、プログラム2～10万ウォン', zh: '森林步道和寺庙散步免费 - 5,000韩元，项目费用为20,000 - 100,000韩元。', en: 'Forest paths and temples ₩0–5,000; programmes ₩20,000–100,000' } },
+    { k: { ko: '비용', ja: '費用', zh: '费用', en: 'Cost' }, v: { ko: '숲길·사찰 산책은 무료~5,000원, 프로그램 2~10만원', ja: '森道・寺院散策は無料～5,000ウォン、プログラム2～10万ウォン', zh: '森林步道和寺庙散步免费 - 5,000韩元，项目费用为20,000 - 100,000韩元。', en: 'Forest paths and temples ₩0–5,000; programmes ₩20,000–100,000' } },
     { k: { ko: '숙박', ja: '宿泊', zh: '住宿', en: 'Staying over' }, v: { ko: '당일 가능, 1박으로 늘리면 아침 명상까지', ja: '当日可能、1泊に増やすと朝瞑想まで', zh: '当天可用，如果延长至1晚，您甚至可以享受早晨冥想。', en: 'Day visits work; a night adds the morning sitting' } },
     { k: { ko: '주의', ja: '注意', zh: '小心', en: 'Note' }, v: { ko: '치료가 아닌 휴식·성찰의 여행입니다. 몸이 아프면 병원이 먼저입니다.', ja: '治療ではなく休息・省察の旅です。体が痛くなったら、病院が最初です。', zh: '这是一个休息和反思的旅程，而不是治疗的旅程。如果你生病了，请先去医院。', en: 'This is rest and reflection, not treatment; if you are ill, a doctor comes first' } }
   ],

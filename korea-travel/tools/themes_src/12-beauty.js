@@ -45,7 +45,7 @@
   conds: [
     { k: { ko: '예약', ja: '予約', zh: '预约', en: 'Booking' }, v: { ko: '퍼스널컬러 1인 5~15만원 · 주말은 1~2주 전 마감', ja: 'パーソナルカラー1人5～15万ウォン・週末は1～2週間前締め切り', zh: '个人色彩50,000-150,000韩元/人 · 周末提前1-2周关闭', en: '₩50,000–150,000 per person; weekends book out one to two weeks ahead' } },
     { k: { ko: '진단 전', ja: '診断前', zh: '诊断前', en: 'Before the session' }, v: { ko: '평소 화장·민낯 중 선택, 흰 옷이 결과 보기 편함', ja: '普段の化粧・すっきりの選択、白い服が結果見やすさ', zh: '选择化妆或素颜，白色衣服更容易看到效果', en: 'Come as you normally are; white clothing makes the draping easier to see' } },
-    { k: { ko: '동반', ja: '同伴', zh: '伴随', en: 'Together' }, v: { ko: '커플·친구 동반 가능, 2인 패키지가 많은 편', ja: 'カップル・友達同伴可能、2人パッケージが多い方', zh: '允许情侣和朋友入住，大多数套餐可供2人使用。', en: 'Couples and friends are welcome; many studios offer two-person packages' } }
+    { k: { ko: '동반', ja: '同伴', zh: '同行', en: 'Together' }, v: { ko: '커플·친구 동반 가능, 2인 패키지가 많은 편', ja: 'カップル・友達同伴可能、2人パッケージが多い方', zh: '情侣·朋友可同行，2人套餐较多', en: 'Couples and friends are welcome; many studios offer two-person packages' } }
   ],
   places: [
     { name: { ko: '강남 퍼스널컬러 스튜디오', ja: '江南パーソナルカラースタジオ', zh: '江南个人色彩工作室', en: 'Gangnam colour studios' }, region: 'capital', q: '강남 퍼스널컬러', note: { ko: '신논현·강남역 일대에 집중. 예약제 60~90분.', ja: 'シンノンヒョン・江南駅一帯に集中。予約制60～90分。', zh: '重点关注新论岘和江南站地区。需要预约，60至90分钟。', en: 'Clustered around Sinnonhyeon and Gangnam; 60–90 minutes, by booking.' } },
