@@ -891,3 +891,53 @@ html[lang="zh-CN"] body { word-break: normal; line-break: strict; overflow-wrap:
 /* 日本語・中文の短い名前（画像AI など）が縦に割れないように */
 .ctool b { word-break: keep-all; }
 .cmp tbody th { min-width: 96px; }
+
+/* ───────── 전환 배너 — 농산물 판매 AI 프롬프트 200선 ───────── */
+.promo {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center;
+  margin-top: clamp(30px, 4vw, 46px);
+  padding: clamp(18px, 2.6vw, 26px) clamp(18px, 3vw, 28px);
+  border-radius: var(--r-lg);
+  border: 1px solid #F3DCCB;
+  background:
+    radial-gradient(120% 130% at 12% 10%, #FFF0E2 0%, rgba(255, 240, 226, 0) 58%),
+    radial-gradient(110% 120% at 92% 90%, #EAF6F0 0%, rgba(234, 246, 240, 0) 60%),
+    linear-gradient(160deg, #FFFDFA, #FFF4EA 60%, #FBF7F0);
+  box-shadow: var(--shadow);
+}
+.promo::after {
+  content: ""; position: absolute; right: -50px; top: -60px; width: 180px; height: 180px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(255, 201, 160, .4), rgba(255, 201, 160, 0) 70%);
+  pointer-events: none;
+}
+.promo-art {
+  position: relative; z-index: 1;
+  display: grid; place-items: center; width: 86px; height: 86px;
+  border-radius: 24px; font-size: 40px; line-height: 1;
+  background: linear-gradient(160deg, #FFFDF9, #FFEFE0);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9), 0 14px 22px -14px rgba(180, 110, 70, .55);
+}
+.promo-body { position: relative; z-index: 1; min-width: 0; }
+.promo-kick { margin: 0 0 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--coral-d); }
+.promo-title { margin: 0 0 6px; font-size: clamp(18px, 2.4vw, 23px); letter-spacing: -.03em; line-height: 1.35; }
+.promo-sig { margin: 0 0 6px; font-size: 13px; font-weight: 700; line-height: 1.65; color: var(--ink); }
+.promo-lead { margin: 0 0 13px; font-size: 12.8px; line-height: 1.7; color: var(--ink-2); max-width: 640px; }
+.promo-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.promo-meta {
+  font-size: 11.5px; font-weight: 700; color: var(--ink-3);
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+}
+.promo-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: 999px;
+  background: linear-gradient(140deg, #F08A63, #E4664B); color: #fff;
+  font-size: 12.8px; font-weight: 800; letter-spacing: -.01em;
+  box-shadow: 0 10px 20px -12px rgba(200, 90, 60, .8);
+  transition: transform .12s;
+}
+.promo-cta:hover { transform: translateY(-1px); }
+@media (max-width: 560px) {
+  .promo { grid-template-columns: 1fr; gap: 12px; }
+  .promo-art { width: 58px; height: 58px; font-size: 28px; border-radius: 17px; }
+}

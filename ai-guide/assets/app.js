@@ -317,6 +317,27 @@
   }
 
   /* ───────── 홈 ───────── */
+  /* 전환 배너: 농산물 판매 AI 프롬프트 200선 — 스마트스토어 실상품(13881917912)으로 바로 이어집니다 */
+  function promoBanner() {
+    var t = T();
+    var b = BOOKS.farm200;
+    if (!b) return '';
+    var title = b.title[state.lang] || b.title.ko;
+    return '<section class="promo" aria-label="' + esc(title) + '">' +
+      '<div class="promo-art" aria-hidden="true"><span>' + b.emoji + '</span></div>' +
+      '<div class="promo-body">' +
+        '<p class="promo-kick">' + esc(t.promoKick) + '</p>' +
+        '<h2 class="promo-title">' + esc(title) + '</h2>' +
+        '<p class="promo-sig">' + esc(t.promoSig) + '</p>' +
+        '<p class="promo-lead">' + esc(t.promoLead) + '</p>' +
+        '<div class="promo-foot">' +
+          '<span class="promo-meta">' + esc(t.promoMeta) + '</span>' +
+          '<a class="promo-cta" href="' + pUrl(b.id) + '" target="_blank" rel="noopener">' + esc(t.promoCta) + ' ↗</a>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
   function renderHome() {
     var t = T();
     return '' +
@@ -362,6 +383,8 @@
         '<p class="block-lead">' + esc(t.recipesLead) + '</p>' +
         '<div class="grid">' + ITEMS.filter(function (i) { return i.group === 'recipe'; }).map(card).join('') + '</div>' +
       '</section>' +
+
+      promoBanner() +
 
       '<section class="block">' +
         '<h2>' + esc(t.bookshelfTitle) + '</h2>' +

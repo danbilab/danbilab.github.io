@@ -200,6 +200,7 @@ h1 em::after{content:"";position:absolute;left:1%;right:1%;bottom:-.05em;height:
 .foot .credit-link{margin-left:auto;border:0;background:none;color:var(--ink-2);font-size:11.5px;font-weight:700;
   text-decoration:underline;text-decoration-color:rgba(140,127,151,.4);text-underline-offset:3px;cursor:pointer;padding:6px}
 .foot .credit-link:hover{color:var(--coral-deep)}
+.foot .fstudio{flex:1 1 100%;font-size:11.3px;line-height:1.6;color:var(--ink-3)}
 
 /* ------------------------------------------------------------------ city */
 .city{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);
