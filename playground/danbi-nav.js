@@ -55,7 +55,8 @@
     { slug: 'hanbok-studio',     name: 'Dress Your Hanbok',      glyph: '옷' },
     { slug: 'hanbok-coloring',   name: 'Hanbok Coloring Studio', glyph: '칠' },
     { slug: 'kfood-pdf',         name: 'K-Food Recipe Cards',    glyph: '밥' },
-    { slug: 'wish-card',         name: 'Wish Card 소원 한 장',   glyph: '願' }
+    { slug: 'wish-card',         name: 'Wish Card 소원 한 장',   glyph: '願' },
+    { slug: 'story-vending',     name: 'Story Vending Machine',  glyph: '話' }
   ];
 
   /* ------------------------------------------------------------ analytics */
@@ -106,7 +107,18 @@
   var INVITE_LEAD = ' invited you to Danbi K-Culture Playground! Pick your hanbok & Korean fortune together \u2728';
 
   var pathMatch = window.location.pathname.match(/^\/([^\/]+)\//);
-  var ROOT = pathMatch ? '/' + pathMatch[1] + '/' : '/';
+  var firstSeg = pathMatch ? pathMatch[1] : '';
+  /* The playground is served from the domain root (danbilab.github.io/<slug>/),
+     so a first folder that is one of our corners (or 'playground') is the slug
+     itself and the site root is '/'. Anything else is a project-page prefix
+     (e.g. /<repo>/<slug>/) and is kept as the root for reuse. */
+  var atSiteRoot = !firstSeg || firstSeg === 'playground';
+  if (!atSiteRoot) {
+    for (var ai = 0; ai < APPS.length; ai++) {
+      if (APPS[ai].slug === firstSeg) { atSiteRoot = true; break; }
+    }
+  }
+  var ROOT = atSiteRoot ? '/' : '/' + firstSeg + '/';
   var HOME = ROOT + 'playground/';
   /* Optional override, used by the local demo page in this kit. */
   if (typeof window.DANBI_HOME === 'string' && window.DANBI_HOME) {
