@@ -1,0 +1,79 @@
+/* ==========================================================================
+   단비랩 AI 가이드 — AI 검색에 인용되는 구조 5단계 미니 가이드 (assets/cite-guide.js 와 함께)
+   · 오늘 바로 쓰는 무료 AI 카드(free-ai.css)와 같은 결의 크림 배경·둥근 카드에
+     AI 검색(돋보기·하늘색) 톤만 달리했습니다.
+   ========================================================================== */
+.citeg{
+  margin: 26px 0 8px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 90% at 6% 0%, #E8F3FB 0%, rgba(232,243,251,0) 58%),
+    radial-gradient(120% 90% at 96% 4%, #FFF3E4 0%, rgba(255,243,228,0) 55%),
+    #FFFDF9;
+  border: 1px solid #DCE8F1;
+  box-shadow: 0 18px 40px -34px rgba(60,92,120,.5);
+}
+.cg-head{max-width:66ch}
+.cg-kick{
+  display:inline-block;margin:0 0 10px;padding:5px 11px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;color:#2F6382;background:#E1EFF8;
+}
+.citeg h2{
+  margin:0 0 10px;font-size:clamp(20px,2.6vw,26px);line-height:1.3;letter-spacing:-.02em;color:#2C2A27;
+}
+.cg-lead{margin:0 0 14px;font-size:14px;line-height:1.75;color:#5E5650}
+.cg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.cg-chips span{
+  font-size:11px;font-weight:800;letter-spacing:.03em;color:#4E5D68;
+  background:#fff;border:1px solid #D9E5EE;border-radius:999px;padding:5px 10px;
+}
+.cg-stats{
+  list-style:none;margin:0 0 16px;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+@media(min-width:820px){.cg-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.cg-stat{
+  display:flex;flex-direction:column;gap:3px;
+  background:#fff;border:1px solid #DCE8F1;border-radius:16px;padding:12px 13px;
+  box-shadow:0 10px 22px -28px rgba(60,92,120,.7);
+}
+.cg-stat b{font-size:clamp(20px,2.3vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#2F6382}
+.cg-stat span{font-size:11.6px;line-height:1.55;color:#5E5650}
+.cg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:820px){.cg-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.cg-step{
+  display:flex;gap:11px;align-items:flex-start;
+  background:#fff;border:1px solid #E4EDF3;border-radius:18px;padding:14px 15px 15px;
+  box-shadow:0 10px 22px -26px rgba(60,92,120,.7);
+}
+@media(min-width:820px){.cg-step:last-child{grid-column:1 / -1}}
+.cg-num{
+  flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;background:linear-gradient(180deg,#9AC5E4,#5F9DC7);
+  box-shadow:0 8px 14px -10px rgba(47,99,130,.9);
+}
+.cg-body{min-width:0}
+.cg-body h3{margin:2px 0 6px;font-size:14px;line-height:1.4;letter-spacing:-.01em;color:#2C2A27}
+.cg-body p{margin:0;font-size:12.6px;line-height:1.7;color:#5E5650;max-width:78ch}
+.cg-step .cg-tip{
+  display:flex;gap:7px;align-items:flex-start;margin:9px 0 0;padding:9px 11px;border-radius:12px;
+  background:#F2F8FC;border:1px dashed #C9DEEB;
+  font-size:12.2px;line-height:1.6;color:#315A72;font-weight:600;
+}
+.cg-tip b{font-size:12px;line-height:1.4}
+.cg-notes{margin:18px 0 0;padding:15px 17px;border-radius:18px;background:#FFFDF6;border:1px solid #F1E7D2}
+.cg-notes h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.02em;color:#7A5B31}
+.cg-notes ul{margin:0;padding-left:18px}
+.cg-notes li{margin:0 0 7px;font-size:12.2px;line-height:1.7;color:#645A50}
+.cg-notes li:last-child{margin-bottom:0}
+.cg-src{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  margin:12px 0 0;font-size:11.4px;line-height:1.6;color:#8A8078;
+}
+.cg-src a{
+  color:#2F6382;font-weight:700;text-decoration:none;
+  border-bottom:1px solid rgba(47,99,130,.3);padding-bottom:1px;
+}
+.cg-src a:hover{border-bottom-color:#2F6382}
+@media print{.citeg{break-inside:avoid}}

@@ -20,6 +20,8 @@
 | `assets/hall.js` | 체험관 화면과 3D 무대(three.js) — 소품 누르기·타이핑 시연·가상 입력·2D 폴백 |
 | `assets/studio.js` | 🛠️ AI LIFE STUDIO — 생활형 AI 도구 7종(블로그 제목·쇼츠 대본·여행 일정·전자책 목차·이미지 프롬프트·사업계획서 PSST·강의안). 모든 문구 KR/EN/JP/CN, 결과 생성과 복사, AI 열기 단추 |
 | `assets/studio.css` | AI LIFE STUDIO 화면 스타일(첫 화면 진입 카드·도구 탭·입력 폼·결과 카드·프롬프트 상자) |
+| `assets/cite-guide.js` | 🔎 AI 검색에 인용되는 구조 5단계 미니 가이드 — KR·EN·JP·CN 문구와 첫 화면 카드(`window.DanbiCiteGuide.teaser(lang)`). SISTRIX 2026.12 인용 연구의 수치를 5단계로 정리 |
+| `assets/cite-guide.css` | AI 검색 인용 구조 5단계 카드 스타일(수치 4칸·단계 카드·주의 상자·출처 줄) |
 | `assets/vendor/three.min.js` | three.js r149 (MIT). 체험관을 처음 열 때만 불러옵니다 |
 | `og-ai-guide.png` | 1200×630 공유 이미지 (PIL로 생성) |
 | `../danbi-guide-bar.js` | 세 사이트(ai-guide·korea-travel·playground) 공통 하단 연결 띠. `DanbiGuide.render('ko'|'en')` 로 언어를 맞춥니다 |
@@ -88,6 +90,14 @@
 - **기준일을 적습니다.** 2026년 12월 기준, 기능·요금제는 각 서비스 정책에 따라 변동.
 - **숫자·법·요금은 단정하지 않습니다.** 각 항목 ④ 주의할 점에 개인정보·저작권·원문 확인을 둡니다.
 - 인용은 단비랩이 지은 책에서만, 출처(책 제목)를 밝혀 씁니다.
+
+## 확인 기록 (2026-12-22 · AI 검색 인용 구조 5단계 미니 가이드)
+
+- 첫 화면(hero 아래, 무료 AI 카드 다음)에 `🔎 AI 검색에 인용되는 구조 5단계` 카드를 추가(`assets/cite-guide.js` + `assets/cite-guide.css`, KR·EN·JP·CN 네 언어를 한 파일에). `app.js` `renderHome`에서 `window.DanbiCiteGuide.teaser(lang)`을 불러옵니다.
+- 내용: 수치 4칸(54%·66%·2~3배·2.1배) + 5단계(① 공식 소개·FAQ 1장 ② 목차+H2 5개 이상+Article 구조화 데이터 ③ 제3자 페이지 2~3배 ④ ChatGPT는 기억으로 답함 ⑤ 무브랜드 질문 20개·4주 뒤 재확인) + 주의 4개 + 출처 링크(WebVisiblity 정리 2026.12.21 · SISTRIX 원문).
+- 근거: 아이디어 창고 `ideas.json` `b20261222-05` (SISTRIX 'AI Search in 2026' 2026.12.14 영어판 · WebVisiblity 2026.12.21 정리). 수치는 원문 페이지에서 직접 확인. 독일 280개 브랜드·2026년 10월 데이터라는 한계를 카드 안에 적음.
+- 캐시 버전: `app.js?v=18`, `cite-guide.css?v=1`, `cite-guide.js?v=1`, 가이드 띠 `data-updated="2026.12.22"`. 메타 설명·키워드에 'AI 검색 인용 구조 5단계' 추가.
+- 확인: esprima 구문 검사(app·cite-guide) / 로컬 렌더에서 네 언어 모두 카드 1개·수치 4·단계 5·주의 4·팁 5·출처 링크 2, 콘솔 오류 0, 모바일 390px 가로 넘침 없음(스크린샷 5장).
 
 ## 확인 기록 (2026-12-15 · AI 에이전트 2종 추가)
 
