@@ -1616,7 +1616,7 @@
     if (typeof BOOKS === 'undefined') return '';
     var out = (tool.books || []).filter(function (k) { return BOOKS[k]; }).map(function (k) {
       var b = BOOKS[k];
-      var url = (typeof pUrl === 'function') ? pUrl(b.id) : ('https://smartstore.naver.com/danbilab/products/' + b.id);
+      var url = b.url || ((typeof pUrl === 'function') ? pUrl(b.id) : ('https://smartstore.naver.com/danbilab/products/' + b.id));
       return '<a class="st-book" href="' + esc(url) + '" target="_blank" rel="noopener">' +
         '<span class="stb-em" aria-hidden="true">' + b.emoji + '</span>' +
         '<span class="stb-tx"><b>' + esc(pick(b.title, lang)) + '</b>' +

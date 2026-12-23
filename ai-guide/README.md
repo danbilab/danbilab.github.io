@@ -11,7 +11,7 @@
 | 파일 | 하는 일 |
 |---|---|
 | `index.html` | 표지·헤더·법적 안내·푸터. GA4와 메타(OG·JSON-LD)도 여기 |
-| `assets/data.js` | `UI`(화면 문구 KR/EN), `BOOKS`(책 14권), `ITEMS`(항목 16개), `TOOLFACTS`(비교표), `GLOSSARY`(용어 18개) |
+| `assets/data.js` | `UI`(화면 문구 KR/EN), `BOOKS`(책 16권 — 스마트스토어 14권 + 크몽 고전 2권, 크몽 책은 `url`·`shop` 지정), `ITEMS`(항목 16개), `TOOLFACTS`(비교표), `GLOSSARY`(용어 18개) |
 | `assets/i18n-jp-cn.js` | 일본어(JP)·중국어 간체(CN) 번역 모듈. `I18N` 안에 `data.js`·`extra.js` 와 같은 모양으로 번역을 두고, 파일 끝에서 각 문구의 `jp`·`cn` 자리에 붙입니다. 빠진 자리는 영어로 채웁니다 |
 | `assets/app.js` | 메뉴·카드·상세·서가 렌더, KR/EN/JP/CN 전환, 해시 주소, 복사·공유, 통합 검색, 즐겨찾기·최근 본(localStorage), 비교표(`#compare`)·용어사전(`#glossary`)·즐겨찾기(`#favs`) |
 | `assets/style.css` | 파스텔 가이드북 스타일, 960px 이하 서랍 메뉴 |

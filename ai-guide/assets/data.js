@@ -17,7 +17,7 @@ const UI = {
     navBooks: '단비랩 전자책 서가',
     navToolsCount: '10종',
     navRecipesCount: '6종',
-    navBooksCount: '14권',
+    navBooksCount: '16권',
     sideHint: '왼쪽에서 궁금한 항목을 누르면 바로 열립니다.',
     home: '처음으로',
     back: '목록으로',
@@ -27,7 +27,7 @@ const UI = {
     chipTools: 'AI 도구 10종',
     chipRecipes: '목적별 레시피 6종',
     chipPrompts: '복사되는 프롬프트',
-    chipBooks: '책 속 맛보기 14권',
+    chipBooks: '단비랩 전자책 16권',
     chipFree: '무료 · 회원가입 없음',
     toolsTitle: '🤖 AI 도구별 활용법',
     toolsLead: '어떤 AI를 언제 열어야 하는지부터. 각 도구의 성격을 알고 나면 헤매는 시간이 줄어듭니다.',
@@ -35,7 +35,7 @@ const UI = {
     recipesLead: '일이 정해져 있을 때는 목적에서 출발하는 편이 빠릅니다. 블로그, 매장, 부동산, 농장, 책, 영어까지.',
     promptsCount: (n) => `프롬프트 ${n}개`,
     bookshelfTitle: '📚 단비랩 전자책 서가',
-    bookshelfLead: '이 가이드에 맛보기를 담은 책들입니다. 각 책의 핵심 노하우와 프롬프트는 해당 항목 안에서 더 볼 수 있습니다.',
+    bookshelfLead: '단비랩이 펴낸 전자책을 한곳에 모았습니다. 이 가이드에 맛보기가 담긴 책은 해당 항목 안에서 핵심 노하우와 프롬프트를 더 볼 수 있습니다.',
     shelfExcerpt: '맛보기 보기',
     shelfBuy: '스마트스토어',
     shelfPages: (p) => `${p}쪽`,
@@ -172,7 +172,7 @@ const UI = {
     navBooks: 'DanbiLab books',
     navToolsCount: '10',
     navRecipesCount: '6',
-    navBooksCount: '14',
+    navBooksCount: '16',
     sideHint: 'Pick anything on the left and it opens right here.',
     home: 'Home',
     back: 'Back to list',
@@ -182,7 +182,7 @@ const UI = {
     chipTools: '10 AI tools',
     chipRecipes: '6 recipes by goal',
     chipPrompts: 'copy-ready prompts',
-    chipBooks: 'inside 14 books',
+    chipBooks: '16 DanbiLab e-books',
     chipFree: 'Free · no sign-up',
     toolsTitle: '🤖 One page per AI tool',
     toolsLead: 'Start with which AI to open, and when. Knowing what each one is good at saves the wandering.',
@@ -190,7 +190,7 @@ const UI = {
     recipesLead: 'When the work is already decided, start from the work. Blog, shop, real estate, farm, books, English.',
     promptsCount: (n) => `${n} prompts`,
     bookshelfTitle: '📚 The DanbiLab shelf',
-    bookshelfLead: 'These are the books previewed in this guide. Each one\'s key ideas and prompts appear inside its topic page.',
+    bookshelfLead: 'Every e-book DanbiLab has published, in one place. Books with a preview in this guide also have their key ideas and prompts inside their topic page.',
     shelfExcerpt: 'See the preview',
     shelfBuy: 'Smart Store',
     shelfPages: (p) => `${p} pp.`,
@@ -500,7 +500,7 @@ const GLOSSARY = [
   }
 ];
 
-/* ───────────── 단비랩 전자책 (스마트스토어 상품번호 기준) ───────────── */
+/* ───────────── 단비랩 전자책 (스마트스토어 상품번호 기준 · 크몽 책은 url·shop 지정) ───────────── */
 const BOOKS = {
   ai1: { emoji: '💬', c: '#D8F0E6', pages: 96, price: '10,000원', id: '13890353547',
     title: { ko: '말만 하면 AI 비서가 척척! ① 실전 활용편', en: 'Just Say It: AI Assistant ①' },
@@ -543,7 +543,16 @@ const BOOKS = {
     desc: { ko: 'PayPal·Payoneer·Payhip·Gumroad·Ko-fi·KDP·Redbubble의 가입·인증·정산과 상품 페이지·가격 전략.', en: 'Sign-up, verification and payouts across seven platforms, plus listing and pricing strategy.' } },
   host50: { emoji: '🗺️', c: '#D9E4F7', pages: 108, price: '14,000원', id: '13899476557',
     title: { ko: '외국인 친구 한국 왔을 때 꼭 함께 해보는 50가지', en: 'When a Foreign Friend Visits Korea' },
-    desc: { ko: '5개 테마 50가지 체험을 시간·비용·동선으로 정리하고, 현장에서 쓰는 한국어 40선을 붙였습니다.', en: 'Fifty experiences by theme with time, cost and route, plus forty phrases to use on the spot.' } }
+    desc: { ko: '5개 테마 50가지 체험을 시간·비용·동선으로 정리하고, 현장에서 쓰는 한국어 40선을 붙였습니다.', en: 'Fifty experiences by theme with time, cost and route, plus forty phrases to use on the spot.' } },
+  /* 고전 완역 소장판 — 크몽 승인(2026-12-23) · 스마트스토어가 아니라 크몽 상품 URL로 바로 연결 */
+  brewster: { emoji: '💰', c: '#E8EFDF', pages: 280, price: '13,000원', id: '957920',
+    url: 'https://kmong.com/gig/957920', shop: { ko: '크몽', en: 'Kmong' },
+    title: { ko: '브루스터의 백만 달러: 1년 안에 다 쓰기 대작전', en: 'Brewster’s Millions' },
+    desc: { ko: '1년 안에 백만 달러를 한 푼도 남기지 않고 다 써 버려야 하는 청년의 유쾌한 탕진 대작전. 조지 배러드 맥커천의 1902년 소설을 전 34장 완역한 B5 큰글씨 PDF 280쪽.', en: 'A young man must spend a million dollars in a year and leave not one cent — George Barr McCutcheon’s 1902 comedy in full Korean translation, a 280-page large-print PDF.' } },
+  clue: { emoji: '🔎', c: '#F2E1E1', pages: 295, price: '13,000원', id: '958013',
+    url: 'https://kmong.com/gig/958013', shop: { ko: '크몽', en: 'Kmong' },
+    title: { ko: '결정적 단서: 결혼 전날 밤 잠긴 저택의 서재에서', en: 'The Clue' },
+    desc: { ko: '결혼식 전날 밤, 잠긴 저택의 서재에서 발견된 신부와 이탈리아 단검. 캐롤린 웰스의 1909년 추리소설을 전 24장 완역한 B5 큰글씨 PDF 295쪽.', en: 'The night before the wedding, a bride is found in a locked library with an Italian dagger — Carolyn Wells’s 1909 mystery in full Korean translation, a 295-page large-print PDF.' } }
 };
 
 const ITEMS = [

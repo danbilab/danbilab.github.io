@@ -411,7 +411,7 @@
       '<span class="shelf-desc">' + esc(b.desc[state.lang]) + '</span>' +
       '<span class="shelf-links">' +
         (theme ? '<a class="mini" href="#' + theme + '">' + esc(T().shelfExcerpt) + '</a>' : '') +
-        '<a class="mini mini-ghost" href="' + pUrl(b.id) + '" target="_blank" rel="noopener">' + esc(T().shelfBuy) + ' ↗</a>' +
+        '<a class="mini mini-ghost" href="' + esc(b.url || pUrl(b.id)) + '" target="_blank" rel="noopener">' + esc(b.shop ? L(b.shop) : T().shelfBuy) + ' ↗</a>' +
       '</span></div>';
   }
 

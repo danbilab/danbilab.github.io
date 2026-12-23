@@ -24,7 +24,7 @@ I18N.jp.ui = {
   navBooks: 'DanbiLab 電子書籍の本棚',
   navToolsCount: '10種',
   navRecipesCount: '6種',
-  navBooksCount: '14冊',
+  navBooksCount: '16冊',
   sideHint: '左の項目を押すと、その場で開きます。',
   home: '最初のページへ',
   back: '一覧へ戻る',
@@ -34,7 +34,7 @@ I18N.jp.ui = {
   chipTools: 'AIツール10種',
   chipRecipes: '目的別レシピ6種',
   chipPrompts: 'コピーして使えるプロンプト',
-  chipBooks: '本の試し読み14冊',
+  chipBooks: 'DanbiLab電子書籍16冊',
   chipFree: '無料・登録不要',
   toolsTitle: '🤖 AIツール別の使い方',
   toolsLead: 'どのAIを、いつ開けばいいのかから。それぞれの性格がわかると、迷う時間が減ります。',
@@ -42,7 +42,7 @@ I18N.jp.ui = {
   recipesLead: 'やることが決まっているときは、目的から出発したほうが速いです。ブログ、店、不動産、農場、本、英語まで。',
   promptsCount: (n) => `プロンプト${n}個`,
   bookshelfTitle: '📚 DanbiLab 電子書籍の本棚',
-  bookshelfLead: 'このガイドに試し読みを載せている本です。各本の要点とプロンプトは、それぞれの項目のなかでさらに見られます。',
+  bookshelfLead: 'DanbiLabが刊行した電子書籍を一か所にまとめました。このガイドに試し読みを載せている本は、それぞれの項目のなかで要点とプロンプトもさらに見られます。',
   shelfExcerpt: '試し読みを見る',
   shelfBuy: 'スマートストア',
   shelfPages: (p) => `${p}ページ`,
@@ -263,7 +263,7 @@ I18N.cn.ui = {
   navBooks: 'DanbiLab 电子书书架',
   navToolsCount: '10 种',
   navRecipesCount: '6 种',
-  navBooksCount: '14 本',
+  navBooksCount: '16 本',
   sideHint: '点按左侧的项目，就能直接打开。',
   home: '回到首页',
   back: '返回列表',
@@ -273,7 +273,7 @@ I18N.cn.ui = {
   chipTools: 'AI 工具 10 种',
   chipRecipes: '按用途配方 6 种',
   chipPrompts: '可直接复制的提示词',
-  chipBooks: '书内试读 14 本',
+  chipBooks: 'DanbiLab 电子书 16 本',
   chipFree: '免费 · 无需注册',
   toolsTitle: '🤖 按 AI 工具用法',
   toolsLead: '先弄清哪个 AI 该在什么时候打开。知道各自的性格，乱试的时间就少了。',
@@ -281,7 +281,7 @@ I18N.cn.ui = {
   recipesLead: '事情已经定下来时，从用途出发更快。博客、门店、房产、农场、出书、英语，都在这儿。',
   promptsCount: (n) => `${n} 条提示词`,
   bookshelfTitle: '📚 DanbiLab 电子书书架',
-  bookshelfLead: '这些书都在本指南里放了试读。每本书的要点和提示词，还能在对应的项目里看到更多。',
+  bookshelfLead: '这里集中了 DanbiLab 出版的全部电子书。在本指南里放了试读的书，还能在对应项目里看到要点和提示词。',
   shelfExcerpt: '查看试读',
   shelfBuy: 'Smart Store',
   shelfPages: (p) => `${p} 页`,
@@ -1990,6 +1990,14 @@ I18N.jp.books = {
   host50: {
     title: '外国人の友達が韓国に来たとき 必ず一緒にしたい50のこと',
     desc: '5テーマ50の体験を時間・費用・動線でまとめ、現場で使う韓国語40本を付けました。'
+  },
+  brewster: {
+    title: 'ブリュースターの100万ドル：1年ですっかり使い切る大作戦',
+    desc: '1年で100万ドルを1セントも残さず使い切らなければならない青年の痛快な浪費大作戦。ジョージ・バラッド・マキャッチョン1902年の小説を全34章完訳、B5大きめ文字のPDF 280ページ。'
+  },
+  clue: {
+    title: '決定的な手がかり：結婚前夜、鍵のかかった屋敷の書斎で',
+    desc: '結婚式の前夜、鍵のかかった書斎で見つかった花嫁とイタリア製の短剣。キャロリン・ウェルズ1909年の推理小説を全24章完訳、B5大きめ文字のPDF 295ページ。'
   }
 };
 
@@ -2226,6 +2234,14 @@ I18N.cn.books = {
   host50: {
     title: '外国朋友来韩国时一定要一起做的 50 件事',
     desc: '5 个主题 50 种体验，按时间、费用、动线整理，还附了 40 句现场能用的韩语。'
+  },
+  brewster: {
+    title: '布鲁斯特的百万美元：一年之内全部花光的大作战',
+    desc: '必须在一年内把一百万美元一分不剩地花完的年轻人的痛快花钱大作战。乔治·巴勒德·麦卡琴1902年小说全34章全译，B5大字版PDF 280页。'
+  },
+  clue: {
+    title: '决定性的线索：婚礼前夜，紧锁书房里的秘密',
+    desc: '婚礼前夜，紧闭的书房里发现了新娘和一把意大利短剑。卡罗琳·韦尔斯1909年推理小说全24章全译，B5大字版PDF 295页。'
   }
 };
 
