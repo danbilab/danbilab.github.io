@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Hanbok Heritage Coloring — museum line art · Danbi Playground</title>
+<meta name="description" content="Ten museum objects — royal robes, rank badges, a butterfly hairpin — redrawn as clean line art to colour in your browser. Every sheet shows the real artifact, its story, five colours from its photograph and its museum. Free, no sign-up, no ads.">
+<link rel="canonical" href="https://danbilab.github.io/hanbok-heritage-coloring/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danbi Playground">
+<meta property="og:title" content="Hanbok Heritage Coloring — museum line art · Danbi Playground">
+<meta property="og:description" content="Royal robes, rank badges and a jade butterfly — ten museum objects redrawn as line art. Colour in your browser, see the real artifact and its story. Free.">
+<meta property="og:url" content="https://danbilab.github.io/hanbok-heritage-coloring/">
+<meta property="og:image" content="https://danbilab.github.io/hanbok-heritage-coloring/og-hanbok-heritage.png">
+<meta property="og:image:alt" content="Hanbok Heritage Coloring — museum line-art sheets from the National Palace Museum of Korea and The Met">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hanbok Heritage Coloring — museum line art · Danbi Playground">
+<meta name="twitter:description" content="Ten museum objects redrawn as clean line art — colour in your browser and see the real artifact, its story and its colours.">
+<meta name="twitter:image" content="https://danbilab.github.io/hanbok-heritage-coloring/og-hanbok-heritage.png">
+<meta name="theme-color" content="#FAF5EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF5EC'/%3E%3Crect x='12' y='12' width='40' height='40' rx='6' fill='%233D4C7A'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23FFF7EA' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23C9552D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- 익명 방문 집계 (GA4) — 로그인 없이, 누가 왔는지는 알 수 없습니다 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LRGRLEWFW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LRGRLEWFW');</script>
+<link rel="stylesheet" href="style.css?v=20261223a">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the sheets</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="../playground/"><span aria-hidden="true">←</span><span>Danbi Playground</span></a>
+    <div class="brand"><b>단비랩</b><span>Hanbok Heritage Coloring</span></div>
+    <span class="spacer"></span>
+    <div class="langs" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">KR</button>
+      <button type="button" data-lang="ja" aria-pressed="false" lang="ja">JP</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">CN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================================= gallery -->
+  <section class="view on" id="viewGallery">
+    <div class="hero">
+      <p class="kicker" data-i18n="kicker">Museum line art · free</p>
+      <h1 data-i18n-html="h1">Colour the hanbok <em>the museums keep</em></h1>
+      <p class="lede" data-i18n="lede"></p>
+      <p class="free-line"><span class="dot" aria-hidden="true"></span><span data-i18n="free">Everything is free — no account, no ads</span></p>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="Categories">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true" data-i18n="fAll">All 10 sheets</button>
+      <button class="chip" type="button" data-cat="robe" aria-pressed="false" data-i18n="fRobe">Royal robes</button>
+      <button class="chip" type="button" data-cat="badge" aria-pressed="false" data-i18n="fBadge">Rank badges</button>
+      <button class="chip" type="button" data-cat="ornament" aria-pressed="false" data-i18n="fOrnament">Ornaments &amp; hats</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <section class="sources" id="sources">
+      <h2 data-i18n="srcTitle">Where these drawings come from</h2>
+      <p data-i18n="srcIntro"></p>
+      <ul id="sourcesList"></ul>
+      <p class="notice" data-i18n="srcNotice"></p>
+      <p class="notice" data-i18n="foot"></p>
+    </section>
+  </section>
+
+  <!-- ============================================= studio -->
+  <section class="view" id="viewStudio">
+    <div class="studio-head">
+      <button class="back-btn" id="backBtn" type="button">← <span data-i18n="allSheets">All sheets</span></button>
+      <div class="studio-title">
+        <span class="num" id="dNum">No. 01 / 10</span>
+        <h2 id="dTitle"></h2>
+        <span class="sub" id="dSub"></span>
+      </div>
+      <div class="studio-nav">
+        <button class="round" id="prevBtn" type="button" aria-label="Previous sheet" data-i18n-aria="prev">←</button>
+        <button class="round" id="nextBtn" type="button" aria-label="Next sheet" data-i18n-aria="next">→</button>
+      </div>
+    </div>
+
+    <div class="studio-body">
+      <div class="stagecol">
+        <div class="stage" id="stage">
+          <canvas id="pad"></canvas>
+          <img class="refpeek" id="refImg" alt="" hidden>
+          <div class="loading" id="loading"><span class="spinner" aria-hidden="true"></span><span data-i18n="loading">Unrolling the paper…</span></div>
+          <p class="stage-hint" data-i18n="hint">Tap a shape and the colour fills it.</p>
+          <div class="zoombar" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+            <button type="button" data-zoom="100" class="zoom-level" id="zoomLevel">Fit</button>
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-zoom="hand" id="handBtn" aria-label="Move the page" aria-pressed="false">✋</button>
+          </div>
+        </div>
+
+        <div class="stagebar">
+          <button class="chip" id="peekBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            <span data-i18n="peek">Hold to peek</span>
+          </button>
+          <button class="chip" id="undoBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a6 6 0 1 1 0 12H8"/></svg>
+            <span data-i18n="undo">Undo</span>
+          </button>
+          <button class="chip" id="redoBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9h-9a6 6 0 1 0 0 12h5"/></svg>
+            <span data-i18n="redo">Redo</span>
+          </button>
+          <button class="chip" id="compareBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17"/><path d="M4.5 7.5h4M4.5 12h4M4.5 16.5h4M15.5 7.5h4M15.5 12h4M15.5 16.5h4"/></svg>
+            <span data-i18n="compare">Compare</span>
+          </button>
+          <button class="chip" id="resetBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            <span data-i18n="reset">Start over</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="ctrl">
+          <div class="ctrl-head"><h3 data-i18n="tools">Tools</h3><em id="toolName">Fill</em></div>
+          <div class="tools" id="toolGrid">
+            <button class="tool on" data-tool="fill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l6.5-6.5 6.5 6.5a1 1 0 0 1 0 1.4L13.4 19a1 1 0 0 1-1.4 0L5 13.9a1 1 0 0 1 0-1.4z"/><path d="M9 8.5V4"/><path d="M19.5 16.5c.9 1.2 1.5 2.1 1.5 2.7a1.5 1.5 0 0 1-3 0c0-.6.6-1.5 1.5-2.7z"/></svg><span data-i18n="fill">Fill</span></button>
+            <button class="tool" data-tool="solid" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5-8 8-5-5 8-8z"/><path d="M6.5 12.5l-2 6.5 6.5-2"/></svg><span data-i18n="brush">Brush</span></button>
+            <button class="tool" data-tool="watercolor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4 5.4 6.6 5.4 9.3a5.4 5.4 0 1 1-10.8 0C6.6 10.1 8.6 7.5 12 3.5Z"/><path d="M9.3 14.2a2.9 2.9 0 0 0 2.7 2.9"/></svg><span data-i18n="watercolour">Watercolour</span></button>
+            <button class="tool" data-tool="crayon" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6l1.4 4.2H7.6Z"/><path d="M7.6 7.7h8.8V17a3.5 3.5 0 0 1-3.5 3.5h-1.8A3.5 3.5 0 0 1 7.6 17Z"/></svg><span data-i18n="crayon">Crayon</span></button>
+            <button class="tool" data-tool="glitter" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.6 4.1 4.2 1.6-4.2 1.6L12 14.6l-1.6-4.1L6.2 8.9l4.2-1.6Z"/><path d="M18 14.6l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z"/></svg><span data-i18n="gold">Gold</span></button>
+            <button class="tool" data-tool="eraser" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h11"/><path d="M15.5 4.5l4 4a1.5 1.5 0 0 1 0 2L11 19H7l-3-3 9.5-11.5a1.5 1.5 0 0 1 2 0z"/></svg><span data-i18n="eraser">Eraser</span></button>
+            <button class="tool" data-tool="eyedropper" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5 4 4"/><path d="M17 3.5a2.1 2.1 0 0 1 3 3l-2 2-3-3Z"/><path d="m14.5 6.5-8 8L5 20l5.5-1.5 8-8"/></svg><span data-i18n="pick">Pick</span></button>
+            <button class="tool" data-tool="pan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V7a1.5 1.5 0 0 1 3 0v6.5"/><path d="M8 12V9.5a1.5 1.5 0 0 0-3 0V15a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3"/></svg><span data-i18n="move">Move</span></button>
+          </div>
+          <label class="switchrow">
+            <input type="checkbox" id="fenceToggle" checked>
+            <span class="sw-track" aria-hidden="true"><i></i></span>
+            <span class="sw-text"><b data-i18n="fenceTitle">Stay inside the lines</b><small data-i18n="fenceSub">Brush stops at the ink — no spills.</small></span>
+          </label>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><h3 data-i18n="brushH">Brush</h3><em id="sizeName">28 px</em></div>
+          <label class="slider"><span data-i18n="size">Size</span><input type="range" id="sizeRange" min="4" max="90" value="28"></label>
+          <label class="slider"><span data-i18n="softness">Softness</span><input type="range" id="opacityRange" min="20" max="100" value="100"></label>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><h3 data-i18n="colours">Colours</h3><em id="hexLabel">#C41E24</em></div>
+          <div class="themes" id="themeTabs">
+            <button type="button" data-theme="artifact" aria-pressed="true" data-i18n="themeArtifact">This object</button>
+            <button type="button" data-theme="obang" aria-pressed="false" data-i18n="themeObang">Obangsaek</button>
+          </div>
+          <div class="palette" id="palette"></div>
+          <label class="mixrow"><span data-i18n="mix">Mix your own</span><input type="color" id="customColor" value="#C41E24" aria-label="Pick any colour"><em id="artHex"></em></label>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><h3 data-i18n="artH">The object in the museum</h3></div>
+          <div class="artcard">
+            <img id="artPhoto" src="" alt="">
+            <div class="art-meta">
+              <b id="artName"></b>
+              <span class="art-sub" id="artSub"></span>
+            </div>
+          </div>
+          <ul class="meta-list" id="artMeta"></ul>
+          <p class="meaning" id="artMeaning"></p>
+          <p class="license-line" id="artLicense"></p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><h3 data-i18n="keepH">Keep it</h3></div>
+          <div class="actions">
+            <button class="act primary wide" id="saveBtn" type="button"><span data-i18n="saveBtn">Save my colouring</span><small data-i18n="saveSmall">PNG · 2400 × 3200</small></button>
+            <button class="act" id="blankBtn" type="button"><span data-i18n="blankBtn">Blank line sheet</span><small data-i18n="blankSmall">PNG · for printing</small></button>
+            <button class="act" id="printBtn" type="button"><span data-i18n="printBtn">Print A4 sheet</span><small data-i18n="printSmall">browser print</small></button>
+          </div>
+          <p class="license-line" data-i18n="keepNote"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- compare modal -->
+<div class="modal" id="compareModal" hidden>
+  <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <h3 id="cmpTitle" data-i18n="cmpTitle">Your colouring, beside the line drawing</h3>
+    <div class="cmp">
+      <canvas id="cmpBase"></canvas>
+      <div class="cmp-top" id="cmpTop"><canvas id="cmpTopCanvas"></canvas></div>
+      <div class="cmp-handle" id="cmpHandle" aria-hidden="true"></div>
+    </div>
+    <input type="range" min="0" max="100" value="52" id="cmpRange" aria-label="Compare">
+  </div>
+</div>
+
+<script src="designs.js?v=20261223a"></script>
+<script src="danbi-paint.js?v=20261223a"></script>
+<script src="app.js?v=20261223a"></script>
+<script src="/playground/danbi-nav.js"></script>
+</body>
+</html>
