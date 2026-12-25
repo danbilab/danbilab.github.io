@@ -22,6 +22,12 @@
 | `assets/studio.css` | AI LIFE STUDIO 화면 스타일(첫 화면 진입 카드·도구 탭·입력 폼·결과 카드·프롬프트 상자) |
 | `assets/cite-guide.js` | 🔎 AI 검색에 인용되는 구조 5단계 미니 가이드 — KR·EN·JP·CN 문구와 첫 화면 카드(`window.DanbiCiteGuide.teaser(lang)`). SISTRIX 2026.12 인용 연구의 수치를 5단계로 정리 |
 | `assets/cite-guide.css` | AI 검색 인용 구조 5단계 카드 스타일(수치 4칸·단계 카드·주의 상자·출처 줄) |
+| `assets/newyear-2027.js` | 🧨 2027 새해 계획 프롬프트 3종 — KR·EN·JP·CN 문구와 학습·영어·전자책 복붙 프롬프트(`window.DanbiNewYear.teaser(lang)`). 복사 버튼은 app.js의 `data-copy`/`data-prompt` 흐름을 그대로 씀 |
+| `assets/newyear-2027.css` | 새해 계획 프롬프트 카드 스타일(따뜻한 크림 배경·프롬프트 상자·팁 줄) |
+| `assets/geo-plan.js` | 🗺️ GEO 무료 1년 계획표 — 기간별 실행표·질문 5개 기록표·하지 않아도 되는 일 KR·EN·JP·CN(`window.DanbiGeoPlan.teaser(lang)`) |
+| `assets/geo-plan.css` | GEO 무료 1년 계획표 카드 스타일(연녹색 톤·4칸 수치·2열 단계·가로 스크롤 기록표) |
+| `assets/ai-label.js` | 🏷️ AI 라벨·챗봇 고지 체크리스트 — 세 원칙·체크 10개(브라우저에만 저장)·플랫폼 라벨 기준 KR·EN·JP·CN(`window.DanbiAILabel.teaser(lang)`) |
+| `assets/ai-label.css` | AI 라벨·챗봇 고지 체크리스트 카드 스타일(연보라·버터 톤·체크박스) |
 | `assets/vendor/three.min.js` | three.js r149 (MIT). 체험관을 처음 열 때만 불러옵니다 |
 | `og-ai-guide.png` | 1200×630 공유 이미지 (PIL로 생성) |
 | `../danbi-guide-bar.js` | 세 사이트(ai-guide·korea-travel·playground) 공통 하단 연결 띠. `DanbiGuide.render('ko'|'en')` 로 언어를 맞춥니다 |
@@ -90,6 +96,16 @@
 - **기준일을 적습니다.** 2026년 12월 기준, 기능·요금제는 각 서비스 정책에 따라 변동.
 - **숫자·법·요금은 단정하지 않습니다.** 각 항목 ④ 주의할 점에 개인정보·저작권·원문 확인을 둡니다.
 - 인용은 단비랩이 지은 책에서만, 출처(책 제목)를 밝혀 씁니다.
+
+## 확인 기록 (2026-12-25 · 3종 추가 — 2027 새해 계획 프롬프트·GEO 무료 1년 계획표·AI 라벨 체크리스트)
+
+- 첫 화면 hero 바로 아래에 카드 3개를 추가했습니다.
+  - `#newyear-2027` — 🧨 2027 새해 계획 프롬프트 3종(`assets/newyear-2027.js`·`.css`). 오픈AI ‘닷생본부’ 팝업의 ‘작심삼일 반품센터’(매일경제 2026.12.24 르포)를 학습·영어·전자책 복붙 프롬프트 3개로 만들었습니다. `data-copy`/`data-prompt`로 app.js 복사 버튼을 그대로 씁니다.
+  - `#geo-plan` — 🗺️ GEO 무료 1년 계획표(`assets/geo-plan.js`·`.css`). 브랜드메리디언(오픈애즈 2026.12.24)의 1주·1개월·3개월·4~12개월 실행표, 질문 5개 기록표(모바일 가로 스크롤), 구글 공식(2026.12.2 갱신) ‘하지 않아도 되는 일’.
+  - `#ai-label` — 🏷️ AI 라벨·챗봇 고지 체크리스트(`assets/ai-label.js`·`.css`). Adformatie·MSI-ACI 조사(2026.12.24, 네덜란드 507명)·EU AI법 제50조·Meta/YouTube 라벨 기준. 체크 10개는 이 브라우저에만 저장(localStorage 키 `dgl-ai-label-check`).
+- `app.js` `renderHome`에 세 teaser 호출 추가. `index.html`에 CSS 3·JS 3 추가, `app.js?v=20`, `data-updated="2026.12.25"`, meta description·keywords 보강.
+- 근거: 아이디어 창고 `ideas.json` `b20261225-13`(새해 계획)·`b20261225-05`(GEO)·`b20261225-11`(AI 라벨). 출처 원문 3곳과 Google·EU·Meta·YouTube 안내를 직접 열어 확인.
+- 확인: esprima 구문 검사 OK / 로컬 렌더 4개국어 카드 3·4단계·기록표 2행·체크 10개·원칙 3·주의 4, 빈 값·`undefined` 0, 콘솔 오류 0, 데스크톱 1280·모바일 390 가로 넘침 0 / 복사 버튼(546자 클립보드)·체크 상태 새로고침 유지 확인 / 라우트 7개 회귀 정상.
 
 ## 확인 기록 (2026-12-22 · AI 검색 인용 구조 5단계 미니 가이드)
 

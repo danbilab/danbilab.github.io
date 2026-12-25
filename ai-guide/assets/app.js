@@ -355,8 +355,11 @@
         '</div>' +
       '</section>' +
 
+      (window.DanbiNewYear ? window.DanbiNewYear.teaser(state.lang) : '') +
       (window.DanbiFreeAI ? window.DanbiFreeAI.teaser(state.lang) : '') +
       (window.DanbiCiteGuide ? window.DanbiCiteGuide.teaser(state.lang) : '') +
+      (window.DanbiGeoPlan ? window.DanbiGeoPlan.teaser(state.lang) : '') +
+      (window.DanbiAILabel ? window.DanbiAILabel.teaser(state.lang) : '') +
       (window.DanbiStudio ? window.DanbiStudio.teaser(state.lang) : '') +
       searchBlock() +
       (window.DanbiHall ? window.DanbiHall.teaser(state.lang) : '') +

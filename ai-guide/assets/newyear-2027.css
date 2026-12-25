@@ -1,0 +1,65 @@
+/* ==========================================================================
+   단비랩 AI 가이드 — 🧨 2027 새해 계획 프롬프트 3종 카드 (assets/newyear-2027.js 와 함께)
+   · 오늘 바로 쓰는 무료 AI 카드(free-ai.css)와 같은 결의 크림 배경·둥근 카드.
+   · 프롬프트 상자(.prompt·.prompt-head·.prompt-body·.copy)는 style.css 것을 그대로 씁니다.
+   ========================================================================== */
+.newyear{
+  margin: 26px 0 8px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 90% at 6% 0%, #FFEFE1 0%, rgba(255,239,225,0) 58%),
+    radial-gradient(120% 90% at 96% 4%, #FDECEF 0%, rgba(253,236,239,0) 55%),
+    #FFFDF9;
+  border: 1px solid #F3DFD0;
+  box-shadow: 0 18px 40px -34px rgba(120,72,44,.5);
+}
+.ny-head{max-width:68ch}
+.ny-kick{
+  display:inline-block;margin:0 0 10px;padding:5px 11px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;color:#B4512C;background:#FFE7D6;
+}
+.newyear h2{
+  margin:0 0 10px;font-size:clamp(20px,2.6vw,26px);line-height:1.3;letter-spacing:-.02em;color:#2C2A27;
+}
+.ny-lead{margin:0 0 14px;font-size:14px;line-height:1.75;color:#5E5650}
+.ny-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.ny-chips span{
+  font-size:11px;font-weight:800;letter-spacing:.03em;color:#6A5548;
+  background:#fff;border:1px solid #F0DFD0;border-radius:999px;padding:5px 10px;
+}
+.ny-how{
+  margin:0 0 16px;padding:15px 17px;border-radius:18px;
+  background:#FFF7F0;border:1px dashed #EFD2BC;
+}
+.ny-how h3{margin:0 0 8px;font-size:13px;letter-spacing:.01em;color:#8A4B2C}
+.ny-how ol{margin:0;padding-left:19px}
+.ny-how li{margin:0 0 6px;font-size:12.8px;line-height:1.7;color:#5E5650}
+.ny-how li:last-child{margin-bottom:0}
+.ny-prompts{display:grid;grid-template-columns:1fr;gap:12px}
+.ny-prompt{border-color:#F1E1D3;border-radius:18px;box-shadow:0 10px 22px -26px rgba(130,88,60,.7)}
+.ny-prompt .prompt-head{padding:13px 15px 11px}
+.ny-prompt .prompt-head b{font-size:14px}
+.ny-sub{margin:0;padding:9px 15px 0;font-size:12px;line-height:1.55;color:#8A7C70}
+.ny-prompt .prompt-body{margin-top:9px;font-size:13px;line-height:1.8}
+.ny-tip{
+  display:flex;gap:7px;align-items:flex-start;
+  margin:0;padding:11px 15px 12px;border-top:1px dashed #F3E2D5;
+  background:#FFFBF6;font-size:12.2px;line-height:1.6;color:#7A5B31;font-weight:600;
+}
+.ny-tip b{font-size:12px;line-height:1.4}
+.ny-notes{margin:18px 0 0;padding:15px 17px;border-radius:18px;background:#FFFDF6;border:1px solid #F1E7D2}
+.ny-notes h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.02em;color:#7A5B31}
+.ny-notes ul{margin:0;padding-left:18px}
+.ny-notes li{margin:0 0 7px;font-size:12.2px;line-height:1.7;color:#645A50}
+.ny-notes li:last-child{margin-bottom:0}
+.ny-src{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  margin:12px 0 0;font-size:11.4px;line-height:1.6;color:#8A8078;
+}
+.ny-src a{
+  color:#B4512C;font-weight:700;text-decoration:none;
+  border-bottom:1px solid rgba(180,81,44,.3);padding-bottom:1px;
+}
+.ny-src a:hover{border-bottom-color:#B4512C}
+@media print{.newyear{break-inside:avoid}}
