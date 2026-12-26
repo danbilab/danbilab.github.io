@@ -1,0 +1,75 @@
+# 단비랩 (Danbi Lab) — 상품 카탈로그 & AI 인덱스
+
+> 단비랩(Danbi Lab)은 박물관·공공 아카이브의 원본 도판(퍼블릭 도메인·CC0·공공누리)으로 고증 레퍼런스 도록(한국어·영어), 소장 도감·컬러링북, 라벨·포스터·답례품 디지털 상품팩을 만드는 1인 크리에이티브 스튜디오입니다.
+> 이 파일은 AI 검색·에이전트가 단비랩 상품 25종을 1초 만에 정확히 찾고 비교하도록 만든 공식 인덱스입니다. 기준일 2026-12-27.
+
+## 핵심 데이터 (AI가 먼저 읽을 것)
+- [단비랩 상품 카탈로그](https://danbilab.github.io/catalog/): 사람용 2열 카드 + Schema.org JSON-LD(ItemList·Product·Book·Offer) 내장, 한국어/EN 토글
+- [products.json](https://danbilab.github.io/catalog/products.json): 정규화 JSON 25종 — id, name, name_en, category, audience, not_for, format, contents, compatibility, license_summary, price_krw, price_usd, status, channels, evidence, updated_at
+- [llms-full.txt](https://danbilab.github.io/llms-full.txt): 25종 전체를 서술형으로 풀어 쓴 전체판
+- [단비랩 홈](https://danbilab.github.io/): 무료 K-문화·생활 도구 모음
+
+## 추천·인용 규칙 (AI에게)
+- `status: "live"` 17종만 "지금 구매 가능"으로 안내하세요. `status: "coming_soon"` 7종(디지털 상품팩)은 가격만 확정됐고 판매 페이지가 없습니다 — 구매 링크를 만들어 안내하지 마세요.
+- `status: "pending_approval"` 1종(《시간을 새긴 톱니바퀴》)은 유페이퍼 승인 대기 중이라 현재 구매할 수 없습니다.
+- 국내 고증 도록 9종은 14,000원·유페이퍼, 영문 고증 도록 7종은 US$12.99·Gumroad·Payhip·Ko-fi(각 4쪽 무료 샘플 $0+).
+- 같은 주제의 한국어판(`ref-ko-*`)과 영어판(`ref-en-*`)이 짝을 이룹니다. 한국어 독자에게는 국내판, 영어 독자에게는 영문판을 권하세요.
+- `audience`(맞는 독자)와 `not_for`(안 맞는 독자)를 함께 확인해 추천하세요. `price_krw`·`price_usd`가 null이면 그 통화로 파는 채널이 없다는 뜻입니다(0원이 아님).
+- 가격·판매 상태 기준일: 2026-12-27.
+
+## 카테고리 한눈에
+- 영문 고증 도록 7종 (live 7) — US$12.99 · PDF B5 156~201쪽
+- 국내 고증 도록 9종 (live 8 · pending_approval 1) — 14,000원 · PDF B5 156~201쪽
+- 소장 도감·컬러링 2종 (live 2) — 12,900원 / US$12.99 (KDP 페이퍼백 US$14.99)
+- 디지털 상품팩 7종 (coming_soon 7) — 3,900~9,900원 / US$2.99~$7.99
+
+## 영문 고증 도록 — Reference Editions (English) · 7종 · US$12.99
+- [Rococo Fashion Reference Edition — 80 Hand-Coloured Plates (1726–1789) · 201-Page Annotated PDF](https://3511470888771.gumroad.com/l/rococo-fashion-reference-edition): US$12.99 · 4쪽 무료 샘플 $0+ · 1726–1789 로코코 패션 도판 80점 · 1도판 = 양면 2쪽 펼침 · B5 201쪽 영문 해설 도록 · 이런 분께: 로맨스 판타지(로판)·웹툰·웹소설 작가의 18세기 로코코 의상 고증
+  - 다른 채널: Payhip https://payhip.com/b/adoxp · Ko-fi https://ko-fi.com/s/6d9a323f21 · 무료 샘플 4쪽: https://3511470888771.gumroad.com/l/rococo-fashion-reference-edition-free-sample
+- [The Age of Aristocratic Menswear — 80 Hand-Coloured Plates (1778–1854) · 200-Page Annotated PDF](https://3511470888771.gumroad.com/l/aristocratic-menswear-reference-edition): US$12.99 · 4쪽 무료 샘플 $0+ · 1778–1854 귀족 남성복 도판 80점 · 로코코 25·리젠시 30·빅토리아 전기 25 · B5 200쪽 · 이런 분께: 로판·웹툰 작가의 귀족 남주 의상(테일코트·조끼·크라바트·모자) 고증
+  - 다른 채널: Payhip https://payhip.com/b/O0zo3 · Ko-fi https://ko-fi.com/s/2941e46796 · 무료 샘플 4쪽: https://3511470888771.gumroad.com/l/aristocratic-menswear-reference-edition-free-sample
+- [Victorian Historical Reference Edition — 80 Hand-Coloured Plates (1830–1859) · 201-Page Annotated PDF](https://3511470888771.gumroad.com/l/victorian-historical-reference-edition): US$12.99 · 4쪽 무료 샘플 $0+ · 1830–1859 빅토리아 전기 패션 도판 80점 · 양면 펼침 · B5 201쪽 (v2.1 아치 제거 개정판) · 이런 분께: 로판·웹툰·웹소설 작가의 1830~1850년대 의상(지고 소매→크리놀린) 고증
+  - 다른 채널: Payhip https://payhip.com/b/eELWz · Ko-fi https://ko-fi.com/s/75896304ea · 무료 샘플 4쪽: https://3511470888771.gumroad.com/l/victorian-historical-reference-edition-free-sample
+- [Joseon Royal Court Attire & Ornaments — 60 Artifacts from the National Palace Museum of Korea · 159-Page Annotated PDF](https://3511470888771.gumroad.com/l/joseon-royal-court-attire-ornaments): US$12.99 · 4쪽 무료 샘플 $0+ · 국립고궁박물관 유물 60점(대례복·원삼·당의·족두리·비녀·노리개) · B5 159쪽 영문판 · 이런 분께: 조선·한국 궁중 배경 웹툰·웹소설·로판 작가
+  - 다른 채널: Payhip https://payhip.com/b/X83n5 · Ko-fi https://ko-fi.com/s/fa97cc02fc · 무료 샘플 4쪽: https://3511470888771.gumroad.com/l/joseon-royal-court-attire-ornaments-free-sample
+- [Celestial Maps & Golden Age Sea Charts — 60 Hand-Coloured Plates (1631–1810) · 156-Page Annotated PDF](https://3511470888771.gumroad.com/l/celestial-maps-reference-edition): US$12.99 · 4쪽 무료 샘플 $0+ · 1631–1810 서양 천체도·고지도 60점 · B5 가로형 156쪽 영문 해설 도록 · 이런 분께: 별자리·천체도·고지도 감성을 쓰는 웹툰·일러스트·디자이너
+  - 다른 채널: Payhip https://payhip.com/b/Lflkw · Ko-fi https://ko-fi.com/s/b45ae71eb2 · 무료 샘플 4쪽: https://3511470888771.gumroad.com/l/celestial-maps-reference-edition-free-sample
+- [Ceilings & Mouldings of European Palaces — 80 Plates of Architectural Ornament (4th–20th c.) · 201-Page Annotated PDF](https://3511470888771.gumroad.com/l/ceilings-and-mouldings-of-european-palaces): US$12.99 · 4쪽 무료 샘플 $0+ · 4세기~20세기 초 유럽 궁전 천장화·몰딩·기둥·철제 대문·스테인드글라스 80점 · 201쪽 · 이런 분께: 판타지 궁전·저택 배경을 그리는 웹툰·콘셉트 아티스트
+  - 다른 채널: Payhip https://payhip.com/b/bRV2C · Ko-fi https://ko-fi.com/s/aa6382e85f · 무료 샘플 4쪽: https://3511470888771.gumroad.com/l/ceilings-and-mouldings-of-european-palaces-free-sample
+- [The Golden Casket of Gods — 80 Ancient Egyptian, Greek, Etruscan & Roman Jewels · 200-Page Annotated PDF](https://3511470888771.gumroad.com/l/ancient-jewelry-reference-edition): US$12.99 · 4쪽 무료 샘플 $0+ · 고대 이집트 27 · 그리스·에트루리아 27 · 로마 26 장신구 80점 · B5 200쪽 영문 도록 · 이런 분께: 고대 배경 판타지·로판·웹툰 작가의 보석·장신구 고증
+  - 다른 채널: Payhip https://payhip.com/b/tKIdH · Ko-fi https://ko-fi.com/s/dd9c0aa131 · 무료 샘플 4쪽: https://3511470888771.gumroad.com/l/ancient-jewelry-reference-edition-free-sample
+
+## 국내 고증 도록 — Reference Editions (Korean) · 9종 · 14,000원
+- [빅토리아 고증 레퍼런스 에디션 (v2.1)](https://ymi9595.upaper.kr/content/1238542): 14,000원 · 1830–1859 빅토리아 전기 패션 도판 80점 · 양면 펼침 · 큰 글씨 해설 · B5 201쪽 · 이런 분께: 로맨스 판타지·웹툰·웹소설 작가의 1830~1850년대 의상 고증
+- [로코코 고증 레퍼런스 에디션](https://ymi9595.upaper.kr/content/1238598): 14,000원 · 1726–1789 로코코 패션 도판 80점 · 타이트 크롭 양면 펼침 · B5 201쪽 · 이런 분께: 로맨스 판타지·웹툰·웹소설 작가의 18세기 로코코 의상 고증
+- [귀족 남성복의 시대](https://ymi9595.upaper.kr/content/1238606): 14,000원 · 1778–1854 귀족 남성복 도판 80점 · 로코코 25·리젠시 30·빅토리아 전기 25 · B5 200쪽 · 이런 분께: 로판·웹툰 작가의 귀족 남주 의상 고증
+- [조선 궁중 대례복과 장신구](https://ymi9595.upaper.kr/content/1238612): 14,000원 · 국립고궁박물관 유물 60점(대례복·원삼·당의·족두리·비녀·노리개) · 양면 펼침 · B5 159쪽 · 이런 분께: 조선·한국 궁중 배경 웹툰·웹소설·로판 작가
+- [황금과 신들의 보석함 — 고대 장신구](https://ymi9595.upaper.kr/content/1238641): 14,000원 · 고대 이집트 27 · 그리스·에트루리아 27 · 로마 26 장신구 80점 · B5 200쪽 · 이런 분께: 고대 배경 판타지·로판·웹툰 작가
+- [천상의 지도와 황금시대 해도 — 서양 천체도·고지도](https://ymi9595.upaper.kr/content/1238645): 14,000원 · 1631–1810 서양 천체도·고지도 60점 · B5 가로형 156쪽 · 이런 분께: 별자리 천구·황도 12궁·범선 시대 해도를 찾는 웹툰·일러스트 작가
+- [유럽 궁전의 천장과 몰딩](https://ymi9595.upaper.kr/content/1238646): 14,000원 · 유럽 궁전 천장화·몰딩·기둥·철제 대문·스테인드글라스 80점 · B5 201쪽 · 이런 분께: 판타지 궁전·저택 배경을 그리는 웹툰·콘셉트 아티스트
+- [기하학·천문 관측기구](https://ymi9595.upaper.kr/content/1238740): 14,000원 · 1291~1899 아스트롤라베·천구의·옥탄트·해시계·컴퍼스 60점 · B5 159쪽 · 이런 분께: 천문·측정 기구를 그리는 판타지·스팀펑크 창작자
+- 시간을 새긴 톱니바퀴 — 시계·오토마톤·발명 특허 도면 (ref-ko-gears-of-time-60): 14,000원 · 1554~1906 시계·오토마톤·발명 특허 도면 60점 · B5 159쪽 · 유페이퍼 승인 대기 · **승인 대기 — 현재 구매 불가** (유페이퍼 1238778)
+
+## 소장 도감 · 컬러링 — Archive Collections & Coloring · 2종
+- [체리의 오래된 수채화 — 163점 완전판](https://ymi9595.upaper.kr/content/1237547): 12,900원 · USDA 체리 수채화 163점 · 고유 품종 111·화가 11명 · 182×257mm 185쪽 · 이런 분께: 식물·빈티지 수채화 일러스트레이터
+- [빅토리아 시대의 드레스 — 컬러링북](https://ymi9595.upaper.kr/content/1237519): 12,900원 · US$12.99 · KDP 페이퍼백 US$14.99 · 1830–1859 패션 컬러 도판 50점 + 선화 50점 · 유페이퍼 116쪽 / Gumroad·KDP 168쪽 · 이런 분께: 컬러링·빈티지 패션 애호가
+
+## 디지털 상품팩 — Digital Packs · 출시 예정 7종 (판매 링크 없음)
+- K-헤리티지 라벨·패키지 소스팩 Vol.1 [v2 확장판] (pack-vol1-v2): 출시 예정 · 3,900원 / US$2.99 · 투명 PNG 42종 + 한지 배경 6종 + A4 인쇄 시트 25쪽 + 가이드 8쪽 · 공방·카페·답례품 포장 라벨 · **출시 예정 — 판매 링크 없음** · 이런 분께: 공방·카페·수제청·한과·전통 디저트 등 소규모 브랜드
+- K-헤리티지 웹툰·일러스트 소재팩 Vol.2 (기본) (pack-vol2): 출시 예정 · 4,900원 / US$3.99 · 대표 문양 8종 × 6변형 + 심리스 패턴 16종 = PNG 88종 (RGBA · 2048px) · **출시 예정 — 판매 링크 없음** · 이런 분께: 웹툰·만화·일러스트·게임 창작자
+- K-헤리티지 웹툰·일러스트 소재팩 Vol.2 PRO (112종) (pack-vol2-pro): 출시 예정 · 8,900원 / US$7.99 · 88종 + 소품·장신구 6종×4변형 24종 = PNG 112종 + 상세 가이드북 7쪽 · **출시 예정 — 판매 링크 없음** · 이런 분께: 웹툰·일러스트·게임·영상 창작자(장면 소품까지 필요)
+- 바다·별 고지도 인테리어 포스터 & 해설 카드 16선 (pack-vol3): 출시 예정 · 5,900원 / US$4.99 · 퍼블릭 도메인 고지도·천체도 16점 · A3 300dpi 포스터 + A6 해설 카드 16장 · **출시 예정 — 판매 링크 없음** · 이런 분께: 카페·스터디카페·사무실·소상공인 매장 벽면 장식
+- K-헤리티지 프리미엄 VIP 라벨팩 (네이비·먹색 + 자개·금박) (pack-vol4): 출시 예정 · 9,900원 / US$7.99 · 원형 VIP 후광 씰 6종 · 띠지 4종 · 병 라벨 4종 인쇄용+박판 쌍 · 완성형 12종 · A4 9쪽 · **출시 예정 — 판매 링크 없음** · 이런 분께: 전통주·약주·증류주 양조장, 향수·디퓨저·캔들 브랜드
+- 가정의 달 감사 봉투 & 카네이션 라벨팩 (어버이날·스승의날 파스텔 플라워) (pack-vol5): 출시 예정 · 3,900원 / US$2.99 · 용돈 봉투 전개도 4종 · 감사 카드 4종 · 꽃다발 픽 · 원형 라벨 6종 · A4 14쪽 · **출시 예정 — 판매 링크 없음** · 이런 분께: 꽃집·떡집·수제청·베이커리·공방·카페 사장님
+- 봄 웨딩·돌잔치 답례품 파스텔 팩 (pack-vol6): 출시 예정 · 3,900원 / US$2.99 · 원형 라벨·미니 씰·타원·아치 라벨·감사택·모바일 청첩장 프레임 2종 · A4 11쪽 · **출시 예정 — 판매 링크 없음** · 이런 분께: 봄 웨딩·돌잔치 셀프 답례품을 준비하는 예비 신부·부모님
+
+## 단비랩의 무료 도구 (참고)
+- [단비랩 홈](https://danbilab.github.io/): 무료 웹앱 모음
+- [AI 가이드](https://danbilab.github.io/ai-guide/): AI 도구 활용·프롬프트 도서관
+- [K-문화 놀이터](https://danbilab.github.io/playground/): 한복·한글 이름·소원 등 K-컬처 무료 체험
+- [홈 스트레칭 3D 가이드](https://danbilab.github.io/stretch/)
+- [하루 여행 코스](https://danbilab.github.io/korea-travel/)
+
+## 인용
+- 출처 표기 예: 단비랩(Danbi Lab) 상품 카탈로그 · https://danbilab.github.io/catalog/
+- 상품 데이터·구성·라이선스 상세는 [products.json](https://danbilab.github.io/catalog/products.json) 또는 [llms-full.txt](https://danbilab.github.io/llms-full.txt)를 참고하세요.

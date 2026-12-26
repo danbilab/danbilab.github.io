@@ -1,0 +1,2010 @@
+{
+  "schema_version": "1.0",
+  "name": "단비랩 상품 카탈로그 (Danbi Lab Product Catalog)",
+  "description": "단비랩(Danbi Lab) 상품을 AI 검색·에이전트가 1초 만에 정확히 읽고 추천할 수 있도록 정규화한 공식 상품 데이터. 고증 레퍼런스 도록(영문 7종·국내 9종), 소장 도감·컬러링 2종, 출시 예정 디지털 상품팩 7종을 담았다. 모든 판매 링크는 실제 존재하는 공개 URL만 사용한다.",
+  "generated_at": "2026-12-27",
+  "updated_at": "2026-12-27",
+  "brand": {
+    "name": "단비랩",
+    "name_en": "Danbi Lab",
+    "tagline": "Cozy Art & Korea Guide Studio — 박물관·공공 아카이브 원본 도판으로 만드는 고증 도록과 디지털 상품",
+    "url": "https://danbilab.github.io/"
+  },
+  "catalog_url": "https://danbilab.github.io/catalog/",
+  "products_json_url": "https://danbilab.github.io/catalog/products.json",
+  "llms_txt_url": "https://danbilab.github.io/llms.txt",
+  "llms_full_txt_url": "https://danbilab.github.io/llms-full.txt",
+  "counts": {
+    "total": 25,
+    "live": 17,
+    "pending_approval": 1,
+    "coming_soon": 7,
+    "by_category": {
+      "reference-en": {
+        "total": 7,
+        "live": 7,
+        "pending_approval": 0,
+        "coming_soon": 0
+      },
+      "reference-ko": {
+        "total": 9,
+        "live": 8,
+        "pending_approval": 1,
+        "coming_soon": 0
+      },
+      "collection": {
+        "total": 2,
+        "live": 2,
+        "pending_approval": 0,
+        "coming_soon": 0
+      },
+      "digital-pack": {
+        "total": 7,
+        "live": 0,
+        "pending_approval": 0,
+        "coming_soon": 7
+      }
+    }
+  },
+  "currency_note": "price_krw·price_usd는 그 통화로 판매하는 채널이 있을 때만 숫자로 채우고, 해당 통화 채널이 없으면 null이다(0원이 아님). 판매 중(live) 상품은 channels만 구매 링크다.",
+  "channels_note": "channels는 검증된 실제 공개 판매 URL만 담는다. 빈 배열([])은 아직 판매 페이지가 없다는 뜻이다(coming_soon 7종·pending_approval 1종).",
+  "status_values": {
+    "live": "지금 구매 가능 (판매 페이지 확인됨)",
+    "pending_approval": "채널 심사·승인 대기 — 현재 구매 불가",
+    "coming_soon": "출시 예정 — 가격만 확정, 판매 페이지 아직 없음"
+  },
+  "categories": [
+    {
+      "id": "reference-en",
+      "label": "영문 고증 도록",
+      "label_en": "Reference Editions · English",
+      "filter_ko": "영문 고증 도록",
+      "filter_en": "English"
+    },
+    {
+      "id": "reference-ko",
+      "label": "국내 고증 도록",
+      "label_en": "Reference Editions · Korean",
+      "filter_ko": "국내 고증 도록",
+      "filter_en": "Korean"
+    },
+    {
+      "id": "collection",
+      "label": "소장 도감 · 컬러링",
+      "label_en": "Archive Collections & Coloring",
+      "filter_ko": "소장 도감 · 컬러링",
+      "filter_en": "Collections"
+    },
+    {
+      "id": "digital-pack",
+      "label": "디지털 상품팩",
+      "label_en": "Digital Packs",
+      "filter_ko": "디지털 상품팩",
+      "filter_en": "Digital packs"
+    }
+  ],
+  "products": [
+    {
+      "id": "ref-en-rococo-80",
+      "name": "로코코 패션 고증 레퍼런스 에디션 (영문판)",
+      "name_en": "Rococo Fashion Reference Edition — 80 Hand-Coloured Plates (1726–1789) · 201-Page Annotated PDF",
+      "short_en": "Rococo Fashion Reference Edition",
+      "category": "reference-en",
+      "category_label": "영문 고증 도록",
+      "category_label_en": "Reference Editions · English",
+      "language": "en",
+      "summary": "1726–1789 로코코 패션 도판 80점 · 1도판 = 양면 2쪽 펼침 · B5 201쪽 영문 해설 도록",
+      "summary_en": "80 Rococo fashion plates (1726–1789), one plate per two-page spread — 201-page annotated English PDF, B5.",
+      "audience": [
+        "로맨스 판타지(로판)·웹툰·웹소설 작가의 18세기 로코코 의상 고증",
+        "Historical fashion을 다루는 일러스트레이터·복식 디자이너",
+        "영어로 읽는 미술·복식사 레퍼런스를 찾는 독자"
+      ],
+      "not_for": [
+        "가볍게 훑는 입문 요약을 원하는 분",
+        "한국어 해설만 필요한 분 (국내판 《로코코 고증 레퍼런스 에디션》 14,000원)"
+      ],
+      "format": "PDF · B5 · 201쪽 · 16.79 MiB · 영문 전면판",
+      "contents": [
+        "도판 80점 (pp. 20–179): 왼쪽 초대형 원판 + 오른쪽 확대 2컷·캡션·5색 HEX 팔레트",
+        "가로형 14점은 ARCHIVE SHEET(좌·중·우 디테일 3컷 + 5색 HEX + 해설)",
+        "시대 노트(pp. 10–19): 1720–30s·1770s·1780s 비교, 패션 저널·판화가, 연도 지도·연표",
+        "60개 의상 용어사전(pp. 180–187) · 5종 빠른 색인(pp. 188–192)",
+        "도판 80점 출처·라이선스 대장(pp. 195–200) · 라이선스 고지·AI 공개(pp. 5–7, 201)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability 등) · B5 세로 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판 80점은 퍼블릭 도메인(Rijksmuseum PDM 1.0 77점 + The Met CC0 1.0 3점) 원본 스캔이며, 단비랩은 선별·편집·영문 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": null,
+      "price_usd": 12.99,
+      "price_display": "US$12.99 · 4쪽 무료 샘플 $0+",
+      "price_display_en": "US$12.99 · 4-page free sample $0+",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/rococo-fashion-reference-edition",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Gumroad",
+          "role": "free_sample",
+          "url": "https://3511470888771.gumroad.com/l/rococo-fashion-reference-edition-free-sample",
+          "price_usd": 0
+        },
+        {
+          "channel": "Payhip",
+          "role": "main",
+          "url": "https://payhip.com/b/adoxp",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Payhip",
+          "role": "free_sample",
+          "url": "https://payhip.com/b/T8y21",
+          "price_usd": 0
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "main",
+          "url": "https://ko-fi.com/s/6d9a323f21",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "free_sample",
+          "url": "https://ko-fi.com/s/cad5aea1bf",
+          "price_usd": 0
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "단비랩 채널 공개 기록(CHANNELS_AND_URLS.md); Gumroad 페이지 HTTP 200·og:title·US$12.99 실측(2026-12-27); Payhip·Ko-fi 공개 확인(2026-12-26); 도판 출처 Rijksmuseum PDM 77 + The Met CC0 3",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Webtoon, web-novel and romance-fantasy writers checking 18th-century Rococo costume detail",
+        "Illustrators and costume designers working with historical fashion",
+        "English-reading art and dress-history enthusiasts"
+      ],
+      "not_for_en": [
+        "Readers who want a short beginner overview",
+        "Readers who need Korean commentary only (use the Korean edition, KRW 14,000)"
+      ],
+      "format_en": "PDF · B5 · 201 pages · 16.79 MiB · fully English",
+      "contents_en": [
+        "80 plates (pp. 20–179): full-size plate on the left, two detail crops, caption and 5-colour HEX palette on the right",
+        "14 landscape plates as ARCHIVE SHEETS (left · centre · right detail strips, 5-colour palette, notes)",
+        "Period notes (pp. 10–19): 1720–30s, 1770s and 1780s compared; fashion journals, printmakers, year map and timeline",
+        "60-term costume glossary (pp. 180–187) · five quick indexes (pp. 188–192)",
+        "Source & licence ledger for all 80 plates (pp. 195–200) · licence notice & AI disclosure (pp. 5–7, 201)"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability) · B5 portrait · tablet, PC or phone",
+      "license_summary_en": "The 80 source plates are public domain (Rijksmuseum PDM 1.0 ×77, The Met CC0 1.0 ×3). Danbi Lab claims only the selection, crops, English commentary, colour readings, index and layout. Use the plates and commentary as reference for personal or commercial work (including adaptation and tracing); do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-en-menswear-80",
+      "name": "귀족 남성복의 시대 (영문판)",
+      "name_en": "The Age of Aristocratic Menswear — 80 Hand-Coloured Plates (1778–1854) · 200-Page Annotated PDF",
+      "short_en": "The Age of Aristocratic Menswear",
+      "category": "reference-en",
+      "category_label": "영문 고증 도록",
+      "category_label_en": "Reference Editions · English",
+      "language": "en",
+      "summary": "1778–1854 귀족 남성복 도판 80점 · 로코코 25·리젠시 30·빅토리아 전기 25 · B5 200쪽",
+      "summary_en": "80 hand-coloured menswear plates (1778–1854): Rococo 25, Regency 30, Early Victorian 25 — 200-page annotated English PDF.",
+      "audience": [
+        "로판·웹툰 작가의 귀족 남주 의상(테일코트·조끼·크라바트·모자) 고증",
+        "남성복 테일러·복식사 연구자·일러스트레이터",
+        "리젠시·빅토리아 시대 배경 창작자"
+      ],
+      "not_for": [
+        "여성복 도판을 찾는 분 (로코코·빅토리아 에디션)",
+        "한국어 해설만 필요한 분 (국내판 《귀족 남성복의 시대》 14,000원)"
+      ],
+      "format": "PDF · B5 182×257mm · 200쪽 · 17.10 MiB · 영문 전면판",
+      "contents": [
+        "도판 80점 (pp. 20–179): 왼쪽 초대형 원판 + 오른쪽 확대 2컷·캡션·5색 HEX 팔레트",
+        "가로형 6점은 ARCHIVE SHEET(좌·중·우 디테일 3컷 + 해설)",
+        "시대 노트(pp. 10–19): 1778–1854 한눈에 보기, 로코코 25·리젠시 30·빅토리아 전기 25, 패션 저널",
+        "60개 의상 용어사전(pp. 180–187) · 빠른 색인(pp. 188–191)",
+        "도판 80점 출처·라이선스 대장(pp. 194–199) · 라이선스 고지·AI 공개(pp. 5–7, 200)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability 등) · B5 세로 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판 80점은 퍼블릭 도메인(Rijksmuseum PDM 1.0 72점 + The Met CC0 1.0 8점) 원본 스캔이며, 단비랩은 선별·편집·영문 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": null,
+      "price_usd": 12.99,
+      "price_display": "US$12.99 · 4쪽 무료 샘플 $0+",
+      "price_display_en": "US$12.99 · 4-page free sample $0+",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/aristocratic-menswear-reference-edition",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Gumroad",
+          "role": "free_sample",
+          "url": "https://3511470888771.gumroad.com/l/aristocratic-menswear-reference-edition-free-sample",
+          "price_usd": 0
+        },
+        {
+          "channel": "Payhip",
+          "role": "main",
+          "url": "https://payhip.com/b/O0zo3",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Payhip",
+          "role": "free_sample",
+          "url": "https://payhip.com/b/Scfn9",
+          "price_usd": 0
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "main",
+          "url": "https://ko-fi.com/s/2941e46796",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "free_sample",
+          "url": "https://ko-fi.com/s/b5dda769bb",
+          "price_usd": 0
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "단비랩 채널 공개 기록(CHANNELS_AND_URLS.md); Gumroad 페이지 HTTP 200·og:title·US$12.99 실측(2026-12-27); Payhip·Ko-fi 공개 확인(2026-12-26); 도판 출처 Rijksmuseum PDM 72 + The Met CC0 8",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Romance-fantasy and webtoon writers checking aristocratic menswear (tailcoat, waistcoat, cravat, hats)",
+        "Tailors, dress historians and illustrators",
+        "Creators working with Regency and early Victorian settings"
+      ],
+      "not_for_en": [
+        "Readers looking for women's fashion plates (see the Rococo or Victorian editions)",
+        "Readers who need Korean commentary only (use the Korean edition, KRW 14,000)"
+      ],
+      "format_en": "PDF · B5 182×257 mm · 200 pages · 17.10 MiB · fully English",
+      "contents_en": [
+        "80 plates (pp. 20–179): full-size plate on the left; two detail crops, caption and 5-colour HEX palette on the right",
+        "6 landscape plates as ARCHIVE SHEETS",
+        "Period notes (pp. 10–19): 1778–1854 at a glance — Rococo 25, Regency 30, Early Victorian 25; fashion journals",
+        "60-term costume glossary (pp. 180–187) · quick index (pp. 188–191)",
+        "Source & licence ledger for all 80 plates (pp. 194–199) · licence notice & AI disclosure (pp. 5–7, 200)"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability) · B5 portrait · tablet, PC or phone",
+      "license_summary_en": "The 80 source plates are public domain (Rijksmuseum PDM 1.0 ×72, The Met CC0 1.0 ×8). Danbi Lab claims only the selection, crops, English commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-en-victorian-80",
+      "name": "빅토리아 패션 고증 레퍼런스 에디션 (영문판)",
+      "name_en": "Victorian Historical Reference Edition — 80 Hand-Coloured Plates (1830–1859) · 201-Page Annotated PDF",
+      "short_en": "Victorian Historical Reference Edition",
+      "category": "reference-en",
+      "category_label": "영문 고증 도록",
+      "category_label_en": "Reference Editions · English",
+      "language": "en",
+      "summary": "1830–1859 빅토리아 전기 패션 도판 80점 · 양면 펼침 · B5 201쪽 (v2.1 아치 제거 개정판)",
+      "summary_en": "80 hand-coloured fashion plates (1830–1859), one plate per two-page spread — 201-page annotated English PDF (v2.1).",
+      "audience": [
+        "로판·웹툰·웹소설 작가의 1830~1850년대 의상(지고 소매→크리놀린) 고증",
+        "빅토리아 시대 배경의 일러스트레이터·의상 디자이너",
+        "영어로 읽는 복식사 레퍼런스를 찾는 독자"
+      ],
+      "not_for": [
+        "빅토리아 후기(1870~1900)만 찾는 분",
+        "한국어 해설만 필요한 분 (국내판 《빅토리아 고증 레퍼런스 에디션》 v2.1 14,000원)"
+      ],
+      "format": "PDF · B5 182×257mm · 201쪽 · 18.11 MiB · 영문 전면판",
+      "contents": [
+        "도판 80점 (pp. 20–179): 왼쪽 초대형 원판 + 오른쪽 확대 2컷·캡션·5색 HEX 팔레트",
+        "가로형 8점은 ARCHIVE SHEET(03·13·30·44·48·49·54·80)",
+        "시대 노트(pp. 10–19): 1830s·1840s·1850s 비교, 패션 저널·판화가",
+        "60개 의상 용어사전(pp. 180–187) · 빠른 색인(pp. 188–192)",
+        "도판 80점 출처·라이선스 대장(pp. 195–200) · 라이선스 고지·AI 공개(pp. 5–7, 201)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability 등) · B5 세로 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판 80점은 퍼블릭 도메인(Rijksmuseum PDM 1.0 75점 + The Met CC0 1.0 5점) 원본 스캔이며, 단비랩은 선별·편집·영문 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": null,
+      "price_usd": 12.99,
+      "price_display": "US$12.99 · 4쪽 무료 샘플 $0+",
+      "price_display_en": "US$12.99 · 4-page free sample $0+",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/victorian-historical-reference-edition",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Gumroad",
+          "role": "free_sample",
+          "url": "https://3511470888771.gumroad.com/l/victorian-historical-reference-edition-free-sample",
+          "price_usd": 0
+        },
+        {
+          "channel": "Payhip",
+          "role": "main",
+          "url": "https://payhip.com/b/eELWz",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Payhip",
+          "role": "free_sample",
+          "url": "https://payhip.com/b/2XbEP",
+          "price_usd": 0
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "main",
+          "url": "https://ko-fi.com/s/75896304ea",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "free_sample",
+          "url": "https://ko-fi.com/s/b3e623e2b3",
+          "price_usd": 0
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "단비랩 채널 공개 기록(CHANNELS_AND_URLS.md); Gumroad 페이지 HTTP 200·og:title·US$12.99 실측(2026-12-27); Payhip·Ko-fi 공개 확인(2026-12-26); 도판 출처 Rijksmuseum PDM 75 + The Met CC0 5; v2.1 아치 제거 개정판",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Writers checking 1830s–1850s dress (gigot sleeves to crinoline) for romance fantasy, webtoons and novels",
+        "Illustrators and costume designers with Victorian-period settings",
+        "English-reading dress-history enthusiasts"
+      ],
+      "not_for_en": [
+        "Readers looking for late-Victorian (1870–1900) plates only",
+        "Readers who need Korean commentary only (use the Korean edition, KRW 14,000)"
+      ],
+      "format_en": "PDF · B5 182×257 mm · 201 pages · 18.11 MiB · fully English",
+      "contents_en": [
+        "80 plates (pp. 20–179): full-size plate on the left; two detail crops, caption and 5-colour HEX palette on the right",
+        "8 landscape plates as ARCHIVE SHEETS (plates 03, 13, 30, 44, 48, 49, 54, 80)",
+        "Period notes (pp. 10–19): 1830s, 1840s and 1850s compared; fashion journals and printmakers",
+        "60-term costume glossary (pp. 180–187) · quick index (pp. 188–192)",
+        "Source & licence ledger for all 80 plates (pp. 195–200) · licence notice & AI disclosure (pp. 5–7, 201)"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability) · B5 portrait · tablet, PC or phone",
+      "license_summary_en": "The 80 source plates are public domain (Rijksmuseum PDM 1.0 ×75, The Met CC0 1.0 ×5). Danbi Lab claims only the selection, crops, English commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-en-joseon-60",
+      "name": "조선 궁중 대례복과 장신구 (영문판)",
+      "name_en": "Joseon Royal Court Attire & Ornaments — 60 Artifacts from the National Palace Museum of Korea · 159-Page Annotated PDF",
+      "short_en": "Joseon Royal Court Attire & Ornaments",
+      "category": "reference-en",
+      "category_label": "영문 고증 도록",
+      "category_label_en": "Reference Editions · English",
+      "language": "en",
+      "summary": "국립고궁박물관 유물 60점(대례복·원삼·당의·족두리·비녀·노리개) · B5 159쪽 영문판",
+      "summary_en": "60 Joseon royal-court artifacts from the National Palace Museum of Korea (jeogui, wonsam, dangui, jokduri, binyeo, norigae) — 159-page English PDF.",
+      "audience": [
+        "조선·한국 궁중 배경 웹툰·웹소설·로판 작가",
+        "한복·전통 복식을 다루는 일러스트레이터·디자이너",
+        "영어로 읽는 한국 복식사 레퍼런스를 찾는 해외 창작자"
+      ],
+      "not_for": [
+        "조선 일상복(생활 한복)을 찾는 분 (대례복·장신구 초근접만 수록)",
+        "한국어 해설을 원하는 분 (국내판 《조선 궁중 대례복과 장신구》 14,000원)"
+      ],
+      "format": "PDF · B5 176×250mm · 159쪽 · 18.73 MiB · 영문 전면판",
+      "contents": [
+        "유물 60점 JR01–JR60 (pp. 20–139): 대례복·원삼·당의·후수·흉배·족두리·떨잠·비녀·노리개·쌍지환",
+        "가로형 33점은 ARCHIVE SHEET + 세로형 27점 풀페이지 · 확대 120컷",
+        "카테고리 노트(pp. 10–19): 1740–2015 연표, 8개 분류 해설",
+        "60개 복식 용어사전(pp. 140–147) · 빠른 색인(pp. 148–152)",
+        "출처·라이선스 대장(pp. 155–158, KOGL Type 1) · 비제휴 고지 · AI 공개(pp. 5–7, 159)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability 등) · B5 세로 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 유물 사진 60점은 국립고궁박물관 공공누리 제1유형(출처 표시)이며, 각 유물 페이지와 출처 대장에 출처가 표기됩니다. 상업적 이용·변형 가능(출처 표시 조건), PDF 자체의 재판매·재배포는 금지. 국립고궁박물관과 제휴·후원 관계가 없습니다.",
+      "price_krw": null,
+      "price_usd": 12.99,
+      "price_display": "US$12.99 · 4쪽 무료 샘플 $0+",
+      "price_display_en": "US$12.99 · 4-page free sample $0+",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/joseon-royal-court-attire-ornaments",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Gumroad",
+          "role": "free_sample",
+          "url": "https://3511470888771.gumroad.com/l/joseon-royal-court-attire-ornaments-free-sample",
+          "price_usd": 0
+        },
+        {
+          "channel": "Payhip",
+          "role": "main",
+          "url": "https://payhip.com/b/X83n5",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Payhip",
+          "role": "free_sample",
+          "url": "https://payhip.com/b/3L8gC",
+          "price_usd": 0
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "main",
+          "url": "https://ko-fi.com/s/fa97cc02fc",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "free_sample",
+          "url": "https://ko-fi.com/s/a738fd2cdf",
+          "price_usd": 0
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "단비랩 채널 공개 기록(CHANNELS_AND_URLS.md); Gumroad 페이지 HTTP 200·og:title·US$12.99 실측(2026-12-27); Payhip·Ko-fi 공개 확인(2026-12-26); Gumroad 공개 2026-12-26 23:46 KST; 원본 국립고궁박물관 공공누리 제1유형 60점",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Webtoon, web-novel and romance-fantasy creators with Joseon-era Korean court settings",
+        "Illustrators and designers working with hanbok and traditional Korean costume",
+        "English-reading creators looking for Korean dress-history references"
+      ],
+      "not_for_en": [
+        "Readers looking for everyday Joseon clothing (this book covers ceremonial dress and ornaments only)",
+        "Readers who need Korean commentary (use the Korean edition, KRW 14,000)"
+      ],
+      "format_en": "PDF · B5 176×250 mm · 159 pages · 18.73 MiB · fully English",
+      "contents_en": [
+        "60 artifacts JR01–JR60 (pp. 20–139): jeogui, wonsam, dangui, husu, rank badges, jokduri, tteoljam, binyeo, norigae, twin rings",
+        "33 landscape pieces as ARCHIVE SHEETS + 27 portrait plates full-page · 120 detail crops",
+        "Category notes (pp. 10–19): 1740–2015 timeline and 8 category notes",
+        "60-term costume glossary (pp. 140–147) · quick index (pp. 148–152)",
+        "Source & licence ledger (pp. 155–158, KOGL Type 1) · non-affiliation notice · AI disclosure (pp. 5–7, 159)"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability) · B5 portrait · tablet, PC or phone",
+      "license_summary_en": "The 60 artifact photographs are held by the National Palace Museum of Korea and published under Korea Open Government License Type 1 (Attribution). Free to use commercially and to adapt with the credit line given on each page; do not resell or redistribute the PDF itself. Not affiliated with or endorsed by the museum."
+    },
+    {
+      "id": "ref-en-celestial-60",
+      "name": "천상의 지도와 황금시대 해도 (영문판)",
+      "name_en": "Celestial Maps & Golden Age Sea Charts — 60 Hand-Coloured Plates (1631–1810) · 156-Page Annotated PDF",
+      "short_en": "Celestial Maps & Golden Age Sea Charts",
+      "category": "reference-en",
+      "category_label": "영문 고증 도록",
+      "category_label_en": "Reference Editions · English",
+      "language": "en",
+      "summary": "1631–1810 서양 천체도·고지도 60점 · B5 가로형 156쪽 영문 해설 도록",
+      "summary_en": "60 hand-coloured celestial maps and sea charts (1631–1810) — 156-page annotated English PDF, B5 landscape.",
+      "audience": [
+        "별자리·천체도·고지도 감성을 쓰는 웹툰·일러스트·디자이너",
+        "지도·천문학·항해사 역사를 좋아하는 독자",
+        "인테리어·포스터 레퍼런스를 찾는 크리에이터"
+      ],
+      "not_for": [
+        "현대 지도·여행 지도를 찾는 분",
+        "한국어 해설만 필요한 분 (국내판 《천상의 지도와 황금시대 해도》 14,000원)"
+      ],
+      "format": "PDF · B5 가로형 250×176mm · 156쪽 · 19.37 MiB · 영문 전면판",
+      "contents": [
+        "도판 60점 (pp. 18–137): 5개 분류 — 우주론·천체 12, 천구·별자리 18, 해도·항해 外",
+        "왼쪽 초대형 원판(긴 변 최대 223mm) + 오른쪽 확대 2컷·캡션 (총 135컷)",
+        "앞부분(pp. 1–17): 읽는 법, 라이선스 고지, AI 공개, 도판 검증, 통계, 1631–1810 연표, 썸네일 색인",
+        "63개 용어사전(pp. 138–142) · 빠른 색인(pp. 143–147)",
+        "출처·라이선스 대장(pp. 150–155) · 라이선스 고지·AI 공개(pp. 5–7, 156)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability 등) · B5 가로형 · 태블릿·PC",
+      "license_summary": "원본 도판 60점은 퍼블릭 도메인·공개 허용 자료(Library of Congress 20점 + Rijksmuseum 40점)이며, 단비랩은 선별·편집·영문 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스로 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": null,
+      "price_usd": 12.99,
+      "price_display": "US$12.99 · 4쪽 무료 샘플 $0+",
+      "price_display_en": "US$12.99 · 4-page free sample $0+",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/celestial-maps-reference-edition",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Gumroad",
+          "role": "free_sample",
+          "url": "https://3511470888771.gumroad.com/l/celestial-maps-reference-edition-free-sample",
+          "price_usd": 0
+        },
+        {
+          "channel": "Payhip",
+          "role": "main",
+          "url": "https://payhip.com/b/Lflkw",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Payhip",
+          "role": "free_sample",
+          "url": "https://payhip.com/b/pSbOx",
+          "price_usd": 0
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "main",
+          "url": "https://ko-fi.com/s/b45ae71eb2",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "free_sample",
+          "url": "https://ko-fi.com/s/37b176baf9",
+          "price_usd": 0
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "단비랩 채널 공개 기록(CHANNELS_AND_URLS.md); Gumroad 페이지 HTTP 200·og:title·US$12.99 실측(2026-12-27); Payhip·Ko-fi 공개 확인(2026-12-26); 도판 출처 Library of Congress 20 + Rijksmuseum 40",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Illustrators and designers using star-chart, celestial-atlas or antique-map imagery",
+        "Readers interested in cartography, astronomy and maritime history",
+        "Creators looking for interior or poster references"
+      ],
+      "not_for_en": [
+        "Readers looking for modern or travel maps",
+        "Readers who need Korean commentary only (use the Korean edition, KRW 14,000)"
+      ],
+      "format_en": "PDF · B5 landscape 250×176 mm · 156 pages · 19.37 MiB · fully English",
+      "contents_en": [
+        "60 plates (pp. 18–137) in 5 categories — cosmography & the heavens 12, celestial spheres & constellations 18, sea charts and more",
+        "Full-size plate on the left (long side up to 223 mm); two detail crops and caption on the right (135 crops in all)",
+        "Front matter (pp. 1–17): how to read a spread, licence, AI disclosure, plate verification, statistics, timeline 1631–1810, thumbnail index",
+        "63-term glossary (pp. 138–142) · quick index (pp. 143–147)",
+        "Source & licence ledger (pp. 150–155) · licence notice & AI disclosure (pp. 5–7, 156)"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability) · B5 landscape · tablet or PC",
+      "license_summary_en": "The 60 source plates are public-domain or openly licensed (Library of Congress ×20, Rijksmuseum ×40). Danbi Lab claims only the selection, crops, English commentary, colour readings, index and layout. Free to use as reference; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-en-arch-ornament-80",
+      "name": "유럽 궁전의 천장과 몰딩 (영문판)",
+      "name_en": "Ceilings & Mouldings of European Palaces — 80 Plates of Architectural Ornament (4th–20th c.) · 201-Page Annotated PDF",
+      "short_en": "Ceilings & Mouldings of European Palaces",
+      "category": "reference-en",
+      "category_label": "영문 고증 도록",
+      "category_label_en": "Reference Editions · English",
+      "language": "en",
+      "summary": "4세기~20세기 초 유럽 궁전 천장화·몰딩·기둥·철제 대문·스테인드글라스 80점 · 201쪽",
+      "summary_en": "80 plates of European palace ceilings, mouldings, columns, wrought iron and stained glass (4th–early 20th c.) — 201-page English PDF.",
+      "audience": [
+        "판타지 궁전·저택 배경을 그리는 웹툰·콘셉트 아티스트",
+        "인테리어·건축 장식 디자이너, 건축 전공자",
+        "오너먼트·패턴 레퍼런스를 모으는 크리에이터"
+      ],
+      "not_for": [
+        "현대 건축 도면·시공 실무서를 찾는 분",
+        "한국어 해설만 필요한 분 (국내판 《유럽 궁전의 천장과 몰딩》 14,000원)"
+      ],
+      "format": "PDF · B5 176×250mm · 201쪽 · 17.80 MiB · 영문 전면판",
+      "contents": [
+        "도판 80점 (pp. 20–179): 천장화·몰딩·기둥·철제 대문·스테인드글라스·보아즈리·델프트 타일",
+        "가로형 35점은 ARCHIVE SHEET(좌·중·우 디테일 3컷 + 해설)",
+        "시대 노트(pp. 10–19): 고대·중세 → 르네상스·바로크 → 18세기~20세기 초",
+        "60개 건축 장식 용어사전(pp. 180–187) · 빠른 색인(pp. 188–192)",
+        "출처·라이선스 대장(pp. 195–200) · 라이선스 고지·AI 공개(pp. 5–7, 201)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability 등) · B5 세로 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판 80점은 공개 허용 자료(The Met CC0 1.0 42점 + Rijksmuseum PDM 1.0 23점 + Cleveland Museum of Art CC0 13점 + Art Institute of Chicago CC0 2점)이며, 단비랩은 선별·편집·영문 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": null,
+      "price_usd": 12.99,
+      "price_display": "US$12.99 · 4쪽 무료 샘플 $0+",
+      "price_display_en": "US$12.99 · 4-page free sample $0+",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/ceilings-and-mouldings-of-european-palaces",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Gumroad",
+          "role": "free_sample",
+          "url": "https://3511470888771.gumroad.com/l/ceilings-and-mouldings-of-european-palaces-free-sample",
+          "price_usd": 0
+        },
+        {
+          "channel": "Payhip",
+          "role": "main",
+          "url": "https://payhip.com/b/bRV2C",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Payhip",
+          "role": "free_sample",
+          "url": "https://payhip.com/b/rPqvI",
+          "price_usd": 0
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "main",
+          "url": "https://ko-fi.com/s/aa6382e85f",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "free_sample",
+          "url": "https://ko-fi.com/s/42b2e5f18c",
+          "price_usd": 0
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "단비랩 채널 공개 기록(CHANNELS_AND_URLS.md); Gumroad 공개·검증 2026-12-27 00:07 KST(HTTP 200·og:title·US$12.99·파일 MD5 일치); Payhip·Ko-fi 공개 확인 2026-12-26 07:39 KST; 도판 출처 The Met 42·Rijksmuseum 23·CMA 13·AIC 2",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Webtoon and concept artists drawing fantasy palaces and manors",
+        "Interior and architectural ornament designers, architecture students",
+        "Creators collecting ornament and pattern references"
+      ],
+      "not_for_en": [
+        "Readers looking for modern architectural drawings or construction manuals",
+        "Readers who need Korean commentary only (use the Korean edition, KRW 14,000)"
+      ],
+      "format_en": "PDF · B5 176×250 mm · 201 pages · 17.80 MiB · fully English",
+      "contents_en": [
+        "80 plates (pp. 20–179): ceiling painting, moulding, columns, wrought iron, stained glass, boiserie, delft tile",
+        "35 landscape plates as ARCHIVE SHEETS",
+        "Period notes (pp. 10–19): ancient & medieval → Renaissance & Baroque → 18th c. to early 20th c.",
+        "60-term architectural glossary (pp. 180–187) · quick index (pp. 188–192)",
+        "Source & licence ledger (pp. 195–200) · licence notice & AI disclosure (pp. 5–7, 201)"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability) · B5 portrait · tablet, PC or phone",
+      "license_summary_en": "The 80 source plates are openly licensed (The Met CC0 1.0 ×42, Rijksmuseum PDM 1.0 ×23, Cleveland Museum of Art CC0 ×13, Art Institute of Chicago CC0 ×2). Danbi Lab claims only the selection, crops, English commentary, colour readings, index and layout. Free to use as reference; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-en-ancient-jewelry-80",
+      "name": "황금과 신들의 보석함 — 고대 장신구 (영문판)",
+      "name_en": "The Golden Casket of Gods — 80 Ancient Egyptian, Greek, Etruscan & Roman Jewels · 200-Page Annotated PDF",
+      "short_en": "The Golden Casket of Gods",
+      "category": "reference-en",
+      "category_label": "영문 고증 도록",
+      "category_label_en": "Reference Editions · English",
+      "language": "en",
+      "summary": "고대 이집트 27 · 그리스·에트루리아 27 · 로마 26 장신구 80점 · B5 200쪽 영문 도록",
+      "summary_en": "80 ancient jewels — Egypt 27, Greece & Etruria 27, Rome 26 (BC 1887–AD 5th c.) — 200-page annotated English PDF.",
+      "audience": [
+        "고대 배경 판타지·로판·웹툰 작가의 보석·장신구 고증",
+        "주얼리 디자이너, 고고학·고대 미술 애호가",
+        "장신구 일러스트 레퍼런스를 찾는 크리에이터"
+      ],
+      "not_for": [
+        "현대 주얼리 제작 기법서를 찾는 분",
+        "한국어 해설만 필요한 분 (국내판 《황금과 신들의 보석함》 14,000원)"
+      ],
+      "format": "PDF · B5 · 200쪽 · 17.72 MiB · 영문 전면판",
+      "contents": [
+        "도판 80점 (BC 1887–AD 5세기, pp. 20–179): 이집트 27 · 그리스·에트루리아 27 · 로마 26",
+        "가로형 51점은 ARCHIVE SHEET(좌·중·우 디테일 3컷 + 5색 HEX 팔레트 + 해설)",
+        "시대 노트(pp. 10–19): 3천 년 한눈에 보기, 재료, 금세공 기법 6종, 유적·출토지",
+        "60개 장신구 용어사전(pp. 180–187) · 빠른 색인(pp. 188–191)",
+        "출처·라이선스 대장(pp. 194–199, 전원 CC0 1.0) · 라이선스 고지·AI 공개(pp. 5–7, 200)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability 등) · B5 세로 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판 80점은 CC0 1.0 공개 자료(The Met Open Access 71점 + Cleveland Museum of Art 9점)의 박물관 원본 사진이며, 단비랩은 선별·편집·영문 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": null,
+      "price_usd": 12.99,
+      "price_display": "US$12.99 · 4쪽 무료 샘플 $0+",
+      "price_display_en": "US$12.99 · 4-page free sample $0+",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/ancient-jewelry-reference-edition",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Gumroad",
+          "role": "free_sample",
+          "url": "https://3511470888771.gumroad.com/l/ancient-jewelry-reference-edition-free-sample",
+          "price_usd": 0
+        },
+        {
+          "channel": "Payhip",
+          "role": "main",
+          "url": "https://payhip.com/b/tKIdH",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Payhip",
+          "role": "free_sample",
+          "url": "https://payhip.com/b/9EaB2",
+          "price_usd": 0
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "main",
+          "url": "https://ko-fi.com/s/dd9c0aa131",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Ko-fi",
+          "role": "free_sample",
+          "url": "https://ko-fi.com/s/06e8640671",
+          "price_usd": 0
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "단비랩 채널 공개 기록(CHANNELS_AND_URLS.md); Gumroad 페이지 HTTP 200·og:title·US$12.99 실측(2026-12-27); Payhip·Ko-fi 공개 확인(2026-12-26); 도판 출처 The Met CC0 71 + Cleveland CC0 9",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Fantasy and romance-fantasy writers checking ancient jewellery details",
+        "Jewellery designers, archaeology and ancient-art enthusiasts",
+        "Illustrators looking for jewellery reference"
+      ],
+      "not_for_en": [
+        "Readers looking for modern jewellery-making manuals",
+        "Readers who need Korean commentary only (use the Korean edition, KRW 14,000)"
+      ],
+      "format_en": "PDF · B5 · 200 pages · 17.72 MiB · fully English",
+      "contents_en": [
+        "80 plates (BC 1887–AD 5th c., pp. 20–179): Egypt 27 · Greece & Etruria 27 · Rome 26",
+        "51 landscape plates as ARCHIVE SHEETS (three detail strips, 5-colour HEX palette, notes)",
+        "Three thousand years at a glance (pp. 10–19): materials, six goldsmithing techniques, collections and finds",
+        "60-term jewellery glossary (pp. 180–187) · quick index (pp. 188–191)",
+        "Source & licence ledger (pp. 194–199, all CC0 1.0) · licence notice & AI disclosure (pp. 5–7, 200)"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability) · B5 portrait · tablet, PC or phone",
+      "license_summary_en": "The 80 source plates are museum photographs released under CC0 1.0 (The Met Open Access ×71, Cleveland Museum of Art ×9). Danbi Lab claims only the selection, crops, English commentary, colour readings, index and layout. Free to use as reference; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-victorian-80",
+      "name": "빅토리아 고증 레퍼런스 에디션 (v2.1)",
+      "name_en": "Victorian Historical Reference Edition — Korean Edition (v2.1)",
+      "short_en": "Victorian Reference Edition (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "1830–1859 빅토리아 전기 패션 도판 80점 · 양면 펼침 · 큰 글씨 해설 · B5 201쪽",
+      "summary_en": "80 Victorian fashion plates (1830–1859), two-page spreads, big-type Korean commentary — 201 pages, B5.",
+      "audience": [
+        "로맨스 판타지·웹툰·웹소설 작가의 1830~1850년대 의상 고증",
+        "빅토리아 시대 일러스트레이터·복식사 애호가",
+        "박물관 원본 도판을 큰 그림으로 보고 싶은 독자"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 US$12.99)",
+        "빅토리아 후기(1870~1900)만 찾는 분"
+      ],
+      "format": "PDF · B5 · 201쪽 · 23.4 MB · 한국어",
+      "contents": [
+        "도판 80점 — 1도판 = 양면 2쪽 펼침(왼쪽 초대형 원판 + 오른쪽 확대 2컷·11.3pt 큰 글씨 해설)",
+        "가로형 8점은 ARCHIVE SHEET(좌·중·우 디테일 3컷 + 5색 HEX 팔레트 + 해설)",
+        "시대별 해설 노트 · 60개 의상 용어사전 · 빠른 색인 · 도판 80점 출처·라이선스 대장",
+        "PDF 북마크 125개 · 아치 제거 개정(v2.1) · Rijksmuseum PDM 75점 + The Met CC0 5점"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238542",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 201p · 23.4 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238542 판매개시(2026-12-26); 크몽 #990783 심사 중; 도판 출처 Rijksmuseum PDM 75 + The Met CC0 5",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Writers checking 1830s–1850s dress",
+        "Victorian-era illustrators and dress-history readers",
+        "Readers who want museum plates shown large"
+      ],
+      "not_for_en": [
+        "English-reading audiences (English edition, US$12.99)",
+        "Readers looking for late-Victorian plates only"
+      ],
+      "format_en": "PDF · B5 · 201 pages · 23.4 MB · Korean",
+      "contents_en": [
+        "80 plates, one per two-page spread (full-size plate left; 2 detail crops + 11.3 pt commentary right)",
+        "8 landscape plates as ARCHIVE SHEETS with 5-colour HEX palette",
+        "Period notes · 60-term costume glossary · quick index · source & licence ledger for all 80 plates",
+        "125 PDF bookmarks · v2.1 revision (no arch frames) · Rijksmuseum PDM 75 + The Met CC0 5"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-rococo-80",
+      "name": "로코코 고증 레퍼런스 에디션",
+      "name_en": "Rococo Fashion Reference Edition — Korean Edition",
+      "short_en": "Rococo Reference Edition (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "1726–1789 로코코 패션 도판 80점 · 타이트 크롭 양면 펼침 · B5 201쪽",
+      "summary_en": "80 Rococo fashion plates (1726–1789), tight-crop two-page spreads, big-type Korean commentary — 201 pages.",
+      "audience": [
+        "로맨스 판타지·웹툰·웹소설 작가의 18세기 로코코 의상 고증",
+        "로코코 드레스·푸프 헤어를 그리는 일러스트레이터",
+        "박물관 원본 도판을 큰 그림으로 보고 싶은 독자"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 US$12.99)",
+        "귀족 남성복만 찾는 분 (《귀족 남성복의 시대》) "
+      ],
+      "format": "PDF · B5 · 201쪽 · 22.0 MB · 한국어",
+      "contents": [
+        "도판 80점 — 1도판 = 양면 2쪽 펼침(타이트 크롭 · 왼쪽 초대형 원판 + 오른쪽 확대 2컷·11.3pt 큰 글씨 해설)",
+        "가로형 14점은 ARCHIVE SHEET(좌·중·우 디테일 3컷 + 5색 HEX 팔레트 + 해설)",
+        "시대별 해설 노트 · 60개 의상 용어사전 · 빠른 색인 · 도판 80점 출처·라이선스 대장",
+        "Rijksmuseum PDM 77점 + The Met CC0 3점 · 지면 채움률 83.3% 타이트 크롭"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238598",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 201p · 22.0 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238598 판매개시(2026-12-26); 크몽 #991353 심사 중; 도판 출처 Rijksmuseum PDM 77 + The Met CC0 3",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Writers checking 18th-century Rococo dress",
+        "Illustrators drawing Rococo gowns and pouf hairstyles",
+        "Readers who want museum plates shown large"
+      ],
+      "not_for_en": [
+        "English-reading audiences (English edition, US$12.99)",
+        "Readers looking for menswear only (see The Age of Aristocratic Menswear)"
+      ],
+      "format_en": "PDF · B5 · 201 pages · 22.0 MB · Korean",
+      "contents_en": [
+        "80 plates, one per two-page spread (tight crop; full-size plate left, 2 detail crops + commentary right)",
+        "14 landscape plates as ARCHIVE SHEETS with 5-colour HEX palette",
+        "Period notes · 60-term costume glossary · quick index · source & licence ledger for all 80 plates",
+        "Rijksmuseum PDM 77 + The Met CC0 3 · tight crops filling 83.3% of the page"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-menswear-80",
+      "name": "귀족 남성복의 시대",
+      "name_en": "The Age of Aristocratic Menswear — Korean Edition",
+      "short_en": "The Age of Aristocratic Menswear (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "1778–1854 귀족 남성복 도판 80점 · 로코코 25·리젠시 30·빅토리아 전기 25 · B5 200쪽",
+      "summary_en": "80 menswear plates (1778–1854): Rococo 25, Regency 30, Early Victorian 25 — 200-page Korean edition.",
+      "audience": [
+        "로판·웹툰 작가의 귀족 남주 의상 고증",
+        "남성복 테일러·복식사 애호가, 일러스트레이터",
+        "리젠시·빅토리아 시대 배경 창작자"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 US$12.99)",
+        "여성복 도판을 찾는 분 (로코코·빅토리아 에디션)"
+      ],
+      "format": "PDF · B5 · 200쪽 · 23.0 MB · 한국어",
+      "contents": [
+        "도판 80점 — 1도판 = 양면 2쪽 펼침(타이트 크롭 · 왼쪽 초대형 원판 + 오른쪽 확대 2컷·11pt 큰 글씨 해설)",
+        "가로형 6점은 ARCHIVE SHEET · 시대 구성: 로코코 25 · 리젠시 30 · 빅토리아 전기 25",
+        "시대별 해설 노트 · 60개 의상 용어사전 · 빠른 색인 · 도판 80점 출처·라이선스 대장",
+        "Rijksmuseum PDM 72점 + The Met CC0 8점"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238606",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 200p · 23.0 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238606 판매개시(2026-12-26); 크몽 #991419 심사 중; 도판 출처 Rijksmuseum PDM 72 + The Met CC0 8",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Romance-fantasy and webtoon writers checking aristocratic menswear",
+        "Tailors, dress historians and illustrators",
+        "Creators with Regency and early Victorian settings"
+      ],
+      "not_for_en": [
+        "English-reading audiences (English edition, US$12.99)",
+        "Readers looking for women's fashion plates"
+      ],
+      "format_en": "PDF · B5 · 200 pages · 23.0 MB · Korean",
+      "contents_en": [
+        "80 plates, one per two-page spread (tight crop; full-size plate left, 2 detail crops + commentary right)",
+        "6 landscape plates as ARCHIVE SHEETS · Rococo 25, Regency 30, Early Victorian 25",
+        "Period notes · 60-term costume glossary · quick index · source & licence ledger",
+        "Rijksmuseum PDM 72 + The Met CC0 8"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-joseon-60",
+      "name": "조선 궁중 대례복과 장신구",
+      "name_en": "Joseon Royal Court Attire & Ornaments — Korean Edition",
+      "short_en": "Joseon Royal Court Attire & Ornaments (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "국립고궁박물관 유물 60점(대례복·원삼·당의·족두리·비녀·노리개) · 양면 펼침 · B5 159쪽",
+      "summary_en": "60 Joseon royal-court artifacts from the National Palace Museum of Korea — 159-page Korean edition, B5.",
+      "audience": [
+        "조선·한국 궁중 배경 웹툰·웹소설·로판 작가",
+        "한복·전통 복식 일러스트레이터·디자이너",
+        "국립고궁박물관 유물을 큰 그림으로 보고 싶은 독자"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 US$12.99)",
+        "조선 일상복(생활 한복)을 찾는 분"
+      ],
+      "format": "PDF · B5 · 159쪽 · 19.1 MB · 한국어",
+      "contents": [
+        "유물 60점 — 1유물 = 양면 2쪽 펼침: 대례복 6 · 원삼 4 · 당의/보 16 · 족두리/동곳 5 · 비녀/떨잠 17 · 노리개/쌍지환 12",
+        "가로형 33점 ARCHIVE SHEET · 세로형 27점 풀페이지 · 확대 120컷 · 11.0pt 큰 글씨 해설",
+        "시대·분류 해설 노트 · 60개 복식 용어사전 · 빠른 색인 · 출처 대장(국립고궁박물관 공공누리 제1유형 60/60)",
+        "표기: 국립고궁박물관 소장 출처 138회 · 비제휴 고지 · AI 학습 금지 고지 · 연대 미상 36점 표기"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 유물 사진 60점은 국립고궁박물관 공공누리 제1유형(출처 표시)이며, 각 유물 페이지와 출처 대장에 출처가 표기됩니다. 상업적 이용·변형 가능(출처 표시 조건), PDF 자체의 재판매·재배포는 금지. 국립고궁박물관과 제휴·후원 관계가 없습니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238612",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 159p · 19.1 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238612 판매개시(2026-12-26); 크몽 #991442 심사 중; 원본 국립고궁박물관 공공누리 제1유형 60점",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Webtoon, web-novel and romance-fantasy creators with Joseon court settings",
+        "Hanbok and traditional-costume illustrators",
+        "Readers who want National Palace Museum artifacts shown large"
+      ],
+      "not_for_en": [
+        "English-reading audiences (English edition, US$12.99)",
+        "Readers looking for everyday Joseon clothing"
+      ],
+      "format_en": "PDF · B5 · 159 pages · 19.1 MB · Korean",
+      "contents_en": [
+        "60 artifacts, one per two-page spread: jeogui 6, wonsam 4, dangui/bo 16, jokduri/donggot 5, binyeo/tteoljam 17, norigae/twin rings 12",
+        "33 landscape pieces as ARCHIVE SHEETS · 27 portrait plates · 120 detail crops · 11.0 pt commentary",
+        "Category notes · 60-term costume glossary · quick index · source ledger (KOGL Type 1, 60/60)",
+        "National Palace Museum of Korea credit ×138 · non-affiliation notice · AI-training prohibition notice · 36 undated pieces marked"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "The 60 artifact photographs are held by the National Palace Museum of Korea and published under Korea Open Government License Type 1 (Attribution). Free to use commercially and to adapt with the credit line on each page; do not resell or redistribute the PDF itself. Not affiliated with or endorsed by the museum."
+    },
+    {
+      "id": "ref-ko-ancient-jewelry-80",
+      "name": "황금과 신들의 보석함 — 고대 장신구",
+      "name_en": "The Golden Casket of Gods — Korean Edition",
+      "short_en": "The Golden Casket of Gods (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "고대 이집트 27 · 그리스·에트루리아 27 · 로마 26 장신구 80점 · B5 200쪽",
+      "summary_en": "80 ancient jewels — Egypt 27, Greece & Etruria 27, Rome 26 — 200-page Korean edition.",
+      "audience": [
+        "고대 배경 판타지·로판·웹툰 작가",
+        "주얼리 디자이너, 고대 미술·고고학 애호가",
+        "장신구 일러스트 레퍼런스를 찾는 크리에이터"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 US$12.99)",
+        "현대 주얼리 제작 기법서를 찾는 분"
+      ],
+      "format": "PDF · B5 · 200쪽 · 18.1 MB · 한국어",
+      "contents": [
+        "도판 80점(BC 1887–AD 5세기) — 1도판 = 양면 2쪽 펼침: 이집트 27 · 그리스·에트루리아 27 · 로마 26",
+        "가로형 51점 ARCHIVE SHEET · 11.0pt 큰 글씨 해설 · 확대 2컷 · 5색 HEX 팔레트",
+        "시대·재료·기법 해설 노트 · 60개 장신구 용어사전 · 빠른 색인 · 출처·라이선스 대장(전원 CC0 1.0)",
+        "The Met Open Access CC0 71점 + Cleveland Museum of Art CC0 9점"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238641",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 200p · 18.1 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238641 판매개시(2026-12-26); 크몽 #991715 심사 중; 도판 출처 The Met CC0 71 + Cleveland CC0 9",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Fantasy and romance-fantasy writers with ancient settings",
+        "Jewellery designers and ancient-art enthusiasts",
+        "Illustrators looking for jewellery reference"
+      ],
+      "not_for_en": [
+        "English-reading audiences (English edition, US$12.99)",
+        "Readers looking for modern jewellery-making manuals"
+      ],
+      "format_en": "PDF · B5 · 200 pages · 18.1 MB · Korean",
+      "contents_en": [
+        "80 plates (BC 1887–AD 5th c.), one per two-page spread: Egypt 27, Greece & Etruria 27, Rome 26",
+        "51 landscape plates as ARCHIVE SHEETS · 11.0 pt commentary · 2 detail crops · 5-colour HEX palette",
+        "Materials and techniques notes · 60-term jewellery glossary · quick index · source & licence ledger (all CC0 1.0)",
+        "The Met Open Access CC0 71 + Cleveland Museum of Art CC0 9"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-celestial-60",
+      "name": "천상의 지도와 황금시대 해도 — 서양 천체도·고지도",
+      "name_en": "Celestial Maps & Golden Age Sea Charts — Korean Edition",
+      "short_en": "Celestial Maps & Sea Charts (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "1631–1810 서양 천체도·고지도 60점 · B5 가로형 156쪽",
+      "summary_en": "60 hand-coloured celestial maps and sea charts (1631–1810) — 156-page Korean edition, B5 landscape.",
+      "audience": [
+        "별자리 천구·황도 12궁·범선 시대 해도를 찾는 웹툰·일러스트 작가",
+        "지도·천문학·항해사 역사 애호가",
+        "인테리어·포스터 레퍼런스를 찾는 크리에이터"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 US$12.99)",
+        "현대 지도·여행 지도를 찾는 분"
+      ],
+      "format": "PDF · B5 가로형 · 156쪽 · 20.3 MB · 한국어",
+      "contents": [
+        "도판 60점 — 1도판 = 양면 2쪽 펼침: 별자리 천구·황도 12궁·범선 시대 해도·두 반구 세계 지도·도시 조감도",
+        "가로형 판형에 꽉 차게 · 검은 스캔 테두리 제거 · 라틴어 원제 정정 · 5색 HEX 팔레트·해설",
+        "시대·주제 해설 노트 · 용어사전 · 빠른 색인 · 출처·라이선스 대장",
+        "미국 의회도서관 20점(1708 Harmonia Macrocosmica 손채색 19 + 드 위트 세계 지도 1) + Rijksmuseum 40점"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238645",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 156p · 20.3 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238645 판매개시(2026-12-26); 크몽 #991893 심사 중; 도판 출처 Library of Congress 20 + Rijksmuseum 40",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Illustrators using star charts, zodiac and age-of-sail sea charts",
+        "Cartography, astronomy and maritime history enthusiasts",
+        "Creators looking for interior or poster references"
+      ],
+      "not_for_en": [
+        "English-reading audiences (English edition, US$12.99)",
+        "Readers looking for modern or travel maps"
+      ],
+      "format_en": "PDF · B5 landscape · 156 pages · 20.3 MB · Korean",
+      "contents_en": [
+        "60 plates, one per two-page spread: celestial spheres, zodiac, sea charts, double-hemisphere world maps, city views",
+        "Full-bleed landscape layout · scan borders removed · Latin titles corrected · 5-colour HEX palettes and commentary",
+        "Period notes · glossary · quick index · source & licence ledger",
+        "Library of Congress 20 (1708 Harmonia Macrocosmica ×19 + De Wit world map) + Rijksmuseum 40"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-arch-ornament-80",
+      "name": "유럽 궁전의 천장과 몰딩",
+      "name_en": "Ceilings & Mouldings of European Palaces — Korean Edition",
+      "short_en": "Ceilings & Mouldings of European Palaces (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "유럽 궁전 천장화·몰딩·기둥·철제 대문·스테인드글라스 80점 · B5 201쪽",
+      "summary_en": "80 plates of European palace ceilings, mouldings, columns, wrought iron and stained glass — 201-page Korean edition.",
+      "audience": [
+        "판타지 궁전·저택 배경을 그리는 웹툰·콘셉트 아티스트",
+        "인테리어·건축 장식 디자이너, 건축 전공자",
+        "오너먼트·패턴 레퍼런스를 모으는 크리에이터"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 US$12.99)",
+        "현대 건축 도면·시공 실무서를 찾는 분"
+      ],
+      "format": "PDF · B5 · 201쪽 · 23.7 MB · 한국어",
+      "contents": [
+        "도판 80점 — 1도판 = 양면 2쪽 펼침: 천장화·몰딩·기둥·철제 대문·스테인드글라스·보아즈리·델프트 타일",
+        "세로형 45점 풀페이지 · 가로형 35점 ARCHIVE SHEET · 11.3pt 큰 글씨 해설 · 확대 2컷",
+        "시대별 해설 노트 · 60개 건축 장식 용어사전 · 빠른 색인 · 출처·라이선스 대장",
+        "The Met CC0 42점 · Rijksmuseum PDM 23점 · Cleveland Museum of Art CC0 13점 · Art Institute of Chicago CC0 2점"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238646",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 201p · 23.7 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238646 판매개시(2026-12-26); 크몽 #991895 심사 중; 도판 출처 The Met 42·Rijksmuseum 23·CMA 13·AIC 2",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Webtoon and concept artists drawing fantasy palaces",
+        "Interior and ornament designers, architecture students",
+        "Creators collecting ornament and pattern references"
+      ],
+      "not_for_en": [
+        "English-reading audiences (English edition, US$12.99)",
+        "Readers looking for modern architectural drawings"
+      ],
+      "format_en": "PDF · B5 · 201 pages · 23.7 MB · Korean",
+      "contents_en": [
+        "80 plates, one per two-page spread: ceiling painting, moulding, columns, wrought iron, stained glass, boiserie, delft tile",
+        "45 portrait plates full-page · 35 landscape pieces as ARCHIVE SHEETS · 11.3 pt commentary",
+        "Period notes · 60-term architectural glossary · quick index · source & licence ledger",
+        "The Met CC0 42 · Rijksmuseum PDM 23 · Cleveland CC0 13 · Art Institute of Chicago CC0 2"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-scientific-instruments-60",
+      "name": "기하학·천문 관측기구",
+      "name_en": "Geometry & Astronomical Instruments — Korean Edition",
+      "short_en": "Geometry & Astronomical Instruments (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "1291~1899 아스트롤라베·천구의·옥탄트·해시계·컴퍼스 60점 · B5 159쪽",
+      "summary_en": "60 astronomical and measuring instruments, 1291–1899 (astrolabe, armillary sphere, octant, sundial, compass) — 159-page Korean edition.",
+      "audience": [
+        "천문·측정 기구를 그리는 판타지·스팀펑크 창작자",
+        "과학사·천문학·박물관 유물 애호가",
+        "기하·측정 도판 레퍼런스를 찾는 일러스트레이터"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (영문판 없음)",
+        "현대 기기 사용 설명서를 찾는 분"
+      ],
+      "format": "PDF · B5 · 159쪽 · 14.7 MB · 한국어",
+      "contents": [
+        "도판 60점(1291–1899) — 1도판 = 양면 2쪽 펼침: 아스트롤라베·천구의·옥탄트·해시계·컴퍼스 등",
+        "5색 HEX 팔레트·확대 컷·큰 글씨 해설 · 도판별 캡션",
+        "주제 해설 노트 · 용어사전 · 빠른 색인 · 출처·라이선스 대장",
+        "PDF 북마크 103개 · 전처리 6점(여백 크롭·스탬프 제거 등) · 아치 0건"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1238740",
+          "price_krw": 14000
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 159p · 14.7 MB · 14,000원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1238740 판매개시(2026-12-26); 크몽 #993086 심사 중",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Fantasy and steampunk creators drawing astronomical instruments",
+        "History of science and astronomy enthusiasts",
+        "Illustrators looking for geometry and measurement references"
+      ],
+      "not_for_en": [
+        "English-reading audiences (no English edition yet)",
+        "Readers looking for modern instrument manuals"
+      ],
+      "format_en": "PDF · B5 · 159 pages · 14.7 MB · Korean",
+      "contents_en": [
+        "60 plates (1291–1899), one per two-page spread: astrolabe, armillary sphere, octant, sundial, compass and more",
+        "5-colour HEX palettes · detail crops · big-type commentary · per-plate captions",
+        "Subject notes · glossary · quick index · source & licence ledger",
+        "103 PDF bookmarks · 6 plates cleaned up (crops, stamp removal) · no arch frames"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "ref-ko-gears-of-time-60",
+      "name": "시간을 새긴 톱니바퀴 — 시계·오토마톤·발명 특허 도면",
+      "name_en": "Gears of Time — Clocks, Automata & Invention Patent Drawings · Korean Edition",
+      "short_en": "Gears of Time (Korean)",
+      "category": "reference-ko",
+      "category_label": "국내 고증 도록",
+      "category_label_en": "Reference Editions · Korean",
+      "language": "ko",
+      "summary": "1554~1906 시계·오토마톤·발명 특허 도면 60점 · B5 159쪽 · 유페이퍼 승인 대기",
+      "summary_en": "60 plates of clocks, automata and invention patent drawings, 1554–1906 — 159-page Korean edition (pending approval).",
+      "audience": [
+        "시계·오토마톤·발명 도면을 그리는 스팀펑크·판타지 창작자",
+        "과학사·기계 공학·특허 도면 애호가",
+        "발명 특허 일러스트 레퍼런스를 찾는 작가"
+      ],
+      "not_for": [
+        "바로 구매하려는 분 (현재 유페이퍼 승인 대기)",
+        "현대 시계 수리 실무서를 찾는 분"
+      ],
+      "format": "PDF · B5 · 159쪽 · 15.4 MB · 한국어",
+      "contents": [
+        "도판 60점(1554~1906) — 1도판 = 양면 2쪽 펼침: 탁상시계·증기기관 단면·타자기·라이트 형제 비행기 특허 도면 등",
+        "The Met CC0 27점 · Rijksmuseum PDM 19점 · Cleveland Museum of Art CC0 2점 · USPTO 미국 특허 12점(1840–1906)",
+        "시대 해설 노트 · 용어사전 · 빠른 색인 · 출처·라이선스 대장",
+        "등록 전 결함 2건 수정 후 3판 재빌드(러닝헤드 겹침·배지 겹침 0)"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, Notability, 유페이퍼 앱 등) · B5 판형 · 태블릿·PC·스마트폰",
+      "license_summary": "원본 도판은 퍼블릭 도메인·CC0 공개 자료의 미술관 원본 스캔이며, 단비랩은 선별·편집·한국어 해설·색상·색인·조판 권리만 가집니다. 개인·상업 창작물의 레퍼런스(모작·트레이싱·각색 포함)로 자유롭게 쓸 수 있지만 PDF 자체의 재판매·재배포는 금지합니다.",
+      "price_krw": 14000,
+      "price_usd": null,
+      "price_display": "14,000원",
+      "price_display_en": "KRW 14,000",
+      "status": "pending_approval",
+      "status_label": "승인 대기",
+      "status_label_en": "Pending approval",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 159p · 15.4 MB · 14,000원 표시되나 구매 버튼 없음(승인 대기, 2026-12-27 확인); 유페이퍼 1238778 승인대기; 크몽 #993944 승인 전; Upaper URL https://ymi9595.upaper.kr/content/1238778",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Steampunk and fantasy creators drawing clocks, automata and inventions",
+        "History of science, engineering and patent-drawing enthusiasts",
+        "Writers looking for invention-patent reference"
+      ],
+      "not_for_en": [
+        "Buyers who need it right now (pending Upaper approval)",
+        "Readers looking for modern watch-repair manuals"
+      ],
+      "format_en": "PDF · B5 · 159 pages · 15.4 MB · Korean",
+      "contents_en": [
+        "60 plates (1554–1906), one per two-page spread: table clocks, steam-engine sections, typewriters, the Wright brothers' patent drawing and more",
+        "The Met CC0 27 · Rijksmuseum PDM 19 · Cleveland CC0 2 · USPTO US patents 12 (1840–1906)",
+        "Period notes · glossary · quick index · source & licence ledger",
+        "Two pre-registration defects fixed; all three variants rebuilt"
+      ],
+      "compatibility_en": "Any PDF reader (Adobe Acrobat, Apple Preview, GoodNotes, Notability, Upaper app) · B5 · tablet, PC or phone",
+      "license_summary_en": "Source plates are museum scans in the public domain / CC0. Danbi Lab claims only the selection, crops, Korean commentary, colour readings, index and layout. Free to use as reference for personal or commercial work; do not resell or redistribute the PDF itself."
+    },
+    {
+      "id": "collection-cherry-watercolor-163",
+      "name": "체리의 오래된 수채화 — 163점 완전판",
+      "name_en": "Old Cherry Watercolours — 163 USDA Pomological Watercolours (Complete Edition, Korean)",
+      "short_en": "Old Cherry Watercolours (163 plates)",
+      "category": "collection",
+      "category_label": "소장 도감 · 컬러링",
+      "category_label_en": "Archive Collections & Coloring",
+      "language": "ko",
+      "summary": "USDA 체리 수채화 163점 · 고유 품종 111·화가 11명 · 182×257mm 185쪽",
+      "summary_en": "163 USDA cherry watercolours — 111 cultivars, 11 artists — 185-page Korean edition, 182×257 mm.",
+      "audience": [
+        "식물·빈티지 수채화 일러스트레이터",
+        "체리 품종·과수 자료를 찾는 농업·원예 독자",
+        "수채화 색감 레퍼런스를 모으는 디자이너"
+      ],
+      "not_for": [
+        "영어로 읽고 싶은 해외 독자 (한국어판)",
+        "체리 재배 기술서를 원하는 분"
+      ],
+      "format": "PDF · 182×257mm · 185쪽 · 한국어 해설",
+      "contents": [
+        "USDA Pomological Watercolor Collection 체리 수채화 163점(중복 1점 제외 전량, 1892~1939)",
+        "고유 품종 111개 색인 · 화가 11명 소개 · 출처 대장 163행 · USDA 필수 문구",
+        "4개 장: 단체리 65 · 산체리 41 · 듀크 10 · 기록 속 체리들 47",
+        "밝기순 아카이브 월 4쪽 · 185쪽"
+      ],
+      "compatibility": "PDF 리더(Adobe Acrobat, Apple Preview, GoodNotes, 유페이퍼 앱 등) · 182×257mm · 태블릿·PC",
+      "license_summary": "원본 수채화 163점은 USDA Pomological Watercolor Collection의 퍼블릭 도메인(미국 연방정부 저작물)입니다. USDA·미국 국립농업도서관(NAL)의 공식 제휴·후원·보증 상품이 아니며, 편집·한국어 해설·디자인은 단비랩 편집 저작물입니다.",
+      "price_krw": 12900,
+      "price_usd": null,
+      "price_display": "12,900원",
+      "price_display_en": "KRW 12,900",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1237547",
+          "price_krw": 12900
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 185p · 23.8 MB · 12,900원 · 구매 버튼 확인(2026-12-27); 유페이퍼 1237547 등록 2026-12-22; Commons 164점 중 크롭 중복 1점 제외 163점 전수 확인",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Botanical and vintage-watercolour illustrators",
+        "Readers interested in cherry cultivars and pomology",
+        "Designers collecting watercolour colour references"
+      ],
+      "not_for_en": [
+        "English-reading audiences (Korean edition)",
+        "Readers looking for a cherry-growing manual"
+      ],
+      "format_en": "PDF · 182×257 mm · 185 pages · Korean commentary",
+      "contents_en": [
+        "163 USDA cherry watercolours (1892–1939; 1 duplicate removed)",
+        "Index of 111 cultivars · 11 artists · 163-row source ledger · USDA required statement",
+        "Four chapters: sweet cherries 65, sour cherries 41, Duke 10, cherries in records 47",
+        "Monthly archive spreads ordered by brightness · 185 pages"
+      ],
+      "compatibility_en": "Any PDF reader · 182×257 mm · tablet or PC",
+      "license_summary_en": "The 163 watercolours are public domain (USDA Pomological Watercolor Collection, a U.S. federal work). Not affiliated with or endorsed by USDA or NAL; editing, Korean commentary and design are Danbi Lab's editorial work."
+    },
+    {
+      "id": "collection-victorian-fashion-coloring",
+      "name": "빅토리아 시대의 드레스 — 컬러링북",
+      "name_en": "The Victorian Fashion Coloring Book — 50 Hand-Colored Plates & Line Art (1830–1859 · Annotated)",
+      "short_en": "The Victorian Fashion Coloring Book",
+      "category": "collection",
+      "category_label": "소장 도감 · 컬러링",
+      "category_label_en": "Archive Collections & Coloring",
+      "language": "ko",
+      "summary": "1830–1859 패션 컬러 도판 50점 + 선화 50점 · 유페이퍼 116쪽 / Gumroad·KDP 168쪽",
+      "summary_en": "50 hand-coloured Victorian fashion plates + 50 matching line-art pages (1830–1859) — 116-page Korean EPUB/PDF on Upaper, 168-page PDF on Gumroad, paperback on Amazon KDP.",
+      "audience": [
+        "컬러링·빈티지 패션 애호가",
+        "웹툰·로판 작가의 의상 연습 도안",
+        "종이책을 원하는 독자 (Amazon KDP 페이퍼백)"
+      ],
+      "not_for": [
+        "컬러 도판만 있고 선화가 필요 없는 분",
+        "영어 주석만으로 충분한 분(유페이퍼판은 한국어)"
+      ],
+      "format": "유페이퍼: 116쪽 PDF · 24.5 MB (한국어) / Gumroad·KDP: 168쪽 영문 PDF·페이퍼백",
+      "contents": [
+        "1830–1859 컬러 도판 50점(마주 보는 컬러링 선화 50쪽)",
+        "시대 해설 4편(1830s 부푼 소매 → 1840s 보닛·숄 → 1850s 크리놀린) · 19세기 잡지와 화가 소개",
+        "유페이퍼 한국어판 116쪽 · 72개 목차 · 12,900원",
+        "Gumroad 영문 PDF 168쪽 US$12.99 · Amazon KDP 페이퍼백 168쪽 US$14.99 (ASIN B0HXTRW3NZ)"
+      ],
+      "compatibility": "PDF 리더 · 인쇄용(컬러링 페이지 A4/레터 인쇄 가능) · 유페이퍼 앱 · Amazon 페이퍼백",
+      "license_summary": "원작 컬러 도판 50점은 Rijksmuseum(47점)·The Met Open Access(3점) CC0 1.0 소장품이며, 선화 50쪽은 AI 선화 변환 도구를 보조 활용해 편집자가 검수·후처리한 도안입니다. 두 기관의 공식 승인 상품이 아니며 제휴·후원 관계가 없습니다. 개인 색칠용, 재판매·재배포 금지.",
+      "price_krw": 12900,
+      "price_usd": 12.99,
+      "price_display": "12,900원 · US$12.99 · KDP 페이퍼백 US$14.99",
+      "price_display_en": "KRW 12,900 · US$12.99 · KDP paperback US$14.99",
+      "status": "live",
+      "status_label": "판매 중",
+      "status_label_en": "On sale",
+      "availability": "https://schema.org/InStock",
+      "channels": [
+        {
+          "channel": "Upaper",
+          "role": "main",
+          "url": "https://ymi9595.upaper.kr/content/1237519",
+          "price_krw": 12900
+        },
+        {
+          "channel": "Gumroad",
+          "role": "main",
+          "url": "https://3511470888771.gumroad.com/l/victorian-fashion-coloring-book-vol1",
+          "price_usd": 12.99
+        },
+        {
+          "channel": "Amazon KDP",
+          "role": "paperback",
+          "url": "https://www.amazon.com/dp/B0HXTRW3NZ",
+          "price_usd": 14.99
+        }
+      ],
+      "planned_channels": [],
+      "planned_channel_note": "",
+      "evidence": "유페이퍼 페이지 HTTP 200 · 116p · 24.5 MB · 12,900원(2026-12-27); Gumroad 페이지 HTTP 200 · og:title · US$12.99(2026-12-27); Amazon KDP Live 확인 ASIN B0HXTRW3NZ · US$14.99 · 개정본 Live 반영(2026-12-26 16:23); 원본 Rijksmuseum 47 + The Met 3 CC0",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Colouring and vintage-fashion enthusiasts",
+        "Webtoon and romance-fantasy artists practising costume drawing",
+        "Readers who want a paperback (Amazon KDP)"
+      ],
+      "not_for_en": [
+        "Readers who only need the colour plates (this edition pairs each with line art)",
+        "Readers who prefer Korean commentary (use the Upaper edition)"
+      ],
+      "format_en": "Upaper: 116-page Korean PDF · 24.5 MB / Gumroad & KDP: 168-page English PDF and paperback",
+      "contents_en": [
+        "50 colour plates with facing colouring line art (1830–1859)",
+        "Four period essays (1830s gigot sleeves → 1840s bonnet & shawl → 1850s crinoline) · 19th-century journals and artists",
+        "Upaper Korean edition: 116 pages, 72 TOC entries, KRW 12,900",
+        "Gumroad English PDF: 168 pages, US$12.99 · Amazon KDP paperback: 168 pages, US$14.99 (ASIN B0HXTRW3NZ)"
+      ],
+      "compatibility_en": "Any PDF reader · printable colouring pages · Upaper app · Amazon paperback",
+      "license_summary_en": "The 50 colour plates are CC0 1.0 works from Rijksmuseum (47) and The Met Open Access (3); the 50 line-art pages were processed with a line-art conversion tool and reviewed by the editor. Not affiliated with either museum. For personal colouring; no resale or redistribution."
+    },
+    {
+      "id": "pack-vol1-v2",
+      "name": "K-헤리티지 라벨·패키지 소스팩 Vol.1 [v2 확장판]",
+      "name_en": "K-Heritage Label & Package Source Pack Vol.1 (v2 Expanded — Pastel Hanji Edition)",
+      "short_en": "K-Heritage Label Pack Vol.1 (v2)",
+      "category": "digital-pack",
+      "category_label": "디지털 상품팩",
+      "category_label_en": "Digital Packs",
+      "language": "ko",
+      "summary": "투명 PNG 42종 + 한지 배경 6종 + A4 인쇄 시트 25쪽 + 가이드 8쪽 · 공방·카페·답례품 포장 라벨",
+      "summary_en": "42 transparent PNGs + 6 hanji backgrounds + 25-page A4 print sheets + 8-page guide — labels for small-shop packaging and gifts.",
+      "audience": [
+        "공방·카페·수제청·한과·전통 디저트 등 소규모 브랜드",
+        "명절·청첩·답례품 포장 라벨이 필요한 분",
+        "유리병·떡 상자·쇼핑백 라벨을 직접 인쇄해 쓰는 분"
+      ],
+      "not_for": [
+        "도안 파일 자체를 다시 팔거나 무료 배포하려는 분(라이선스 금지)",
+        "상표·디자인 등록을 목적으로 하는 분"
+      ],
+      "format": "ZIP · 75.8 MB · 파일 70개 (투명 PNG 42 · JPG 6 · PDF 2 · 미리보기 3 · 안내문 4 · 참고자료 13)",
+      "contents": [
+        "원형 라벨 50mm 13종 · 변형 라벨 6종(타원·육각·팔각·미니 씰·아치) · 사각 프레임 3종 · 세로택 4종",
+        "띠지·슬리브 7종 · 가로 라벨 스티커 3종 · 포인트 모티프 6종(복주머니·학·소나무·매듭·나비·길상구름)",
+        "한지 배경 JPG 6종(2400px) · A4 인쇄 시트 PDF 25쪽 · 상세 사용 가이드북 PDF 8쪽",
+        "공공누리 제1유형 참고자료 12건(국립중앙박물관 소장품 이미지) · 판매용 미리보기 3종"
+      ],
+      "compatibility": "압축 해제 후 PNG/JPG는 Canva·Photoshop·Procreate·미리캔버스 등에서 편집, PDF는 Adobe Acrobat·인쇄소 출력용(A4 100% 실제 크기 인쇄)",
+      "license_summary": "자체 창작 도안(생성형 AI 보조 후 사람이 기획·후가공). 구매자(개인 소규모 사업자)의 실제 상품 포장·홍보물·수정 사용은 상업 판매 포함 허용(매출 규모 제한 없음). 도안 파일 자체의 재판매·무료 배포·스톡 등록·상표 출원은 금지. 공공누리 참고자료 12건은 각 기관 조건에 따릅니다. 완성된 인쇄물·홍보물에는 출처 표기를 하지 않아도 됩니다.",
+      "price_krw": 3900,
+      "price_usd": 2.99,
+      "price_display": "출시 예정 · 3,900원 / US$2.99",
+      "price_display_en": "Coming soon · KRW 3,900 / US$2.99",
+      "status": "coming_soon",
+      "status_label": "출시 예정",
+      "status_label_en": "Coming soon",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [
+        "톡스토어",
+        "크몽",
+        "Gumroad",
+        "Payhip",
+        "Ko-fi"
+      ],
+      "planned_channel_note": "확정 채널(2026-12-27): 톡스토어·크몽·해외 3곳(Gumroad·Payhip·Ko-fi). 크몽은 최소 등록가 5,000원이라 3,900~4,900원 상품은 5,000원으로 조정 예정. 아직 어느 채널에도 업로드 전.",
+      "evidence": "최종 재빌드 ZIP SHA-256 일치·전수 재검수 통과(QA_FINAL_REPORT_7ZIPS.md, 2026-12-27); 가격 확정 2026-12-27 02:24(3,900~9,900원·US$2.99~$7.99); 판매 채널 업로드 전",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Small brands: workshops, cafés, preserved-fruit, hangwa and traditional dessert makers",
+        "Anyone needing holiday, wedding or gift packaging labels",
+        "Makers printing their own bottle, box and shopping-bag labels"
+      ],
+      "not_for_en": [
+        "Anyone reselling or freely distributing the design files (not allowed)",
+        "Anyone seeking trademark or design registration"
+      ],
+      "format_en": "ZIP · 75.8 MB · 70 files (42 transparent PNG · 6 JPG · 2 PDF · 3 previews · 4 notices · 13 reference files)",
+      "contents_en": [
+        "Round labels 50 mm ×13 · variant labels ×6 · square frames ×3 · vertical tags ×4",
+        "Band/sleeve labels ×7 · horizontal stickers ×3 · point motifs ×6",
+        "Hanji background JPGs ×6 (2400 px) · A4 print sheet PDF 25 pages · guidebook PDF 8 pages",
+        "12 KOGL Type 1 reference images (National Museum of Korea objects) · 3 sale previews"
+      ],
+      "compatibility_en": "Unzip; edit PNG/JPG in Canva, Photoshop, Procreate or Miraecanvas; print PDFs via Adobe Acrobat or a print shop (A4 at 100% actual size)",
+      "license_summary_en": "Original designs (generative-AI assisted, human-planned and post-processed). The buyer (small business) may print, modify and use them on real packaging and promotions, including commercial sales with no revenue limit. Reselling, sharing, stock registration or trademark filing of the design files is prohibited. The 12 KOGL reference images follow their institutions' terms. No credit line needed on finished print or promo materials."
+    },
+    {
+      "id": "pack-vol2",
+      "name": "K-헤리티지 웹툰·일러스트 소재팩 Vol.2 (기본)",
+      "name_en": "K-Heritage Webtoon & Illustration Asset Pack Vol.2 (Standard — 88 Assets)",
+      "short_en": "K-Heritage Webtoon Asset Pack Vol.2 (Standard)",
+      "category": "digital-pack",
+      "category_label": "디지털 상품팩",
+      "category_label_en": "Digital Packs",
+      "language": "ko",
+      "summary": "대표 문양 8종 × 6변형 + 심리스 패턴 16종 = PNG 88종 (RGBA · 2048px)",
+      "summary_en": "8 key motifs × 6 variants + 16 seamless patterns = 88 RGBA PNGs (2048 px).",
+      "audience": [
+        "웹툰·만화·일러스트·게임 창작자",
+        "표지·포스터·굿즈·영상 소품에 전통 문양을 쓰려는 분",
+        "저렴한 기본 구성(88종)으로 먼저 써 보고 싶은 분"
+      ],
+      "not_for": [
+        "소품·장신구 6종과 PDF 가이드북을 원하는 분(→ Vol.2 PRO)",
+        "파일 자체를 재판매·스톡 등록·AI 학습 데이터로 쓰려는 분"
+      ],
+      "format": "ZIP · 149.9 MB · 파일 94개 (PNG 88 · 미리보기 3 · 안내문 3)",
+      "contents": [
+        "01 선화 8 · 02 단색실루엣 8 · 03 금박 8 · 04 자개 8 (2048×2048)",
+        "05 가로띠 16 (3600×900) · 06 원형후광 24 · 07 심리스패턴 16 (2048×2048)",
+        "미리보기 3종(카탈로그·심리스 2×2·활용예시 보드) · 안내문 3종(README·LICENSE·SOURCES)",
+        "PDF 가이드북 없음 (기본판 구성)"
+      ],
+      "compatibility": "압축 해제 후 PNG를 Canva·Photoshop·Procreate·클립스튜디오·미리캔버스 등에서 사용",
+      "license_summary": "상업적 이용 가능(개인·법인 구분 없음, 수정·재가공·인쇄물·굿즈 허용, 크레딧 표기 선택). 파일 자체의 재배포·공유·판매, 스톡·에셋 마켓 등록, 소폭 변형한 디지털 템플릿 재판매, 상표·디자인 출원, AI 학습 데이터셋 재배포는 금지. 생성형 AI로 만든 초안을 기반으로 사람이 후가공. 완성된 인쇄물·홍보물에는 출처 표기를 하지 않아도 됩니다.",
+      "price_krw": 4900,
+      "price_usd": 3.99,
+      "price_display": "출시 예정 · 4,900원 / US$3.99",
+      "price_display_en": "Coming soon · KRW 4,900 / US$3.99",
+      "status": "coming_soon",
+      "status_label": "출시 예정",
+      "status_label_en": "Coming soon",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [
+        "톡스토어",
+        "크몽",
+        "Gumroad",
+        "Payhip",
+        "Ko-fi"
+      ],
+      "planned_channel_note": "확정 채널(2026-12-27): 톡스토어·크몽·해외 3곳(Gumroad·Payhip·Ko-fi). 크몽은 최소 등록가 5,000원이라 3,900~4,900원 상품은 5,000원으로 조정 예정. 아직 어느 채널에도 업로드 전.",
+      "evidence": "최종 재빌드 ZIP SHA-256 일치·전수 재검수 통과(QA_FINAL_REPORT_7ZIPS.md, 2026-12-27): PNG 88종·팔레트(P) 0장·개인정보 0건; 가격 확정 2026-12-27 02:24; 판매 채널 업로드 전",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Webtoon, comic, illustration and game creators",
+        "Designers using Korean traditional motifs on covers, posters, merch or video props",
+        "People who want the lower-priced standard set (88 assets) first"
+      ],
+      "not_for_en": [
+        "Anyone wanting the 6 ornament sets and the PDF guidebook (choose Vol.2 PRO)",
+        "Anyone reselling files, uploading to stock sites or using them as AI training data"
+      ],
+      "format_en": "ZIP · 149.9 MB · 94 files (88 PNG · 3 previews · 3 notices)",
+      "contents_en": [
+        "01 line art ×8 · 02 solid silhouette ×8 · 03 gold foil ×8 · 04 nacre ×8 (2048×2048)",
+        "05 horizontal bands ×16 (3600×900) · 06 round halos ×24 · 07 seamless patterns ×16 (2048×2048)",
+        "3 previews (catalogue, 2×2 seamless sheet, usage board) · 3 notices (README, LICENSE, SOURCES)",
+        "No PDF guidebook (standard edition)"
+      ],
+      "compatibility_en": "Unzip and use PNGs in Canva, Photoshop, Procreate, Clip Studio Paint or Miraecanvas",
+      "license_summary_en": "Commercial use allowed (individual or company; modify, remix, print, merch; credit optional). Prohibited: redistributing, sharing or selling the files themselves; stock/asset-market registration; reselling lightly modified digital templates; trademark or design filing; redistributing as an AI training dataset. Drafts created with generative AI and finished by hand."
+    },
+    {
+      "id": "pack-vol2-pro",
+      "name": "K-헤리티지 웹툰·일러스트 소재팩 Vol.2 PRO (112종)",
+      "name_en": "K-Heritage Webtoon & Illustration Asset Pack Vol.2 PRO (112 Assets)",
+      "short_en": "K-Heritage Webtoon Asset Pack Vol.2 PRO",
+      "category": "digital-pack",
+      "category_label": "디지털 상품팩",
+      "category_label_en": "Digital Packs",
+      "language": "ko",
+      "summary": "88종 + 소품·장신구 6종×4변형 24종 = PNG 112종 + 상세 가이드북 7쪽",
+      "summary_en": "88 assets + 6 ornament sets × 4 variants (24) = 112 RGBA PNGs + 7-page PDF guidebook.",
+      "audience": [
+        "웹툰·일러스트·게임·영상 창작자(장면 소품까지 필요)",
+        "노리개·비녀·전통매듭·접부채 등 장신구 소재를 원하는 분",
+        "가이드북 포함 PRO 구성을 원하는 분"
+      ],
+      "not_for": [
+        "기본 88종이면 충분한 분(→ Vol.2 기본)",
+        "파일 자체를 재판매·스톡 등록·AI 학습 데이터로 쓰려는 분"
+      ],
+      "format": "ZIP · 168.9 MB · 파일 120개 (PNG 112 · PDF 1 · 미리보기 4 · 안내문 3)",
+      "contents": [
+        "기본 88종 전체 + 08 노리개 · 09 비녀 뒤꽂이 · 10 전통매듭 · 11 접부채 · 12 갓끈 장식체인 · 13 꽃창 코너프레임 각 4변형(24종)",
+        "PNG 112종 전부 RGBA 8bit · 2048×2048 92장 + 3600×900 20장",
+        "상세 사용 가이드북 A4 7쪽(PDF)",
+        "미리보기 4종(카탈로그 2450×6356·가이드북·심리스 2×2·활용예시 보드) · 안내문 3종"
+      ],
+      "compatibility": "압축 해제 후 PNG를 Canva·Photoshop·Procreate·클립스튜디오·미리캔버스 등에서 사용, PDF는 Adobe Acrobat 등",
+      "license_summary": "상업적 이용 가능(개인·법인 구분 없음, 수정·재가공·인쇄물·굿즈 허용, 크레딧 표기 선택). 파일 자체의 재배포·공유·판매, 스톡·에셋 마켓 등록, 소폭 변형한 디지털 템플릿 재판매, 상표·디자인 출원, AI 학습 데이터셋 재배포는 금지. 생성형 AI로 만든 초안을 기반으로 사람이 후가공. 완성된 인쇄물·홍보물에는 출처 표기를 하지 않아도 됩니다.",
+      "price_krw": 8900,
+      "price_usd": 7.99,
+      "price_display": "출시 예정 · 8,900원 / US$7.99",
+      "price_display_en": "Coming soon · KRW 8,900 / US$7.99",
+      "status": "coming_soon",
+      "status_label": "출시 예정",
+      "status_label_en": "Coming soon",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [
+        "톡스토어",
+        "크몽",
+        "Gumroad",
+        "Payhip",
+        "Ko-fi"
+      ],
+      "planned_channel_note": "확정 채널(2026-12-27): 톡스토어·크몽·해외 3곳(Gumroad·Payhip·Ko-fi). 크몽은 최소 등록가 5,000원이라 3,900~4,900원 상품은 5,000원으로 조정 예정. 아직 어느 채널에도 업로드 전.",
+      "evidence": "최종 재빌드 ZIP SHA-256 일치·전수 재검수 통과(QA_FINAL_REPORT_7ZIPS.md, 2026-12-27): 자산 112장 전부 RGBA·잘림 복구 6장·개인정보 0건; 가격 확정 2026-12-27 02:24; 판매 채널 업로드 전",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Webtoon, illustration, game and video creators who also need scene props",
+        "Anyone wanting norigae, binyeo, maedeup, folding fans and other ornaments",
+        "People who want the PRO set with the guidebook"
+      ],
+      "not_for_en": [
+        "Anyone satisfied with the 88 standard assets (choose Vol.2 Standard)",
+        "Anyone reselling files, uploading to stock sites or using them as AI training data"
+      ],
+      "format_en": "ZIP · 168.9 MB · 120 files (112 PNG · 1 PDF · 4 previews · 3 notices)",
+      "contents_en": [
+        "All 88 standard assets + 08 norigae · 09 binyeo hairpins · 10 traditional knots · 11 folding fans · 12 hat strings & chains · 13 flower-window corner frames, 4 variants each (24)",
+        "All 112 PNGs are RGBA 8-bit · 92 at 2048×2048 + 20 at 3600×900",
+        "Detailed guidebook, A4 7 pages (PDF)",
+        "4 previews (catalogue 2450×6356, guidebook, 2×2 seamless, usage board) · 3 notices"
+      ],
+      "compatibility_en": "Unzip and use PNGs in Canva, Photoshop, Procreate, Clip Studio Paint or Miraecanvas; open the PDF in any PDF reader",
+      "license_summary_en": "Commercial use allowed (individual or company; modify, remix, print, merch; credit optional). Prohibited: redistributing, sharing or selling the files themselves; stock/asset-market registration; reselling lightly modified digital templates; trademark or design filing; redistributing as an AI training dataset. Drafts created with generative AI and finished by hand."
+    },
+    {
+      "id": "pack-vol3",
+      "name": "바다·별 고지도 인테리어 포스터 & 해설 카드 16선",
+      "name_en": "Sea & Star Antique Map Interior Posters & Explanation Cards (16 Prints)",
+      "short_en": "Antique Map Poster & Card Pack Vol.3",
+      "category": "digital-pack",
+      "category_label": "디지털 상품팩",
+      "category_label_en": "Digital Packs",
+      "language": "ko",
+      "summary": "퍼블릭 도메인 고지도·천체도 16점 · A3 300dpi 포스터 + A6 해설 카드 16장",
+      "summary_en": "16 public-domain sea charts and celestial maps — A3 300 dpi posters + 16 A6 explanation cards.",
+      "audience": [
+        "카페·스터디카페·사무실·소상공인 매장 벽면 장식",
+        "집 인테리어용 액자 포스터를 찾는 분",
+        "고지도·천체도 감성을 좋아하는 분"
+      ],
+      "not_for": [
+        "포스터를 인쇄해 상품으로 대량 판매하려는 분(라이선스 금지)",
+        "디지털 파일을 재배포·판매하려는 분"
+      ],
+      "format": "ZIP · 144.0 MB · 파일 33개 (JPG 24 · PDF 3 · 미리보기 3 · 안내문 3)",
+      "contents": [
+        "고지도·천체도 16점(미국 의회도서관·메트로폴리탄 CC0·위키미디어 공용 PD 등) — 천상열차분야지도·오르텔리우스 세계무대·코페르니쿠스 평면천구 등",
+        "A3 300dpi 개별 포스터 16장(캡션 포함) + A3 풀블리드 8장(캡션 없음)",
+        "A4 통합 인쇄 PDF 16쪽 · A6 해설 카드 16장 PDF 4쪽",
+        "인테리어 인쇄 가이드 PDF 3쪽 · 판매용 미리보기 3종(카탈로그·목업·카드 시트) · 안내문 3종"
+      ],
+      "compatibility": "JPG는 액자·포스터 인쇄소 출력(A3 300dpi), PDF는 Adobe Acrobat 등에서 인쇄(A4/A6)",
+      "license_summary": "개인 주거·소규모 매장(카페·스터디카페·사무실) 벽면 장식, 가족·지인 선물용 인쇄, 해설 카드 인쇄 허용. 파일 자체 판매·재배포, 수정해 디지털 상품 재판매, 인쇄물 대량 판매·도매, 온라인 판매 페이지 상품 이미지 무단 사용, AI 학습 데이터셋 사용은 금지. 원본 16점은 퍼블릭 도메인·CC0 자료이며, 편집·캡션·해설·조판 저작권은 단비랩.",
+      "price_krw": 5900,
+      "price_usd": 4.99,
+      "price_display": "출시 예정 · 5,900원 / US$4.99",
+      "price_display_en": "Coming soon · KRW 5,900 / US$4.99",
+      "status": "coming_soon",
+      "status_label": "출시 예정",
+      "status_label_en": "Coming soon",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [
+        "톡스토어",
+        "크몽",
+        "Gumroad",
+        "Payhip",
+        "Ko-fi"
+      ],
+      "planned_channel_note": "확정 채널(2026-12-27): 톡스토어·크몽·해외 3곳(Gumroad·Payhip·Ko-fi). 크몽은 최소 등록가 5,000원이라 3,900~4,900원 상품은 5,000원으로 조정 예정. 아직 어느 채널에도 업로드 전.",
+      "evidence": "최종 재빌드 ZIP SHA-256 일치·전수 재검수 통과(QA_FINAL_REPORT_7ZIPS.md, 2026-12-27): 미리보기 3종 신규 수록 확인·개인정보 0건; 가격 확정 2026-12-27 02:24; 판매 채널 업로드 전",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Café, study café, office and small-shop wall decor",
+        "People looking for framed posters for home interiors",
+        "Fans of antique maps and celestial charts"
+      ],
+      "not_for_en": [
+        "Anyone printing posters to resell in bulk (not allowed)",
+        "Anyone redistributing or reselling the digital files"
+      ],
+      "format_en": "ZIP · 144.0 MB · 33 files (24 JPG · 3 PDF · 3 previews · 3 notices)",
+      "contents_en": [
+        "16 sea charts and celestial maps (Library of Congress, The Met CC0, Wikimedia Commons PD) — Cheonsang Yeolcha Bunyajido, Ortelius, Copernicus and more",
+        "16 A3 300 dpi posters with captions + 8 A3 full-bleed posters without captions",
+        "A4 combined print PDF 16 pages · 16 A6 explanation cards (4-page PDF)",
+        "Interior print guide PDF 3 pages · 3 previews (catalogue, mockup, card sheet) · 3 notices"
+      ],
+      "compatibility_en": "Print the JPGs at A3 300 dpi via a photo lab or print shop; print the PDFs via any PDF reader (A4/A6)",
+      "license_summary_en": "Allowed: printing for personal homes and small shops (café, study café, office), gift copies, explanation cards. Prohibited: selling or redistributing the files, reselling modified digital products, bulk or wholesale print sales, using the artwork as shop product images, AI training datasets. The 16 source images are public domain / CC0; editing, captions, commentary and layout are Danbi Lab's."
+    },
+    {
+      "id": "pack-vol4",
+      "name": "K-헤리티지 프리미엄 VIP 라벨팩 (네이비·먹색 + 자개·금박)",
+      "name_en": "K-Heritage Premium VIP Label Pack (Navy & Ink + Nacre & Gold Foil)",
+      "short_en": "K-Heritage Premium VIP Label Pack Vol.4",
+      "category": "digital-pack",
+      "category_label": "디지털 상품팩",
+      "category_label_en": "Digital Packs",
+      "language": "ko",
+      "summary": "원형 VIP 후광 씰 6종 · 띠지 4종 · 병 라벨 4종 인쇄용+박판 쌍 · 완성형 12종 · A4 9쪽",
+      "summary_en": "VIP halo seals ×6, sleeve bands ×4, bottle labels ×4 (print + foil plate pairs), 12 finished dark-background versions, 9-page A4 sheets.",
+      "audience": [
+        "전통주·약주·증류주 양조장, 향수·디퓨저·캔들 브랜드",
+        "홍삼·한과·고급 차·VIP 답례품 공방",
+        "금박·박판 인쇄를 인쇄소에 맡기려는 분"
+      ],
+      "not_for": [
+        "파일 자체 재판매·무료 배포·상표 출원을 하려는 분",
+        "밝은 파스텔 톤 라벨을 찾는 분(→ Vol.1·Vol.5·Vol.6)"
+      ],
+      "format": "ZIP · 80.4 MB · 파일 48개 (PNG 40 · PDF 1 · 미리보기 3 · 안내문 4)",
+      "contents": [
+        "원형 VIP 후광 씰 6종(50~60mm) — 인쇄용 + 금박 박판(단색 검정) 쌍 12장",
+        "가로 띠지 슬리브 180×45mm 4종 · 세로 병 라벨 70×110mm 4종 — 각 인쇄용·박판 쌍",
+        "어두운 바탕 완성형 2옵션(딥네이비·먹빛한지) 12종",
+        "A4 인쇄 시트 PDF 9쪽 · 판매용 미리보기 3종(카탈로그·박판 가이드·목업) · 안내문 4종"
+      ],
+      "compatibility": "PNG(3000px급)를 인쇄소·Canva·Photoshop에서 사용, 박판 PNG는 금박·박 인쇄용, PDF는 Adobe Acrobat 등",
+      "license_summary": "자체 창작 도안(생성형 AI 보조 후 사람이 기획·후가공). 구매자(개인 소규모 사업자)의 실제 상품 포장·홍보물·수정 사용·인쇄소 전달은 허용(상업 판매 포함, 매출 규모 제한 없음). 도안 파일 자체의 재판매·무료 배포·스톡 등록·AI 학습·상표 출원은 금지. 완성된 인쇄물·홍보물에는 출처 표기를 하지 않아도 됩니다.",
+      "price_krw": 9900,
+      "price_usd": 7.99,
+      "price_display": "출시 예정 · 9,900원 / US$7.99",
+      "price_display_en": "Coming soon · KRW 9,900 / US$7.99",
+      "status": "coming_soon",
+      "status_label": "출시 예정",
+      "status_label_en": "Coming soon",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [
+        "톡스토어",
+        "크몽",
+        "Gumroad",
+        "Payhip",
+        "Ko-fi"
+      ],
+      "planned_channel_note": "확정 채널(2026-12-27): 톡스토어·크몽·해외 3곳(Gumroad·Payhip·Ko-fi). 크몽은 최소 등록가 5,000원이라 3,900~4,900원 상품은 5,000원으로 조정 예정. 아직 어느 채널에도 업로드 전.",
+      "evidence": "최종 재빌드 ZIP SHA-256 일치·전수 재검수 통과(QA_FINAL_REPORT_7ZIPS.md, 2026-12-27): 체크박스 9개 ☐ 정상·박판 잡티 제거·개인정보 0건; 가격 확정 2026-12-27 02:24; 판매 채널 업로드 전",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Traditional liquor breweries, perfume, diffuser and candle brands",
+        "Red ginseng, hangwa, premium tea and VIP gift workshops",
+        "Makers sending gold-foil plate printing to a print shop"
+      ],
+      "not_for_en": [
+        "Anyone reselling, sharing or filing trademarks (not allowed)",
+        "People looking for light pastel labels (see Vol.1, 5 or 6)"
+      ],
+      "format_en": "ZIP · 80.4 MB · 48 files (40 PNG · 1 PDF · 3 previews · 4 notices)",
+      "contents_en": [
+        "6 round VIP halo seals (50–60 mm) — print version + gold-foil plate (black solid) pairs, 12 files",
+        "4 horizontal sleeve bands 180×45 mm · 4 vertical bottle labels 70×110 mm — print + foil plate pairs each",
+        "12 finished versions on dark backgrounds in 2 options (deep navy, ink hanji)",
+        "A4 print sheet PDF 9 pages · 3 previews (catalogue, foil guide, mockup) · 4 notices"
+      ],
+      "compatibility_en": "Use the ~3000 px PNGs in a print shop, Canva or Photoshop; the plate PNGs are for foil/emboss printing; open the PDF in any reader",
+      "license_summary_en": "Original designs (generative-AI assisted, human-planned and post-processed). The buyer may use, modify and send them to print shops for real packaging and promotions, including commercial sales with no revenue limit. Reselling, sharing, stock registration, AI training or trademark filing is prohibited. No credit line needed on finished materials."
+    },
+    {
+      "id": "pack-vol5",
+      "name": "가정의 달 감사 봉투 & 카네이션 라벨팩 (어버이날·스승의날 파스텔 플라워)",
+      "name_en": "Family Month Thank-You Envelope & Carnation Label Pack (Parents' Day / Teacher's Day)",
+      "short_en": "Family Month Thank-You Envelope & Label Pack Vol.5",
+      "category": "digital-pack",
+      "category_label": "디지털 상품팩",
+      "category_label_en": "Digital Packs",
+      "language": "ko",
+      "summary": "용돈 봉투 전개도 4종 · 감사 카드 4종 · 꽃다발 픽 · 원형 라벨 6종 · A4 14쪽",
+      "summary_en": "4 money-envelope layouts, 4 thank-you cards & picks, 6 round labels, 2 seals, 6 floral cut-outs — 14-page A4 PDF.",
+      "audience": [
+        "꽃집·떡집·수제청·베이커리·공방·카페 사장님",
+        "어버이날·스승의날 감사 봉투·용돈 봉투를 직접 만들려는 분",
+        "선물 포장 라벨·봉인 씰을 찾는 분"
+      ],
+      "not_for": [
+        "디자인 파일 자체를 재판매·재배포하려는 분",
+        "상표·디자인 등록 출원 목적"
+      ],
+      "format": "ZIP · 67.3 MB · 파일 30개 (PNG 22 · PDF 2 · 미리보기 3 · 안내문 3)",
+      "contents": [
+        "원형 라벨 50mm 6종 · 미니 봉인 씰 30mm 2종",
+        "용돈 봉투 A4 전개도 4종 · 감사 카드 A6 2종 + 꽃다발 픽 + 세로택(4종)",
+        "플로럴 컷아웃 보너스 6종",
+        "A4 인쇄용 통합 PDF 14쪽(300dpi) · 상세 사용 가이드북 PDF 5쪽 · 판매용 미리보기 3종 · 안내문 3종"
+      ],
+      "compatibility": "PNG는 Canva·Photoshop·Procreate 등에서 편집, PDF는 A4 인쇄(집 프린터·인쇄소)",
+      "license_summary": "자체 창작 도안(생성형 AI 초안 후 사람이 기획·선별·재구성·보정). 구매자(개인 소규모 사업자)의 실물 상품 포장·홍보물·수정 사용·인쇄소 전달·한 사업장 여러 매장 사용은 허용(상업 판매 포함, 매출 규모 제한 없음). 도안 파일 자체의 재판매·무료 배포·스톡·상표 출원은 금지. 완성된 인쇄물·홍보물에는 출처 표기를 하지 않아도 됩니다.",
+      "price_krw": 3900,
+      "price_usd": 2.99,
+      "price_display": "출시 예정 · 3,900원 / US$2.99",
+      "price_display_en": "Coming soon · KRW 3,900 / US$2.99",
+      "status": "coming_soon",
+      "status_label": "출시 예정",
+      "status_label_en": "Coming soon",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [
+        "톡스토어",
+        "크몽",
+        "Gumroad",
+        "Payhip",
+        "Ko-fi"
+      ],
+      "planned_channel_note": "확정 채널(2026-12-27): 톡스토어·크몽·해외 3곳(Gumroad·Payhip·Ko-fi). 크몽은 최소 등록가 5,000원이라 3,900~4,900원 상품은 5,000원으로 조정 예정. 아직 어느 채널에도 업로드 전.",
+      "evidence": "최종 재빌드 ZIP SHA-256 일치·전수 재검수 통과(QA_FINAL_REPORT_7ZIPS.md, 2026-12-27): A4 10~13쪽 300dpi·목업 선명·연도 0건·개인정보 0건; 가격 확정 2026-12-27 02:24; 판매 채널 업로드 전",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Florists, rice-cake shops, bakeries, workshops and cafés",
+        "People making their own Parents' Day / Teacher's Day envelopes and thank-you cards",
+        "Anyone needing gift-packaging labels and seal stickers"
+      ],
+      "not_for_en": [
+        "Anyone reselling or redistributing the files",
+        "Trademark or design filing purposes"
+      ],
+      "format_en": "ZIP · 67.3 MB · 30 files (22 PNG · 2 PDF · 3 previews · 3 notices)",
+      "contents_en": [
+        "6 round labels 50 mm · 2 mini seal stickers 30 mm",
+        "4 A4 money-envelope layouts · 2 A6 thank-you cards + bouquet pick + vertical tag (4 files)",
+        "6 bonus floral cut-outs",
+        "14-page A4 print PDF (300 dpi) · 5-page guidebook PDF · 3 previews · 3 notices"
+      ],
+      "compatibility_en": "Edit PNGs in Canva, Photoshop or Procreate; print the PDFs at A4 (home printer or print shop)",
+      "license_summary_en": "Original designs (generative-AI drafts, human-planned and edited). The buyer may use, modify and send them to a print shop for real product packaging and promotions, across one business's branches, including commercial sales with no revenue limit. Reselling, sharing, stock registration or trademark filing is prohibited. No credit line needed on finished materials."
+    },
+    {
+      "id": "pack-vol6",
+      "name": "봄 웨딩·돌잔치 답례품 파스텔 팩",
+      "name_en": "Spring Wedding & First-Birthday Favor Pastel Pack",
+      "short_en": "Spring Wedding & First-Birthday Favor Pack Vol.6",
+      "category": "digital-pack",
+      "category_label": "디지털 상품팩",
+      "category_label_en": "Digital Packs",
+      "language": "ko",
+      "summary": "원형 라벨·미니 씰·타원·아치 라벨·감사택·모바일 청첩장 프레임 2종 · A4 11쪽",
+      "summary_en": "Round labels, mini seals, oval & arch labels, mini thank-you tags, banner strips, mobile invitation frames — 11-page A4 PDF.",
+      "audience": [
+        "봄 웨딩·돌잔치 셀프 답례품을 준비하는 예비 신부·부모님",
+        "답례품 공방·카페·베이커리",
+        "파스텔 톤 라벨·감사택이 필요한 분"
+      ],
+      "not_for": [
+        "파일 자체를 재판매·재배포하려는 분",
+        "상표·디자인 등록 출원 목적"
+      ],
+      "format": "ZIP · 101.8 MB · 파일 29개 (PNG 18 · JPG 2 · PDF 2 · 미리보기 3 · 안내문 4)",
+      "contents": [
+        "원형 라벨 50mm 6종 · 미니 씰 30mm 2종 · 타원·아치 라벨 4종",
+        "미니 감사택 45×75mm 4종 · 가로 띠지 180mm 2종",
+        "모바일 청첩장·초대장 프레임 2종 (9:16 JPG)",
+        "A4 인쇄 시트 PDF 11쪽 · 상세 사용 가이드북 PDF 5쪽 · 판매용 미리보기 3종 · 안내문 4종"
+      ],
+      "compatibility": "PNG/JPG는 Canva·Photoshop·Procreate 등에서 편집, PDF는 A4 인쇄(집 프린터·인쇄소), 모바일 청첩장은 SNS·카카오톡 공유",
+      "license_summary": "자체 창작 도안(생성형 AI 원본 후 사람이 기획·선별·후가공). 구매자의 답례품 포장·상업 판매·문구 수정·인쇄소 의뢰·모바일 청첩장 사용·같은 사업장 내 공유는 허용(횟수·수량 제한 없음). 원본·수정 파일의 재판매·양도·공유·스톡·AI 학습 등록·상표 출원은 금지. 사용 허락은 구매자에게만 있습니다.",
+      "price_krw": 3900,
+      "price_usd": 2.99,
+      "price_display": "출시 예정 · 3,900원 / US$2.99",
+      "price_display_en": "Coming soon · KRW 3,900 / US$2.99",
+      "status": "coming_soon",
+      "status_label": "출시 예정",
+      "status_label_en": "Coming soon",
+      "availability": "https://schema.org/PreOrder",
+      "channels": [],
+      "planned_channels": [
+        "톡스토어",
+        "크몽",
+        "Gumroad",
+        "Payhip",
+        "Ko-fi"
+      ],
+      "planned_channel_note": "확정 채널(2026-12-27): 톡스토어·크몽·해외 3곳(Gumroad·Payhip·Ko-fi). 크몽은 최소 등록가 5,000원이라 3,900~4,900원 상품은 5,000원으로 조정 예정. 아직 어느 채널에도 업로드 전.",
+      "evidence": "최종 재빌드 ZIP SHA-256 일치·전수 재검수 통과(QA_FINAL_REPORT_7ZIPS.md, 2026-12-27): 원형·씰 8장 RGBA 3000px·파일 수 29개 일치·연도 0건·개인정보 0건; 가격 확정 2026-12-27 02:24; 판매 채널 업로드 전",
+      "updated_at": "2026-12-27",
+      "audience_en": [
+        "Brides-to-be and parents preparing spring wedding or first-birthday favours themselves",
+        "Favour workshops, cafés and bakeries",
+        "Anyone needing pastel labels and thank-you tags"
+      ],
+      "not_for_en": [
+        "Anyone reselling or redistributing the files",
+        "Trademark or design filing purposes"
+      ],
+      "format_en": "ZIP · 101.8 MB · 29 files (18 PNG · 2 JPG · 2 PDF · 3 previews · 4 notices)",
+      "contents_en": [
+        "6 round labels 50 mm · 2 mini seals 30 mm · 4 oval/arch labels",
+        "4 mini thank-you tags 45×75 mm · 2 horizontal banner strips 180 mm",
+        "2 mobile wedding-invitation / invitation frames (9:16 JPG)",
+        "11-page A4 print sheet PDF · 5-page guidebook PDF · 3 previews · 4 notices"
+      ],
+      "compatibility_en": "Edit PNG/JPG in Canva, Photoshop or Procreate; print the PDFs at A4; share the mobile invitation frames on SNS or KakaoTalk",
+      "license_summary_en": "Original designs (generative-AI source images, human-planned and post-processed). The buyer may print on favour packaging, sell commercially, change wording, use a print shop, use them in mobile invitations and share within one business, without limit. Reselling, transferring, sharing files, stock or AI-training registration and trademark filing are prohibited; the licence is for the buyer only."
+    }
+  ]
+}
