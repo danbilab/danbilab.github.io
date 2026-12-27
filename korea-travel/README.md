@@ -12,6 +12,7 @@ Ten Korean destinations, each with one practical one-day course that starts at t
   번역은 `tools/i18n_build.py`(캐시 `tools/i18n_cache_*.json`), 고친 문구는 `tools/i18n_override_src.py`
   → `tools/i18n_override.json` 에서 관리합니다.
 - `assets/practical.js` — 코스마다의 1인 예상 예산과 귀환 안내 (`city:<id>` · `theme:<id>`)
+- `assets/season-tips.js` · `assets/season-tips.css` — 🍓 겨울·봄 시즌 팁 「12월~봄 딸기 체험, 예약 전 확인 3가지」 (KR·EN·JP·CN 문구를 한 파일에). 첫 화면 `#seasonTips` 자리(app.js `renderHome` → `window.DanbiSeasonTips.render(lang)`)와 `#t-farm` 체험농장 테마 본문(`window.DanbiSeasonTips.inline(lang)`)에 같은 카드가 들어갑니다. 특정 농장 상호 없이 요금 단위·무료 연령·휴무일·회차·시즌 양만 일반 항목으로 정리했습니다.
 - `../danbi-guide-bar.js` — 세 사이트 공통 하단 연결 띠 (`DanbiGuide.render('ko'|'en')`)
 - `assets/map3d.js` · `assets/map3d.css` · `assets/map3d-geo.js` — 표지 아래 **360° 3D 입체 한반도 지도**.
   남한 10곳을 실제 위·경도에 세우고, 손가락/마우스로 돌리고(자동 회전), 도시 핀을 누르면 그 도시로 날아가

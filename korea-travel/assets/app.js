@@ -540,6 +540,7 @@
     if (tc) tc.textContent = T().themeCount(THEMES.length);
     renderBookHome();
     applyFinder();
+    if (window.DanbiSeasonTips) window.DanbiSeasonTips.render(state.lang);
   }
 
   /* --------------------------------------------------------------- city */
@@ -767,6 +768,7 @@
       <p class="city-intro">${esc(th.intro[state.lang])}</p>
       <div id="sumBox">${summaryHTML('theme', th)}</div>
       <div id="pracBox">${practicalHTML('theme:' + th.id, th, course)}</div>
+      ${th.id === 'farm' && window.DanbiSeasonTips ? window.DanbiSeasonTips.inline(state.lang) : ''}
       ${klookSecHTML('theme', th)}
       <div class="city-cols">
       <div class="city-main">

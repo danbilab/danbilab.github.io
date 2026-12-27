@@ -1,0 +1,47 @@
+/* ==========================================================================
+   당장 가볼까? — 🍓 겨울·봄 시즌 팁 (assets/season-tips.js 와 함께)
+   · 첫 화면의 .stip-home(가운데 정렬)과 체험농장 테마 본문의 .stip-inline 이
+     같은 .stip-in 카드를 씁니다. 런칭 선물(.freebie)과 같은 파스텔 점선 톤에
+     딸기 핑크만 달리했습니다.
+   ========================================================================== */
+.stip-home{max-width:var(--max);margin:clamp(26px,3.6vw,44px) auto 0;padding:0 var(--pad);scroll-margin-top:calc(var(--top-h) + 12px)}
+.stip{display:block}
+.stip-inline{margin:18px 0 0}
+.stip-in{
+  position:relative;
+  padding:clamp(16px,2.4vw,24px) clamp(15px,2.2vw,24px);
+  border-radius:26px;
+  border:1.5px dashed rgba(214,69,107,.34);
+  background:
+    radial-gradient(130% 170% at 0% -10%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 58%),
+    linear-gradient(112deg,#FFF3F0 0%,#FFE9F1 56%,#FFF6E3 100%);
+  box-shadow:0 20px 38px -32px rgba(150,100,130,.95),inset 0 2px 0 rgba(255,255,255,.9);
+}
+.stip-inline .stip-in{box-shadow:0 14px 30px -30px rgba(150,100,130,.7)}
+.stip-head{display:flex;align-items:flex-start;gap:clamp(10px,1.5vw,15px);flex-wrap:wrap}
+.stip-em{flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-size:22px;line-height:1;
+  background:#fff;box-shadow:0 14px 22px -18px rgba(150,100,130,.9),inset 0 -3px 0 rgba(150,110,140,.06)}
+.stip-ht{flex:1 1 260px;min-width:0}
+.stip-kick{margin:0 0 3px;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#C2416B}
+.stip-head h2{margin:0;font-weight:800;font-size:clamp(17px,2.2vw,24px);line-height:1.25;letter-spacing:-.03em;color:var(--ink)}
+.stip-lead{margin:5px 0 0;font-size:12.6px;line-height:1.65;color:var(--ink-2);max-width:66ch}
+.stip-list{list-style:none;margin:clamp(12px,1.8vw,16px) 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:880px){.stip-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
+.stip-item{display:flex;gap:10px;align-items:flex-start;min-width:0;background:#fff;border:1px solid rgba(214,69,107,.14);
+  border-radius:18px;padding:13px 14px 14px;box-shadow:0 12px 24px -26px rgba(150,100,130,.9)}
+.stip-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;
+  background:linear-gradient(160deg,#FF9EB5,#E0507A);box-shadow:0 8px 14px -10px rgba(224,80,122,.9)}
+.stip-ib{min-width:0}
+.stip-ib h3{margin:1px 0 5px;font-size:13.4px;line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
+.stip-ib p{margin:0;font-size:12.2px;line-height:1.68;color:var(--ink-2)}
+.stip-ib .stip-check{display:flex;gap:4px 7px;flex-wrap:wrap;align-items:center;margin:8px 0 0;padding:7px 9px;border-radius:11px;
+  background:#FFF5F8;border:1px dashed rgba(224,80,122,.32);font-size:11.5px;line-height:1.5;font-weight:700;color:#8A3A55}
+.stip-check b{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:#E0507A;border-radius:999px;padding:2px 7px;line-height:1.5}
+.stip-note{margin:12px 0 0;font-size:11px;line-height:1.6;color:var(--ink-3)}
+.stip-note a{color:#B23A62;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(178,58,98,.3)}
+.stip-note a:hover{border-bottom-color:#B23A62}
+.stip-go{margin:8px 0 0}
+.stip-go a{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--coral-deep);text-decoration:none;
+  border-bottom:1px solid rgba(233,97,63,.3);padding-bottom:1px}
+.stip-go a:hover{border-bottom-color:var(--coral-deep)}
+@media print{.stip{break-inside:avoid}}

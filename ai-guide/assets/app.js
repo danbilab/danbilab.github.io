@@ -359,6 +359,7 @@
       (window.DanbiFreeAI ? window.DanbiFreeAI.teaser(state.lang) : '') +
       (window.DanbiCiteGuide ? window.DanbiCiteGuide.teaser(state.lang) : '') +
       (window.DanbiGeoPlan ? window.DanbiGeoPlan.teaser(state.lang) : '') +
+      (window.DanbiKoGeo ? window.DanbiKoGeo.teaser(state.lang) : '') +
       (window.DanbiAILabel ? window.DanbiAILabel.teaser(state.lang) : '') +
       (window.DanbiStudio ? window.DanbiStudio.teaser(state.lang) : '') +
       searchBlock() +
