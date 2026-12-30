@@ -115,6 +115,10 @@ h1 em::after{content:"";position:absolute;left:1%;right:1%;bottom:-.05em;height:
 .trust{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 0;font-size:11px;color:var(--ink-2)}
 .trust span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.72);line-height:1}
 .trust i{width:6px;height:6px;border-radius:50%;background:#5FC9A5;box-shadow:0 0 0 3px rgba(95,201,165,.18);font-style:normal}
+.hero-verify{display:flex;width:fit-content;margin:0 0 15px;line-height:0;border-radius:10px;transition:transform .3s var(--spring),box-shadow .25s}
+.hero-verify:hover{transform:translateY(-2px);box-shadow:0 14px 24px -14px rgba(22,6,181,.55)}
+.hero-verify img{display:block;height:36px;width:auto;border-radius:9px}
+@media(max-width:520px){.hero-verify{margin-bottom:12px}.hero-verify img{height:32px}}
 
 /* sticker cluster */
 .cluster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.4vw,16px);padding:2px}
@@ -201,9 +205,6 @@ h1 em::after{content:"";position:absolute;left:1%;right:1%;bottom:-.05em;height:
   text-decoration:underline;text-decoration-color:rgba(140,127,151,.4);text-underline-offset:3px;cursor:pointer;padding:6px}
 .foot .credit-link:hover{color:var(--coral-deep)}
 .foot .fstudio{flex:1 1 100%;font-size:11.3px;line-height:1.6;color:var(--ink-3)}
-.foot .foot-verify{display:inline-flex;line-height:0;border-radius:10px;transition:transform .3s var(--spring),box-shadow .25s}
-.foot .foot-verify:hover{transform:translateY(-2px);box-shadow:0 12px 22px -14px rgba(22,6,181,.5)}
-.foot .foot-verify img{display:block;height:42px;width:auto;border-radius:8px}
 
 /* ------------------------------------------------------------------ city */
 .city{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);

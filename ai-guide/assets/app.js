@@ -344,6 +344,9 @@
       '<section class="hero">' +
         '<div class="hero-blob" aria-hidden="true"></div>' +
         '<p class="kicker">' + esc(t.kicker) + '</p>' +
+        '<a class="hero-verify" href="https://cheotseon.com/expo/cert/CS-R1-E1435" target="_blank" rel="noopener noreferrer" title="Verified Debut · 첫선 (Cheotseon) · CS-R1-E1435">' +
+          '<img src="https://cheotseon.com/expo/verified/entry-my8dthge-6mszu.svg" alt="첫선 Verified Debut" width="350" height="48" decoding="async">' +
+        '</a>' +
         '<h1>' + t.title + '</h1>' +
         '<p class="lead">' + esc(t.lead) + '</p>' +
         '<div class="chips">' +
