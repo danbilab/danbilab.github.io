@@ -372,6 +372,9 @@ main { flex: 1; padding: 0 clamp(16px, 4vw, 44px) 64px; }
 }
 .foot a { font-weight: 700; color: var(--ink-2); }
 .foot .dot { opacity: .5; }
+.foot .foot-verify { flex: 1 0 100%; display: inline-flex; line-height: 0; width: fit-content; margin-top: 6px; border-radius: 10px; transition: transform .3s, box-shadow .25s; }
+.foot .foot-verify:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -14px rgba(22,6,181,.5); }
+.foot .foot-verify img { display: block; height: 42px; width: auto; border-radius: 8px; }
 
 /* 토스트 */
 #toast {

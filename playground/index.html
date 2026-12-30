@@ -584,6 +584,11 @@ h1 em::after{
 .foot-bottom .jeong b{font-family:var(--ko);font-weight:700;color:var(--coral-deep);font-size:13px}
 .foot-bottom a{text-decoration:none;color:var(--ink-3);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.6)}
 .foot-bottom a:hover{color:var(--coral-deep);background:#fff}
+.foot-verify{margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.foot-verify a{display:inline-flex;line-height:0;border-radius:10px;transition:transform .3s var(--spring),box-shadow .25s}
+.foot-verify a:hover{transform:translateY(-2px);box-shadow:0 12px 22px -14px rgba(22,6,181,.5)}
+.foot-verify img{display:block;height:46px;width:auto;border-radius:8px}
+@media (max-width:719px){.foot-verify{margin-top:18px}.foot-verify img{height:42px}}
 
 /* ---------------- bento spans ---------------- */
 @media (min-width:720px){
@@ -1529,6 +1534,12 @@ html[lang="ko"] #todayKo{display:none}
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="foot-verify">
+      <a href="https://cheotseon.com/expo/cert/CS-R1-E1431" target="_blank" rel="noopener noreferrer" title="Verified Debut · 첫선 (Cheotseon) · CS-R1-E1431">
+        <img src="https://cheotseon.com/expo/verified/entry-my8d5ty4-eg711.svg" alt="첫선 Verified Debut" height="46" loading="lazy">
+      </a>
     </div>
 
     <div class="foot-bottom">
