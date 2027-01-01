@@ -21,7 +21,7 @@ const UI = {
     sideHint: '왼쪽에서 궁금한 항목을 누르면 바로 열립니다.',
     home: '처음으로',
     back: '목록으로',
-    kicker: '단비랩 무료 가이드 · 2026년 12월 기준',
+    kicker: '단비랩 무료 가이드 · 2027년 1월 기준',
     title: 'AI별로, 목적별로 <br>바로 쓰는 법',
     lead: '현장 실무 AI 워크북 연구소 단비랩이 열 가지 AI와 여섯 가지 목적을 실제로 쓰는 순서 그대로 정리했습니다. 각 항목 끝에는 단비랩 전자책에서 뽑은 핵심 노하우와 책 속 프롬프트도 조금씩 담았습니다.',
     chipTools: 'AI 도구 10종',
@@ -82,7 +82,7 @@ const UI = {
     disclosureTitle: '안내',
     disclosure: '단비랩(DanbiLab)이 제작한 독립 AI 활용·프롬프트 가이드입니다. 각 AI 서비스의 공식 사이트가 아닙니다.',
     disclosureEn: 'An independent AI usage & prompt guide by DanbiLab. This is not an official site of any AI service.',
-    dateNote: '2026년 12월 기준 안내 · 기능과 요금제는 각 서비스 정책에 따라 변동될 수 있습니다.',
+    dateNote: '2027년 1월 기준 안내 · 기능과 요금제는 각 서비스 정책에 따라 변동될 수 있습니다.',
     footMade: '만든 곳 · 단비랩 DanbiLab',
     footFree: '무료로 나눕니다. 출처를 밝히고 자유롭게 공유해 주세요.',
     footBooks: '단비랩 전자책',
@@ -91,7 +91,7 @@ const UI = {
     menu: '메뉴',
     closeMenu: '메뉴 닫기',
     skip: '본문으로 건너뛰기',
-    disclosureP2: '2026년 12월 기준 안내. 기능과 요금제는 각 서비스 정책에 따라 변동될 수 있습니다. 책 속 인용은 단비랩이 지은 전자책에서 옮긴 것으로, 인용할 때는 출처를 밝혀 주세요.',
+    disclosureP2: '2027년 1월 기준 안내. 기능과 요금제는 각 서비스 정책에 따라 변동될 수 있습니다. 책 속 인용은 단비랩이 지은 전자책에서 옮긴 것으로, 인용할 때는 출처를 밝혀 주세요.',
     disclosureP3: '서비스 이름과 상표는 각 권리자에게 있습니다. 이 사이트는 어떤 서비스와도 제휴·후원·보증 관계가 없으며, 공식 로고나 캐릭터를 쓰지 않습니다.',
     footTravel: '당장 가볼까?',
     langLabel: 'Language / 언어',
@@ -134,7 +134,7 @@ const UI = {
     glsSub: '어려운 말 18개를 한 문장으로',
     favSub: '이 브라우저에 저장',
     compareTitle: '🤖 AI 도구 한눈에 비교표',
-    compareLead: '무료로 어디까지 쓸 수 있는지, 한국어로 쓸 만한지, 무엇이 강한지를 한 표에 모았습니다. 2026년 12월 기준이고, 기능과 요금제는 각 서비스 정책에 따라 바뀝니다.',
+    compareLead: '무료로 어디까지 쓸 수 있는지, 한국어로 쓸 만한지, 무엇이 강한지를 한 표에 모았습니다. 2027년 1월 기준이고, 기능과 요금제는 각 서비스 정책에 따라 바뀝니다.',
     compareTool: '도구',
     compareFree: '무료 플랜',
     compareKorean: '한국어',
@@ -154,7 +154,7 @@ const UI = {
 
     /* ── 공식 출처 · 오류 제보 ── */
     officialTitle: '공식 사이트와 기준일',
-    officialNote: '기준일 2026년 12월 · 요금제와 기능은 각 서비스 정책에 따라 바뀝니다. 가입·결제는 공식 사이트에서 하세요.',
+    officialNote: '기준일 2027년 1월 · 요금제와 기능은 각 서비스 정책에 따라 바뀝니다. 가입·결제는 공식 사이트에서 하세요.',
     officialForTools: '이 레시피에 쓰는 도구',
     reportTitle: '틀린 곳을 발견하셨나요?',
     reportLead: '로그인 없이 메일로 알려 주세요. 확인해서 고치겠습니다. 어느 페이지였는지가 함께 적혀서 전송됩니다.',
@@ -176,7 +176,7 @@ const UI = {
     sideHint: 'Pick anything on the left and it opens right here.',
     home: 'Home',
     back: 'Back to list',
-    kicker: 'A free DanbiLab guide · as of December 2026',
+    kicker: 'A free DanbiLab guide · as of January 2027',
     title: 'Which AI, <br>and for what job',
     lead: 'Ten AI tools and six real jobs, written in the order Danbi Lab — the hands-on AI workbook studio — works through them. Each page ends with know-how and prompts taken from a DanbiLab e-book.',
     chipTools: '10 AI tools',
@@ -237,7 +237,7 @@ const UI = {
     disclosureTitle: 'Note',
     disclosure: 'An independent AI usage & prompt guide by DanbiLab. It is not an official site of any AI service listed here.',
     disclosureEn: '단비랩(DanbiLab)이 제작한 독립 AI 활용·프롬프트 가이드입니다. 각 AI 서비스의 공식 사이트가 아닙니다.',
-    dateNote: 'Accurate as of December 2026. Features and pricing change with each service\'s own policy.',
+    dateNote: 'Accurate as of January 2027. Features and pricing change with each service\'s own policy.',
     footMade: 'Made by DanbiLab',
     footFree: 'Free to share, with credit.',
     footBooks: 'DanbiLab books',
@@ -246,7 +246,7 @@ const UI = {
     menu: 'Menu',
     closeMenu: 'Close menu',
     skip: 'Skip to content',
-    disclosureP2: 'Accurate as of December 2026. Features and pricing change with each service policy. Quotations come from books written by DanbiLab — credit the source when you quote them.',
+    disclosureP2: 'Accurate as of January 2027. Features and pricing change with each service policy. Quotations come from books written by DanbiLab — credit the source when you quote them.',
     disclosureP3: 'Service names and trademarks belong to their owners. This site is not affiliated with, endorsed by or sponsored by any service, and uses no official logos or characters.',
     footTravel: 'Where to go now',
     langLabel: 'Language / 언어',
@@ -289,7 +289,7 @@ const UI = {
     glsSub: 'Eighteen hard words, one sentence each',
     favSub: 'Saved in this browser',
     compareTitle: '🤖 AI tools, side by side',
-    compareLead: 'How far the free plan goes, whether Korean works well, and what each one is best at — one table, as of December 2026. Features and pricing change with each service.',
+    compareLead: 'How far the free plan goes, whether Korean works well, and what each one is best at — one table, as of January 2027. Features and pricing change with each service.',
     compareTool: 'Tool',
     compareFree: 'Free plan',
     compareKorean: 'Korean',
@@ -309,7 +309,7 @@ const UI = {
 
     /* ── sources & corrections ── */
     officialTitle: 'Official site and date',
-    officialNote: 'As of December 2026. Plans and features change; sign up and pay on the official site only.',
+    officialNote: 'As of January 2027. Plans and features change; sign up and pay on the official site only.',
     officialForTools: 'Tools used in this recipe',
     reportTitle: 'Found something wrong?',
     reportLead: 'Tell us by email — no sign-in. We will check and fix it. The page you were reading is filled in for you.',
@@ -320,7 +320,7 @@ const UI = {
   }
 };
 
-/* ───────────── AI 도구 비교표 (2026-12 기준) ─────────────
+/* ───────────── AI 도구 비교표 (2027-01 기준) ─────────────
    free · ko · img · vid · doc · code 는 {ko, en} 두 벌.
    사이트 주소는 공식 사이트만 적습니다. */
 const TOOLFACTS = {
@@ -349,7 +349,7 @@ const TOOLFACTS = {
     note: { ko: '지메일·드라이브·캘린더 안에서 바로 부를 수 있는 게 가장 큰 차이입니다.', en: 'It lives inside Gmail, Drive and Calendar — that is the real difference.' }
   },
   perplexity: {
-    free: { ko: '있음 · 검색 제한', en: 'Yes · limited' },
+    free: { ko: '있음 · 주간 사용량 제한', en: 'Yes · weekly usage limit' },
     ko: { ko: '좋음', en: 'Good' },
     img: { ko: '—', en: '—' }, vid: { ko: '—', en: '—' },
     doc: { ko: '보통', en: 'Fair' }, code: { ko: '약함', en: 'Weak' },
@@ -748,7 +748,7 @@ const ITEMS = [
       en: 'For research that needs numbers and sources, and for things that change by the day: grant calls, pricing, policy, trends. Every claim arrives with a link, so you can read knowing where it came from.'
     },
     tips: [
-      { ko: '질문에 기간과 지역을 꼭 넣으세요. "소상공인 지원사업"보다 "2026년 12월, 경기도 안성시 소상공인 지원사업"이 훨씬 정확합니다.', en: 'Always put a date and a place in the question. "Grants for small business" is far weaker than "grants for small businesses in Gyeonggi-do, December 2026".' },
+      { ko: '질문에 기간과 지역을 꼭 넣으세요. "소상공인 지원사업"보다 "2027년 1월, 경기도 안성시 소상공인 지원사업"이 훨씬 정확합니다.', en: 'Always put a date and a place in the question. "Grants for small business" is far weaker than "grants for small businesses in Gyeonggi-do, January 2027".' },
       { ko: '"각 출처의 발행일을 함께 표시하고, 마감 지난 것은 빼 줘"를 붙이면 쓸모없는 결과가 크게 줄어듭니다.', en: 'Add "show each source\'s publication date and drop anything already closed" and most of the noise disappears.' },
       { ko: '답을 받으면 링크를 직접 열어 보세요. AI가 요약한 조건과 공고문의 실제 자격이 다른 경우가 흔합니다.', en: 'Open the links. The summarized criteria and the real notice often differ.' }
     ],
@@ -756,8 +756,8 @@ const ITEMS = [
       {
         t: { ko: '지원사업 찾기 (마감 제외)', en: 'Find grants, closed ones excluded' },
         b: {
-          ko: '2026년 12월 현재, [경기도 안성시]에서 [소상공인]이 신청할 수 있는 지원사업을 찾아 줘.\n\n표 열: 사업명 / 신청 기간 / 지원 내용·금액 / 자격 / 공식 공고 링크 / 출처 발행일\n\n· 마감이 지난 것은 빼기\n· 블로그·카페 글 말고 공공기관·공식 공고만\n· 확인되지 않은 항목은 "확인 불가"로 표시\n· 마지막에 "내가 전화로 확인해야 할 질문 3개"',
-          en: 'As of December 2026, find grants that [a small business] in [Anseong, Gyeonggi-do] can apply for.\n\nColumns: programme / application window / support and amount / eligibility / official notice link / source date\n\n· Drop anything already closed\n· Official sources only, not blog reposts\n· Mark unverified items "unconfirmed"\n· End with three questions I should ask by phone'
+          ko: '2027년 1월 현재, [경기도 안성시]에서 [소상공인]이 신청할 수 있는 지원사업을 찾아 줘.\n\n표 열: 사업명 / 신청 기간 / 지원 내용·금액 / 자격 / 공식 공고 링크 / 출처 발행일\n\n· 마감이 지난 것은 빼기\n· 블로그·카페 글 말고 공공기관·공식 공고만\n· 확인되지 않은 항목은 "확인 불가"로 표시\n· 마지막에 "내가 전화로 확인해야 할 질문 3개"',
+          en: 'As of January 2027, find grants that [a small business] in [Anseong, Gyeonggi-do] can apply for.\n\nColumns: programme / application window / support and amount / eligibility / official notice link / source date\n\n· Drop anything already closed\n· Official sources only, not blog reposts\n· Mark unverified items "unconfirmed"\n· End with three questions I should ask by phone'
         }
       },
       {
@@ -1060,7 +1060,7 @@ const ITEMS = [
     tips: [
       { ko: '쓰는 순서는 셋입니다. ① 평소 쓰는 통로를 정합니다 — 앱을 깔기 싫으면 전화 1532-1000, 카톡이 생활이면 톡톡박사, 거실 TV나 다음 포털이면 이음큐브, 이미 네이버 앱을 쓴다면 버드. ② “토요일 저녁 6시 4명, 단골 식당 예약”처럼 날짜·인원·장소를 한 문장에 넣습니다. ③ AI가 보여 주는 처리 계획과 승인 화면에서 날짜·이름·금액을 소리 내어 읽고 승인합니다.', en: 'Three steps. (1) Pick the channel you already use — the phone on 1532-1000 if you would rather not install anything, KakaoTalk if you live in it, the TV or the Daum portal if that is where you sit, the Naver app if you are already there. (2) Put date, headcount and place in one sentence: “Saturday 6pm, four people, our usual restaurant.” (3) On the plan and approval screen, read the date, name and amount aloud, then approve.' },
       { ko: '맡는 일은 이렇게 갈립니다. 에이닷올은 앱 설치·회원가입 없이 전화(1532-1000)·문자로 기초연금 신청 방법 같은 민원을 안내하고, 통신사와 상관없이 쓸 수 있습니다. 앱에서는 공공 증명서 79종을 발급하고(이때는 PASS 본인인증), 내 번호로 식당·주차를 확인하는 ‘전화 대신 걸기’(SK텔레콤 가입자 우선)와 전공 맞춤 채용공고 알림도 됩니다. 톡톡박사는 카톡에서 캐릭터 복심이와 대화하며, 한글(HWP) 신청서를 올리면 비어 있는 항목을 짚어 주고 채팅으로 입력한 내용을 문서에 반영합니다. 코레일과 붙어 KTX 조회·예약·결제·발권까지 하고 전자증명서·세무 서비스도 연결됩니다. 이음큐브는 지니TV·전화 100번·다음에서 쓰고, 중3 과학 문제지를 사진으로 올리면 단계별 풀이와 비슷한 문제 2개를 제시합니다(콴다 연계). 네이버 버드는 19세 이상 실명인증 회원이 네이버 앱에서 쓰며, 쇼핑·지도·페이와 연결해 구매·장소 탐색·일상 업무를 돕습니다. 통신사 통화 비서는 통화를 녹음해 요약과 일정을 뽑아 주거나(에이닷) 전화를 대신 받아 보이스피싱을 걸러 주고(익시오), Gemini Tasks는 지메일·캘린더·드라이브를 묶어 반복 요약·예약 작업을 돌립니다.', en: 'What each one takes on differs. A.ll answers civil-service questions — how to apply for the basic pension, for example — by phone or text, with no app and no sign-up, on any carrier. In the app it issues 79 kinds of public certificates (PASS verification needed), calls restaurants on your number to check a booking or parking (“call instead”, SK Telecom subscribers first), and alerts you to job postings that match your major. Toktok Baksa talks to you as its character Boksimi inside KakaoTalk, reads an uploaded HWP application form to point out the empty fields, and writes what you type in the chat into the document; it is tied to Korail for KTX search, booking, payment and ticketing, plus electronic certificates and tax services. EumCube runs on Genie TV, phone 100 and Daum, and given a photo of a Year-9 science worksheet it shows a step-by-step solution and two similar problems (with QANDA). Naver Bird is for real-name verified users aged 19 and over inside the Naver app, and links shopping, maps and Naver Pay to help with purchases, finding places and everyday tasks. The carriers’ call assistants record a call and pull out a summary and a to-do list (A.), or answer for you and filter voice-phishing calls (ixi-O), and Gemini Tasks ties Gmail, Calendar and Drive together for repeated summaries and bookings.' },
-      { ko: '무료 범위와 한계를 함께 봅니다. 모두의 AI 3종은 기본 기능이 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획이며, 최소 2030년까지 지원하고 내년 예산에 2,500억원을 반영했습니다. 다만 붙는 공공서비스는 올해 31개, 내년에 15개가 더해지는 단계라 처음에는 되는 일과 안 되는 일이 섞여 있습니다. 출시 첫날 오전에는 세 서비스 모두 접속 지연과 답변 생성 오류가 있었으니, 서류·일정은 정부24·홈택스 같은 원문에서 다시 확인하고 AI가 채운 신청서는 원본으로 열어 제출하세요. 금융 거래와 주민번호·계좌번호를 요구하는 일은 모두의 AI도 하지 않는다고 밝혔으니 맡기지 않습니다.', en: 'Free range and limits go together. The plan is for all three Modu AI services to be free for everyone with no usage cap, backed at least until 2030, with 250 billion won set in next year’s budget. The public services they connect to arrive in stages — 31 this year, 15 more next — so at first some errands work and some do not. On launch morning all three were slow and returned answer errors, so check papers and dates in Government24 or HomeTax, and open any form the AI filled in from the original file before submitting. Never delegate a financial transaction or anything that asks for a resident or bank account number — Modu AI says it does not handle them either.' }
+      { ko: '무료 범위와 한계를 함께 봅니다. 모두의 AI 3종은 기본 기능이 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획이며, 최소 2030년까지 지원하고 2027년 예산에 2,500억원을 반영했습니다. 다만 붙는 공공서비스는 2026년 31개에서 2027년에 15개가 더해지는 단계라 처음에는 되는 일과 안 되는 일이 섞여 있습니다. 출시 첫날 오전에는 세 서비스 모두 접속 지연과 답변 생성 오류가 있었으니, 서류·일정은 정부24·홈택스 같은 원문에서 다시 확인하고 AI가 채운 신청서는 원본으로 열어 제출하세요. 금융 거래와 주민번호·계좌번호를 요구하는 일은 모두의 AI도 하지 않는다고 밝혔으니 맡기지 않습니다.', en: 'Free range and limits go together. The plan is for all three Modu AI services to be free for everyone with no usage cap, backed at least until 2030, with 250 billion won set in the 2027 budget. The public services they connect to arrive in stages — 31 in 2026, 15 more in 2027 — so at first some errands work and some do not. On launch morning all three were slow and returned answer errors, so check papers and dates in Government24 or HomeTax, and open any form the AI filled in from the original file before submitting. Never delegate a financial transaction or anything that asks for a resident or bank account number — Modu AI says it does not handle them either.' }
     ],
     prompts: [
       {

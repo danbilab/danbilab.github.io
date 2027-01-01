@@ -73,7 +73,7 @@ const UITEXT = {
     specFree: "무료 범위",
     specSteps: "처음 4단계",
     specPrivacy: "개인정보 주의",
-    specNote: "2026년 12월 기준입니다. 무료 범위와 가격은 각 서비스 정책에 따라 바뀌니, 시작 전에 공식 요금 페이지에서 한 번 더 확인하세요.",
+    specNote: "2027년 1월 기준입니다. 무료 범위와 가격은 각 서비스 정책에 따라 바뀌니, 시작 전에 공식 요금 페이지에서 한 번 더 확인하세요.",
     searchGroupPrompt: "프롬프트",
     searchGroupFix: "오류 해결",
     searchGroupCourse: "학습 코스",
@@ -144,7 +144,7 @@ const UITEXT = {
     specFree: "Free range",
     specSteps: "First four steps",
     specPrivacy: "Personal data",
-    specNote: "As of December 2026. Free limits and prices follow each service's own policy — check the official pricing page once before you start.",
+    specNote: "As of January 2027. Free limits and prices follow each service's own policy — check the official pricing page once before you start.",
     searchGroupPrompt: "Prompts",
     searchGroupFix: "Troubleshooting",
     searchGroupCourse: "Course",
@@ -201,8 +201,8 @@ const PURPOSES = [
     tools: ["perplexity", "chatgpt"], recipe: "farm",
     why: { ko: "출처가 붙는 조사는 Perplexity가 빠릅니다. 지원사업·정책처럼 마감과 자격이 중요한 일에 맞습니다.", en: "Perplexity is quickest when sources must come with the answer — grants and policy, where deadlines and eligibility matter." },
     prompt: {
-      ko: "2026년 12월 기준, [경기도 안성시]에서 [소상공인]이 신청할 수 있는 지원사업을 찾아 줘.\n\n각 항목마다 ① 사업명 ② 지원 내용과 금액 ③ 신청 자격 ④ 마감일 ⑤ 공식 공고 링크 ⑥ 공고 발행일\n· 마감이 지난 것은 빼 줘\n· 블로그·카페 글 말고 공공기관·공식 공고만\n· 확인한 날짜를 맨 위에 적어 줘\n· 확실하지 않은 항목은 “확인 필요”로 표시\n\n표로 정리하고, 내가 전화로 물어볼 질문 세 개를 마지막에 붙여 줘.",
-      en: "Find grants that [a small business] in [Ansan, Gyeonggi-do] can apply for, as of December 2026.\n\nFor each: (1) name (2) what it gives and how much (3) eligibility (4) deadline (5) official notice link (6) publication date\n· Drop anything already closed\n· Official notices only — no blog or forum posts\n· Put the date you checked at the top\n· Mark anything uncertain “needs checking”\n\nAs a table, then three questions I should ask on the phone."
+      ko: "2027년 1월 기준, [경기도 안성시]에서 [소상공인]이 신청할 수 있는 지원사업을 찾아 줘.\n\n각 항목마다 ① 사업명 ② 지원 내용과 금액 ③ 신청 자격 ④ 마감일 ⑤ 공식 공고 링크 ⑥ 공고 발행일\n· 마감이 지난 것은 빼 줘\n· 블로그·카페 글 말고 공공기관·공식 공고만\n· 확인한 날짜를 맨 위에 적어 줘\n· 확실하지 않은 항목은 “확인 필요”로 표시\n\n표로 정리하고, 내가 전화로 물어볼 질문 세 개를 마지막에 붙여 줘.",
+      en: "Find grants that [a small business] in [Ansan, Gyeonggi-do] can apply for, as of January 2027.\n\nFor each: (1) name (2) what it gives and how much (3) eligibility (4) deadline (5) official notice link (6) publication date\n· Drop anything already closed\n· Official notices only — no blog or forum posts\n· Put the date you checked at the top\n· Mark anything uncertain “needs checking”\n\nAs a table, then three questions I should ask on the phone."
     }
   },
   {
@@ -237,7 +237,7 @@ const PURPOSES = [
   }
 ];
 
-/* ───────── 도구 상세 표준 항목 (2026-12 기준) ───────── */
+/* ───────── 도구 상세 표준 항목 (2027-01 기준) ───────── */
 const TOOLSPEC = {
   chatgpt: {
     signup: { ko: "이메일 하나로 가입. 구글·애플 계정으로 바로 시작할 수도 있습니다.", en: "One email address. You can also start with a Google or Apple account." },
@@ -274,7 +274,7 @@ const TOOLSPEC = {
   },
   perplexity: {
     signup: { ko: "이메일 또는 구글 계정으로 가입합니다.", en: "Sign up with email or Google." },
-    free: { ko: "무료 플랜 있음. 하루 검색 횟수 제한이 있고, 깊은 조사 모드는 횟수가 적습니다.", en: "Free plan with a daily search limit; the deeper research mode allows fewer runs." },
+    free: { ko: "무료 플랜 있음. 2026년 12월 중순부터 검색이 '인스턴트(Instant)' 하나로 합쳐져, 무료 계정은 7일 주기 주간 사용량 한도 안에서 쓰고 깊은 조사(Deep Research)도 같은 한도를 나눠 씁니다. 아직 예전 화면이면 Pro 검색 하루 3회·리서치 월 1회이고, 더 깊이 파는 상위 노력 모드(낮음·표준·높음·최고)는 유료(Pro)입니다.", en: "Free plan. Since mid-December 2026, Search and Computer are one 'Instant' box: free accounts get a weekly Instant usage allowance that resets 7 days after first use, and Deep Research draws from the same allowance. Accounts still on the old screen keep 3 Pro Searches a day and 1 Research query a month; the higher effort levels (Light, Standard, High, Ultra) need Pro." },
     steps: [
       { ko: "perplexity.ai 를 엽니다.", en: "Open perplexity.ai." },
       { ko: "로그인하고 검색창에 기간과 지역을 넣어 묻습니다.", en: "Sign in and put a date and a place in the question." },
@@ -307,7 +307,7 @@ const TOOLSPEC = {
   },
   "music-ai": {
     signup: { ko: "Suno는 이메일 또는 구글 계정으로 가입합니다.", en: "Suno signs up with email or Google." },
-    free: { ko: "무료 플랜은 하루 정해진 곡 수까지 만들 수 있고, 상업적 이용 권리는 들어 있지 않습니다(유료 플랜부터 포함). 매장 BGM처럼 돈과 연결되는 곳에는 무료 곡을 쓰지 마세요.", en: "The free plan makes a set number of songs a day and carries no commercial rights — those come with a paid plan. Do not use free songs where money is involved, such as shop BGM." },
+    free: { ko: "무료 플랜은 하루 정해진 곡 수까지 만들 수 있고, 상업적 이용 권리는 들어 있지 않습니다(유료 플랜부터 포함). 2026년 9월부터는 무료 계정의 곡 내려받기도 막혀(평생 체험용 최대 7곡, 개인 감상용·가입 시점에 따라 다름) 매장 BGM처럼 돈과 연결되는 곳에는 무료 곡을 쓰지 마세요.", en: "The free plan makes a set number of songs a day and carries no commercial rights — those come with a paid plan. Since September 2026, free accounts cannot download their songs either, apart from up to 7 lifetime trial downloads for personal use (depending on when you joined). Do not use free songs where money is involved, such as shop BGM." },
     steps: [
       { ko: "suno.com 에 로그인합니다.", en: "Sign in at suno.com." },
       { ko: "가사 없이(instrumental)로 설정합니다.", en: "Set it to instrumental." },
@@ -329,7 +329,7 @@ const TOOLSPEC = {
   },
   "personal-agent": {
     signup: { ko: "모두의 AI는 ai4all.go.kr에서 서비스를 고릅니다. 에이닷올은 전화(1532-1000)·문자로도 쓸 수 있고, 통신사와 상관없이 됩니다. 앱에서 증명서를 발급할 때는 PASS 본인인증이 필요합니다. 톡톡박사는 카카오톡에서 바로 열리고, 이음큐브는 지니TV·전화 100번·다음에서, 네이버 버드는 네이버 앱에서 19세 이상 실명인증 회원이 씁니다. Gemini Tasks는 구글 계정만 있으면 됩니다.", en: "Pick a service at ai4all.go.kr. A.ll works by phone (1532-1000) or text on any carrier, and issuing a certificate in the app needs PASS verification; 톡톡박사 opens inside KakaoTalk; 이음큐브 runs on Genie TV, phone 100 and Daum; Naver Bird is for real-name verified members aged 19 and over in the Naver app; Gemini Tasks needs only a Google account." },
-    free: { ko: "모두의 AI 3종은 기본 기능이 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획입니다(최소 2030년까지 지원, 내년 예산 2,500억원). 붙는 공공서비스는 올해 31개, 내년 15개로 늘어납니다. 통신사 비서는 통신사·요금제에 따라, Gemini Tasks는 한국에서 무료로 한 번에 15개까지이고, 네이버 버드의 무료 범위와 요금은 네이버 앱 안 안내에서 확인하세요.", en: "The plan is for all three Modu AI services to be free for everyone with no usage cap, backed at least to 2030 with 250 billion won in next year's budget. Linked public services grow from 31 this year to 46 next. Carrier assistants depend on your carrier and plan; Gemini Tasks is free in Korea, 15 tasks at a time; check Bird's free range and pricing in the Naver app." },
+    free: { ko: "모두의 AI 3종은 기본 기능이 전 국민 무료이고 사용량 제한이 없다는 것이 정부 계획입니다(최소 2030년까지 지원, 2027년 예산 2,500억원). 붙는 공공서비스는 2026년 31개에서 2027년에 15개가 더해집니다. 통신사 비서는 통신사·요금제에 따라, Gemini Tasks는 한국에서 무료로 한 번에 15개까지이고, 네이버 버드의 무료 범위와 요금은 네이버 앱 안 안내에서 확인하세요.", en: "The plan is for all three Modu AI services to be free for everyone with no usage cap, backed at least to 2030 with 250 billion won in the 2027 budget. Linked public services add 15 in 2027 to the 31 in 2026. Carrier assistants depend on your carrier and plan; Gemini Tasks is free in Korea, 15 tasks at a time; check Bird's free range and pricing in the Naver app." },
     steps: [
       { ko: "ai4all.go.kr을 열고 내가 편한 통로(전화·카톡·TV·다음)의 서비스를 고릅니다. 네이버를 쓴다면 네이버 앱에서 버드를 엽니다.", en: "Open ai4all.go.kr and choose the service whose channel suits you — phone, KakaoTalk, TV or Daum. If you use Naver, open Bird in the Naver app." },
       { ko: "날짜·인원·장소를 넣어 한 문장으로 시킵니다.", en: "Ask in one sentence with the date, headcount and place." },
