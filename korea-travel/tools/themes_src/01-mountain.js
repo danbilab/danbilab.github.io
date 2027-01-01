@@ -71,5 +71,5 @@
     { file: 'th-mountain', cap: { ko: '능선에서 내려다본 계곡', ja: '尾根から見下ろす谷', zh: '从山脊上看到的山谷', en: 'A valley seen from the ridge' } },
     { file: 'th-mountain-p2', cap: { ko: '탐방로 입구의 숲길', ja: '探訪路入口の森道', zh: '小径入口处的森林小路', en: 'The forest path at the trailhead' } }
   ],
-  tip: { ko: '겨울에는 해가 17시 전에 집니다. 정상에서 14시를 넘기면 바로 내려오세요.', ja: '冬には太陽が17時前になります。頂上で14時を過ぎたらすぐ降りてください。', zh: '冬季，太阳在17:00之前落山。山顶过了14:00就下来。', en: 'In winter the sun sets before five — turn around at the summit by two.' }
+  tip: { ko: '겨울에는 해가 17시 무렵에 집니다. 정상에서 14시를 넘기면 바로 내려오세요.', ja: '冬には太陽が17時ごろに沈みます。頂上で14時を過ぎたらすぐ降りてください。', zh: '冬季，太阳在17:00左右落山。山顶过了14:00就下来。', en: 'In winter the sun sets around five — turn around at the summit by two.' }
 },

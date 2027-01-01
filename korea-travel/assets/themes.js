@@ -81,7 +81,7 @@ const THEMES = [
     { file: 'th-mountain', cap: { ko: '능선에서 내려다본 계곡', ja: '尾根から見下ろす谷', zh: '从山脊上看到的山谷', en: 'A valley seen from the ridge' } },
     { file: 'th-mountain-p2', cap: { ko: '탐방로 입구의 숲길', ja: '探訪路入口の森道', zh: '小径入口处的森林小路', en: 'The forest path at the trailhead' } }
   ],
-  tip: { ko: '겨울에는 해가 17시 전에 집니다. 정상에서 14시를 넘기면 바로 내려오세요.', ja: '冬には太陽が17時前になります。頂上で14時を過ぎたらすぐ降りてください。', zh: '冬季，太阳在17:00之前落山。山顶过了14:00就下来。', en: 'In winter the sun sets before five — turn around at the summit by two.' }
+  tip: { ko: '겨울에는 해가 17시 무렵에 집니다. 정상에서 14시를 넘기면 바로 내려오세요.', ja: '冬には太陽が17時ごろに沈みます。頂上で14時を過ぎたらすぐ降りてください。', zh: '冬季，太阳在17:00左右落山。山顶过了14:00就下来。', en: 'In winter the sun sets around five — turn around at the summit by two.' }
 },
 /* -------------------------------------------------------- 02 바다·해안 드라이브 */
 {
@@ -360,7 +360,7 @@ const THEMES = [
   ],
   places: [
     { name: { ko: '진주 남강유등축제', ja: '真珠南江油灯まつり', zh: '晋州南江灯节', en: 'Jinju Namgang Lantern Festival' }, region: 'gyeongsang', q: '남강유등축제', note: { ko: '10월 초. 남강 위로 수만 개의 등이 뜹니다.', ja: '10月上旬。南江の上に数万本の灯りが浮かびます。', zh: '十月初。数以万计的灯笼漂浮在南江上。', en: 'Early October, when tens of thousands of lanterns float on the Namgang.' } },
-    { name: { ko: '화천 산천어축제', ja: '華川山川魚祭り', zh: '华川山川鱼节', en: 'Hwacheon Sancheoneo Ice Festival' }, region: 'gangwon', q: '화천 산천어축제', note: { ko: '1월. 얼음 위 얼음낚시와 눈 조각. 방한복 필수.', ja: '1月。氷の上の氷釣りと雪片。防寒服必須。', zh: '一月。冰钓、冰上雪雕。需要穿冬衣。', en: 'January: ice fishing and snow sculpture; proper winter gear essential.' } },
+    { name: { ko: '화천 산천어축제', ja: '華川山川魚祭り', zh: '华川山川鱼节', en: 'Hwacheon Sancheoneo Ice Festival' }, region: 'gangwon', q: '화천 산천어축제', note: { ko: '2027.1.9~31. 얼음 위 얼음낚시와 눈 조각. 방한복 필수.', ja: '2027.1.9～31。氷の上の氷釣りと雪片。防寒服必須。', zh: '2027.1.9~31。冰钓、冰上雪雕。需要穿冬衣。', en: 'Jan 9–31, 2027: ice fishing and snow sculpture; proper winter gear essential.' } },
     { name: { ko: '보령 머드축제', ja: '保寧マッドフェスティバル', zh: '保宁泥浆节', en: 'Boryeong Mud Festival' }, region: 'jeolla', q: '보령머드축제', note: { ko: '7월. 대천해수욕장에서 열리는 여름 축제.', ja: '7月。大川海水浴場で行われる夏祭り。', zh: '七月。在大川海水浴场举办的夏季祭典。', en: 'July on Daecheon beach — the big summer one.' } },
     { name: { ko: '함평 나비축제', ja: '咸平蝶祭り', zh: '咸平蝴蝶节', en: 'Hampyeong Butterfly Festival' }, region: 'jeolla', q: '함평나비축제', note: { ko: '4~5월. 나비와 봄꽃, 아이와 함께 좋습니다.', ja: '4～5月。蝶と春の花、子供と一緒に良いです。', zh: '四月至五月。蝴蝶和春天的花朵非常适合孩子们。', en: 'April–May: butterflies and spring flowers, good with children.' } },
     { name: { ko: '안동 국제탈춤축제', ja: '安東国際脱踊祭', zh: '安东国际假面舞节', en: 'Andong Mask Dance Festival' }, region: 'gyeongsang', q: '안동국제탈춤축제', note: { ko: '9~10월. 하회탈과 세계 탈춤 공연.', ja: '9～10月。下回りと世界脱ダンス公演。', zh: '九月至十月。河回假面和世界假面舞表演。', en: 'September–October: Hahoe masks and mask dance from around the world.' } },
@@ -2070,11 +2070,11 @@ const THEMES = [
           { ko: '빛축제', ja: '光祭り', zh: '灯光节', en: 'Light festivals' }, { ko: '크리스마스', ja: 'クリスマス', zh: '圣诞节', en: 'Christmas' }, { ko: '겨울 먹거리', ja: '冬の食べ物', zh: '冬季食物', en: 'Winter food' }, { ko: '따뜻한 실내 여행', ja: '暖かい屋内旅行', zh: '温暖的室内旅行', en: 'Indoor days' }
         ],
         places: [
-          { name: { ko: '태백산', ja: '太白山', zh: '太白山', en: 'Taebaeksan' }, region: 'gangwon', q: '태백산', note: { ko: '눈꽃과 주목 군락. 1~2월 설경이 절정.', ja: '雪の花と注目の群落。 1～2月の雪景色が絶頂。', zh: '一群雪花和红豆杉。一月到二月是雪景的高峰期。', en: 'Snow on yew trees, best in January and February.' } },
+          { name: { ko: '태백산', ja: '太白山', zh: '太白山', en: 'Taebaeksan' }, region: 'gangwon', q: '태백산', note: { ko: '눈꽃과 주목 군락. 1~2월 설경이 절정. 태백산눈축제는 2027.1.30~2.9.', ja: '雪の花と注目の群落。 1～2月の雪景色が絶頂。太白山雪祭りは2027.1.30～2.9。', zh: '雪花与红豆杉群落。1~2月雪景最佳。太白山雪节2027.1.30~2.9。', en: 'Snow on yew trees, best in January and February; Taebaeksan Snow Festival Jan 30–Feb 9, 2027.' } },
           { name: { ko: '덕유산 향적봉', ja: '徳裕山香積峰', zh: '德裕山香积峰', en: 'Deogyusan Hyangjeokbong' }, region: 'jeolla', q: '덕유산', note: { ko: '곤돌라로 오르는 설경. 운행 확인.', ja: 'ゴンドラに登る雪景色。運行確認。', zh: '乘坐缆车上升的雪景。检查操作。', en: 'A gondola up to the snow; check it is running.' } },
           { name: { ko: '대관령 양떼목장', ja: '大管領羊群牧場', zh: '大关岭羊牧场', en: 'Daegwallyeong sheep ranch' }, region: 'gangwon', q: '대관령양떼목장', note: { ko: '눈 덮인 초원과 목장 풍경.', ja: '雪に覆われた牧草地と牧場の風景。', zh: '白雪皑皑的草地和牧场景观。', en: 'Snow-covered pasture and ranch.' } },
-          { name: { ko: '화천 산천어축제', ja: '華川山川魚祭り', zh: '华川山川鱼节', en: 'Hwacheon ice festival' }, region: 'gangwon', q: '화천 산천어축제', note: { ko: '1월 얼음낚시. 개최 여부와 얼음 상태 확인.', ja: '1月の氷釣り。開催可否と氷の状態確認。', zh: '一月冰钓。检查可用性和冰况。', en: 'Ice fishing in January; check the ice and event status.' } },
-          { name: { ko: '평창송어축제', ja: '平昌マスフェスティバル', zh: '平昌鳟鱼节', en: 'Pyeongchang trout festival' }, region: 'gangwon', q: '평창송어축제', note: { ko: '송어 얼음낚시와 눈썰매.', ja: 'マスの氷釣りと雪そり。', zh: '冰钓鳟鱼和雪橇。', en: 'Trout fishing on ice and sledding.' } },
+          { name: { ko: '화천 산천어축제', ja: '華川山川魚祭り', zh: '华川山川鱼节', en: 'Hwacheon ice festival' }, region: 'gangwon', q: '화천 산천어축제', note: { ko: '2027.1.9~31 얼음낚시. 입장 25,000원(상품권·교환권 15,000원 환급). 얼음 상태 확인.', ja: '2027.1.9～31 氷釣り。入場25,000ウォン（商品券・交換券15,000ウォン還元）。氷の状態確認。', zh: '2027.1.9~31 冰钓。门票25,000韩元（返还15,000韩元商品券·交换券）。确认冰况。', en: 'Ice fishing Jan 9–31, 2027; entry ₩25,000 with ₩15,000 back in vouchers — check the ice.' } },
+          { name: { ko: '평창송어축제', ja: '平昌マスフェスティバル', zh: '平昌鳟鱼节', en: 'Pyeongchang trout festival' }, region: 'gangwon', q: '평창송어축제', note: { ko: '2027.1.8~2.9. 송어 얼음낚시(성인 25,000원)와 눈썰매.', ja: '2027.1.8～2.9。マスの氷釣り（大人25,000ウォン）と雪そり。', zh: '2027.1.8~2.9。冰钓鳟鱼（成人25,000韩元）和雪橇。', en: 'Jan 8–Feb 9, 2027: trout ice fishing (₩25,000) and sledding.' } },
           { name: { ko: '철원 한탄강 주상절리길', ja: 'チョルウォンハンタン川', zh: '铁原汉滩江柱状联合道路', en: 'Cheorwon Hantangang columnar path' }, region: 'gangwon', q: '한탄강 주상절리길', note: { ko: '협곡과 겨울 강. 결빙 통제 확인.', ja: '峡谷と冬の川。氷結制御の確認。', zh: '峡谷和冬季河流。检查冰控制。', en: 'A gorge in winter; check closures for ice.' } },
           { name: { ko: '인제 원대리 자작나무숲', ja: 'インジェウォンデリ白樺の森', zh: '麟蹄院岱里白桦林', en: 'Wondae-ri birch forest' }, region: 'gangwon', q: '원대리 자작나무숲', note: { ko: '하얀 자작나무와 눈길. 입산 통제 확인.', ja: '白い白樺の木と目。入産管理の確認。', zh: '白桦树和雪。检查进入控制。', en: 'White birch and snow; check access.' } },
           { name: { ko: '포천 산정호수', ja: 'ポチョン山頂湖', zh: '抱川山井湖', en: 'Sanjeong lake, Pocheon' }, region: 'capital', q: '산정호수', note: { ko: '겨울 호수와 산, 산책과 드라이브.', ja: '冬の湖と山、散歩とドライブ。', zh: '冬季湖泊和山脉，步行和驾车。', en: 'A frozen lake under the mountain.' } },

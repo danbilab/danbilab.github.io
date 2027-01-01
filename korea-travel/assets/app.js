@@ -351,7 +351,7 @@
   }
 
   /* 한눈에 조건별 요약 — 기준일(자료 확인일)과 조건별 한 줄. GEO/AEO·1초 요약용 */
-  const SUM_ASOF = '2026-12-20';
+  const SUM_ASOF = '2027-01-01';
 
   function sumBudget(key) {
     const P = (typeof PRACTICAL !== 'undefined' && PRACTICAL[key]) || null;
